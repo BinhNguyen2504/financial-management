@@ -128,7 +128,7 @@ export const articles: HelpArticles = {
     ],
     [
       "Tổng quan không cộng các chức năng thành tài sản ròng hoặc tính tiền còn có thể chi. Quỹ an toàn có thể đã gồm tiền lấy từ Tiết kiệm, nên không cộng hai số này.",
-      "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở đầu trang. Lượt đọc lưu theo tab, ngoài backup tài chính.",
+      "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Cuối thẻ có giờ, ngày dương và ngày âm lịch theo giờ Việt Nam, tự cập nhật mỗi phút theo đồng hồ của thiết bị. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở đầu trang. Lượt đọc lưu theo tab, ngoài backup tài chính.",
       "Lỗi một nguồn không làm mất thẻ thông tin khác. Số liệu lần tải trước được ghi nhãn khi cập nhật thất bại. Bố cục xung đột cần tải bản mới, không tự ghi đè.",
     ],
   ),

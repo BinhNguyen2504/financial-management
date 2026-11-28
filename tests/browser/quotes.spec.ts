@@ -374,6 +374,7 @@ test("quote typography, full text and contrast fit five themes, both languages a
               size: parseFloat(style.fontSize),
               textContrast: contrast(block),
               labelContrast: contrast(label),
+              clockContrast: contrast(card.querySelector(".daily-note-when")!),
             };
           });
           expect(metrics.fit, `${theme}/${mode}/${width}`).toBe(true);
@@ -383,6 +384,10 @@ test("quote typography, full text and contrast fit five themes, both languages a
           expect(metrics.size).toBeGreaterThanOrEqual(18);
           expect(metrics.textContrast).toBeGreaterThanOrEqual(4.5);
           expect(metrics.labelContrast).toBeGreaterThanOrEqual(4.5);
+          expect(
+            metrics.clockContrast,
+            `${theme}/${mode}`,
+          ).toBeGreaterThanOrEqual(4.5);
           if (
             theme === "forest" &&
             mode === "light" &&
@@ -413,4 +418,42 @@ test("quote typography, full text and contrast fit five themes, both languages a
   ).toBe(true);
   expect(await quoteId(page)).toBe(longest.id);
   await expect(page.locator(".daily-note")).not.toHaveAttribute("aria-live");
+});
+
+test.describe("quote card date and time", () => {
+  // A host zone twelve hours away proves the card reads Vietnam time.
+  test.use({ timezoneId: "America/New_York" });
+
+  test("shows Vietnam time with solar and lunar dates and follows each minute", async ({
+    page,
+  }) => {
+    await login(page);
+    await page.clock.install({ time: new Date("2026-02-16T16:58:30Z") });
+    await page.reload();
+    const id = await quoteId(page);
+    const when = page.locator("main .daily-note .daily-note-when");
+    await expect(when).toContainText("23:58 · Thứ Hai, 16/02/2026");
+    await expect(when).toContainText("Âm lịch 29/12 Ất Tỵ");
+    await page.clock.fastForward("02:00");
+    await expect(when).toContainText("00:00 · Thứ Ba, 17/02/2026");
+    await expect(when).toContainText("Âm lịch 1/1 Bính Ngọ");
+    await expect(when.locator("time")).toHaveAttribute(
+      "datetime",
+      "2026-02-17T00:00+07:00",
+    );
+    expect(await quoteId(page)).toBe(id);
+    await navigate(page, "/settings");
+    await page.getByRole("radio", { name: "English", exact: true }).check();
+    await expect(when).toContainText("Tuesday, 17/02/2026");
+    await expect(when).toContainText("Lunar 1/1, Bính Ngọ year");
+  });
+
+  test("keeps the public preview on a fixed illustrative moment", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const when = page.locator(".preview-quote .daily-note-when");
+    await expect(when).toContainText("09:00 · Thứ Hai, 15/06/2026");
+    await expect(when).toContainText("Âm lịch 1/5 Bính Ngọ");
+  });
 });

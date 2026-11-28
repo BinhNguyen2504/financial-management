@@ -1,4 +1,13 @@
 export const common = {
+  "Chủ Nhật": "Sunday",
+  "Thứ Hai": "Monday",
+  "Thứ Ba": "Tuesday",
+  "Thứ Tư": "Wednesday",
+  "Thứ Năm": "Thursday",
+  "Thứ Sáu": "Friday",
+  "Thứ Bảy": "Saturday",
+  "Âm lịch {0}/{1} {2}": "Lunar {0}/{1}, {2} year",
+  "Âm lịch {0}/{1} nhuận {2}": "Lunar {0}/{1} (leap), {2} year",
   "Trang này giúp gì": "What this page helps you do",
   "Xem {0}": "View {0}",
   "Mỗi mục có cách bắt đầu và giải thích số liệu. Nút Hướng dẫn mở các bước chi tiết, ngay cả khi đang nhập liệu.":

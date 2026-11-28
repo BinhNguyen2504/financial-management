@@ -3,6 +3,7 @@
 import { useI18n } from "@/i18n/provider";
 import { Noto_Serif } from "next/font/google";
 import type { Quote } from "./catalog";
+import { QuoteClock } from "./clock";
 import "@/components/daily-note.css";
 
 const quoteFont = Noto_Serif({
@@ -17,9 +18,11 @@ const quoteFont = Noto_Serif({
 export function QuoteCard({
   quote,
   showLabel = true,
+  fixedTime,
 }: {
   quote: Quote | null;
   showLabel?: boolean;
+  fixedTime?: string;
 }) {
   const { locale, t } = useI18n();
   return (
@@ -51,6 +54,7 @@ export function QuoteCard({
           <span className="daily-note-placeholder" aria-hidden="true" />
         )}
       </blockquote>
+      <QuoteClock fixed={fixedTime} />
     </figure>
   );
 }

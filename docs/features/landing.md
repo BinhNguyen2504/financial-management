@@ -237,3 +237,7 @@ Preview Mục tiêu làm rõ nhóm Kế hoạch góp; hướng dẫn minh họa 
 ## Mô tả preview Quỹ an toàn — 26/11/2026
 
 Mô tả cố định của preview Quỹ thêm ý có thể gắn tiền mặt hoặc tiền gửi của Tiết kiệm vào một quỹ và cảnh báo trước khi lưu giao dịch làm quỹ giảm (vi/en). Số liệu minh họa không đổi; preview không giả lập thao tác liên kết và không đọc API tài chính.
+
+## Ngày giờ trong preview — 28/11/2026
+
+Thẻ lời nhắn của preview hiện giờ, ngày dương và âm lịch giống ứng dụng nhưng dùng mốc cố định 09:00 thứ Hai 15/06/2026, âm lịch 1/5 Bính Ngọ, khớp kỳ minh họa 06/2026. Preview không đọc đồng hồ thiết bị, không đăng ký timer và không gọi API. Đã rà catalog: không đổi tên, phạm vi hay trạng thái module.

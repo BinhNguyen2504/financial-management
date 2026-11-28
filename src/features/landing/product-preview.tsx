@@ -410,6 +410,7 @@ export function ProductPreview({
         >
           <div className="preview-quote">
             <QuoteCard
+              fixedTime="2026-06-15T09:00:00+07:00"
               quote={{
                 id: "illustrative-quote",
                 topic: "goals",
