@@ -490,6 +490,9 @@
   .investment-card .expense-actions {
     margin-top: 16px;
   }
+  .investment-card .investment-position-actions > button {
+    flex-basis: auto;
+  }
 }
 
 /* A field owns its label, control and feedback; grid tracks never stretch controls. */

@@ -2,7 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { vietnamDateTime } from "@/domain/shared/clock";
-import { canChiYear, vietnamLunarDate } from "@/domain/shared/lunar";
+import {
+  canChiYear,
+  vietnamLunarDate,
+  zodiacIndex,
+} from "@/domain/shared/lunar";
 import { formatDate } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
 
@@ -15,6 +19,21 @@ const weekdays = [
   "Thứ Năm",
   "Thứ Sáu",
   "Thứ Bảy",
+];
+// Vietnamese zodiac order: Mão is the Cat and Sửu the Buffalo.
+const animals = [
+  "Chuột",
+  "Trâu",
+  "Hổ",
+  "Mèo",
+  "Rồng",
+  "Rắn",
+  "Ngựa",
+  "Dê",
+  "Khỉ",
+  "Gà",
+  "Chó",
+  "Lợn",
 ];
 
 /** Wakes at each minute boundary, and when a sleeping tab or bfcache page returns. */
@@ -50,6 +69,10 @@ function Moment({ at }: { at: number | null }) {
   const now = vietnamDateTime(new Date(at));
   const [year, month, day] = now.date.split("-").map(Number);
   const lunar = vietnamLunarDate(year, month, day);
+  const yearName =
+    locale === "vi"
+      ? canChiYear(lunar.year)
+      : t(animals[zodiacIndex(lunar.year)]);
   return (
     <p className="daily-note-when">
       <span>
@@ -61,7 +84,7 @@ function Moment({ at }: { at: number | null }) {
         {t(lunar.leap ? "Âm lịch {0}/{1} nhuận {2}" : "Âm lịch {0}/{1} {2}", {
           0: lunar.day,
           1: lunar.month,
-          2: canChiYear(lunar.year),
+          2: yearName,
         })}
       </span>
     </p>

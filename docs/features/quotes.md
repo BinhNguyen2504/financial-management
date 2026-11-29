@@ -20,7 +20,7 @@ Trang giới thiệu không tham gia lượt đọc. Bên trong phần xem thử
 
 ## Ngày giờ trên thẻ — 28/11/2026
 
-Cuối thẻ, ở cả dải đầu trang và widget Tổng quan, có hai cụm chữ nhỏ màu phụ: `21:55 · Thứ Bảy, 28/11/2026` và `Âm lịch 20/10 Bính Ngọ`. Đủ chỗ thì nằm một dòng, hẹp thì mỗi cụm một dòng. Tháng nhuận ghi `Âm lịch 1/6 nhuận Ất Tỵ`; bản tiếng Anh dùng `Saturday, 28/11/2026` và `Lunar 20/10, Bính Ngọ year`.
+Cuối thẻ, ở cả dải đầu trang và widget Tổng quan, có hai cụm chữ nhỏ màu phụ: `21:55 · Thứ Bảy, 28/11/2026` và `Âm lịch 20/10 Bính Ngọ`. Đủ chỗ thì nằm một dòng, hẹp thì mỗi cụm một dòng. Tháng nhuận ghi `Âm lịch 1/6 nhuận Ất Tỵ`; bản tiếng Anh dùng `Saturday, 28/11/2026` và `Lunar 20/10, Year of the Horse`: năm âm gọi theo con giáp Việt Nam (Mão là Cat, Sửu là Buffalo) để giao diện tiếng Anh không lẫn tiếng Việt.
 
 - Giờ `HH:mm`, không hiện giây. Luôn đổi sang `Asia/Ho_Chi_Minh` dù thiết bị đặt múi giờ khác; mốc thời gian lấy từ đồng hồ thiết bị, không đồng bộ với máy chủ nên đồng hồ sai thì thẻ sai theo.
 - Cập nhật ở đầu mỗi phút và khi tab hoặc trang bfcache hiện lại. Không dùng `aria-live`, không nhận focus, không đổi ID quote.

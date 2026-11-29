@@ -162,7 +162,7 @@ Thiếu metadata logo không khóa màn hình Chi tiêu hoặc thao tác hũ/ph�
 
 ## Hướng dẫn theo ngữ cảnh — 20/10/2026
 
-Nút Hướng dẫn nằm cạnh tiêu đề trên đủ 12 trang trong app, có biểu tượng sách và nhãn đầy đủ kể cả trên điện thoại. Desktop là bảng bên phải tối đa 640px, dưới 768px toàn màn hình. Tiêu đề/nút đóng cố định, phần đọc cuộn riêng; mục lục đưa focus đến tiêu đề mục. Nội dung 16px, theo theme hiện có, không có tour tự bật hoặc chuyển động bắt buộc.
+Nút Hướng dẫn nằm cạnh tiêu đề trên đủ 12 trang trong app, có biểu tượng sách và nhãn đầy đủ (từ 28/11/2026, màn từ 400px trở xuống chỉ hiện biểu tượng, xem [Nút trên điện thoại](#nút-trên-điện-thoại--28112026)). Desktop là bảng bên phải tối đa 640px, dưới 768px toàn màn hình. Tiêu đề/nút đóng cố định, phần đọc cuộn riêng; mục lục đưa focus đến tiêu đề mục. Nội dung 16px, theo theme hiện có, không có tour tự bật hoặc chuyển động bắt buộc.
 
 Tinh chỉnh Tổng quan 28/10/2026: nút Đọc các chỉ số tháng nằm trong cụm tiêu đề tháng, bên phải trên desktop; mobile không quá 639px đặt ở hàng riêng dưới tiêu đề với khoảng cách 16px. Số hũ/trạng thái ở dưới tên tháng, giữ nút trợ giúp tách rõ khỏi dòng TỪNG BƯỚC NHỎ, MỖI THÁNG.
 
@@ -410,3 +410,16 @@ Phân biệt loại bằng icon, tên loại và màu nhóm dùng token badge/ac
 ## Nguồn Tiết kiệm trong Quỹ — 26/11/2026
 
 Số dư khả dụng và gợi ý tiền là dòng phụ ngay dưới ô, liên kết bằng `aria-describedby`; hàng hai cột của form Quỹ căn đỉnh để dòng phụ không kéo giãn ô bên cạnh. Nơi giữ lấy từ Tiết kiệm dùng `StatusBadge` thông tin. Cảnh báo giảm quỹ nằm trong vùng xem trước Tiết kiệm, màu nhấn của theme, ô chọn 24px trên hàng cao tối thiểu 44px; nút Xác nhận lưu bị khóa cho tới khi chọn.
+
+## Nút trên điện thoại — 28/11/2026
+
+Quy tắc chung cho bề rộng 320–390px, thay cho yêu cầu cũ giữ chữ Hướng dẫn trên mọi điện thoại:
+
+- Nhãn nút không gãy chữ khi còn có thể xuống hàng nguyên nút. Không để một nút hẹp đứng lẻ: các nút trong cùng nhóm giãn đều để lấp đầy từng hàng.
+- Đầu trang Tiết kiệm, Đầu tư, Quỹ an toàn: thao tác chính chiếm trọn hàng đầu, các thao tác còn lại chia nhau hàng sau.
+- Menu **Thao tác khác** liệt kê lệnh theo cột và tự đóng khi chọn một lệnh, trả focus về nút mở menu. Phân trang trong dialog và Quỹ đặt số trang một hàng, hai nút chia đều hàng dưới. Footer dialog chuyển nút xuống hàng trước khi gãy chữ.
+- Nút Hướng dẫn cạnh tiêu đề chỉ hiện biểu tượng sách từ 400px trở xuống (vùng chạm 44×44px, giữ tên truy cập và tooltip); tiêu đề dài xuống dòng theo từ.
+- Từ 359px trở xuống, nút Menu chỉ hiện biểu tượng để cùng hàng với thương hiệu; bộ lọc kỳ của Báo cáo chia hai cột.
+- Được nhiều dòng theo chủ ý: nút Giải thích dài, mục lục Help, tên mục tiêu, nhóm gợi ý tên danh mục. Khi phóng chữ lớn, cho phép xuống dòng thay vì tràn ngang.
+
+`tests/browser/mobile-buttons.spec.ts` đo các quy tắc này ở 320/360/390px, tiếng Việt và tiếng Anh.

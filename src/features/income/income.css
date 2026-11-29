@@ -314,3 +314,10 @@
 .income-table-wrap {
   border-radius: 16px;
 }
+
+@media (max-width: 480px) {
+  .income-workspace .expense-section-heading > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

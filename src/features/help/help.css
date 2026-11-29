@@ -310,3 +310,17 @@
     animation: none;
   }
 }
+
+/* Phones keep Help beside the title: the icon stays and the title wraps by words. */
+@media (max-width: 400px) {
+  .help-page-title {
+    flex-wrap: nowrap;
+  }
+  .help-trigger {
+    width: 44px;
+    padding-inline: 0;
+  }
+  .help-trigger > span {
+    display: none;
+  }
+}

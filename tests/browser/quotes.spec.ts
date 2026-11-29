@@ -445,7 +445,7 @@ test.describe("quote card date and time", () => {
     await navigate(page, "/settings");
     await page.getByRole("radio", { name: "English", exact: true }).check();
     await expect(when).toContainText("Tuesday, 17/02/2026");
-    await expect(when).toContainText("Lunar 1/1, Bính Ngọ year");
+    await expect(when).toContainText("Lunar 1/1, Year of the Horse");
   });
 
   test("keeps the public preview on a fixed illustrative moment", async ({

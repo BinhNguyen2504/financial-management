@@ -412,6 +412,15 @@
   margin-right: auto;
   font-size: var(--font-size-14);
 }
+@media (max-width: 480px) {
+  .fund-pagination span {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .fund-pagination button {
+    flex: 1 1 auto;
+  }
+}
 .fund-fields {
   border: 0;
   margin: 16px 0;

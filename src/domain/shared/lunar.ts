@@ -167,7 +167,12 @@ const branches = [
   "Hợi",
 ];
 
+/** Position of a lunar year in the twelve-animal cycle, where 0 is Tý. */
+export function zodiacIndex(year: number) {
+  return (year + 8) % 12;
+}
+
 /** Can Chi name of a lunar year, for example 2026 is Bính Ngọ. */
 export function canChiYear(year: number) {
-  return `${stems[(year + 6) % 10]} ${branches[(year + 8) % 12]}`;
+  return `${stems[(year + 6) % 10]} ${branches[zodiacIndex(year)]}`;
 }

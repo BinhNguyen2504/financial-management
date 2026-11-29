@@ -69,7 +69,8 @@ export function MobileNavigation() {
         aria-expanded="false"
         aria-controls={id}
       >
-        <Menu size={19} aria-hidden="true" /> Menu
+        <Menu size={19} aria-hidden="true" />
+        <span className="mobile-menu-label">Menu</span>
       </summary>
       <div id={id}>
         <Navigation mobile />

@@ -101,6 +101,16 @@
     display: none;
   }
 }
+/* The narrowest phones keep the menu on the brand's line by showing its icon only. */
+@media (max-width: 359px) {
+  .app-shell .mobile-menu > summary {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .mobile-menu-label {
+    display: none;
+  }
+}
 /* Keep the brand's text inside its slot when text is enlarged. Actions may wrap. */
 @media (max-width: 639px) {
   .app-shell .topbar {

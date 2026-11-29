@@ -450,6 +450,12 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+@media (max-width: 400px) {
+  .restore-next-step > .expense-secondary {
+    justify-self: stretch;
+    padding-inline: 8px;
+  }
+}
 .restore-status-actions {
   margin-top: 0;
 }

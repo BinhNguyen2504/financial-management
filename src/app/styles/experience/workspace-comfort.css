@@ -180,6 +180,12 @@
   }
 }
 @media (max-width: 700px) {
+  .app-shell main > .daily-note,
+  .overview-workspace > .daily-note {
+    padding-block: 8px;
+    row-gap: 2px;
+    margin-bottom: 12px;
+  }
   .mobile-menu .navigation {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -221,6 +227,15 @@
   .app-shell .savings-toolbar {
     margin-bottom: 10px;
   }
+  .app-shell
+    :is(
+      .savings-main-actions,
+      .investment-toolbar > .expense-actions,
+      .fund-actions.heading-actions
+    )
+    > .expense-primary {
+    flex-basis: 100%;
+  }
   .action-options-trigger,
   .filter-options-tools,
   .filter-options-trigger {
@@ -233,6 +248,9 @@
     z-index: 25;
     width: max-content;
     max-width: min(290px, calc(100vw - 40px));
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -245,13 +263,13 @@
   }
   .app-shell .reports-workspace,
   .app-shell .reports-content {
-    gap: 12px;
+    gap: 8px;
   }
   .app-shell .reports-filters {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    padding: 12px;
+    padding: 8px 12px;
   }
   .app-shell .reports-filters label {
     min-width: 0;
@@ -275,5 +293,12 @@
   }
   .app-shell .fund-health strong {
     font-size: var(--font-size-20);
+  }
+}
+
+/* Three period selects clip their values on the narrowest phones. */
+@media (max-width: 359px) {
+  .app-shell .reports-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

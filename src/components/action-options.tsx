@@ -87,7 +87,17 @@ export function ActionOptions({ children }: { children: ReactNode }) {
       >
         {t("Thao tác khác")}
       </button>
-      <div ref={body} id={id} className="action-options-body">
+      <div
+        ref={body}
+        id={id}
+        className="action-options-body"
+        onClick={(event) => {
+          // A chosen command closes the phone menu so it stops covering the page.
+          if (!open || !(event.target as Element).closest("button")) return;
+          setOpen(false);
+          trigger.current?.focus({ preventScroll: true });
+        }}
+      >
         {children}
       </div>
     </div>

@@ -17,7 +17,7 @@ Mỗi bài gồm: mục đích/đối tượng, tư duy sử dụng, thuật ng�
 
 ## Phân cấp nội dung và chuyển động
 
-Cập nhật theo phản hồi ngày 20/10/2026: nút Hướng dẫn dùng biểu tượng sách và chữ nhẹ cạnh tiêu đề, giữ đầy đủ nhãn trên điện thoại. Sáu mục lớn có số 01–06, mục con dùng 3.1/4.1… và đường phân cách. Tư duy sử dụng có khối xanh dịu, ví dụ có nền riêng, điểm dễ nhầm có biểu tượng và nền màu đất. Từ khóa, quy tắc và số tiền minh họa được nhấn đậm hoặc màu theo theme; không dùng màu làm dấu hiệu duy nhất.
+Cập nhật theo phản hồi ngày 20/10/2026: nút Hướng dẫn dùng biểu tượng sách và chữ nhẹ cạnh tiêu đề, giữ đầy đủ nhãn trên điện thoại (phần nhãn trên màn hẹp được thay đổi ngày 28/11/2026, xem mục cuối trang). Sáu mục lớn có số 01–06, mục con dùng 3.1/4.1… và đường phân cách. Tư duy sử dụng có khối xanh dịu, ví dụ có nền riêng, điểm dễ nhầm có biểu tượng và nền màu đất. Từ khóa, quy tắc và số tiền minh họa được nhấn đậm hoặc màu theo theme; không dùng màu làm dấu hiệu duy nhất.
 
 Bảng trượt vào từ phải trong 280ms, thu về trong 220ms; nền mờ chuyển cùng nhịp. Đóng khi đang mở tiếp tục từ vị trí hiện tại. Help giữ lớp modal và khóa cuộn đến hết hiệu ứng, rồi mới trả focus; có timeout dự phòng 300ms nếu không nhận animationend. Reduced motion bỏ hiệu ứng và đóng ngay. Đổi route gỡ bảng ngay, không giữ animation cũ.
 
@@ -98,3 +98,7 @@ Help Cài đặt vi/en hướng người dùng xem mục có dữ liệu/trống
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
 Đã rà soát cách gọi, hướng dẫn bắt đầu/đọc số liệu và khả năng tìm thao tác theo [bảng đối chiếu nội dung và tác vụ](friendly-content-2026-11-04.md). Giữ nguyên nghiệp vụ và dữ liệu; kết quả kiểm chứng mới ghi riêng trong nhật ký validation.
+
+## Nút Hướng dẫn trên màn hẹp — 28/11/2026
+
+Từ 400px trở xuống, nút cạnh tiêu đề trang chỉ hiện biểu tượng sách để không rớt xuống dưới tiêu đề; tên truy cập vẫn là **Hướng dẫn**/**Guide**, có tooltip và vùng chạm 44×44px. Rộng hơn giữ biểu tượng kèm chữ. Nút Giải thích trong trang và form không đổi.

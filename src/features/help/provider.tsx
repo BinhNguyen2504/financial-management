@@ -92,11 +92,13 @@ export function PageHelpButton() {
       type="button"
       className="help-trigger"
       aria-haspopup="dialog"
+      aria-label={tr("Hướng dẫn")}
+      data-tooltip={tr("Hướng dẫn")}
       onMouseDown={focusPointerControl}
       onClick={() => openHelp(page.id)}
     >
       <BookOpen size={17} aria-hidden="true" />
-      <span>{tr("Hướng dẫn")}</span>
+      <span data-tooltip-label>{tr("Hướng dẫn")}</span>
     </button>
   );
 }

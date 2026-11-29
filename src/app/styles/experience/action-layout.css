@@ -41,3 +41,25 @@
   display: inline-flex;
   align-items: center;
 }
+
+/* Phones: buttons in a wrapping group share each line, so none is left narrow and alone.
+   :where keeps this weaker than the fixed-size icon rows of individual modules. */
+@media (max-width: 700px) {
+  :is(
+      .expense-actions,
+      .fund-actions,
+      .goal-actions,
+      .settings-actions,
+      .action-group
+    ):where(:has(> :nth-child(2)))
+    > :where(button, a, .action-options):where(
+      :not(.expense-icon-button, .icon-action)
+    ) {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .action-options > .action-options-trigger {
+    width: 100%;
+    justify-content: center;
+  }
+}

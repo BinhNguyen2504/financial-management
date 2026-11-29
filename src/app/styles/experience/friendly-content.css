@@ -72,4 +72,8 @@
   .page-guide {
     margin-bottom: 12px;
   }
+  /* The summary already offers a 44px target; module details padding adds only height. */
+  .app-shell .page-guide {
+    padding-block: 0;
+  }
 }
