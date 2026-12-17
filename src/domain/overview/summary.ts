@@ -1,5 +1,6 @@
 import type { WidgetId, SavedLayout } from "./layout";
-import type { ExpenseView } from "../expenses/types";
+import type { ExpenseView, MonthInput } from "../expenses/types";
+import { isBalancePending } from "../expenses/balance";
 import { summarize } from "../expenses/reports";
 import { isIncomeDue } from "../income/engine";
 import type { IncomeView, IncomeRow } from "../income/types";
@@ -18,8 +19,12 @@ function incomeTotal(rows: IncomeRow[]) {
 export function expenseSummary(
   view: ExpenseView,
   widgets: readonly WidgetId[] = ["expenses", "allocation", "jars"],
+  inputs: readonly MonthInput[] = view.book?.inputs ?? [],
 ) {
   const rows = view.rows.filter((r) => r.month === view.today.slice(0, 7));
+  const pending = new Set(
+    rows.filter((r) => isBalancePending(r, inputs)).map((r) => r.jarId),
+  );
   const total = summarize(rows, () => "month")[0];
   return {
     empty: !rows.length,
@@ -33,14 +38,26 @@ export function expenseSummary(
     ...(widgets.includes("jars")
       ? {
           jars: rows.map(
-            ({ jarId, name, active, kind, closing, over, status }) => ({
+            ({
               jarId,
               name,
               active,
               kind,
+              available,
               closing,
               over,
               status,
+            }) => ({
+              jarId,
+              name,
+              active,
+              kind,
+              available,
+              closing,
+              over,
+              status,
+              /** Remaining balance not typed yet: show `available`, not `closing`. */
+              pending: pending.has(jarId),
             }),
           ),
         }
@@ -64,7 +81,11 @@ export function expenseSummary(
             ),
         }
       : {}),
-    over: rows.filter((r) => BigInt(r.over) > 0n).length,
+    /** Jars whose remaining balance is still assumed to be 0. */
+    pending: pending.size,
+    // An assumed balance must not raise an over-budget warning.
+    over: rows.filter((r) => BigInt(r.over) > 0n && !pending.has(r.jarId))
+      .length,
   };
 }
 export function incomeSummary(view: IncomeView) {

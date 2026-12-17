@@ -55,7 +55,11 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
   return (
     <>
       <ExpenseModal
-        title={localizedTitles[editor.mode]}
+        title={
+          editor.mode === "month" && editor.balanceOnly
+            ? tr("Cập nhật số còn lại")
+            : localizedTitles[editor.mode]
+        }
         onClose={onClose}
         busy={busy || uncertain}
         size={

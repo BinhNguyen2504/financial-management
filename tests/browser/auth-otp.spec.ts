@@ -302,7 +302,10 @@ test("OTP English labels and errors describe eight digits and automatic submissi
 }) => {
   const { input, email } = await requestCode(page, true);
   await expect(
-    page.getByRole("heading", { name: "Sign in", exact: true }),
+    page.getByRole("heading", {
+      name: "Sign in or create an account",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.locator("#login-token-hint")).toContainText(
     `Enter the code emailed to ${email}`,

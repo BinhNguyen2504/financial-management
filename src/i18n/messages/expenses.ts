@@ -196,8 +196,6 @@ export const expenses = {
   "Cần thêm": "Funding needed",
   "Dự kiến bỏ": "Planned contribution",
   "Thao tác": "Actions",
-  "Hũ chi tháng mặc định số dư bằng 0, nên thực chi hiện tại là tạm tính. Nhập số dư nếu còn tiền; ứng dụng sẽ tính lại tiền cần thêm của tháng sau.":
-    "Monthly spending jars default to a zero closing balance, so current spending is provisional. Enter any remaining balance; the app recalculates next month's funding needs.",
   "Các hũ trong": "Jars in",
   Vượt: "Over",
   "Điều chỉnh {0}": "Adjust {0}",
@@ -320,7 +318,6 @@ export const expenses = {
     "Monthly funding (blank = calculated)",
   "Tiền bổ sung ngoài mức tháng": "Extra funding beyond monthly amount",
   "Số dư cuối tháng": "Closing monthly balance",
-  "Để trống mặc định là 0.": "Blank defaults to 0.",
   "Hũ đã ngừng: để trống giữ nguyên tiền còn lại.":
     "Stopped jar: leave blank to keep the remaining balance.",
   "Đây là tháng tương lai. Chỉ mức kế hoạch được thay đổi.":
@@ -448,4 +445,23 @@ export const expenses = {
   "Dữ liệu đã thay đổi ở nơi khác. Đã tải lại, hãy thử lại.":
     "The data changed elsewhere. It was reloaded; please try again.",
   "Đánh dấu bỏ hũ": "Funded mark",
+  "Chưa cập nhật số còn lại": "Remaining amount not updated",
+  "Chưa cập nhật": "Not updated",
+  "Có trong hũ": "In the jar",
+  "Cập nhật": "Update",
+  "Cập nhật số còn lại": "Update remaining amount",
+  "Cập nhật số còn lại của {0}": "Update remaining amount of {0}",
+  "{0} hũ chưa cập nhật số còn lại, nên số tổng ở trên tạm tính là đã chi hết. Khi bạn nhập số tiền còn trong hũ, số tổng và tháng sau sẽ tính theo số đó.":
+    "{0} jars have no remaining amount yet, so the totals above assume they are fully spent. Once you enter what is left, the totals and next month use that amount.",
+  "Tạm tính {0} hũ đã chi hết": "Assumes {0} jars are fully spent",
+  "Hiện còn bao nhiêu trong hũ?": "How much is left in the jar?",
+  "Hũ đang có {0}. Nhập 0 nếu đã chi hết.":
+    "The jar has {0}. Enter 0 if it is all spent.",
+  "Nhập 0 nếu đã chi hết. Để trống: tạm tính là 0.":
+    "Enter 0 if it is all spent. Left blank, it is assumed to be 0.",
+  "Tiền của hũ này đang để ở đâu?": "Where is this jar's money kept?",
+  "Nơi khác": "Somewhere else",
+  "Chọn nơi để tiền.": "Choose where the money is kept.",
+  "Thêm tùy chọn": "More options",
+  "Bắt đầu từ {0}": "Starts {0}",
 } as const;

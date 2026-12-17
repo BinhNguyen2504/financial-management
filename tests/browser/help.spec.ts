@@ -1,3 +1,4 @@
+import { openJarOptions } from "./helpers/jar-options";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { helpPages } from "../../src/features/help/registry";
@@ -127,6 +128,7 @@ test("context help preserves two underlying dialogs, unsaved values, focus and s
     exact: true,
   });
   await parent.getByLabel("Tên hũ", { exact: true }).fill("Hũ bản nháp Help");
+  await openJarOptions(page);
   await parent
     .getByRole("button", { name: "Thêm phương thức / nhóm", exact: true })
     .click();

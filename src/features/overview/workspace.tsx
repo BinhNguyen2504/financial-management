@@ -11,19 +11,38 @@ import { useUser } from "@/features/profile/user-provider";
 import { useI18n } from "@/i18n/provider";
 import { vietnamClock } from "@/domain/shared/clock";
 import { Customize } from "./customize";
+import { usePreference } from "@/components/ui-preferences";
+import { StartSteps, startState } from "./start-steps";
 import { OverviewWidget } from "./widgets";
 import { useOverview } from "./use-overview";
 import "./overview.css";
 export function OverviewWorkspace({ configured }: { configured: boolean }) {
   const { user } = useUser();
   return (
-    <AccountOverview key={user?.id ?? "unconfigured"} configured={configured} />
+    <AccountOverview
+      key={user?.id ?? "unconfigured"}
+      configured={configured}
+      accountId={user?.id ?? ""}
+    />
   );
 }
-function AccountOverview({ configured }: { configured: boolean }) {
+function AccountOverview({
+  configured,
+  accountId,
+}: {
+  configured: boolean;
+  accountId: string;
+}) {
   const { t } = useI18n("overview"),
     vm = useOverview(configured);
   const expenses = vm.sources.expenses;
+  // A per-browser convenience; it never hides or changes recorded data.
+  const [startHidden, setStartHidden] = usePreference(
+    `fm-overview-start:${accountId}`,
+    "",
+  );
+  const start =
+    vm.draft || startHidden ? null : startState(vm.layout, vm.sources);
   const customizeTrigger = useRef<HTMLButtonElement>(null);
   function openCustomizer() {
     customizeTrigger.current?.focus({ preventScroll: true });
@@ -156,7 +175,12 @@ function AccountOverview({ configured }: { configured: boolean }) {
         </div>
       )}
       <div className="overview-widget-grid" data-ready={!!vm.summary}>
+        {start && (
+          <StartSteps state={start} onHide={() => setStartHidden("hidden")} />
+        )}
+        {/* Until the first jar exists every card is empty, so the steps stand alone. */}
         {configured &&
+          (!start || start.hasJars) &&
           vm.layout?.widgets.map((id) => (
             <OverviewWidget
               key={id}

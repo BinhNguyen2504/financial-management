@@ -438,7 +438,10 @@ test("income API rejects forged auth, CSRF, cross-owner changes and invalid repo
   await page.goto("/income");
   await expect(page).toHaveURL(/\/login\?next=%2Fincome$/);
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
   await login(page);
   const id = randomUUID();

@@ -1,7 +1,7 @@
 import type { IncomeCategory, IncomeRow } from "@/domain/income/types";
 
 export type EditorMode =
-  | { type: "create" }
+  | { type: "create"; name?: string }
   | { type: "configure" | "stop" | "deleteCategory"; category: IncomeCategory }
   | { type: "monthly" | "clear"; row: IncomeRow }
   | { type: "oneoff"; row?: IncomeRow }

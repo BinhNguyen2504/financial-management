@@ -61,7 +61,11 @@ export function useIncomeEditor({
     "category" in mode
       ? (ruleAt(mode.category, initialMonth) ?? mode.category.rules.at(-1))
       : undefined;
-  const [name, setName] = useState(initialRow?.name ?? config?.name ?? "");
+  const [name, setName] = useState(
+    initialRow?.name ??
+      config?.name ??
+      (mode.type === "create" ? (mode.name ?? "") : ""),
+  );
   const [description, setDescription] = useState(
     initialRow?.description ?? config?.description ?? "",
   );
@@ -90,6 +94,10 @@ export function useIncomeEditor({
   const hasName = ["create", "configure", "oneoff"].includes(mode.type);
   const hasReceiveDay = mode.type === "create" || mode.type === "configure";
   const hasAmount = mode.type === "monthly" || mode.type === "oneoff";
+  // A new source can carry the money already received in its first month. It is
+  // optional, so hidden amounts or a future month only leave the field out.
+  const hasFirstAmount =
+    mode.type === "create" && !hidden && period <= today.slice(0, 7);
   function action(): IncomeAction {
     return buildIncomeAction({
       mode,
@@ -97,7 +105,7 @@ export function useIncomeEditor({
       period,
       name,
       description,
-      amount,
+      amount: mode.type === "create" && !hasFirstAmount ? "" : amount,
       note,
       receiveDay,
     });
@@ -262,6 +270,7 @@ export function useIncomeEditor({
     conflict,
     unchanged,
     hasAmount,
+    hasFirstAmount,
     hidden,
     needsPreview,
     preview,

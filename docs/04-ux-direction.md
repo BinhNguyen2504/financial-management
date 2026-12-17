@@ -406,3 +406,7 @@ Phân biệt loại bằng icon, tên loại và màu nhóm dùng token badge/ac
 ## Nguồn Tiết kiệm trong Quỹ — 26/11/2026
 
 Số dư khả dụng và gợi ý tiền là dòng phụ ngay dưới ô, liên kết bằng `aria-describedby`; hàng hai cột của form Quỹ căn đỉnh để dòng phụ không kéo giãn ô bên cạnh. Nơi giữ lấy từ Tiết kiệm dùng `StatusBadge` thông tin. Cảnh báo giảm quỹ nằm trong vùng xem trước Tiết kiệm, màu nhấn của theme, ô chọn 24px trên hàng cao tối thiểu 44px; nút Xác nhận lưu bị khóa cho tới khi chọn.
+
+## Dành cho người mới bắt đầu — 17/12/2026
+
+Form tạo mới chỉ hiện những ô cần để lưu được; phần còn lại nằm trong "Thêm tùy chọn" và tự mở khi có lỗi bên trong. Không bắt người dùng lập danh mục phụ trước khi ghi khoản đầu tiên: đưa sẵn vài lựa chọn phổ biến. Số app tạm tính phải được ghi là tạm tính, không trình bày như số người dùng đã nhập. Khi chưa có dữ liệu, chỉ có một nút chính dẫn đến bước kế tiếp. Trên điện thoại, bảng so sánh trước/sau trong hộp thoại xếp dọc, mỗi ô rộng hết dòng.

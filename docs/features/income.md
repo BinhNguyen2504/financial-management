@@ -136,3 +136,9 @@ Mỗi nguồn thu đều đặn có **ngày nhận trong tháng** (`receiveDay`,
 - **Tab Nguồn thu đều đặn:** Sửa, Ngừng từ tháng và Xóa đều là nút chữ kèm icon (như Nhập tiền/Sửa số thu); `aria-label` giữ nguyên.
 - **Bảng thu nhập:** ô “—” (chưa nhập) là dấu gọn cao khoảng 28px, căn cùng mép phải với số trong cột và không làm hàng cao hơn; vùng bấm vẫn 44px nhờ vùng mở rộng trong suốt quanh nút.
 - **Về kỳ hiện tại:** nút nằm ngay dưới hai ô chọn năm/tháng, hiện khi đang xem kỳ khác; “Đặt lại bộ lọc” của Báo cáo vẫn ở hàng riêng.
+
+## Thêm lương cùng số tiền — 17/12/2026
+
+- Khi chưa có nguồn thu đều đặn, nút chính là **Thêm lương**: mở form nguồn thu với tên "Lương" điền sẵn. Form tạo nguồn có ô **Số tiền đã nhận** tùy chọn cho tháng bắt đầu; để trống thì chỉ tạo nguồn như trước.
+- **API.** `createCategory` nhận thêm `amount` (chuỗi VND, tùy chọn). Nguồn thu và số thực nhận của tháng bắt đầu được lưu trong cùng một lệnh. Tháng bắt đầu ở tương lai kèm số tiền bị từ chối, theo quy tắc hiện có là chỉ ghi thực nhận ở tháng hiện tại hoặc quá khứ.
+- Khi chưa có nguồn nào, trang nói đúng là chưa thêm nguồn thu, không còn báo "Đã ghi nhận đủ". Thông báo đã ghi đủ chỉ hiện khi có ít nhất một nguồn cần ghi.

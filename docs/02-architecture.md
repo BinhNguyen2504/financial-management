@@ -310,3 +310,7 @@ Phạm vi reset là `ResetModule` (tiền tố bảng backup) trong `domain/back
 `components/tooltip.tsx` gắn một `TooltipLayer` ở root layout, lắng nghe theo thuộc tính `data-tooltip` (không bọc thêm phần tử), render `role="tooltip"` dạng popover trong dialog hoặc vỏ công khai gần nhất và quản lý `aria-describedby`; hàm vị trí thuần nằm ở `tooltip-position.ts`. Thay trạng thái tooltip riêng trước đây của `investments/wallet-actions.tsx`; file đó chỉ còn giữ phần thao tác phụ.
 
 `features/investments/transaction-selection.ts` (thuần, chỉ dùng domain) quyết định danh mục/ví của editor khi đổi loại giao dịch; `portfolioId` là trạng thái form, không nằm trong command. `activity-style.ts` ánh xạ loại giao dịch sang icon/tông của nhật ký. Không đổi domain, HTTP, schema, Auth hoặc RLS.
+
+## Lệnh gộp cho lần nhập đầu — 17/12/2026
+
+Hai lệnh hiện có nhận thêm trường tùy chọn, không thêm endpoint hay migration: `createJar.newMethodId` tạo phương thức cùng hũ, `createCategory.amount` ghi số thực nhận của tháng bắt đầu cùng nguồn thu. Mỗi lệnh vẫn là một transaction, một version, một audit và giữ nguyên quy tắc idempotency. `isBalancePending` nằm ở domain để Chi tiêu và Tổng quan dùng chung; hàm này chỉ phục vụ hiển thị, không tham gia `materialize`, báo cáo hoặc sao lưu.

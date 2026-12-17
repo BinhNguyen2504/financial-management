@@ -16,6 +16,8 @@ import { toView as investmentView } from "../src/domain/investments/engine";
 import { toView as fundView } from "../src/domain/funds/engine";
 import type { IncomeView } from "../src/domain/income/types";
 import type { ExpenseRow } from "../src/domain/expenses/types";
+import { isBalancePending } from "../src/domain/expenses/balance";
+import { startState } from "../src/features/overview/start-steps";
 const clock = { today: "2026-10-29", now: "2026-10-29T00:00:00.000Z" };
 function empty(): OverviewData {
   return {
@@ -254,5 +256,84 @@ describe("overview contracts and financial summaries", () => {
     expect(Object.keys(scoped.sources)).toEqual(["funds"]);
     const none = await readOverview(["peace"], loaders, clock);
     expect(none.sources).toEqual({});
+  });
+});
+
+describe("first steps and untyped jar balances", () => {
+  const ready = (data: OverviewData) =>
+    Object.fromEntries(
+      Object.entries(data).map(([key, value]) => [
+        key,
+        { status: "ready", data: value },
+      ]),
+    ) as Parameters<typeof startState>[1];
+  it("shows the steps only for a default layout whose ledgers are known to be empty", () => {
+    const data = empty();
+    expect(startState(defaultLayout(), ready(data))).toEqual({
+      incomeTotal: null,
+      hasJars: false,
+    });
+    expect(
+      startState({ ...defaultLayout(), revision: 1 }, ready(data)),
+    ).toBeNull();
+    expect(
+      startState(defaultLayout(), {
+        ...ready(data),
+        savings: { status: "error" },
+      }),
+    ).toBeNull();
+    const { funds, ...partial } = ready(data);
+    expect(funds?.status).toBe("ready");
+    expect(startState(defaultLayout(), partial)).toBeNull();
+    data.savings = { ...data.savings, empty: false };
+    expect(startState(defaultLayout(), ready(data))).toBeNull();
+  });
+  it("keeps spending totals but not the over warning for an assumed balance", () => {
+    const row = {
+      jarId: "a",
+      month: "2026-10",
+      kind: "monthly",
+      status: "provisional",
+      active: true,
+      funded: true,
+      opening: "0",
+      required: "100",
+      funding: "150",
+      extra: "0",
+      target: "100",
+      available: "150",
+      spent: "150",
+      closing: "0",
+      over: "50",
+    } as ExpenseRow;
+    const view = {
+      book: null,
+      rows: [row],
+      today: clock.today,
+      currentYear: 2026,
+    };
+    const typed = [
+      {
+        jarId: "a",
+        month: "2026-10",
+        target: null,
+        funding: null,
+        extra: "0",
+        closing: "0",
+      },
+    ];
+    expect(isBalancePending(row, [])).toBe(true);
+    expect(isBalancePending(row, typed)).toBe(false);
+    const summary = expenseSummary(view, ["expenses", "jars"]);
+    expect(summary).toMatchObject({ pending: 1, over: 0 });
+    expect(summary.total?.spent).toBe("150");
+    expect(summary.jars?.[0]).toMatchObject({
+      available: "150",
+      pending: true,
+    });
+    expect(expenseSummary(view, ["expenses"], typed)).toMatchObject({
+      pending: 0,
+      over: 1,
+    });
   });
 });

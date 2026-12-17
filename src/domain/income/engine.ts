@@ -105,6 +105,10 @@ export function applyAction(
     case "createCategory": {
       if (book.categories.some((c) => c.id === action.id))
         throw new IncomeError("Danh mục đã tồn tại.", 409);
+      if (action.amount !== undefined && action.start > current)
+        throw new IncomeError(
+          "Chỉ ghi thực nhận ở tháng hiện tại hoặc quá khứ.",
+        );
       ensureUniqueName(book, action.name, [action.start, current]);
       book.categories.push({
         id: action.id,
@@ -122,6 +126,13 @@ export function applyAction(
           },
         ],
       });
+      if (action.amount !== undefined)
+        book.monthly.push({
+          categoryId: action.id,
+          month: action.start,
+          amount: action.amount,
+          note: "",
+        });
       break;
     }
     case "configureCategory": {

@@ -220,4 +220,13 @@ export const income = {
   "Chưa đến ngày nhận": "Before receive day",
   "Đã ghi nhận đủ các danh mục đến ngày nhận. Còn {0} danh mục chưa đến ngày nhận.":
     "Every source that has reached its receive day is recorded. {0} not yet at their receive day.",
+  Lương: "Salary",
+  "Thêm lương": "Add salary",
+  "Số tiền đã nhận · {0} (tùy chọn)": "Amount received · {0} (optional)",
+  "Để trống nếu bạn chưa nhận tiền tháng này.":
+    "Leave blank if this month's money has not arrived.",
+  "Bạn chưa thêm nguồn thu đều đặn nào, ví dụ lương.":
+    "You have not added a regular income source yet, such as a salary.",
+  "Tháng này chưa có nguồn thu đều đặn.":
+    "No regular income source in this month.",
 } as const;

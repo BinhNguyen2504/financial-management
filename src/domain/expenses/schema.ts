@@ -37,6 +37,11 @@ export const expenseActionSchema = z.discriminatedUnion("type", [
       start: monthSchema,
       opening: moneySchema,
       emoji: jarEmojiSchema.nullable().optional(),
+      /**
+       * Saves `method` as a new classification together with the jar, so a first
+       * jar needs no separate step. Ignored when that method already exists.
+       */
+      newMethodId: id.optional(),
       ...config,
     })
     .strict(),

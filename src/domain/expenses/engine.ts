@@ -278,6 +278,25 @@ export function applyAction(
       throw new ExpenseError(message, 422, "DUPLICATE_NAME", { name: message });
     }
   };
+  if (
+    action.type === "createJar" &&
+    action.newMethodId &&
+    !book.labels.some(
+      (label) =>
+        label.kind === "method" &&
+        nameKey(label.name) === nameKey(action.method),
+    )
+  ) {
+    if (book.labels.some((label) => label.id === action.newMethodId))
+      throw new ExpenseError("Phân loại đã tồn tại.", 409);
+    book.labels.push({
+      id: action.newMethodId,
+      kind: "method",
+      name: action.method,
+      brandKey: null,
+      iconKey: null,
+    });
+  }
   if (action.type === "createJar" || action.type === "configureJar") {
     const original =
       action.type === "configureJar"

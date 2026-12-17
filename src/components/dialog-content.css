@@ -447,6 +447,10 @@
     border: 0;
     padding: 6px 0;
   }
+  /* Column widths are set inline for the desktop table; a card row uses the full width. */
+  .dialog-data-table td {
+    width: auto !important;
+  }
   .dialog-data-table :is(.is-actions, .is-date) {
     width: auto;
     white-space: normal;

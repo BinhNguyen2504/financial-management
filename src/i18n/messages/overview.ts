@@ -285,8 +285,8 @@ export const overview = {
   "Mỗi loại có tối đa một thẻ thông tin. Có thể ẩn tất cả rồi thêm lại. Bố cục dùng chung giữa thiết bị khi tải lại, không nằm trong backup tài chính.":
     "Each type appears at most once. You can hide all cards and add them again. Layouts are shared across devices on refresh and excluded from financial backups.",
   "Khi một chức năng chưa có sổ.": "When a section has no ledger yet.",
-  "Mở chức năng muốn bắt đầu từ thẻ thông tin hoặc menu.":
-    "Open the section you want to start with from its card or the menu.",
+  "Tài khoản mới có phần Bắt đầu với ba bước: ghi lương, tạo hũ, ghi tiền đang để dành. Mở một bước hoặc mở chức năng từ menu; chọn Ẩn phần này nếu không cần.":
+    "New accounts show Start with three steps: record salary, create a jar, record savings. Open a step or use the menu; choose Hide this if you do not need it.",
   "Ghi nhận dữ liệu thực theo hướng dẫn của chức năng rồi quay lại Tổng quan.":
     "Record real data using the section’s guide, then return to Overview.",
   "Mỗi chức năng có trạng thái trống riêng; không cần tạo Chi tiêu trước khi xem các chức năng khác.":
@@ -341,4 +341,27 @@ export const overview = {
   "Năm thẻ mặc định giữ số chính và cảnh báo. Thêm, ẩn và sắp xếp 10 loại thẻ thông tin theo tài khoản; các sổ không cộng thành tài sản ròng.":
     "Five default cards show key figures and warnings. Add, hide and arrange ten card types per account; independent ledgers are not combined into net worth.",
   "Thực chi · Tạm tính": "Spending · Provisional",
+  "Bắt đầu với ba bước": "Start with three steps",
+  "Làm bước nào trước cũng được. Mỗi bước mất một hai phút.":
+    "Do them in any order. Each takes a minute or two.",
+  "Ẩn phần này": "Hide this",
+  "Ghi lương tháng này": "Record this month's salary",
+  "Nhập số tiền bạn đã nhận để biết tháng này có bao nhiêu.":
+    "Enter what you received to see what you have this month.",
+  "Đã ghi {0}": "Recorded {0}",
+  "Ghi thu nhập": "Record income",
+  "Tạo hũ đầu tiên": "Create your first jar",
+  "Hũ là phần tiền dành cho một việc, ví dụ tiền ăn.":
+    "A jar is money set aside for one thing, such as food.",
+  "Đã có hũ trong tháng này": "You have a jar this month",
+  "Tạo hũ": "Create a jar",
+  "Ghi số tiền đang để dành": "Record what you have saved",
+  "Tiền mặt, sổ tiết kiệm hoặc vàng bạn đang có.":
+    "Cash, deposits or gold you have now.",
+  "Ghi tiền tiết kiệm": "Record savings",
+  "Đã xong": "Done",
+  "Khi bạn sẵn sàng:": "When you are ready:",
+  "Gồm {0} hũ chưa cập nhật số còn lại, đang tạm tính là đã chi hết.":
+    "Includes {0} jars with no remaining amount yet, assumed fully spent.",
+  "Chưa cập nhật số còn lại": "Remaining amount not updated",
 } as const;

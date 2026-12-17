@@ -12,6 +12,7 @@ import {
   dateLabel,
 } from "@/components/dialog-content";
 import { useMoney } from "@/components/privacy";
+import { isBalancePending } from "@/domain/expenses/balance";
 import type { ExpenseBook, ExpenseRow } from "@/domain/expenses/types";
 import {
   Archive,
@@ -57,6 +58,9 @@ export function ExpenseDetails({
   const localizedActionNames = localize(actionNames);
 
   const money = useMoney();
+  const pending = (r: ExpenseRow) => isBalancePending(r, book.inputs);
+  const spent = (r: ExpenseRow) =>
+    pending(r) ? tr("Chưa cập nhật") : money(r.spent);
   const months = yearRows
     .filter((r) => r.jarId === row.jarId)
     .slice()
@@ -91,9 +95,11 @@ export function ExpenseDetails({
         label={
           row.status === "planned"
             ? tr("Còn lại theo kế hoạch")
-            : tr("Còn lại trong hũ")
+            : pending(row)
+              ? tr("Có trong hũ")
+              : tr("Còn lại trong hũ")
         }
-        value={money(row.closing)}
+        value={money(pending(row) ? row.available : row.closing)}
       >
         <DialogFacts
           items={[
@@ -104,14 +110,16 @@ export function ExpenseDetails({
                 (BigInt(row.funding) + BigInt(row.extra)).toString(),
               ),
             },
-            { label: tr("Thực chi"), value: money(row.spent) },
+            { label: tr("Thực chi"), value: spent(row) },
           ]}
         />
         {row.status !== "actual" && (
           <p className="expense-muted">
             {row.status === "planned"
               ? tr("Tháng kế hoạch")
-              : tr("Số liệu tạm tính")}
+              : pending(row)
+                ? tr("Chưa cập nhật số còn lại")
+                : tr("Số liệu tạm tính")}
           </p>
         )}
       </DialogSummary>
@@ -173,12 +181,16 @@ export function ExpenseDetails({
                   {
                     label: tr("Thực chi"),
                     numeric: true,
-                    render: (r) => money(r.spent),
+                    render: spent,
                   },
                   {
                     label: tr("Còn lại"),
                     numeric: true,
-                    render: (r) => <strong>{money(r.closing)}</strong>,
+                    render: (r) => (
+                      <strong>
+                        {pending(r) ? tr("Chưa cập nhật") : money(r.closing)}
+                      </strong>
+                    ),
                   },
                 ]}
               />

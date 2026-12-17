@@ -269,7 +269,10 @@ test("English covers workspaces, Help and the public home while account names st
     const loginPage = await guest.newPage();
     await loginPage.goto("/login");
     await expect(
-      loginPage.getByRole("heading", { name: "Sign in", exact: true }),
+      loginPage.getByRole("heading", {
+        name: "Sign in or create an account",
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(loginPage.locator(".locale-scope")).toHaveAttribute(
       "lang",

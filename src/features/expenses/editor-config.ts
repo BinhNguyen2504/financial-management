@@ -2,8 +2,10 @@ import type { ExpenseRow, Label, Spend } from "@/domain/expenses/types";
 
 export type EditorMode =
   | { mode: "initialize" | "create" }
+  /** `balanceOnly` asks just for the remaining money; other month values are kept. */
+  | { mode: "month"; row: ExpenseRow; balanceOnly?: boolean }
   | {
-      mode: "month" | "configure" | "stop" | "emoji" | "deleteJar";
+      mode: "configure" | "stop" | "emoji" | "deleteJar";
       row: ExpenseRow;
     }
   | { mode: "spend"; row: ExpenseRow; spend?: Spend }

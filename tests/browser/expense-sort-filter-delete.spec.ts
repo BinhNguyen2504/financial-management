@@ -291,6 +291,9 @@ test("the edit-jar form changes the icon, and an icon-only change can be saved",
     .getByRole("button", { name: "Sửa hũ / mức mặc định", exact: true })
     .click();
   const dialog = page.getByRole("dialog", { name: "Sửa hũ và mức mặc định" });
+  await dialog
+    .getByRole("button", { name: "Đổi biểu tượng", exact: true })
+    .click();
   await dialog.getByLabel("Emoji từ bàn phím", { exact: true }).fill("🚗");
   await dialog
     .getByRole("button", { name: "Xem trước thay đổi", exact: true })

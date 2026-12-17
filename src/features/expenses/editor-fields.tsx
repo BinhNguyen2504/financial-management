@@ -1,5 +1,6 @@
 "use client";
 import { MonthYearSelect } from "@/components/month-year-select";
+import { AnimatedDetails } from "@/components/animated-details";
 import { LocalizedInput } from "@/components/localized-input";
 import { formatDate } from "@/i18n/format";
 
@@ -7,15 +8,17 @@ import { useI18n } from "@/i18n/provider";
 
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 
+import { jarEmoji } from "@/domain/expenses/emoji";
 import { paymentBrands, suggestedBrand } from "@/domain/expenses/label-visuals";
 
 import { HelpButton } from "@/features/help/provider";
 import { normalizeInteger } from "@/lib/form-values";
 import { Plus, Tag } from "lucide-react";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 import { EmojiPicker } from "./emoji-picker";
 import { monthName } from "./format";
 import { labelIcons, LabelSelect, LabelVisual } from "./label-visual";
+import { MethodChoices } from "./method-choices";
 
 import { type useExpenseEditor } from "./use-expense-editor";
 
@@ -116,6 +119,7 @@ export function ExpenseEditorFields({
     setKind,
     method,
     setMethod,
+    choices,
     selectionView,
     group,
     setGroup,
@@ -154,16 +158,81 @@ export function ExpenseEditorFields({
     changeEmoji,
   } = controller;
 
+  const [emojiOpen, setEmojiOpen] = useState(false);
+  const startMonth = (
+    <MonthYearSelect
+      label={
+        editor.mode === "initialize" || editor.mode === "create"
+          ? tr("Tháng bắt đầu")
+          : tr("Áp dụng từ tháng")
+      }
+      name={
+        editor.mode === "initialize" || editor.mode === "create"
+          ? "start"
+          : "month"
+      }
+      id={
+        editor.mode === "initialize" || editor.mode === "create"
+          ? "expense-field-start"
+          : "expense-field-month"
+      }
+      invalid={!!(fieldErrors.start || fieldErrors.month)}
+      describedBy={
+        fieldErrors.start || fieldErrors.month
+          ? editor.mode === "initialize" || editor.mode === "create"
+            ? "expense-error-start"
+            : "expense-error-month"
+          : undefined
+      }
+      value={period}
+      required
+      min={
+        editor.mode === "initialize"
+          ? "2000-01"
+          : (jar?.start ?? view.book?.start)
+      }
+      max={
+        editor.mode === "initialize"
+          ? view.today.slice(0, 7)
+          : `${view.currentYear}-12`
+      }
+      onChange={setPeriod}
+    >
+      {(fieldErrors.start || fieldErrors.month) && (
+        <small
+          id={
+            editor.mode === "initialize" || editor.mode === "create"
+              ? "expense-error-start"
+              : "expense-error-month"
+          }
+          className="field-error"
+        >
+          {tr(fieldErrors.start || fieldErrors.month)}
+        </small>
+      )}
+    </MonthYearSelect>
+  );
+  const classificationHelp = (
+    <HelpButton
+      pageId="budgets"
+      sectionId="classification"
+      label={tr("Phương thức và nhóm mục đích")}
+    />
+  );
+  const emojiPicker = (
+    <EmojiPicker
+      value={emoji}
+      onChange={changeEmoji}
+      name={name}
+      kind={row?.kind ?? kind}
+    />
+  );
+  const balanceOnly = editor.mode === "month" && !!editor.balanceOnly;
+
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
       <legend>{tr("Thông tin cần nhập")}</legend>
-      {["create", "configure", "label"].includes(editor.mode) && (
-        <HelpButton
-          pageId="budgets"
-          sectionId="classification"
-          label={tr("Phương thức và nhóm mục đích")}
-        />
-      )}
+      {["configure", "label"].includes(editor.mode) && classificationHelp}
       {row && (
         <p className="expense-muted">
           <strong>{row.name}</strong> · {monthName(row.month, locale)}
@@ -176,104 +245,74 @@ export function ExpenseEditorFields({
           )}
         </p>
       )}
-      {["initialize", "create", "configure", "stop", "emoji"].includes(
-        editor.mode,
-      ) && (
-        <MonthYearSelect
-          label={
-            editor.mode === "initialize" || editor.mode === "create"
-              ? tr("Tháng bắt đầu")
-              : tr("Áp dụng từ tháng")
-          }
-          name={
-            editor.mode === "initialize" || editor.mode === "create"
-              ? "start"
-              : "month"
-          }
-          id={
-            editor.mode === "initialize" || editor.mode === "create"
-              ? "expense-field-start"
-              : "expense-field-month"
-          }
-          invalid={!!(fieldErrors.start || fieldErrors.month)}
-          describedBy={
-            fieldErrors.start || fieldErrors.month
-              ? editor.mode === "initialize" || editor.mode === "create"
-                ? "expense-error-start"
-                : "expense-error-month"
-              : undefined
-          }
-          value={period}
-          required
-          min={
-            editor.mode === "initialize"
-              ? "2000-01"
-              : (jar?.start ?? view.book?.start)
-          }
-          max={
-            editor.mode === "initialize"
-              ? view.today.slice(0, 7)
-              : `${view.currentYear}-12`
-          }
-          onChange={setPeriod}
-        >
-          {(fieldErrors.start || fieldErrors.month) && (
-            <small
-              id={
-                editor.mode === "initialize" || editor.mode === "create"
-                  ? "expense-error-start"
-                  : "expense-error-month"
-              }
-              className="field-error"
-            >
-              {tr(fieldErrors.start || fieldErrors.month)}
-            </small>
-          )}
-        </MonthYearSelect>
-      )}
-      {["create", "configure", "emoji"].includes(editor.mode) && (
-        <EmojiPicker
-          value={emoji}
-          onChange={changeEmoji}
-          name={name}
-          kind={row?.kind ?? kind}
-        />
-      )}
+      {["initialize", "configure", "stop", "emoji"].includes(editor.mode) &&
+        startMonth}
+      {editor.mode === "emoji" && emojiPicker}
       {(editor.mode === "create" || editor.mode === "configure") && (
         <>
-          <label>
-            {tr("Tên hũ")}
-            <span className="required-mark" aria-hidden="true">
-              *
-            </span>
-            <input
-              required
-              maxLength={100}
-              aria-label={tr("Tên hũ")}
-              id="expense-field-name"
-              name="name"
-              aria-invalid={!!fieldErrors.name}
-              aria-describedby={
-                fieldErrors.name ? "expense-error-name" : undefined
-              }
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+          <div className="jar-name-field">
+            <button
+              type="button"
+              className="jar-emoji-button"
+              aria-label={tr("Đổi biểu tượng")}
+              data-tooltip={tr("Đổi biểu tượng")}
+              aria-expanded={emojiOpen}
+              onClick={() => setEmojiOpen(!emojiOpen)}
+            >
+              <span aria-hidden="true">
+                {jarEmoji(name, row?.kind ?? kind, emoji)}
+              </span>
+            </button>
+            <label>
+              {tr("Tên hũ")}
+              <span className="required-mark" aria-hidden="true">
+                *
+              </span>
+              <input
+                required
+                maxLength={100}
+                aria-label={tr("Tên hũ")}
+                id="expense-field-name"
+                name="name"
+                aria-invalid={!!fieldErrors.name}
+                aria-describedby={
+                  fieldErrors.name ? "expense-error-name" : undefined
+                }
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              {fieldErrors.name && (
+                <small id="expense-error-name" className="field-error">
+                  {tr(fieldErrors.name)}
+                </small>
+              )}
+            </label>
+          </div>
+          {emojiOpen && emojiPicker}
+          <Amount
+            label={tr("Mức mặc định mỗi tháng")}
+            value={amount}
+            onChange={setAmount}
+          />
+          {choices ? (
+            <MethodChoices
+              choices={choices}
+              labels={selectionView.book?.labels ?? []}
+              value={method}
+              onChange={setMethod}
+              onAdd={() => setClassifying(true)}
+              error={fieldErrors.method}
             />
-            {fieldErrors.name && (
-              <small id="expense-error-name" className="field-error">
-                {tr(fieldErrors.name)}
-              </small>
-            )}
-          </label>
-          <label>
-            {tr("Mô tả")}
-            <textarea
-              rows={2}
-              maxLength={1000}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+          ) : (
+            <LabelSelect
+              name={tr("Phương thức")}
+              value={method}
+              onChange={setMethod}
+              labels={selectionView.book?.labels ?? []}
+              kind="method"
+              error={fieldErrors.method}
             />
-          </label>
+          )}
           {editor.mode === "create" ? (
             <label>
               {tr("Loại hũ")}
@@ -290,46 +329,57 @@ export function ExpenseEditorFields({
               {tr("Loại hũ được giữ nguyên để bảo toàn lịch sử.")}
             </p>
           )}
-          <div className="expense-form-grid">
-            <LabelSelect
-              name={tr("Phương thức")}
-              value={method}
-              onChange={setMethod}
-              labels={selectionView.book?.labels ?? []}
-              kind="method"
-              error={fieldErrors.method}
-            />
-            <LabelSelect
-              name={tr("Nhóm mục đích (tùy chọn)")}
-              value={group}
-              onChange={setGroup}
-              labels={selectionView.book?.labels ?? []}
-              kind="group"
-              error={fieldErrors.group}
-            />
-          </div>
-          <button
-            type="button"
-            className="expense-secondary"
-            onClick={() => setClassifying(true)}
+          <AnimatedDetails
+            className="jar-options"
+            open={editor.mode === "configure" || undefined}
           >
-            <Plus size={17} aria-hidden="true" />
-            {tr("Thêm phương thức / nhóm")}
-          </button>
-          <Amount
-            label={tr("Mức mặc định mỗi tháng")}
-            value={amount}
-            onChange={setAmount}
-          />
-          {editor.mode === "create" && (
-            <Amount
-              label={tr("Số dư đầu kỳ")}
-              field="opening"
-              value={opening}
-              onChange={setOpening}
-              hint={tr("Tiền đã có, không tính là góp mới hoặc thực chi.")}
-            />
-          )}
+            <summary>
+              {tr("Thêm tùy chọn")}
+              {editor.mode === "create" && (
+                <span className="expense-muted">
+                  {tr("Bắt đầu từ {0}", { 0: monthName(period, locale) })}
+                </span>
+              )}
+            </summary>
+            <div className="jar-options-fields">
+              {editor.mode === "create" && classificationHelp}
+              {editor.mode === "create" && startMonth}
+              {editor.mode === "create" && (
+                <Amount
+                  label={tr("Số dư đầu kỳ")}
+                  field="opening"
+                  value={opening}
+                  onChange={setOpening}
+                  hint={tr("Tiền đã có, không tính là góp mới hoặc thực chi.")}
+                />
+              )}
+              <LabelSelect
+                name={tr("Nhóm mục đích (tùy chọn)")}
+                value={group}
+                onChange={setGroup}
+                labels={selectionView.book?.labels ?? []}
+                kind="group"
+                error={fieldErrors.group}
+              />
+              <button
+                type="button"
+                className="expense-secondary"
+                onClick={() => setClassifying(true)}
+              >
+                <Plus size={17} aria-hidden="true" />
+                {tr("Thêm phương thức / nhóm")}
+              </button>
+              <label>
+                {tr("Mô tả")}
+                <textarea
+                  rows={2}
+                  maxLength={1000}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+              </label>
+            </div>
+          </AnimatedDetails>
           {editor.mode === "configure" && (
             <p className="expense-notice">
               {tr(
@@ -339,7 +389,18 @@ export function ExpenseEditorFields({
           )}
         </>
       )}
-      {editor.mode === "month" && (
+      {balanceOnly && (
+        <Amount
+          label={tr("Hiện còn bao nhiêu trong hũ?")}
+          field="closing"
+          value={closing}
+          onChange={setClosing}
+          hint={tr("Hũ đang có {0}. Nhập 0 nếu đã chi hết.", {
+            0: money(row!.available),
+          })}
+        />
+      )}
+      {editor.mode === "month" && !balanceOnly && (
         <>
           <p>
             {tr("Mức mặc định:")} {money(rule?.amount ?? "0")}
@@ -376,7 +437,7 @@ export function ExpenseEditorFields({
                   onChange={setClosing}
                   hint={
                     row.active
-                      ? tr("Để trống mặc định là 0.")
+                      ? tr("Nhập 0 nếu đã chi hết. Để trống: tạm tính là 0.")
                       : tr("Hũ đã ngừng: để trống giữ nguyên tiền còn lại.")
                   }
                 />

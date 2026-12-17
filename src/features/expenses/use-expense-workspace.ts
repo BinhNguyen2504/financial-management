@@ -17,6 +17,7 @@ import { useToast } from "@/components/toast";
 import { usePreference } from "@/components/ui-preferences";
 import { useForegroundRefresh } from "@/components/use-foreground-refresh";
 
+import { isBalancePending } from "@/domain/expenses/balance";
 import { vietnamClock } from "@/domain/expenses/engine";
 import { summarize } from "@/domain/expenses/reports";
 import type { ExpenseRow, ExpenseView } from "@/domain/expenses/types";
@@ -247,6 +248,8 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     funded: monthRows.filter(isFunded).length,
     unfunded: monthRows.filter((r) => !isFunded(r)).length,
   };
+  const inputs = view?.book?.inputs ?? [];
+  const balancePending = (row: ExpenseRow) => isBalancePending(row, inputs);
   const rows = sortExpenseRows(
     monthRows.filter(
       (r) =>
@@ -254,6 +257,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     ),
     sort,
     locale,
+    balancePending,
   );
   const filtered =
     kind.length > 0 ||
@@ -279,6 +283,8 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     rows.map((r) => (BigInt(r.funding) + BigInt(r.extra)).toString()),
   );
   return {
+    balancePending,
+    pendingCount: rows.filter(balancePending).length,
     acceptView,
     tr,
     view,

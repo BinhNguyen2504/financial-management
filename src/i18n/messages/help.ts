@@ -128,8 +128,8 @@ export const help = {
     "The monthly amount is a plan. Monthly funding is the contribution derived from jar type, adjustable to actual circumstances. Extra funding is additional money. ==Monthly jar funding needed = max(monthly plan − carried balance, 0)==.",
   "Dư chuyển tiếp, thực chi và tạm tính":
     "Carry-forward, actual spending and provisional figures",
-  "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Tháng hiện tại có nhãn tạm tính. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.":
-    "==Available money = carried balance + monthly funding + extra funding==. For monthly jars: **actual spending = available money − closing balance**; closing balance defaults to 0 unless overridden. The current month is provisional. For accumulation jars: **actual spending is recorded usage**, and remaining money is calculated.",
+  "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa cập nhật số còn lại”; các số tổng vẫn tạm tính là đã chi hết. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.":
+    "==Available money = carried balance + monthly funding + extra funding==. For monthly jars: **actual spending = available money − closing balance**; closing balance defaults to 0 unless overridden. Until you enter what is left this month, the jar shows the money in it with the label “Remaining amount not updated”, while totals still assume it is fully spent. For accumulation jars: **actual spending is recorded usage**, and remaining money is calculated.",
   "Tháng hiệu lực": "Effective month",
   "Mốc bắt đầu áp dụng một cấu hình hũ. Điều chỉnh riêng một tháng khác với thay mức mặc định từ tháng đó trở đi; luôn đọc phần xem trước trước khi xác nhận.":
     "When a jar configuration starts applying. A one-month override differs from changing the default from that month onwards; always read the preview before confirming.",
@@ -141,8 +141,8 @@ export const help = {
     "When starting tracking or adding a new spending purpose.",
   "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo thực chi.":
     "Choose the ledger start month; earlier months do not receive automatic spending entries.",
-  "Chọn Thêm hũ, nhập tên, loại hũ, phương thức, nhóm mục đích nếu cần, mức mặc định và số dư đầu kỳ.":
-    "Choose Add jar and enter its name, type, holding method, optional purpose group, default amount and opening balance.",
+  "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, phương thức (nơi để tiền) và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.":
+    "Choose Add jar and enter its name, default monthly amount, holding method (where the money is kept) and type. Cash, Bank and E-wallets are ready to use; choose Somewhere else to add your own. Open More options to change the start month, opening balance, purpose group or description.",
   "Chọn **Xem trước** thay đổi, đọc các tháng chịu ảnh hưởng rồi Xác nhận lưu.":
     "Choose **Preview changes**, read the affected months and Confirm save.",
   "Kết quả: hũ xuất hiện từ tháng bắt đầu. Loại hũ không đổi được sau khi tạo; không nhập số dư đầu kỳ như tiền bổ sung lần nữa.":
@@ -163,8 +163,8 @@ export const help = {
     "When actual funding or remaining money differs from defaults.",
   "Chọn năm và tháng, mở Điều chỉnh của hũ.":
     "Choose year and month, then open Adjust for a jar.",
-  "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định.":
-    "Enter a monthly override, funding, extra funding or closing balance; leave optional fields blank to use defaults.",
+  "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi số tiền còn trong hũ, dùng Cập nhật số còn lại.":
+    "Enter a monthly override, funding, extra funding or closing balance; leave optional fields blank to use defaults. To record only what is left in the jar, use Update remaining amount.",
   "**Xem trước** và xác nhận. Kiểm tra thực chi và dư chuyển sang tháng sau.":
     "**Preview** and confirm. Check spending and the next month's carried balance.",
   "Kết quả: các tháng sau được tính lại khi cần. Dư cuối tháng không được lớn hơn tiền có; tháng tương lai chỉ là kế hoạch.":
@@ -252,15 +252,15 @@ export const help = {
     "When starting to track a regular source.",
   "Vào phần Nguồn thu đều đặn, chọn Thêm danh mục.":
     "Open Regular categories and choose Add category.",
-  "Nhập tên, mô tả nếu cần, ngày nhận tiền hằng tháng và tháng bắt đầu.":
-    "Enter a name, optional description, the day of the month you receive it and the start month.",
+  "Nhập tên, số tiền đã nhận của tháng bắt đầu nếu có, ngày nhận tiền hằng tháng, tháng bắt đầu và mô tả nếu cần.":
+    "Enter a name, the amount already received in the start month if any, the day of the month you receive it, the start month and an optional description.",
   "Ngày nhận tiền hằng tháng": "Day of month you receive it",
   "Mỗi nguồn thu đều đặn có **ngày nhận trong tháng** (mặc định ==ngày 1==). Từ ngày đó trở đi, nguồn mới được nhắc nhập; **trước ngày nhận không nhắc** và dòng có nhãn “Chưa đến ngày nhận”, nhưng bạn vẫn nhập được nếu tiền về sớm. Ngày 29–31 tính là ngày cuối tháng ở tháng ngắn hơn.":
     "Each recurring source has a **day of the month** it arrives (default ==day 1==). You are only reminded from that day onward; **before it there is no reminder** and the row is labelled “Before receive day”, but you can still enter it if the money arrives early. Days 29–31 count as the last day in shorter months.",
   "Chọn Lưu; quay lại tháng cần nhập tiền.":
     "Save, then return to the month needing an amount.",
-  "Kết quả: danh mục xuất hiện trong các tháng hiệu lực, số tiền vẫn chưa nhập.":
-    "Result: the category appears in effective months, with amounts still not entered.",
+  "Kết quả: danh mục xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.":
+    "Result: the category appears in effective months. The start month has a receipt if you entered one; other months are still not entered.",
   "Nhập, sửa hoặc xóa số thu tháng": "Enter, edit or delete monthly receipts",
   "Khi đã biết tổng thực nhận của một nguồn trong tháng.":
     "When you know the total received from a source this month.",

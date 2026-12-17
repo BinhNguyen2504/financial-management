@@ -263,13 +263,9 @@ test("expense closed selections, nested classification, brand backup, columns an
     .getByRole("button", { name: "Xem trước thay đổi", exact: true })
     .click();
   await expect(
-    page
-      .getByRole("dialog")
-      .getByRole("combobox", { name: "Phương thức", exact: true }),
+    page.getByRole("dialog").getByRole("radiogroup", { name: /^Phương thức/ }),
   ).toHaveAttribute("aria-invalid", "true");
-  await page
-    .getByRole("button", { name: "Thêm phương thức / nhóm", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Nơi khác", exact: true }).click();
   await page
     .getByRole("dialog")
     .getByLabel("Tên", { exact: true })

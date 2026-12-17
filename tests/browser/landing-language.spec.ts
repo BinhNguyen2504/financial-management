@@ -171,7 +171,10 @@ test("guest header translates the full landing and preserves interactive preview
   await expect(page.locator("h1")).toContainText("Take charge of your money.");
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Sign in", exact: true }),
+    page.getByRole("heading", {
+      name: "Sign in or create an account",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.locator(".locale-scope")).toHaveCount(1);
   await page.getByLabel("Email", { exact: true }).fill("draft@example.test");
@@ -180,7 +183,10 @@ test("guest header translates the full landing and preserves interactive preview
     "draft@example.test",
   );
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
   expect(financial).toEqual([]);
   expect(errors).toEqual([]);
@@ -296,11 +302,17 @@ test("blocked localStorage preserves the public language through cookie and navi
   await expect(picker(page)).toHaveValue("en");
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Sign in", exact: true }),
+    page.getByRole("heading", {
+      name: "Sign in or create an account",
+      exact: true,
+    }),
   ).toBeVisible();
   await picker(page).selectOption("vi");
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
 });
 
@@ -328,10 +340,16 @@ test("both blocked persistence mechanisms keep the selected language for the pub
   await expect(page.locator("h1")).toContainText("Take charge of your money.");
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Sign in", exact: true }),
+    page.getByRole("heading", {
+      name: "Sign in or create an account",
+      exact: true,
+    }),
   ).toBeVisible();
   await picker(page).selectOption("vi");
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
 });

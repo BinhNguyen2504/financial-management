@@ -84,7 +84,10 @@ test("every application route requires login, including with a forged bearer hea
       new RegExp(`/login\\?next=${encodeURIComponent(path)}$`),
     );
     await expect(
-      page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+      page.getByRole("heading", {
+        name: "Đăng nhập hoặc tạo tài khoản",
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.locator(".app-shell")).toHaveCount(0);
   }

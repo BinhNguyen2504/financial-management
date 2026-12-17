@@ -1,5 +1,6 @@
 import type { JarEmoji } from "@/domain/expenses/emoji";
 
+import type { LabelIconKey } from "@/domain/expenses/label-visuals";
 import type { ExpenseAction } from "@/domain/expenses/schema";
 
 import { normalizeInteger } from "@/lib/form-values";
@@ -26,6 +27,8 @@ export interface ExpenseActionInput {
   labelKind: "method" | "group";
   brandKey: string;
   iconKey: string;
+  /** The chosen method is a starter choice that is not saved yet. */
+  newMethod?: boolean;
   newId: () => string;
 }
 
@@ -50,6 +53,7 @@ export function buildExpenseAction({
   labelKind,
   brandKey,
   iconKey,
+  newMethod,
   newId,
 }: ExpenseActionInput): ExpenseAction {
   const config = {
@@ -70,6 +74,7 @@ export function buildExpenseAction({
         start: period,
         opening: normalizeInteger(opening),
         emoji,
+        ...(newMethod ? { newMethodId: newId() } : {}),
         ...config,
       };
     case "emoji":
@@ -122,8 +127,7 @@ export function buildExpenseAction({
         kind: labelKind,
         name,
         brandKey: labelKind === "method" ? brandKey || null : null,
-        iconKey: (iconKey || null) as
-          import("@/domain/expenses/label-visuals").LabelIconKey | null,
+        iconKey: (iconKey || null) as LabelIconKey | null,
       };
     case "deleteLabel":
       return { type: "deleteLabel", id: editor.label.id };

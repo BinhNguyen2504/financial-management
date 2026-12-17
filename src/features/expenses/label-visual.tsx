@@ -69,13 +69,15 @@ export function LabelVisual({
     label?.iconKey ??
     (/^(cash|tiền mặt)$/i.test(name)
       ? "cash"
-      : kind === "method"
-        ? "wallet"
-        : /gia đình/i.test(name)
-          ? "family"
-          : /bản thân/i.test(name)
-            ? "personal"
-            : "other");
+      : /^(bank|ngân hàng)$/i.test(name)
+        ? "bank"
+        : kind === "method"
+          ? "wallet"
+          : /gia đình/i.test(name)
+            ? "family"
+            : /bản thân/i.test(name)
+              ? "personal"
+              : "other");
   const Icon = localizedLabelIcons[key as LabelIconKey]?.Icon ?? Wallet;
   return (
     <span className="label-visual" aria-hidden="true">

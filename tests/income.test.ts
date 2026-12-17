@@ -626,3 +626,27 @@ describe("Income client error handling", () => {
     });
   });
 });
+
+describe("first amount of a new source", () => {
+  it("records the start month together with the source and leaves other months empty", () => {
+    const b = applyAction(
+      null,
+      { ...create, start: "2027-03", amount: "15000000" },
+      clock,
+    );
+    expect(b.version).toBe(1);
+    expect(b.monthly).toEqual([
+      { categoryId: id, month: "2027-03", amount: "15000000", note: "" },
+    ]);
+    const rows = toView(b, 2027, clock).rows;
+    expect(rows.filter((r) => r.amount !== null).map((r) => r.month)).toEqual([
+      "2027-03",
+    ]);
+  });
+  it("creates no receipt without an amount and refuses one in a future month", () => {
+    expect(applyAction(null, create, clock).monthly).toEqual([]);
+    expect(() =>
+      applyAction(null, { ...create, start: "2027-04", amount: "1" }, clock),
+    ).toThrow(/Chỉ ghi thực nhận/);
+  });
+});

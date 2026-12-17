@@ -29,6 +29,8 @@ export function MissingIncome({
   const { t: tr, locale } = useI18n("income");
 
   const missing = missingIncomeRows(rows, today);
+  // "All recorded" is only true when there is something to record.
+  if (!rows.some((row) => row.kind === "fixed" && row.active)) return null;
   if (!missing.length)
     return (
       <p className="expense-muted">

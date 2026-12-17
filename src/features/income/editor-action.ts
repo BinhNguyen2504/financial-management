@@ -36,6 +36,7 @@ export function buildIncomeAction({
         name,
         description,
         receiveDay: Number(receiveDay),
+        ...(amount.trim() ? { amount: normalizeInteger(amount) } : {}),
       };
     case "configure":
       return {

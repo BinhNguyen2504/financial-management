@@ -6,6 +6,11 @@ import { translator } from "@/i18n/translate";
 import { AlertCircle } from "lucide-react";
 
 export type FieldErrors = Record<string, string>;
+function revealField(target?: HTMLElement | null) {
+  target
+    ?.closest<HTMLDetailsElement>("details:not([open])")
+    ?.setAttribute("open", "");
+}
 export function focusFirstInvalid(
   scope: HTMLElement | null,
   fallback?: HTMLElement | null,
@@ -13,6 +18,8 @@ export function focusFirstInvalid(
   requestAnimationFrame(() => {
     const input = scope?.querySelector<HTMLElement>('[aria-invalid="true"]');
     const target = input ?? fallback;
+    // A field inside a closed disclosure cannot take focus until it is shown.
+    revealField(target);
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: "center" });
   });
@@ -78,6 +85,7 @@ export function FormErrorSummary({
               onClick={(event) => {
                 event.preventDefault();
                 const target = document.getElementById(`${prefix}${key}`);
+                revealField(target);
                 target?.focus({ preventScroll: true });
                 target?.scrollIntoView({ block: "center" });
               }}

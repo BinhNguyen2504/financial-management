@@ -242,6 +242,10 @@ test("emoji picker saves through commands and a separate session without changin
   }
   await page.getByRole("button", { name: "Thêm hũ", exact: true }).click();
   await page.getByLabel("Tên hũ", { exact: true }).fill("Nhà ở mới");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Đổi biểu tượng", exact: true })
+    .click();
   await expect(
     page.getByRole("button", { name: "Tự động theo tên" }),
   ).toContainText("🏡");

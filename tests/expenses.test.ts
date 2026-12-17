@@ -12,6 +12,9 @@ import {
 } from "../src/domain/expenses/schema";
 import { buildReport } from "../src/domain/expenses/reports";
 import type { Clock, ExpenseBook } from "../src/domain/expenses/types";
+import { isBalancePending } from "../src/domain/expenses/balance";
+import { methodChoices } from "../src/features/expenses/method-choices";
+import { sortExpenseRows } from "../src/features/expenses/sort";
 
 const clock: Clock = { today: "2026-10-15", now: "2026-10-15T09:00:00.000Z" };
 const id = "10000000-0000-4000-8000-000000000001";
@@ -970,4 +973,141 @@ it("projects only the overview month while preserving cross-year carry and seale
       expect(JSON.stringify(ledger)).toBe(snapshot);
     }
   }
+});
+
+describe("jar balance that has not been typed yet", () => {
+  const november: Clock = {
+    today: "2026-11-15",
+    now: "2026-11-15T09:00:00.000Z",
+  };
+  const pending = (value: ExpenseBook, month = "2026-11") =>
+    isBalancePending(row(value, month, november), value.inputs);
+
+  it("is pending only while money is in an active monthly jar of this month", () => {
+    const unfunded = book("monthly", "0", "2026-10", november);
+    expect(pending(unfunded)).toBe(false);
+    const funded = fund(unfunded, "2026-11", november);
+    expect(pending(funded)).toBe(true);
+    // Past months keep their own meaning and the figures themselves stay the same.
+    expect(pending(funded, "2026-10")).toBe(false);
+    expect(row(funded, "2026-11", november)).toMatchObject({
+      available: "2000000",
+      spent: "2000000",
+      closing: "0",
+    });
+    expect(
+      pending(
+        fund(
+          book("accumulation", "0", "2026-10", november),
+          "2026-11",
+          november,
+        ),
+      ),
+    ).toBe(false);
+  });
+  it("accepts a typed zero as a real answer and returns to pending when cleared", () => {
+    const funded = fund(
+      book("monthly", "0", "2026-10", november),
+      "2026-11",
+      november,
+    );
+    const typed = edit(funded, "2026-11", { closing: "0" }, november);
+    expect(pending(typed)).toBe(false);
+    expect(pending(edit(typed, "2026-11", {}, november))).toBe(true);
+  });
+  it("sorts a pending jar by the money shown, not by the assumed zero", () => {
+    const base = row(book());
+    const rows = [
+      { ...base, jarId: "typed", closing: "500000", spent: "1500000" },
+      { ...base, jarId: "pending" },
+    ];
+    const ids = (key: "closing" | "spent") =>
+      sortExpenseRows(
+        rows,
+        { key, direction: "desc" },
+        "vi",
+        (r) => r.jarId === "pending",
+      ).map((r) => r.jarId);
+    expect(ids("closing")).toEqual(["pending", "typed"]);
+    expect(ids("spent")).toEqual(["typed", "pending"]);
+  });
+});
+
+describe("starter payment methods", () => {
+  const start = applyAction(
+    null,
+    { type: "initialize", start: "2026-10" },
+    clock,
+  );
+  const create = (value: ExpenseBook, method: string, extra = {}) =>
+    applyAction(
+      value,
+      expenseActionSchema.parse({
+        type: "createJar",
+        id,
+        kind: "monthly",
+        start: "2026-10",
+        opening: "0",
+        name: "Ăn uống",
+        description: "",
+        method,
+        group: "",
+        amount: "1000000",
+        ...extra,
+      }),
+      clock,
+    );
+
+  it("saves a new method with the jar and reuses one that already exists", () => {
+    const first = create(start, "Ngân hàng", { newMethodId: labelId });
+    expect(first.labels).toEqual([
+      {
+        id: labelId,
+        kind: "method",
+        name: "Ngân hàng",
+        brandKey: null,
+        iconKey: null,
+      },
+    ]);
+    expect(first.version).toBe(start.version + 1);
+    const second = create(first, "Ngân hàng", {
+      id: spendId,
+      name: "Đi lại",
+      newMethodId: spendId,
+    });
+    expect(second.labels).toHaveLength(1);
+    expect(second.jars).toHaveLength(2);
+  });
+  it("still refuses an unknown method when the list is in use", () => {
+    const first = create(start, "Ngân hàng", { newMethodId: labelId });
+    expect(() =>
+      create(first, "Tiền mặt", { id: spendId, name: "Đi lại" }),
+    ).toThrow();
+    expect(() =>
+      create(first, "Tiền mặt", {
+        id: spendId,
+        name: "Đi lại",
+        newMethodId: labelId,
+      }),
+    ).toThrow(/Phân loại đã tồn tại/);
+  });
+  it("offers the starter list until the user adds a method of their own", () => {
+    const label = (name: string, kind: "method" | "group" = "method") => ({
+      id: name,
+      kind,
+      name,
+    });
+    const same = (name: string) => name;
+    expect(methodChoices([label("Gia đình", "group")], same)).toEqual([
+      { name: "Tiền mặt", isNew: true },
+      { name: "Ngân hàng", isNew: true },
+      { name: "Ví điện tử", isNew: true },
+    ]);
+    expect(
+      methodChoices([label("Tiền mặt")], same)?.map((choice) => choice.isNew),
+    ).toEqual([false, true, true]);
+    expect(
+      methodChoices([label("Tiền mặt"), label("Techcombank")], same),
+    ).toBeNull();
+  });
 });

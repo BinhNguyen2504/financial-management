@@ -139,7 +139,12 @@ export function OverviewWidget({
             )}
             {v.total.provisional && (
               <p className="expense-muted">
-                {t("Tạm tính · đối chiếu số dư hũ để chính xác hơn.")}
+                {v.pending > 0
+                  ? t(
+                      "Gồm {0} hũ chưa cập nhật số còn lại, đang tạm tính là đã chi hết.",
+                      { 0: number(v.pending) },
+                    )
+                  : t("Tạm tính · đối chiếu số dư hũ để chính xác hơn.")}
               </p>
             )}
           </>
@@ -314,12 +319,16 @@ export function OverviewWidget({
                       : j.kind === "monthly"
                         ? t("Chi trong tháng")
                         : t("Đang tích lũy")}
-                    {j?.status === "provisional" ? ` · ${t("Tạm tính")}` : ""}
+                    {j?.pending
+                      ? ` · ${t("Chưa cập nhật số còn lại")}`
+                      : j?.status === "provisional"
+                        ? ` · ${t("Tạm tính")}`
+                        : ""}
                   </small>
                 </span>
                 <span>
-                  {j ? money(j.closing) : "—"}
-                  {j && BigInt(j.over) > 0n && (
+                  {j ? money(j.pending ? j.available : j.closing) : "—"}
+                  {j && !j.pending && BigInt(j.over) > 0n && (
                     <small className="overview-warning">{t("Vượt mức")}</small>
                   )}
                 </span>

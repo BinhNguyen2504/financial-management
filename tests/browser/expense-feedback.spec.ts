@@ -1,3 +1,4 @@
+import { openJarOptions } from "./helpers/jar-options";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
@@ -91,6 +92,7 @@ test("failed nested classification can be discarded without losing the jar draft
   await page.getByRole("button", { name: "Thêm hũ", exact: true }).click();
   const active = page.locator(".expense-dialog[open]:not([inert])");
   await active.getByLabel("Tên hũ", { exact: true }).fill("Hũ đang nhập");
+  await openJarOptions(page);
   await active
     .getByRole("button", { name: "Thêm phương thức / nhóm", exact: true })
     .click();

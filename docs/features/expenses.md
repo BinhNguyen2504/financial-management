@@ -200,3 +200,13 @@ Kiểm chứng bằng Playwright MCP trên bản preview local (dữ liệu revi
 ## Tên hũ không trùng — 25/11/2026
 
 Tạo hũ mới hoặc đổi tên hũ không được trùng tên hũ khác chưa xóa (không phân biệt hoa/thường và khoảng trắng thừa, giữ dấu; hũ đã ngừng vẫn tính; hũ bắt đầu hoặc đổi sang tên đó ở tháng sau, kể cả trong tương lai, cũng tính). Lỗi `DUPLICATE_NAME` hiện dưới ô Tên. Chỉ kiểm tra khi tạo mới hoặc tên đổi, nên hũ cũ đã trùng tên vẫn sửa được và báo cáo vẫn tách theo ID. Quy tắc nhãn Phương thức/Nhóm giữ nguyên. Nút “Về kỳ hiện tại” nằm ngay dưới ô chọn năm/tháng.
+
+## Form tạo hũ ngắn và số tiền còn lại — 17/12/2026
+
+Dành cho người mới dùng: tạo được hũ đầu tiên mà không phải lập danh mục phương thức trước, và không thấy "đã dùng 100%" ngay sau khi bỏ tiền. Công thức tiền, dữ liệu đã lưu, sao lưu và CSV giữ nguyên.
+
+- **Form Thêm hũ.** Thứ tự: Tên hũ (kèm nút Đổi biểu tượng), Mức mặc định mỗi tháng, Phương thức, Loại hũ. Tháng bắt đầu, số dư ban đầu, nhóm mục đích, mô tả, hướng dẫn và nút Thêm phương thức / nhóm nằm trong **Thêm tùy chọn**. Nếu một ô trong phần đang đóng có lỗi, phần này tự mở và đưa focus đến ô đó. Khi điều chỉnh cấu hình hũ, phần này mở sẵn.
+- **Phương thức có sẵn.** Khi sổ chưa có phương thức riêng, form hiện ba lựa chọn Tiền mặt, Ngân hàng, Ví điện tử và nút **Nơi khác** (mở form phân loại như trước). Khi đã có phương thức khác, form dùng danh sách chọn quen thuộc. Nếu chỉ có một phương thức, form chọn sẵn.
+- **API.** `createJar` nhận thêm `newMethodId` (UUID, tùy chọn). Nếu tên phương thức chưa có, cùng lệnh đó tạo phân loại với ID này, trong cùng một version, audit và lần xem trước. Nếu tên đã có, trường này bị bỏ qua. Phân loại tạo theo cách này không gửi logo nên không cần migration `label_visuals`. Lệnh cũ không có trường này vẫn chạy như trước.
+- **Hũ chưa cập nhật số còn lại.** `isBalancePending` (`src/domain/expenses/balance.ts`) đúng khi hũ chi tháng đang hoạt động, đã bỏ tiền, còn tiền có thể dùng và chưa nhập số còn lại. Nhập 0 được tính là đã cập nhật. Dòng/thẻ hiện số tiền **Có trong hũ** và "Chưa cập nhật số còn lại" thay cho thanh 100%, kèm nút mở form chỉ có một ô số còn lại.
+- **Tổng số không đổi.** Các thẻ tổng, tháng sau, Báo cáo và CSV vẫn tính số chưa nhập là 0 như trước. Thẻ Thực chi và Số còn lại ghi rõ "Tạm tính N hũ đã chi hết" để không mâu thuẫn với số trên từng hũ.

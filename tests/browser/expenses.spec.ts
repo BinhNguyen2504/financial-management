@@ -1,3 +1,4 @@
+import { openJarOptions } from "./helpers/jar-options";
 import { selectMonthYear } from "./helpers/month-year";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { test, expect, type Page } from "@playwright/test";
@@ -79,6 +80,7 @@ async function create(page: Page, name: string, kind = "monthly") {
   await page.getByRole("button", { name: "Thêm hũ", exact: true }).click();
   await page.getByLabel("Tên hũ", { exact: true }).fill(name);
   await page.getByRole("dialog").getByLabel("Loại hũ").selectOption(kind);
+  await openJarOptions(page);
   await selectMonthYear(page, "Tháng bắt đầu", prior);
   await page
     .getByLabel("Phương thức", { exact: true })
@@ -98,6 +100,18 @@ test("monthly balances, accumulation uses, reports, responsive light/dark", asyn
   await create(page, "Sinh hoạt kiểm thử");
   let data = await view(page);
   const jar = data.book!.jars[0];
+  // From November 2026 a month starts unfunded; mark both before checking the figures.
+  for (const month of [prior, current])
+    expect(
+      (
+        await command(page, {
+          type: "setJarFunded",
+          jarId: jar.id,
+          month,
+          funded: true,
+        })
+      ).ok(),
+    ).toBe(true);
   expect(
     (
       await command(page, {
@@ -108,17 +122,6 @@ test("monthly balances, accumulation uses, reports, responsive light/dark", asyn
         funding: null,
         extra: "0",
         closing: "300000",
-      })
-    ).ok(),
-  ).toBe(true);
-  // From November 2026 a month starts unfunded; mark it before checking the figures.
-  expect(
-    (
-      await command(page, {
-        type: "setJarFunded",
-        jarId: jar.id,
-        month: current,
-        funded: true,
       })
     ).ok(),
   ).toBe(true);
@@ -141,16 +144,17 @@ test("monthly balances, accumulation uses, reports, responsive light/dark", asyn
   ).toBe("2300000");
   await create(page, "Học phí kiểm thử", "accumulation");
   data = await view(page);
-  expect(
-    (
-      await command(page, {
-        type: "setJarFunded",
-        jarId: data.book!.jars.find((j) => j.id !== jar.id)!.id,
-        month: current,
-        funded: true,
-      })
-    ).ok(),
-  ).toBe(true);
+  for (const month of [prior, current])
+    expect(
+      (
+        await command(page, {
+          type: "setJarFunded",
+          jarId: data.book!.jars.find((j) => j.id !== jar.id)!.id,
+          month,
+          funded: true,
+        })
+      ).ok(),
+    ).toBe(true);
   await page.reload();
   await page.getByRole("button", { name: "Dùng tiền", exact: true }).click();
   await page.getByLabel("Số tiền sử dụng").fill("1500000");

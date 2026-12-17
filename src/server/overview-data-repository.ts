@@ -91,6 +91,7 @@ export function postgresOverviewDataRepository(sql: postgres.Sql) {
               currentYear: Number(clock.today.slice(0, 4)),
             },
             widgets,
+            book?.inputs ?? [],
           );
         },
         income: async () => {

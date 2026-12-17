@@ -31,3 +31,7 @@ Thời hạn 30 phút chỉ được xác nhận trên cloud sau khi đọc lạ
 Catalog, FAQ của hai landing, README và tài liệu kiến trúc/cloud mô tả mã qua email. Preview được rà soát: vẫn chỉ có dữ liệu tài chính minh họa cố định; không cần mô phỏng Auth, không đọc tài khoản/API. Trạng thái module không thay đổi vì đổi cách đăng nhập.
 
 Auth double local mô phỏng hạn 1.800 giây, giới hạn gửi 60 giây và tiêu thụ mã một lần; control điều chỉnh trạng thái chỉ tồn tại trong test runner riêng, không có trong production. Kết quả kiểm thử và giới hạn môi trường ghi tại [validation](../07-validation.md). Chưa thay cấu hình Supabase, gửi email thật hoặc deploy trong thay đổi source này.
+
+## Hướng dẫn cho người chưa có tài khoản — 17/12/2026
+
+Trang đăng nhập có tiêu đề **Đăng nhập hoặc tạo tài khoản** và nói rõ: không cần mật khẩu, mã 8 số gửi qua email, tài khoản được tạo khi nhập đúng mã. Luồng xác thực không đổi. Nếu project Supabase tắt đăng ký (`signup_disabled` hoặc `otp_disabled`), trang báo email chưa thể tạo tài khoản thay vì lỗi chung. Việc đăng ký có đang bật trên project thật hay không cần chủ website kiểm tra.

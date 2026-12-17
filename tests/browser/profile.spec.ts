@@ -76,7 +76,10 @@ test("profile persists across reload and another session; avatar menu owns logou
   await page.goto("/profile");
   await expect(page).toHaveURL(/\/login\?next=%2Fprofile$/);
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveCount(0);
 });
@@ -164,7 +167,10 @@ test("remote logout failure still exits financial screens when Auth clears the l
   await page.goto("/profile");
   await expect(page).toHaveURL(/\/login\?next=%2Fprofile$/);
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập", exact: true }),
+    page.getByRole("heading", {
+      name: "Đăng nhập hoặc tạo tài khoản",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveCount(0);
 });

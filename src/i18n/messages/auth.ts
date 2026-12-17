@@ -7,8 +7,6 @@ export const auth = {
   "Về trang giới thiệu": "Back to introduction",
   "Liên kết đăng nhập đã hết hạn hoặc không hợp lệ. Hãy yêu cầu email mới.":
     "Sign-in link has expired or is invalid. Request a new email.",
-  "Nhận mã đăng nhập gồm 8 chữ số qua email.":
-    "Receive an 8-digit sign-in code by email.",
   "Nhập mã trong email gửi tới {email}. Mã dùng một lần, có hiệu lực 30 phút.":
     "Enter the code emailed to {email}. It can be used once and expires in 30 minutes.",
   "Mã đăng nhập đã được gửi. Kiểm tra cả thư mục Spam nếu chưa thấy email.":
@@ -32,8 +30,6 @@ export const auth = {
     "Enter all 8 digits or paste the code to sign in automatically.",
   "Đổi email": "Change email",
   "KHÔNG GIAN CỦA BẠN": "YOUR WORKSPACE",
-  "Trở về với một": "Return to",
-  "bức tranh rõ ràng hơn.": "a clearer picture.",
   "Theo dõi thu nhập, chăm sóc những hũ chi tiêu và nhìn lại hành trình tích lũy, theo nhịp của bạn.":
     "Track income, tend spending jars and review your savings journey at your own pace.",
   "← Về trang giới thiệu": "← Back to introduction",
@@ -48,4 +44,11 @@ export const auth = {
   "Đang xử lý…": "Processing…",
   "Gửi mã đăng nhập": "Send sign-in code",
   "Đang mở biểu mẫu đăng nhập…": "Opening sign-in form…",
+  "Biết tiền của mình": "Know where",
+  "đang ở đâu.": "your money is.",
+  "Đăng nhập hoặc tạo tài khoản": "Sign in or create an account",
+  "Nhập email để nhận mã gồm 8 chữ số, không cần mật khẩu. Nếu bạn chưa có tài khoản, tài khoản được tạo khi bạn nhập đúng mã.":
+    "Enter your email to get an 8-digit code; no password needed. If you are new, your account is created when you enter the code.",
+  "Email này chưa có tài khoản và ứng dụng hiện chưa nhận đăng ký mới. Kiểm tra lại email hoặc liên hệ người quản lý ứng dụng.":
+    "This email has no account and the app is not accepting new sign-ups right now. Check the email or contact the app owner.",
 } as const;

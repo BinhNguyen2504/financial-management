@@ -66,3 +66,11 @@ Một chút bình yên dùng kho 200 cặp Việt/Anh chung toàn ứng dụng, 
 ## Minh họa công khai — 05/11/2026
 
 Preview landing giữ năm thẻ mặc định bằng dữ liệu cố định. Thứ tự câu nhắn, tiêu đề Tổng quan, hướng dẫn và thẻ theo workspace thật; không đặt kỳ chung cho các thẻ có phạm vi thời gian khác nhau. Nút Mở chuyển tới tab mẫu tương ứng và đưa focus về tab đó. Sidebar lấy thứ tự từ `navigationModules`, bỏ các đoạn giải thích dài. Bản mẫu không đọc API tài chính, không dùng tài khoản và không thực hiện tùy chỉnh/lưu bố cục; chi tiết tại [landing](landing.md#bố-cục-minh-họa-sát-ứng-dụng--04112026).
+
+## Ba bước bắt đầu — 17/12/2026
+
+Tài khoản mới thấy khối **Bắt đầu với ba bước** trên Tổng quan: ghi lương tháng này, tạo hũ đầu tiên, ghi số tiền đang để dành. Bước đã làm có dấu hoàn thành theo dữ liệu thật; nút chính luôn là bước chưa làm đầu tiên. Các thẻ số liệu được ẩn đến khi có hũ đầu tiên để trang không lặp lại nhiều thẻ trống.
+
+Khối chỉ hiện khi người dùng chưa lưu bố cục riêng, mọi nguồn đã tải xong, và Tiết kiệm, Đầu tư, Quỹ đều chưa có dữ liệu. **Ẩn phần này** lưu theo tài khoản trong trình duyệt hiện tại; trình duyệt khác vẫn hiện lại. Không có API hay migration mới.
+
+Thẻ Chi tiêu và thẻ hũ dùng cùng quy tắc [hũ chưa cập nhật số còn lại](expenses.md#form-tạo-hũ-ngắn-và-số-tiền-còn-lại--17122026): `expenseSummary` trả thêm `pending`, hũ chưa cập nhật hiện số tiền có trong hũ và không bị đếm là vượt mức.

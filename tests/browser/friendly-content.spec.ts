@@ -100,6 +100,11 @@ test("new users get actionable empty states and guidance without financial write
   await page.getByRole("button", { name: "Đóng", exact: true }).click();
   await page.getByRole("button", { name: "Bỏ thay đổi", exact: true }).click();
   await go(page, "overview");
+  // A new account first sees the three steps; hiding them reveals the empty cards.
+  await expect(
+    page.getByRole("heading", { name: "Bắt đầu với ba bước", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Ẩn phần này", exact: true }).click();
   for (const id of ["income", "expenses", "savings", "investments", "funds"]) {
     const card = page.locator(`[data-widget="${id}"]`);
     await expect(card.locator(".friendly-empty")).toBeVisible();

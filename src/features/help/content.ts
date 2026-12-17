@@ -107,7 +107,7 @@ export const articles: HelpArticles = {
         "Bắt đầu khi chưa có dữ liệu",
         "Khi một chức năng chưa có sổ.",
         [
-          "Mở chức năng muốn bắt đầu từ thẻ thông tin hoặc menu.",
+          "Tài khoản mới có phần Bắt đầu với ba bước: ghi lương, tạo hũ, ghi tiền đang để dành. Mở một bước hoặc mở chức năng từ menu; chọn Ẩn phần này nếu không cần.",
           "Ghi nhận dữ liệu thực theo hướng dẫn của chức năng rồi quay lại Tổng quan.",
         ],
         "Kết quả: Mỗi chức năng có trạng thái trống riêng; không cần tạo Chi tiêu trước khi xem các chức năng khác.",
@@ -165,7 +165,7 @@ export const articles: HelpArticles = {
       term(
         "balance",
         "Dư chuyển tiếp, thực chi và tạm tính",
-        "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Tháng hiện tại có nhãn tạm tính. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.",
+        "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa cập nhật số còn lại”; các số tổng vẫn tạm tính là đã chi hết. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.",
       ),
       term(
         "effective-month",
@@ -185,7 +185,7 @@ export const articles: HelpArticles = {
         "Khi bắt đầu theo dõi hoặc cần một mục đích chi mới.",
         [
           "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo thực chi.",
-          "Chọn Thêm hũ, nhập tên, loại hũ, phương thức, nhóm mục đích nếu cần, mức mặc định và số dư đầu kỳ.",
+          "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, phương thức (nơi để tiền) và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.",
           "Chọn **Xem trước** thay đổi, đọc các tháng chịu ảnh hưởng rồi Xác nhận lưu.",
         ],
         "Kết quả: hũ xuất hiện từ tháng bắt đầu. Loại hũ không đổi được sau khi tạo; không nhập số dư đầu kỳ như tiền bổ sung lần nữa.",
@@ -208,7 +208,7 @@ export const articles: HelpArticles = {
         "Khi số cấp tiền hoặc số còn lại thực tế khác mặc định.",
         [
           "Chọn năm và tháng, mở Điều chỉnh của hũ.",
-          "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định.",
+          "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi số tiền còn trong hũ, dùng Cập nhật số còn lại.",
           "**Xem trước** và xác nhận. Kiểm tra thực chi và dư chuyển sang tháng sau.",
         ],
         "Kết quả: các tháng sau được tính lại khi cần. Dư cuối tháng không được lớn hơn tiền có; tháng tương lai chỉ là kế hoạch.",
@@ -316,10 +316,10 @@ export const articles: HelpArticles = {
         "Khi bắt đầu theo dõi một nguồn thu đều đặn.",
         [
           "Vào phần Nguồn thu đều đặn, chọn Thêm danh mục.",
-          "Nhập tên, mô tả nếu cần, ngày nhận tiền hằng tháng và tháng bắt đầu.",
+          "Nhập tên, số tiền đã nhận của tháng bắt đầu nếu có, ngày nhận tiền hằng tháng, tháng bắt đầu và mô tả nếu cần.",
           "Chọn Lưu; quay lại tháng cần nhập tiền.",
         ],
-        "Kết quả: danh mục xuất hiện trong các tháng hiệu lực, số tiền vẫn chưa nhập.",
+        "Kết quả: danh mục xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.",
       ),
       task(
         "enter-month",

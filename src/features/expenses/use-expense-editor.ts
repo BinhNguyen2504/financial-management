@@ -26,6 +26,7 @@ import { ZodError } from "zod";
 import { apiJSON, RequestError } from "./api";
 
 import { type EditorMode, titles } from "./editor-config";
+import { methodChoices } from "./method-choices";
 export function useExpenseEditor({
   editor,
   view,
@@ -71,7 +72,12 @@ export function useExpenseEditor({
   const [labelKind, setLabelKind] = useState<"method" | "group">(
     label?.kind ?? "method",
   );
-  const [method, setMethod] = useState(row?.method ?? "");
+  const [method, setMethod] = useState(() => {
+    if (row) return row.method;
+    // A single saved method is the only sensible answer, so it is preselected.
+    const saved = (view.book?.labels ?? []).filter((l) => l.kind === "method");
+    return editor.mode === "create" && saved.length === 1 ? saved[0].name : "";
+  });
   const [group, setGroup] = useState(row?.group ?? "");
   const [period, setPeriod] = useState(
     row?.month ??
@@ -96,6 +102,10 @@ export function useExpenseEditor({
   const command = useRef<ExpenseCommand | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const future = (row?.month ?? month) > view.today.slice(0, 7);
+  const choices =
+    editor.mode === "create"
+      ? methodChoices(selectionView.book?.labels ?? [], tr)
+      : null;
   function makeAction(): ExpenseAction {
     return buildExpenseAction({
       name,
@@ -117,6 +127,7 @@ export function useExpenseEditor({
       labelKind,
       brandKey,
       iconKey,
+      newMethod: choices?.some((c) => c.isNew && c.name === method),
       newId: () => crypto.randomUUID(),
     });
   }
@@ -151,6 +162,8 @@ export function useExpenseEditor({
     if (unchanged || (moneyForm && hidden)) return;
     const formElement = event.currentTarget;
     const invalid = nativeErrors(formElement, locale);
+    if (choices && !method)
+      invalid.method = `${tr("Phương thức")}: ${tr("Chọn nơi để tiền.")}`;
     setFieldErrors(invalid);
     if (Object.keys(invalid).length) {
       toast("error", tr("Kiểm tra các ô được đánh dấu."));
@@ -352,6 +365,7 @@ export function useExpenseEditor({
     setKind,
     method,
     setMethod,
+    choices,
     selectionView,
     group,
     setGroup,

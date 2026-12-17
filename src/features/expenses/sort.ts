@@ -42,7 +42,14 @@ export function nextSort(
 }
 
 /** "Đã bỏ hũ" is the regular funding plus the extra top-up, as shown in the table. */
-function amount(row: ExpenseRow, key: Exclude<ExpenseSortKey, "name">): bigint {
+function amount(
+  row: ExpenseRow,
+  key: Exclude<ExpenseSortKey, "name">,
+  pending: boolean,
+): bigint {
+  // Balance not typed yet: the table shows the money in the jar and no spending.
+  if (pending && key === "closing") return BigInt(row.available);
+  if (pending && key === "spent") return 0n;
   return key === "funded"
     ? BigInt(row.funding) + BigInt(row.extra)
     : BigInt(row[key]);
@@ -53,6 +60,7 @@ export function sortExpenseRows(
   rows: ExpenseRow[],
   sort: ExpenseSort,
   locale: string,
+  isPending: (row: ExpenseRow) => boolean = () => false,
 ): ExpenseRow[] {
   const { key } = sort;
   if (!key) return rows;
@@ -63,8 +71,8 @@ export function sortExpenseRows(
       let order: number;
       if (key === "name") order = a.row.name.localeCompare(b.row.name, locale);
       else {
-        const left = amount(a.row, key);
-        const right = amount(b.row, key);
+        const left = amount(a.row, key, isPending(a.row));
+        const right = amount(b.row, key, isPending(b.row));
         order = left < right ? -1 : left > right ? 1 : 0;
       }
       return order * sign || a.index - b.index;

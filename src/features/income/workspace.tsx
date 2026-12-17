@@ -229,14 +229,31 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                     />
                   )}
                 </MonthYearSelect>
-                <button
-                  className="expense-primary"
-                  onClick={() => open({ type: "oneoff" })}
-                  disabled={future}
-                >
-                  <Plus size={17} aria-hidden="true" />
-                  {tr("Thêm thu phát sinh")}
-                </button>
+                <div className="expense-actions">
+                  {!categories.length && (
+                    <button
+                      className="expense-primary"
+                      onClick={() =>
+                        open({ type: "create", name: tr("Lương") })
+                      }
+                    >
+                      <Plus size={17} aria-hidden="true" />
+                      {tr("Thêm lương")}
+                    </button>
+                  )}
+                  <button
+                    className={
+                      categories.length
+                        ? "expense-primary"
+                        : "expense-secondary"
+                    }
+                    onClick={() => open({ type: "oneoff" })}
+                    disabled={future}
+                  >
+                    <Plus size={17} aria-hidden="true" />
+                    {tr("Thêm thu phát sinh")}
+                  </button>
+                </div>
               </div>
               <ViewControls
                 count={
@@ -288,48 +305,59 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       </h2>
                       <strong>{displayMoney(total)}</strong>
                       <p>
-                        {future
-                          ? tr(
-                              "Tháng tương lai: chỉ xem danh mục, chưa ghi thực nhận.",
-                            )
-                          : missing
-                            ? tr("{0} danh mục chưa nhập trong {1}.", {
-                                0: missing,
-                                1: monthName(selectedMonth, locale),
-                              })
-                            : upcoming
-                              ? tr(
-                                  "Đã ghi nhận đủ các danh mục đến ngày nhận. Còn {0} danh mục chưa đến ngày nhận.",
-                                  { 0: upcoming },
-                                )
-                              : tr("Đã ghi nhận đủ các danh mục đến hạn.")}
+                        {!fixedRows.some((r) => r.active)
+                          ? categories.length
+                            ? tr("Tháng này chưa có nguồn thu đều đặn.")
+                            : tr(
+                                "Bạn chưa thêm nguồn thu đều đặn nào, ví dụ lương.",
+                              )
+                          : future
+                            ? tr(
+                                "Tháng tương lai: chỉ xem danh mục, chưa ghi thực nhận.",
+                              )
+                            : missing
+                              ? tr("{0} danh mục chưa nhập trong {1}.", {
+                                  0: missing,
+                                  1: monthName(selectedMonth, locale),
+                                })
+                              : upcoming
+                                ? tr(
+                                    "Đã ghi nhận đủ các danh mục đến ngày nhận. Còn {0} danh mục chưa đến ngày nhận.",
+                                    { 0: upcoming },
+                                  )
+                                : tr("Đã ghi nhận đủ các danh mục đến hạn.")}
                       </p>
                     </article>
-                    <article>
-                      <h3>{tr("Cố định / Phát sinh")}</h3>
-                      <p>
-                        {displayMoney(
-                          fixedRows.some((r) => r.amount !== null)
-                            ? fixedRows
-                                .reduce((n, r) => n + BigInt(r.amount ?? 0), 0n)
-                                .toString()
-                            : null,
-                        )}{" "}
-                        /{" "}
-                        {displayMoney(
-                          oneOffRows.length
-                            ? oneOffRows
-                                .reduce((n, r) => n + BigInt(r.amount!), 0n)
-                                .toString()
-                            : null,
-                        )}
-                      </p>
-                      <p className="expense-muted">
-                        {tr(
-                          "Số thu không tự tăng số dư tài khoản hoặc cấp tiền vào hũ.",
-                        )}
-                      </p>
-                    </article>
+                    {(fixedRows.length > 0 || oneOffRows.length > 0) && (
+                      <article>
+                        <h3>{tr("Cố định / Phát sinh")}</h3>
+                        <p>
+                          {displayMoney(
+                            fixedRows.some((r) => r.amount !== null)
+                              ? fixedRows
+                                  .reduce(
+                                    (n, r) => n + BigInt(r.amount ?? 0),
+                                    0n,
+                                  )
+                                  .toString()
+                              : null,
+                          )}{" "}
+                          /{" "}
+                          {displayMoney(
+                            oneOffRows.length
+                              ? oneOffRows
+                                  .reduce((n, r) => n + BigInt(r.amount!), 0n)
+                                  .toString()
+                              : null,
+                          )}
+                        </p>
+                        <p className="expense-muted">
+                          {tr(
+                            "Số thu không tự tăng số dư tài khoản hoặc cấp tiền vào hũ.",
+                          )}
+                        </p>
+                      </article>
+                    )}
                   </section>
                   {!future && (
                     <MissingIncome
@@ -338,11 +366,13 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       onEnter={(row) => open({ type: "monthly", row })}
                     />
                   )}
-                  <p className="expense-muted">
-                    {tr(
-                      "Chưa nhập: bạn chưa ghi số thực nhận. Nhập 0 ₫ nếu tháng này không nhận tiền từ nguồn đó.",
-                    )}
-                  </p>
+                  {fixedRows.length > 0 && (
+                    <p className="expense-muted">
+                      {tr(
+                        "Chưa nhập: bạn chưa ghi số thực nhận. Nhập 0 ₫ nếu tháng này không nhận tiền từ nguồn đó.",
+                      )}
+                    </p>
+                  )}
                   <div className="expense-section-heading">
                     <h2>
                       {tr("Nguồn thu đều đặn ·")}{" "}

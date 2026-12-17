@@ -36,6 +36,7 @@ export function IncomeEditorFields({
     setDescription,
     needsPreview,
     hasAmount,
+    hasFirstAmount,
     today,
     period,
     setPeriod,
@@ -51,6 +52,17 @@ export function IncomeEditorFields({
         {tr(fieldErrors[key])}
       </span>
     ) : null;
+  const descriptionField = hasName && (
+    <label>
+      {tr("Mô tả (tùy chọn)")}
+      <textarea
+        maxLength={1000}
+        value={description}
+        disabled={busy}
+        onChange={(e) => setDescription(e.target.value)}
+      />
+    </label>
+  );
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
       <legend>{tr("Thông tin thu nhập")}</legend>
@@ -99,17 +111,31 @@ export function IncomeEditorFields({
               {fieldError("name")}
             </label>
           )}
-          {hasName && (
+          {hasFirstAmount && (
             <label>
-              {tr("Mô tả (tùy chọn)")}
-              <textarea
-                maxLength={1000}
-                value={description}
+              {tr("Số tiền đã nhận · {0} (tùy chọn)", {
+                0: monthName(period, locale),
+              })}
+              <LocalizedInput
+                id="income-field-amount"
+                inputMode="numeric"
+                maxLength={40}
+                value={amount}
                 disabled={busy}
-                onChange={(e) => setDescription(e.target.value)}
+                aria-invalid={!!fieldErrors.amount}
+                aria-describedby={`income-hint-amount income-hint-first-amount${fieldErrors.amount ? " income-error-amount" : ""}`}
+                numberKind="integer"
+                onValueChange={setAmount}
+                onBlur={() => setAmount(normalizeInteger(amount))}
               />
+              <MoneyHint id="income-hint-amount" value={amount} />
+              {fieldError("amount")}
+              <span className="expense-muted" id="income-hint-first-amount">
+                {tr("Để trống nếu bạn chưa nhận tiền tháng này.")}
+              </span>
             </label>
           )}
+          {mode.type !== "create" && descriptionField}
           {hasReceiveDay && (
             <label>
               {tr("Ngày nhận tiền hằng tháng")}
@@ -204,6 +230,7 @@ export function IncomeEditorFields({
               {fieldError("amount")}
             </label>
           )}
+          {mode.type === "create" && descriptionField}
           {mode.type === "monthly" && (
             <label>
               {tr("Ghi chú (tùy chọn)")}

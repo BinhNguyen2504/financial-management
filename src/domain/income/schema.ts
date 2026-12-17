@@ -20,6 +20,8 @@ export const incomeActionSchema = z.discriminatedUnion("type", [
       name,
       description,
       receiveDay: receiveDaySchema.optional(),
+      /** Amount already received in the start month, saved in the same command. */
+      amount: moneySchema.optional(),
     })
     .strict(),
   z

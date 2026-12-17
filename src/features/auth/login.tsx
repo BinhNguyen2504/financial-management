@@ -128,6 +128,10 @@ export function Login({
           setNow(timestamp);
         }
         setError("Bạn đã thử quá nhiều lần. Hãy chờ một lát rồi thử lại.");
+      } else if (code === "signup_disabled" || code === "otp_disabled") {
+        setError(
+          "Email này chưa có tài khoản và ứng dụng hiện chưa nhận đăng ký mới. Kiểm tra lại email hoặc liên hệ người quản lý ứng dụng.",
+        );
       } else if (
         action === "verify" &&
         (code === "otp_expired" || code === "access_denied")
@@ -178,9 +182,9 @@ export function Login({
       <div className="login-story">
         <p className="landing-kicker">{tr("KHÔNG GIAN CỦA BẠN")}</p>
         <p className="login-story-title">
-          {tr("Trở về với một")}
+          {tr("Biết tiền của mình")}
           <br />
-          {tr("bức tranh rõ ràng hơn.")}
+          {tr("đang ở đâu.")}
         </p>
         <p>
           {tr(
@@ -195,8 +199,12 @@ export function Login({
       <section className="panel auth-panel">
         <Garden variant="sprout" />
         <p className="eyebrow">{tr("CHÀO MỪNG BẠN")}</p>
-        <h1>{tr("Đăng nhập")}</h1>
-        <p>{tr("Nhận mã đăng nhập gồm 8 chữ số qua email.")}</p>
+        <h1>{tr("Đăng nhập hoặc tạo tài khoản")}</h1>
+        <p>
+          {tr(
+            "Nhập email để nhận mã gồm 8 chữ số, không cần mật khẩu. Nếu bạn chưa có tài khoản, tài khoản được tạo khi bạn nhập đúng mã.",
+          )}
+        </p>
         <p className="lead">
           {tr(
             "Dữ liệu tài chính của bạn được lưu riêng và đồng bộ giữa các thiết bị.",
