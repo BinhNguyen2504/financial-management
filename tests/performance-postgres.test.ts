@@ -38,6 +38,7 @@ import {
 import { readFundView, runFundCommand } from "../src/application/funds";
 import { readGoalView, runGoalCommand } from "../src/application/goals";
 import { readReport, readReportDetails } from "../src/application/reports";
+import { vietnamClock } from "../src/domain/shared/clock";
 import { commandSchema as expenseCommand } from "../src/domain/expenses/schema";
 import { commandSchema as incomeCommand } from "../src/domain/income/schema";
 import { commandSchema as savingsCommand } from "../src/domain/savings/schema";
@@ -47,7 +48,8 @@ import { commandSchema as goalCommand } from "../src/domain/goals/schema";
 import { parseQuery, tabs } from "../src/domain/reports/model";
 import { reportDetails } from "../src/domain/reports/build";
 
-const clock = { today: "2026-11-04", now: "2026-11-04T10:00:00.000Z" };
+// The Fund review seed only runs in the month it was generated for.
+const clock = vietnamClock();
 const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 });
 let queries: string[] = [],
   bytes = 0;
