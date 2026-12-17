@@ -111,7 +111,7 @@ export function FundsWorkspace() {
               </div>
               <p>
                 {tr(
-                  "Chọn chi phí sinh hoạt từ Chi tiêu, tự đặt quy mô cho ba quỹ rồi ghi lại tiền đã dành riêng. Mỗi quỹ có một vai trò, một hành trình lớn lên.",
+                  "Chọn các hũ chi thiết yếu, chọn muốn đủ sống mấy tháng và ứng dụng tính số tiền cần có. Bắt đầu với Quỹ khẩn cấp; hai quỹ còn lại thêm sau khi cần.",
                 )}
               </p>
               <div className="action-group action-group-separated">
@@ -251,7 +251,7 @@ export function FundsWorkspace() {
                 </>
               ) : (
                 <>
-                  <h2>{tr("Ba quỹ đã đủ mức bạn đặt.")}</h2>
+                  <h2>{tr("Các quỹ đã đủ mức bạn đặt.")}</h2>
                   <p>
                     {tr(
                       "Duy trì dự phòng và xem lại khi nhu cầu sinh hoạt thay đổi.",
@@ -278,6 +278,7 @@ export function FundsWorkspace() {
           <div className="fund-card-grid">
             {view.state.funds.map((f) => {
               const display = fundDisplay(view, f);
+              const unused = config.multipliers[f.id] === "0";
               return (
                 <article className="fund-card" key={f.id} data-fund={f.id}>
                   <ProgressScene
@@ -298,17 +299,25 @@ export function FundsWorkspace() {
                   <p className="fund-note">{tr(guides[f.id].concept)}</p>
                   <p className="fund-balance">{money(f.balance)}</p>
                   <p>
-                    {tr("Mục tiêu")} {money(f.target)} ·{" "}
-                    {config.multipliers[f.id]} {tr("tháng")}
+                    {unused ? (
+                      tr("Chưa đặt mục tiêu")
+                    ) : (
+                      <>
+                        {tr("Mục tiêu")} {money(f.target)} ·{" "}
+                        {config.multipliers[f.id]} {tr("tháng")}
+                      </>
+                    )}
                   </p>
                   <p className="fund-note">
-                    {!display.reached && BigInt(f.excess) > 0n
-                      ? tr("Vượt mục tiêu {0}", { 0: money(f.excess) })
-                      : BigInt(f.missing) > 0n
-                        ? tr("Còn {0} để đủ mức bạn chọn", {
-                            0: money(f.missing),
-                          })
-                        : tr("Đã đủ mức dự phòng")}
+                    {unused
+                      ? tr("Bạn có thể thêm quỹ này sau.")
+                      : !display.reached && BigInt(f.excess) > 0n
+                        ? tr("Vượt mục tiêu {0}", { 0: money(f.excess) })
+                        : BigInt(f.missing) > 0n
+                          ? tr("Còn {0} để đủ mức bạn chọn", {
+                              0: money(f.missing),
+                            })
+                          : tr("Đã đủ mức dự phòng")}
                   </p>
                   {display.places.length > 0 && (
                     <p className="fund-note">
@@ -326,16 +335,22 @@ export function FundsWorkspace() {
                       {tr("Chi tiết")}
                     </button>
                     <button
-                      className="expense-primary"
+                      className={
+                        unused ? "expense-secondary" : "expense-primary"
+                      }
                       onClick={() =>
-                        setEditor({
-                          type: "transaction",
-                          fundId: f.id,
-                          kind: "deposit",
-                        })
+                        setEditor(
+                          unused
+                            ? { type: "configure" }
+                            : {
+                                type: "transaction",
+                                fundId: f.id,
+                                kind: "deposit",
+                              },
+                        )
                       }
                     >
-                      {tr("Thêm tiền")}
+                      {unused ? tr("Đặt mục tiêu") : tr("Thêm tiền")}
                     </button>
                   </div>
                 </article>

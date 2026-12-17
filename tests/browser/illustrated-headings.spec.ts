@@ -73,6 +73,8 @@ test("financial headings balance illustrations, copy and controls across themes 
     "transactions",
     "accounts",
   ]) {
+    // Heading drawings show from tablet width; phones open on the figures.
+    await page.setViewportSize({ width: 1024, height: 1000 });
     await page.goto(`/${path}`);
     await page.waitForLoadState("networkidle");
     const header = page.locator(".illustrated-heading");
@@ -119,6 +121,26 @@ test("financial headings balance illustrations, copy and controls across themes 
       await page.evaluate(() => {
         document.documentElement.style.fontSize = "125%";
       });
+      if (width <= 700) {
+        // Phones open on the figures: the drawing and introduction step aside.
+        await expect(art).toBeHidden();
+        const frame = (await header.boundingBox())!;
+        for (const control of await header
+          .locator(".heading-actions button:visible")
+          .all()) {
+          const box = (await control.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(frame.x - 1);
+          expect(box.x + box.width).toBeLessThanOrEqual(
+            frame.x + frame.width + 1,
+          );
+        }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth + 1,
+          ),
+        ).toBe(true);
+        continue;
+      }
       await expect(art).toBeVisible();
       const drawing = (await art.boundingBox())!;
       const copy = (await header.locator(".heading-copy").boundingBox())!;

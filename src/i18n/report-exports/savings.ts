@@ -11,7 +11,7 @@ export function reportCSV(r: SavingsReport, locale: Locale = "vi") {
     [
       tr("Loại"),
       tr("Ngày / tháng"),
-      tr("Danh mục / ID"),
+      tr("Khoản tiết kiệm / ID"),
       tr("Đầu kỳ VND"),
       tr("Cuối kỳ / giá trị VND"),
       tr("Số lượng"),

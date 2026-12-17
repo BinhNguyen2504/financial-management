@@ -35,19 +35,19 @@ const helpPreview = {
   reports:
     "Tab Tổng hợp cộng tài sản đã ghi nhận và xếp mức từng chỉ số sức khỏe tài chính. Báo cáo dùng kỳ tháng, quý hoặc năm, có chi tiết số liệu và xuất CSV theo tab. Kỳ hiện tại so với toàn bộ kỳ trước, có nhãn chưa kết thúc. Mục tiêu luôn là tiến độ hiện tại.",
   goals:
-    "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Mỗi danh mục Đầu tư là một nguồn gồm tài sản và toàn bộ tiền chờ. Xem trước rồi xác nhận lưu.",
+    "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Mỗi khoản đầu tư là một nguồn gồm tài sản và toàn bộ tiền chờ. Xem trước rồi xác nhận lưu.",
   overview:
-    "Năm thẻ mặc định giữ số chính và cảnh báo. Thêm, ẩn và sắp xếp 10 loại thẻ thông tin theo tài khoản; các sổ không cộng thành tài sản ròng.",
+    "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Các sổ không cộng thành tài sản ròng.",
   budgets:
-    "Chia trước, chi sau. Hũ là phần tiền dành cho một mục đích; ngân hàng, ví hay tiền mặt là nơi bạn quy ước để chi. Đối chiếu số còn lại để biết tháng này thừa thiếu ra sao.",
+    "Chia trước, chi sau. Hũ là phần tiền dành cho một mục đích; ngân hàng, ví hay tiền mặt là nơi bạn để tiền. Mỗi lần chi, bấm Vừa chi và nhập số tiền để biết hũ còn bao nhiêu.",
   income:
-    "Nguồn thu đều đặn là nguồn thu lặp lại, không có nghĩa số tiền cố định. Thu phát sinh là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa danh mục khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.",
+    "Nguồn thu đều đặn là nguồn thu lặp lại, không có nghĩa số tiền cố định. Khoản thu khác là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa nguồn thu khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.",
   savings:
     "Tách tài sản mở đầu, tiền góp mới và lãi/lỗ. Chuyển giữa các khoản tiết kiệm chỉ đổi nơi giữ, không làm tăng tổng tài sản. Với vàng mở đầu, ghi tổng giá vốn và giá bán lại dự kiến cho một đơn vị đã chọn.",
   investments:
-    "Mỗi danh mục gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần đang giữ; cập nhật định giá không thay đổi tiền trong ví. Xem trước rồi xác nhận giao dịch. Trong ứng dụng, lọc theo ngày, danh mục/ví và loại; có thể hiện cả giao dịch đã hủy.",
+    "Mỗi khoản đầu tư gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần đang giữ; cập nhật định giá không thay đổi tiền trong ví. Xem trước rồi xác nhận giao dịch. Trong ứng dụng, lọc theo ngày, khoản đầu tư/ví và loại; có thể hiện cả giao dịch đã hủy.",
   funds:
-    "Ba quỹ có mục đích riêng. Mục tiêu lấy từ mức sinh hoạt đã xác nhận và hệ số bạn chọn. Cập nhật nguồn từ Chi tiêu cần xem trước và xác nhận; đổi mục tiêu không tự thêm tiền vào quỹ. Trong sổ giao dịch, dùng biểu tượng bút để sửa và thùng rác để hủy, có lưu lịch sử. Có thể gắn khoản tiền mặt hoặc tiền gửi trong Tiết kiệm vào một quỹ; giao dịch làm quỹ giảm sẽ được cảnh báo trước khi lưu.",
+    "Chọn muốn đủ sống mấy tháng, ứng dụng tính số tiền cần có từ các hũ sinh hoạt. Quỹ phát sinh và Quỹ chi dự kiến là tùy chọn. Đổi mục tiêu không tự thêm tiền vào quỹ. Có thể gắn khoản tiền mặt hoặc tiền gửi trong Tiết kiệm vào một quỹ; giao dịch làm quỹ giảm sẽ được cảnh báo trước khi lưu.",
 };
 // Fixed illustrative data, including in server-rendered public SEO content.
 // Never substitute account data or fetch financial APIs for this preview.
@@ -126,7 +126,7 @@ const data = {
     label: "Tổng thực nhận",
     value: "28500000",
     secondary: "Thẻ thông tin mặc định",
-    secondaryValue: "5",
+    secondaryValue: "7",
     columns: ["Module", "Giá trị minh họa"],
     rows: [],
     chartLabel: "",
@@ -197,7 +197,7 @@ const data = {
   budgets: {
     title: "Chăm chút cho tháng của bạn.",
     subtitle:
-      "Hũ chi tháng và tích lũy, có emoji riêng, phân loại ngân hàng/ví, đánh dấu hũ đã bỏ tiền và bộ lọc hũ.",
+      "Bỏ tiền vào hũ đầu tháng, bấm Vừa chi mỗi lần chi và nhìn số còn lại của từng hũ.",
     label: "Kế hoạch tháng",
     value: "12000000",
     secondary: "Số còn trong hũ",
@@ -219,17 +219,18 @@ const data = {
         percent: 56,
       },
     ],
-    chartLabel: "THỰC CHI THEO THÁNG",
+    chartLabel: "ĐÃ CHI THEO THÁNG",
     bars: [60, 48, 72, 55, 68, 52],
   },
   investments: {
     title: "Nhìn rõ những khoản đang đầu tư.",
-    subtitle: "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của danh mục.",
+    subtitle:
+      "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của khoản đầu tư.",
     label: "Tài sản trong Đầu tư",
     value: "11000000",
-    secondary: "Danh mục và ví",
-    secondaryValue: "1 danh mục · 1 ví",
-    columns: ["Danh mục", "Tổng giá trị hiện tại"],
+    secondary: "Khoản đầu tư và ví",
+    secondaryValue: "1 khoản đầu tư · 1 ví",
+    columns: ["Khoản đầu tư", "Tổng giá trị hiện tại"],
     rows: [
       {
         name: "Cổ phiếu",
@@ -248,9 +249,9 @@ const data = {
       "Đối chiếu giao dịch theo tháng, kỳ báo cáo và lịch sử thay đổi theo dòng thời gian.",
     label: "Tài sản trong Tiết kiệm",
     value: "85000000",
-    secondary: "Danh mục đang theo dõi",
-    secondaryValue: "2 danh mục",
-    columns: ["Danh mục", "Giá trị"],
+    secondary: "Khoản tiết kiệm đang theo dõi",
+    secondaryValue: "2 khoản tiết kiệm",
+    columns: ["Khoản tiết kiệm", "Giá trị"],
     rows: [
       {
         name: "Tiền tích lũy",
@@ -479,16 +480,24 @@ export function ProductPreview({
                   {active === "overview" ? (
                     <div className="preview-overview-grid">
                       <section>
+                        {cardHeading("Chi tiêu tháng này", "budgets")}
+                        <small>{tr("Còn trong các hũ chi tháng này")}</small>
+                        <strong>{money(data.budgets.secondaryValue)}</strong>
+                        <span>
+                          {tr("Đã chi")} · {money("7350000")}
+                        </span>
+                      </section>
+                      <section>
                         {cardHeading("Thu nhập tháng này", "income")}
                         <small>{tr("Tổng thực nhận")}</small>
                         <strong>{money(data.income.value)}</strong>
                       </section>
                       <section>
-                        {cardHeading("Chi tiêu tháng này", "budgets")}
-                        <small>{tr("Thực chi · Tạm tính")}</small>
-                        <strong>{money("7350000")}</strong>
+                        {cardHeading("Mục tiêu", "goals")}
+                        <small>{tr(data.goals.label)}</small>
+                        <strong>{money(data.goals.value)}</strong>
                         <span>
-                          {tr("Mức tháng")} · {money(data.budgets.value)}
+                          {tr("Còn thiếu")} · {money(data.goals.secondaryValue)}
                         </span>
                       </section>
                       <section>
@@ -573,7 +582,7 @@ export function ProductPreview({
                                     ? tr("Hoàn thành {0}%", { 0: row.percent })
                                     : hidden && active === "investments"
                                       ? tr(
-                                          "Tài sản và tiền chờ của cùng danh mục",
+                                          "Tài sản và tiền chờ của cùng khoản đầu tư",
                                         )
                                       : tr(row.note)}
                                 </small>
@@ -651,7 +660,7 @@ export function ProductPreview({
                               role="img"
                               aria-label={tr(
                                 active === "budgets"
-                                  ? "Minh họa mức thực chi khác nhau qua sáu tháng"
+                                  ? "Minh họa mức đã chi khác nhau qua sáu tháng"
                                   : "Minh họa xu hướng qua sáu tháng",
                               )}
                             >

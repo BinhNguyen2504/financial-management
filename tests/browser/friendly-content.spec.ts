@@ -77,10 +77,13 @@ test("new users get actionable empty states and guidance without financial write
   await expect(
     page.getByText("Chưa có nguồn thu trong tháng này", { exact: true }),
   ).toBeVisible();
-  await page.locator(".page-guide summary").click();
-  await expect(page.locator(".page-guide-copy")).toContainText(
-    "sửa số thu tháng sẽ thay số cũ",
-  );
+  // Phones leave the page guide to the "Hướng dẫn" button beside the title.
+  if (await page.locator(".page-guide summary").isVisible()) {
+    await page.locator(".page-guide summary").click();
+    await expect(page.locator(".page-guide-copy")).toContainText(
+      "sửa số thu tháng sẽ thay số cũ",
+    );
+  }
   await page
     .getByRole("button", { name: "Ghi khoản thu thêm", exact: true })
     .click();
@@ -137,6 +140,17 @@ test("every working page explains its figures in both languages and fits narrow 
       "profile",
     ]) {
       await go(page, route);
+      if (width < 700) {
+        // Phones open on the figures; the same text opens from "Hướng dẫn".
+        await expect(page.locator(".page-guide")).toBeHidden();
+        await expect(
+          page.locator("main .help-page-title").getByRole("button", {
+            name: "Hướng dẫn",
+          }),
+        ).toBeVisible();
+        await page.screenshot({ path: `${directory}/${route}-${width}.png` });
+        continue;
+      }
       await expect(page.locator(".page-guide summary")).toBeVisible();
       await page.screenshot({
         path: `${directory}/${route}-${width}-default.png`,
@@ -176,7 +190,8 @@ test("overview guidance preserves money privacy across themes and text zoom", as
 }, info) => {
   test.setTimeout(120000);
   await login(page);
-  await page.setViewportSize({ width: 390, height: 844 });
+  // The written guide shows from tablet width; phones open it from Hướng dẫn.
+  await page.setViewportSize({ width: 768, height: 1024 });
   const directory = `artifacts/friendly-content-2026-11-04/${info.project.name}`;
   await mkdir(directory, { recursive: true });
   for (const theme of ["forest", "water", "gold", "fire", "earth"]) {

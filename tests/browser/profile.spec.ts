@@ -175,7 +175,7 @@ test("remote logout failure still exits financial screens when Auth clears the l
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveCount(0);
 });
 
-test("period selects align without month navigation buttons and support all years", async ({
+test("period selects align beside month arrows and support all years", async ({
   page,
 }, info) => {
   await login(page);
@@ -184,7 +184,9 @@ test("period selects align without month navigation buttons and support all year
   const year = period.getByRole("combobox", { name: "Năm", exact: true });
   const month = period.getByRole("combobox", { name: "Tháng", exact: true });
   await expect(year).toBeVisible();
-  await expect(period.getByRole("button")).toHaveCount(0);
+  await expect(
+    period.getByRole("button", { name: /^Tháng (trước|sau)$/ }),
+  ).toHaveCount(2);
   for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const controls = await period.locator("select").evaluateAll((elements) =>
@@ -204,11 +206,12 @@ test("period selects align without month navigation buttons and support all year
       ),
     ).toBe(true);
   }
-  await year.focus();
+  // The viewed period reads as it is spoken: month, then year.
+  await month.focus();
   await page.keyboard.press("Tab");
-  await expect(month).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
   await expect(year).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(month).toBeFocused();
   await year.selectOption("2000");
   await month.selectOption("1");
   await expect(year).toHaveValue("2000");

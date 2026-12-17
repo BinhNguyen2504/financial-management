@@ -351,7 +351,7 @@ describe("Investment category names", () => {
   it("rejects a new or renamed investment category that reuses a name, but not its auto-created wallet name", () => {
     const s = setup();
     for (const name of ["Cổ phiếu", "  cổ  PHIẾU "])
-      expect(() => s.act(create(name))).toThrow(/Tên danh mục đã tồn tại/);
+      expect(() => s.act(create(name))).toThrow(/Tên khoản đầu tư đã tồn tại/);
     // The wallet of "Cổ phiếu" is also named "TCBS"; a new category may use that name.
     expect(() => s.act(create("TCBS"))).not.toThrow();
     const other = s.book.categories.find(
@@ -365,7 +365,7 @@ describe("Investment category names", () => {
         kind: "investment",
         name: "cổ phiếu",
       }),
-    ).toThrow(/Tên danh mục đã tồn tại/);
+    ).toThrow(/Tên khoản đầu tư đã tồn tại/);
     // Re-casing its own name is a rename to itself, not a duplicate.
     expect(() =>
       s.act({
@@ -391,13 +391,15 @@ describe("Investment category names", () => {
         name,
       });
     expect(() => s.act(create("Trái phiếu"))).toThrow(
-      /Tên danh mục đã tồn tại/,
+      /Tên khoản đầu tư đã tồn tại/,
     );
   });
   it("still counts an archived category", () => {
     const s = setup();
     s.act({ type: "archiveCategory", categoryId: s.asset, date: start });
-    expect(() => s.act(create("Cổ phiếu"))).toThrow(/Tên danh mục đã tồn tại/);
+    expect(() => s.act(create("Cổ phiếu"))).toThrow(
+      /Tên khoản đầu tư đã tồn tại/,
+    );
   });
 });
 describe("Investment reports", () => {
@@ -673,7 +675,7 @@ describe("Portfolio cash and current holdings", () => {
         value: "0",
         cashCategoryId: wallet.id,
       }),
-    ).toThrow(/thuộc danh mục/);
+    ).toThrow(/thuộc khoản đầu tư/);
     expect(() =>
       s.tx("buy", { amount: "1", value: "11", cashCategoryId: null }),
     ).toThrow();

@@ -132,7 +132,7 @@ function buildSource(
     metric("fixed", "Thu cố định", report.fixed, () =>
       rows.filter((r) => r.kind === "Cố định"),
     );
-    metric("oneoff", "Thu phát sinh", report.oneoff, () =>
+    metric("oneoff", "Khoản thu khác", report.oneoff, () =>
       rows.filter((r) => r.kind === "Phát sinh"),
     );
     if (!detailOnly)
@@ -190,7 +190,7 @@ function buildSource(
     );
     metric(
       "funding",
-      "Tiền đã bỏ hũ",
+      "Tiền đã bỏ vào hũ",
       selected.length
         ? sumMoney(
             selected.map((r) =>
@@ -204,7 +204,7 @@ function buildSource(
             `${r.jarId}:${r.month}`,
             r.month,
             r.name,
-            "Tiền đã bỏ hũ",
+            "Tiền đã bỏ vào hũ",
             (BigInt(r.funding) + BigInt(r.extra)).toString(),
           ),
         ),
@@ -234,7 +234,7 @@ function buildSource(
     group("date", "Chi tiêu theo tháng");
     group("jarId", "Chi tiêu theo hũ");
     group("group", "Chi tiêu theo nhóm");
-    group("method", "Chi tiêu theo phương thức");
+    group("method", "Chi tiêu theo nơi để tiền");
     const year = Number(p.from.slice(0, 4));
     if (
       book &&
@@ -333,7 +333,7 @@ function buildSource(
         id: "savings.categories",
         title: "Phân bổ Tiết kiệm",
         columns: [
-          text("name", "Danh mục"),
+          text("name", "Khoản"),
           money("value", "Giá trị cuối kỳ"),
           text("date", "Ngày định giá"),
           text("note", "Trạng thái"),
@@ -446,9 +446,9 @@ function buildSource(
     if (!detailOnly)
       result.tables.push({
         id: "investments.portfolios",
-        title: "Danh mục Đầu tư",
+        title: "Khoản đầu tư",
         columns: [
-          text("name", "Danh mục"),
+          text("name", "Khoản"),
           money("cost", "Giá vốn đang giữ"),
           money("value", "Giá trị tài sản đang giữ"),
           money("cash", "Tiền chờ"),

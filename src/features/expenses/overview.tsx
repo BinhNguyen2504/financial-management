@@ -187,7 +187,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
                   Icon: Wallet,
                 },
                 {
-                  label: tr("Thực chi"),
+                  label: tr("Đã chi"),
                   value: total.spent,
                   hint: total.provisional
                     ? tr("Tạm tính · cập nhật số dư để chính xác hơn")

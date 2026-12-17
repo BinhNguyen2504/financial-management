@@ -52,7 +52,7 @@ function article(
 export const articles: HelpArticles = {
   overview: article(
     [
-      "Xem nhanh Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn trong một trang. Năm thẻ mặc định giữ số liệu chính và cảnh báo; bạn có thể tùy chỉnh 10 loại thẻ thông tin.",
+      "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.",
     ],
     [
       "Đọc kỳ và tình trạng dữ liệu trước khi đọc số tiền. Thu nhập và Chi tiêu thuộc tháng hiện tại; tài sản và quỹ tính đến hôm nay theo giờ Việt Nam.",
@@ -65,13 +65,13 @@ export const articles: HelpArticles = {
       ),
       term(
         "actual",
-        "Thực chi và tạm tính",
+        "Đã chi và tạm tính",
         "Chi tháng được suy ra từ tiền có và số dư cuối tháng; hũ tích lũy dùng các lần sử dụng đã ghi. Số của tháng hiện tại có thể là tạm tính.",
       ),
       term(
         "remaining",
         "Còn trong hũ",
-        "Phần tiền còn lại theo dữ liệu và quy tắc của các hũ; **không phải tổng tài sản ròng toàn ứng dụng**.",
+        "Phần tiền còn lại theo những gì bạn đã ghi ở các hũ chi tháng này; **không phải số dư tài khoản ngân hàng** và không phải tổng tài sản.",
       ),
       term(
         "known-value",
@@ -85,7 +85,7 @@ export const articles: HelpArticles = {
         "Đọc bức tranh tháng",
         "Khi cần nhìn nhanh toàn bộ ứng dụng.",
         [
-          "Đọc số chính và cảnh báo trong từng thẻ theo kỳ bên dưới tiêu đề. Cần chú ý là thẻ thông tin tùy chọn, chỉ kiểm tra các chức năng đang hiển thị.",
+          "Đọc số Còn trong các hũ chi tháng này ở thẻ đầu tiên. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.",
           "Mở chức năng tương ứng để đối chiếu, nhập liệu hoặc cập nhật định giá.",
         ],
         "Kết quả: Các thẻ thông tin dùng dữ liệu thực đã ghi, không tự tạo giao dịch.",
@@ -139,7 +139,7 @@ export const articles: HelpArticles = {
     [
       "==Chia trước, chi sau==: giao nhiệm vụ cho từng phần tiền trước khi sử dụng. Mỗi hũ là một mục đích; chọn nơi giữ/chi phù hợp và duy trì quy ước đó để dễ lần lại giao dịch.",
       "Ví dụ bạn quy ước **ngân hàng A dùng cho sinh hoạt** thì hãy chi sinh hoạt từ đúng nơi đó. Nếu một nơi phục vụ nhiều hũ, cần tự phân biệt và đối chiếu các khoản; app không tự nhận diện giao dịch ngân hàng.",
-      "Nhìn lại tổng thể mỗi tháng để điều chỉnh kế hoạch. Phần tích lũy được giữ lại cho lần dùng sau, thay vì coi tiền bỏ hũ là đã tiêu.",
+      "Nhìn lại tổng thể mỗi tháng để điều chỉnh kế hoạch. Phần tích lũy được giữ lại cho lần dùng sau, thay vì coi tiền bỏ vào hũ là đã tiêu.",
     ],
     [
       term(
@@ -154,8 +154,8 @@ export const articles: HelpArticles = {
       ),
       term(
         "classification",
-        "Phương thức và Nhóm mục đích",
-        "Phương thức chỉ nơi/kênh giữ và chi tiền, như ngân hàng A, ví điện tử hay tiền mặt. Nhóm mục đích gom các hũ theo nhu cầu, chẳng hạn thiết yếu hoặc chăm sóc bản thân. Phân loại này không tạo sổ ngân hàng hay lệnh chuyển tiền.",
+        "Nơi để tiền và Nhóm mục đích",
+        "Nơi để tiền chỉ nơi/kênh giữ và chi tiền, như ngân hàng A, ví điện tử hay tiền mặt. Nhóm mục đích gom các hũ theo nhu cầu, chẳng hạn thiết yếu hoặc chăm sóc bản thân. Phân loại này không tạo sổ ngân hàng hay lệnh chuyển tiền.",
       ),
       term(
         "funding",
@@ -164,8 +164,8 @@ export const articles: HelpArticles = {
       ),
       term(
         "balance",
-        "Dư chuyển tiếp, thực chi và tạm tính",
-        "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa cập nhật số còn lại”; các số tổng vẫn tạm tính là đã chi hết. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.",
+        "Dư chuyển tiếp, số đã chi và tạm tính",
+        "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **số đã chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa ghi khoản chi nào”; nếu để nguyên đến hết tháng, hũ được tính là đã chi hết. Với hũ tích lũy: **số đã chi là tổng các lần sử dụng**, dư còn lại được tính tự động.",
       ),
       term(
         "effective-month",
@@ -184,18 +184,41 @@ export const articles: HelpArticles = {
         "Khởi tạo và thêm hũ",
         "Khi bắt đầu theo dõi hoặc cần một mục đích chi mới.",
         [
-          "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo thực chi.",
-          "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, phương thức (nơi để tiền) và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.",
-          "Chọn **Xem trước** thay đổi, đọc các tháng chịu ảnh hưởng rồi Xác nhận lưu.",
+          "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo số đã chi.",
+          "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, nơi để tiền và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.",
+          "Chọn Lưu. Nếu hũ bắt đầu từ một tháng đã qua, ứng dụng cho xem trước các tháng chịu ảnh hưởng rồi mới hỏi Xác nhận lưu.",
         ],
         "Kết quả: hũ xuất hiện từ tháng bắt đầu. Loại hũ không đổi được sau khi tạo; không nhập số dư đầu kỳ như tiền bổ sung lần nữa.",
       ),
       task(
+        "fund-jars",
+        "Bỏ tiền vào hũ đầu tháng",
+        "Khi tháng mới bắt đầu hoặc vừa có lương.",
+        [
+          "Trên mỗi hũ, nút Bỏ tiền vào cho biết đúng số tiền hũ còn cần. Bấm một lần là ghi xong.",
+          "Muốn làm một lượt, chọn Bỏ tiền vào tất cả ở đầu danh sách.",
+          "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.",
+        ],
+        "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong các hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.",
+      ),
+      task(
+        "quick-spend",
+        "Ghi khoản vừa chi",
+        "Khi vừa trả tiền cho một việc đã có hũ.",
+        [
+          "Chọn Vừa chi trên hũ, ở đầu trang, hoặc nút Ghi ở thanh dưới trên điện thoại.",
+          "Nhập số tiền, hoặc bấm các nút cộng thêm 20.000, 50.000, 100.000. Ô bên dưới cho biết hũ còn bao nhiêu sau khi lưu.",
+          "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.",
+          "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.",
+        ],
+        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng giữ số tổng của tháng, không giữ danh sách từng khoản.",
+      ),
+      task(
         "labels",
-        "Quản lý phương thức và nhóm",
+        "Quản lý nơi để tiền và nhóm",
         "Khi cần phân loại nơi giữ tiền hoặc mục đích.",
         [
-          "Mở phần Phương thức và nhóm, chọn tab tương ứng để thêm hoặc sửa phân loại.",
+          "Mở phần Nơi để tiền và nhóm, chọn tab tương ứng để thêm hoặc sửa phân loại.",
           "Khi nhập hũ, chọn phân loại từ danh sách; có thể thêm ngay qua dialog con rồi quay lại bản nháp hũ.",
           "Chọn logo/biểu tượng nếu cần và xác nhận phần xem trước.",
           "Danh sách thương hiệu chia thành ngân hàng và ví điện tử. Biểu tượng hũ có thể chọn từ gợi ý hoặc nhập một emoji từ bàn phím.",
@@ -207,9 +230,9 @@ export const articles: HelpArticles = {
         "Đối chiếu và điều chỉnh riêng tháng",
         "Khi số cấp tiền hoặc số còn lại thực tế khác mặc định.",
         [
-          "Chọn năm và tháng, mở Điều chỉnh của hũ.",
-          "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi số tiền còn trong hũ, dùng Cập nhật số còn lại.",
-          "**Xem trước** và xác nhận. Kiểm tra thực chi và dư chuyển sang tháng sau.",
+          "Chọn tháng, mở hũ rồi chọn Sửa kế hoạch tháng này (nút bút chì trên máy tính).",
+          "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi khoản vừa chi hoặc số tiền còn trong hũ, dùng Vừa chi.",
+          "**Xem trước** và xác nhận. Kiểm tra số đã chi và dư chuyển sang tháng sau.",
         ],
         "Kết quả: các tháng sau được tính lại khi cần. Dư cuối tháng không được lớn hơn tiền có; tháng tương lai chỉ là kế hoạch.",
       ),
@@ -222,14 +245,14 @@ export const articles: HelpArticles = {
           "Nhập ngày, số tiền và ghi chú; ngày không ở tương lai và hũ phải đủ tiền tại ngày đó.",
           "**Xem trước** rồi lưu; mở lại lần sử dụng để sửa hoặc xóa khi nhập sai.",
         ],
-        "Kết quả: thực chi và dư hũ cập nhật, lịch sử được giữ. Tiền góp hàng tháng tự nó chưa phải thực chi.",
+        "Kết quả: số đã chi và dư hũ cập nhật, lịch sử được giữ. Tiền góp hàng tháng tự nó chưa phải tiền đã chi.",
       ),
       task(
         "configure-jar",
         "Đổi cấu hình, ngừng cấp tiền và xem lịch sử",
         "Khi muốn thay cách chia tiền từ một tháng cụ thể.",
         [
-          "Mở chi tiết hũ để đổi tên, mức mặc định, phương thức, nhóm hoặc biểu tượng; chọn tháng hiệu lực.",
+          "Mở chi tiết hũ để đổi tên, mức mặc định, nơi để tiền, nhóm hoặc biểu tượng; chọn tháng hiệu lực.",
           "Dùng thao tác ngừng cấp tiền nếu không muốn cấp mặc định từ tháng đó.",
           "Đọc xem trước, xác nhận và kiểm tra các tab Theo tháng, Các lần sử dụng, Lịch sử thay đổi.",
         ],
@@ -241,8 +264,8 @@ export const articles: HelpArticles = {
         "Khi muốn tìm cơ cấu chi hoặc tháng vượt mức.",
         [
           "Chọn khu vực Báo cáo và khoảng tháng/quý trong năm hiện tại.",
-          "Lọc theo loại hũ, hũ, phương thức hoặc nhóm; chuyển giữa Biểu đồ và Bảng.",
-          "Đọc nhãn tạm tính; so sánh kế hoạch, tiền bỏ hũ và thực chi theo cùng bộ lọc.",
+          "Lọc theo loại hũ, hũ, nơi để tiền hoặc nhóm; chuyển giữa Biểu đồ và Bảng.",
+          "Đọc nhãn tạm tính; so sánh kế hoạch, tiền bỏ vào hũ và số đã chi theo cùng bộ lọc.",
         ],
         "Kết quả: nhìn thấy nguyên nhân thừa thiếu. Không cộng các số dư tháng thành tổng tiền; chi từ hũ tích lũy không bị coi là vượt mức góp tháng.",
       ),
@@ -260,13 +283,13 @@ export const articles: HelpArticles = {
     ],
     [
       "Quy ước: **hũ Sinh hoạt chi từ ngân hàng A**; **hũ Đi lại chi từ ví B**; khoản chi tiền mặt cần được đối chiếu đúng hũ trước khi cập nhật cuối tháng.",
-      "Hũ chi tháng có dư chuyển sang ==300.000 ₫==, mức tháng ==2.000.000 ₫== → cần thêm ==1.700.000 ₫==. Bổ sung ==400.000 ₫==, dư cuối ==100.000 ₫== → thực chi ==2.300.000 ₫==, vượt mức ==300.000 ₫==.",
-      "Hũ tích lũy góp ==500.000 ₫== và chưa sử dụng thì thực chi vẫn ==0 ₫==; phần tiền ấy tiếp tục ở trong hũ.",
+      "Hũ chi tháng có dư chuyển sang ==300.000 ₫==, mức tháng ==2.000.000 ₫== → cần thêm ==1.700.000 ₫==. Bổ sung ==400.000 ₫==, dư cuối ==100.000 ₫== → số đã chi ==2.300.000 ₫==, vượt mức ==300.000 ₫==.",
+      "Hũ tích lũy góp ==500.000 ₫== và chưa sử dụng thì số đã chi vẫn ==0 ₫==; phần tiền ấy tiếp tục ở trong hũ.",
     ],
     [
       "App ghi nhận và tính toán; **không chuyển tiền thật** hoặc kiểm tra bạn có chi đúng ngân hàng đã quy ước không.",
-      "Ghi Thu nhập **không tự cấp tiền vào hũ**. Phương thức có tên ngân hàng không phải kết nối ngân hàng.",
-      "Mức mặc định có thể được suy ra thành tiền thêm; hãy điều chỉnh khi thực tế khác. Từ tháng 11/2026, mỗi hũ bắt đầu ở trạng thái **chưa bỏ hũ** (Đã bỏ hũ và Thực chi bằng 0) cho đến khi bạn đánh dấu đã bỏ tiền vào hũ. Thực chi tháng hiện tại có thể thay đổi khi cập nhật dư.",
+      "Ghi Thu nhập **không tự cấp tiền vào hũ**. Nơi để tiền có tên ngân hàng không phải kết nối ngân hàng.",
+      "Mức mặc định có thể được suy ra thành tiền thêm; hãy điều chỉnh khi thực tế khác. Từ tháng 11/2026, mỗi hũ bắt đầu ở trạng thái **chưa bỏ tiền** (Đã bỏ vào và Đã chi bằng 0) cho đến khi bạn chọn Bỏ tiền vào hũ. Đã chi tháng hiện tại có thể thay đổi khi cập nhật dư.",
       "Sao lưu/khôi phục toàn tài khoản ở Cài đặt; bản xuất theo năm không dùng cho khôi phục toàn tài khoản.",
     ],
   ),
@@ -285,8 +308,8 @@ export const articles: HelpArticles = {
       ),
       term(
         "oneoff",
-        "Thu phát sinh",
-        "Khoản thu riêng lẻ có tên, tháng và số tiền dương, ví dụ thưởng dự án. Mỗi khoản độc lập và không tạo danh mục lặp lại.",
+        "Khoản thu khác",
+        "Khoản thu riêng lẻ có tên, tháng và số tiền dương, ví dụ thưởng dự án. Mỗi khoản độc lập và không tạo nguồn thu lặp lại.",
       ),
       term(
         "missing",
@@ -300,13 +323,13 @@ export const articles: HelpArticles = {
       ),
       term(
         "income-effective",
-        "Tháng hiệu lực và ngừng danh mục",
+        "Tháng hiệu lực và ngừng nguồn thu",
         "Đổi tên/mô tả từ tháng chọn vẫn giữ thông tin trước đó. Ngừng bỏ các dòng trống từ tháng hiệu lực nhưng giữ số thu đã ghi và lịch sử.",
       ),
       term(
         "monthly-amount",
-        "Một số thực nhận mỗi danh mục–tháng",
-        "Lưu lại số thu của cùng danh mục và tháng sẽ **thay thế giá trị trước, không cộng thêm**. Nếu nhận nhiều lần, ==nhập tổng thực nhận của tháng==.",
+        "Một số thực nhận mỗi nguồn thu–tháng",
+        "Lưu lại số thu của cùng nguồn thu và tháng sẽ **thay thế giá trị trước, không cộng thêm**. Nếu nhận nhiều lần, ==nhập tổng thực nhận của tháng==.",
       ),
     ],
     [
@@ -315,30 +338,30 @@ export const articles: HelpArticles = {
         "Tạo nguồn thu lặp lại",
         "Khi bắt đầu theo dõi một nguồn thu đều đặn.",
         [
-          "Vào phần Nguồn thu đều đặn, chọn Thêm danh mục.",
+          "Vào phần Nguồn thu đều đặn, chọn Thêm nguồn thu.",
           "Nhập tên, số tiền đã nhận của tháng bắt đầu nếu có, ngày nhận tiền hằng tháng, tháng bắt đầu và mô tả nếu cần.",
           "Chọn Lưu; quay lại tháng cần nhập tiền.",
         ],
-        "Kết quả: danh mục xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.",
+        "Kết quả: nguồn thu xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.",
       ),
       task(
         "enter-month",
         "Nhập, sửa hoặc xóa số thu tháng",
         "Khi đã biết tổng thực nhận của một nguồn trong tháng.",
         [
-          "Chọn tháng, dùng Nhập ở danh mục tương ứng.",
+          "Chọn tháng, dùng Nhập ở nguồn thu tương ứng.",
           "Nhập số tiền thực nhận và ghi chú; có thể nhập 0. Chọn Lưu.",
           "Mở lại để sửa tổng; dùng **Xóa số thu** để trả ô về chưa nhập khi cần.",
         ],
-        "Kết quả: một số tiền cho danh mục–tháng. Không ghi thực nhận vào tháng tương lai; xóa số thu giữ lịch sử.",
+        "Kết quả: một số tiền cho nguồn thu–tháng. Không ghi thực nhận vào tháng tương lai; xóa số thu giữ lịch sử.",
       ),
       task(
         "enter-oneoff",
-        "Ghi và quản lý thu phát sinh",
+        "Ghi và quản lý khoản thu khác",
         "Khi có tiền nhận một lần ngoài các nguồn lặp lại.",
         [
-          "Chọn thêm khoản thu phát sinh, nhập tên, tháng, số tiền dương và mô tả nếu cần.",
-          "Chọn Lưu; mở chi tiết Thu phát sinh để xem các khoản.",
+          "Chọn thêm khoản thu khác, nhập tên, tháng, số tiền dương và mô tả nếu cần.",
+          "Chọn Lưu; mở chi tiết Khoản thu khác để xem các khoản.",
           "Tìm kiếm, chuyển trang và sửa/xóa đúng khoản; kiểm tra số tiền và tháng trước khi xác nhận xóa.",
         ],
         "Kết quả: mỗi khoản được cộng độc lập; không tự lặp sang tháng sau.",
@@ -356,12 +379,12 @@ export const articles: HelpArticles = {
       ),
       task(
         "manage-income",
-        "Sửa, ngừng hoặc xóa danh mục",
+        "Sửa, ngừng hoặc xóa nguồn thu",
         "Khi nguồn thu đổi tên hoặc không còn sử dụng.",
         [
-          "Mở quản lý danh mục và chọn sửa hoặc ngừng từ tháng phù hợp.",
+          "Mở quản lý nguồn thu và chọn sửa hoặc ngừng từ tháng phù hợp.",
           "Đọc xem trước ảnh hưởng từ tháng hiệu lực, kể cả các năm sau, rồi xác nhận.",
-          "**Chỉ dùng Xóa danh mục khi không còn số thu ở bất kỳ tháng/năm nào**, kể cả khi đã xóa hết số thu cũ. Nếu còn bản ghi, kể cả 0 đồng, dùng Ngừng từ tháng.",
+          "**Chỉ dùng Xóa nguồn thu khi không còn số thu ở bất kỳ tháng/năm nào**, kể cả khi đã xóa hết số thu cũ. Nếu còn bản ghi, kể cả 0 đồng, dùng Ngừng từ tháng.",
         ],
         "Kết quả: tiền đã ghi không bị xóa dây chuyền. Nhập 0 cũng được coi là đã có số thu.",
       ),
@@ -370,7 +393,7 @@ export const articles: HelpArticles = {
         "Đọc báo cáo và xuất bảng dữ liệu",
         "Khi cần tổng hợp theo nguồn hoặc thời gian.",
         [
-          "Chọn năm, cả năm/quý/khoảng tháng, loại cố định/phát sinh và danh mục.",
+          "Chọn năm, cả năm/quý/khoảng tháng, loại cố định/phát sinh và nguồn thu.",
           "So sánh Bảng và Biểu đồ, kiểm tra Tổng đã ghi nhận cùng cảnh báo chưa nhập.",
           "Xuất bảng dữ liệu theo bộ lọc đang chọn khi cần đối chiếu bên ngoài.",
         ],
@@ -378,7 +401,7 @@ export const articles: HelpArticles = {
       ),
     ],
     [
-      "Nguồn Lương nhận ==20.000.000 ₫== tháng này và ==22.000.000 ₫== tháng sau vẫn là một nguồn thu đều đặn. Thưởng dự án ==3.000.000 ₫== chỉ một lần có thể ghi vào Thu phát sinh.",
+      "Nguồn Lương nhận ==20.000.000 ₫== tháng này và ==22.000.000 ₫== tháng sau vẫn là một nguồn thu đều đặn. Thưởng dự án ==3.000.000 ₫== chỉ một lần có thể ghi vào Khoản thu khác.",
       "Đã nhập Lương ==10.000.000 ₫==, sau đó nhận thêm ==5.000.000 ₫==: sửa số thực nhận tháng thành ==15.000.000 ₫==, không nhập ==5.000.000 ₫== để mong app cộng dồn.",
     ],
     [
@@ -403,12 +426,12 @@ export const articles: HelpArticles = {
       term(
         "opening",
         "Giao dịch mở đầu",
-        "Tài sản đã có tại ngày bắt đầu theo dõi. Mở đầu **không phải tiền góp mới trong kỳ**; các khoản mở đầu cùng danh mục cần cùng ngày và đứng trước các phát sinh khác.",
+        "Tài sản đã có tại ngày bắt đầu theo dõi. Mở đầu **không phải tiền góp mới trong kỳ**; các khoản mở đầu cùng khoản tiết kiệm cần cùng ngày và đứng trước các phát sinh khác.",
       ),
       term(
         "transfers",
         "Vốn nạp ròng và chuyển nội bộ",
-        "Vốn nạp ròng là tiền từ bên ngoài vào trừ tiền ra ngoài. Chuyển giữa các danh mục trong Tiết kiệm chỉ đổi nơi giữ, **không tạo thu nhập hay lợi nhuận**.",
+        "Vốn nạp ròng là tiền từ bên ngoài vào trừ tiền ra ngoài. Chuyển giữa các khoản tiết kiệm trong Tiết kiệm chỉ đổi nơi giữ, **không tạo thu nhập hay lợi nhuận**.",
       ),
       term(
         "valuation",
@@ -424,12 +447,12 @@ export const articles: HelpArticles = {
     [
       task(
         "setup",
-        "Thêm danh mục và tài sản mở đầu",
+        "Thêm khoản tiết kiệm và tài sản mở đầu",
         "Khi bắt đầu quản lý một khoản tiết kiệm.",
         [
-          "Vào Quản lý, thêm danh mục với loại tài sản, tên, biểu tượng và tháng bắt đầu; vàng cần đơn vị.",
+          "Chọn Thêm khoản tiết kiệm, nhập tên, biểu tượng, loại tài sản và tháng bắt đầu rồi Lưu; vàng cần đơn vị.",
           "Nếu đã có tài sản, ghi mở đầu đúng loại: tiền, từng sổ gửi hoặc từng đợt vàng với giá vốn và giá định giá.",
-          "Xem trước thay đổi rồi xác nhận; kiểm tra chi tiết danh mục.",
+          "Ghi Số tiền đang có trong tháng này được lưu ngay; tháng cũ, sổ tiền gửi và vàng có bước xem trước.",
         ],
         "Kết quả: số đầu kỳ được ghi riêng; không nhập lại thành một khoản nạp mới.",
       ),
@@ -438,9 +461,9 @@ export const articles: HelpArticles = {
         "Nạp, rút và chuyển tiền",
         "Khi tiền tiết kiệm thật sự thay đổi nơi giữ hoặc ra/vào.",
         [
-          "Mở giao dịch hoặc chi tiết danh mục tiền; chọn danh mục trước, rồi chọn loại nạp/rút/chuyển phù hợp và đọc giải thích ngay bên dưới.",
+          "Mở giao dịch hoặc chi tiết khoản tiền; chọn khoản tiết kiệm trước, rồi chọn loại nạp/rút/chuyển phù hợp và đọc giải thích ngay bên dưới.",
           "Chọn ngày, số tiền, nguồn/đích trong Tiết kiệm hoặc bên ngoài và ghi chú.",
-          "Xem trước và xác nhận; kiểm tra lịch sử và số dư sau giao dịch.",
+          "Góp thêm tiền trong tháng này được lưu ngay. Rút, chuyển hoặc ghi cho tháng cũ có bước xem trước số dư rồi xác nhận.",
         ],
         "Kết quả: các phía liên quan cập nhật trong một lần lưu; không cho số dư âm tại bất kỳ thời điểm bị ảnh hưởng. Giao dịch làm giảm Quỹ an toàn hiện cảnh báo và cần bạn xác nhận trước khi lưu.",
       ),
@@ -449,7 +472,7 @@ export const articles: HelpArticles = {
         "Mở sổ, nhận lãi, rút gốc và tái tục",
         "Khi quản lý tiền gửi theo từng sổ.",
         [
-          "Chọn danh mục tiền gửi rồi loại mở sổ, nhập gốc, ngày, kỳ hạn và nguồn tiền.",
+          "Chọn khoản tiền gửi rồi loại mở sổ, nhập gốc, ngày, kỳ hạn và nguồn tiền.",
           "Khi nhận lãi, chọn nhập gốc sổ hiện tại hoặc nhận tiền về ví/bên ngoài.",
           "Khi rút trước hạn, nhập gốc, lãi và phí thực tế. Khi tái tục, chọn phần lãi nhập sổ tiếp theo và phần nhận bằng tiền.",
           "**Xem trước** rồi xác nhận; xem tab Sổ tiền gửi và Giao dịch để đối chiếu.",
@@ -461,21 +484,21 @@ export const articles: HelpArticles = {
         "Mua, bán và định giá vàng",
         "Khi khối lượng vàng hoặc giá trị theo dõi thay đổi.",
         [
-          "Chọn danh mục vàng rồi loại mua vàng; nhập ngày, lượng, giá, phí/thuế và nguồn tiền.",
+          "Chọn khoản vàng rồi loại mua vàng; nhập ngày, lượng, giá, phí/thuế và nguồn tiền.",
           "Khi bán, chọn một hoặc nhiều đợt và lượng bán mỗi đợt; nhập giá bán, phí/thuế và nơi nhận tiền.",
-          "Cập nhật giá bán lại dự kiến theo ngày trong phần định giá; dùng đúng đơn vị của danh mục.",
+          "Cập nhật giá bán lại dự kiến theo ngày trong phần định giá; dùng đúng đơn vị của khoản tiết kiệm.",
           "Xem trước, lưu và kiểm tra vốn, lượng còn lại cùng lãi/lỗ.",
         ],
         "Kết quả: không bán vượt lượng đang giữ. Giá giao dịch không tự thay cho lịch sử định giá, trừ mốc mở đầu được nhập rõ.",
       ),
       task(
         "history",
-        "Tìm giao dịch, sửa/hủy và quản lý danh mục",
+        "Tìm giao dịch, sửa/hủy và quản lý khoản tiết kiệm",
         "Khi cần đối chiếu hoặc sửa thông tin đã ghi.",
         [
-          "Mở chi tiết danh mục, lọc và chuyển trang ở Sổ tiền gửi/Đợt vàng/Giao dịch; hoặc lọc giao dịch theo tháng, danh mục và loại.",
+          "Mở chi tiết khoản tiết kiệm, lọc và chuyển trang ở Sổ tiền gửi/Đợt vàng/Giao dịch; hoặc lọc giao dịch theo tháng, khoản tiết kiệm và loại.",
           "Mở giao dịch để xem và sửa/hủy với lý do; đọc ảnh hưởng trước khi lưu.",
-          "Đổi thông tin danh mục theo tháng hiệu lực. Lưu trữ khi không còn tài sản, chọn tháng sau giao dịch cuối; có thể khôi phục.",
+          "Đổi thông tin khoản tiết kiệm theo tháng hiệu lực. Lưu trữ khi không còn tài sản, chọn tháng sau giao dịch cuối; có thể khôi phục.",
         ],
         "Kết quả: giữ bản cũ và lý do thay đổi. Sửa quá khứ phải bảo toàn số dư và không được xuyên qua tháng đang chốt.",
       ),
@@ -495,7 +518,7 @@ export const articles: HelpArticles = {
         "Đọc báo cáo, xuất và sao lưu",
         "Khi muốn phân biệt tăng tài sản do góp tiền với do lãi.",
         [
-          "Chọn kỳ và bộ lọc danh mục, loại tài sản hoặc giao dịch trong Báo cáo.",
+          "Chọn kỳ và bộ lọc khoản tiết kiệm, loại tài sản hoặc giao dịch trong Báo cáo.",
           "Đọc tài sản, vốn nạp ròng, kết quả kỳ và lãi/lỗ; dùng Bảng hoặc chú thích biểu đồ để kiểm tra số.",
           "Xuất bảng dữ liệu theo phạm vi báo cáo; dùng Cài đặt cho sao lưu/khôi phục toàn tài khoản.",
         ],
@@ -513,16 +536,16 @@ export const articles: HelpArticles = {
   ),
   investments: article(
     [
-      "Dành cho người muốn theo dõi vốn và giá trị đầu tư theo tổng danh mục, cùng nhiều ví tiền chờ bằng VND. Hiện không quản lý từng mã, khối lượng hoặc lô chứng khoán.",
+      "Dành cho người muốn theo dõi vốn và giá trị đầu tư theo tổng khoản đầu tư, cùng nhiều ví tiền chờ bằng VND. Hiện không quản lý từng mã, khối lượng hoặc lô chứng khoán.",
     ],
     [
-      "Theo dõi phần tài sản đang giữ và tiền chờ của từng danh mục. Giá trị tài sản luôn đi kèm ngày định giá.",
+      "Theo dõi phần tài sản đang giữ và tiền chờ của từng khoản đầu tư. Giá trị tài sản luôn đi kèm ngày định giá.",
     ],
     [
       term(
         "portfolio",
-        "Danh mục đầu tư và ví tiền chờ",
-        "Mỗi danh mục có ví tiền chờ riêng. Nạp 10 triệu, mua 7 triệu thì tiền chờ là 3 triệu. Tổng giá trị danh mục bằng giá trị tài sản đã mua cộng tiền chờ.",
+        "Khoản đầu tư và ví tiền chờ",
+        "Mỗi khoản đầu tư có ví tiền chờ riêng. Nạp 10 triệu, mua 7 triệu thì tiền chờ là 3 triệu. Tổng giá trị khoản đầu tư bằng giá trị tài sản đã mua cộng tiền chờ.",
       ),
       term(
         "opening",
@@ -553,12 +576,12 @@ export const articles: HelpArticles = {
     [
       task(
         "setup",
-        "Tạo danh mục, ví và mở đầu",
+        "Tạo khoản đầu tư, ví và mở đầu",
         "Khi bắt đầu theo dõi đầu tư.",
         [
-          "Thêm danh mục đầu tư với tên và ngày bắt đầu; một ví tiền chờ được tạo cùng lúc. Có thể thêm ví trong chi tiết danh mục.",
-          "Nếu đã có tài sản, ghi mở đầu: vốn và giá trị thị trường riêng cho danh mục, số dư tiền cho ví.",
-          "Xem trước rồi xác nhận; kiểm tra tài sản và các ví trong chi tiết danh mục.",
+          "Thêm khoản đầu tư với tên và ngày bắt đầu; một ví tiền chờ được tạo cùng lúc. Có thể thêm ví trong chi tiết khoản đầu tư.",
+          "Nếu đã có tài sản, ghi mở đầu: vốn và giá trị thị trường riêng cho khoản đầu tư, số dư tiền cho ví.",
+          "Xem trước rồi xác nhận; kiểm tra tài sản và các ví trong chi tiết khoản đầu tư.",
         ],
         "Kết quả: có mốc bắt đầu rõ ràng; không ghi tài sản mở đầu như khoản nạp mới.",
       ),
@@ -567,7 +590,7 @@ export const articles: HelpArticles = {
         "Nạp, rút và chuyển giữa ví",
         "Khi tiền chờ thay đổi.",
         [
-          "Mở chi tiết danh mục, chọn nạp/rút hoặc chuyển ở ví tiền chờ.",
+          "Mở chi tiết khoản đầu tư, chọn nạp/rút hoặc chuyển ở ví tiền chờ.",
           "Nhập ngày, số tiền, ví nguồn/đích khác nhau và ghi chú nguồn bên ngoài nếu cần.",
           "Xem trước rồi xác nhận, kiểm tra số dư từng phía.",
         ],
@@ -578,7 +601,7 @@ export const articles: HelpArticles = {
         "Ghi mua hoặc bán",
         "Khi thực sự mua thêm hoặc bán bớt tài sản.",
         [
-          "Bấm Giao dịch ở danh mục (hoặc mở chi tiết), chọn mua hoặc bán và ví tiền chờ thuộc danh mục đó. Cần nạp đủ tiền vào ví trước khi mua.",
+          "Bấm Giao dịch ở khoản đầu tư (hoặc mở chi tiết), chọn mua hoặc bán và ví tiền chờ thuộc khoản đầu tư đó. Cần nạp đủ tiền vào ví trước khi mua.",
           "Nhập ngày, tiền mua/bán, phí, thuế; khi bán nhập thêm giá vốn phần bán.",
           "Nhập giá trị phần tài sản còn giữ sau giao dịch. Với Bán hết, kiểm tra vốn được điền và giá trị còn lại bằng 0; tiền bán vẫn do bạn nhập.",
           "Xem trước thay đổi cả tài sản và ví rồi xác nhận.",
@@ -588,11 +611,11 @@ export const articles: HelpArticles = {
       task(
         "price",
         "Cập nhật định giá",
-        "Khi muốn cập nhật giá trị danh mục ở một ngày thực tế.",
+        "Khi muốn cập nhật giá trị khoản đầu tư ở một ngày thực tế.",
         [
-          "Bấm Giao dịch ở danh mục rồi chọn loại Định giá (hoặc mở chi tiết), với ngày không vượt hôm nay.",
+          "Bấm Giao dịch ở khoản đầu tư rồi chọn loại Định giá (hoặc mở chi tiết), với ngày không vượt hôm nay.",
           "Nhập tổng giá trị tài sản còn giữ, không cộng tiền chờ.",
-          "**Xem trước** và lưu; đối chiếu ngày định giá hiển thị trên danh mục.",
+          "**Xem trước** và lưu; đối chiếu ngày định giá hiển thị trên khoản đầu tư.",
         ],
         "Kết quả: giá trị tài sản và lãi/lỗ phần đang giữ thay đổi; tiền chờ và vốn không thay đổi.",
       ),
@@ -603,7 +626,7 @@ export const articles: HelpArticles = {
         [
           "Vào Giao dịch, lọc và mở chi tiết để xem hai phía trước/sau cùng các phiên bản; bật xem cả giao dịch đã hủy khi cần.",
           "Sửa hoặc hủy với lý do, xem trước toàn bộ ảnh hưởng rồi lưu.",
-          "Lưu trữ danh mục khi vốn, giá trị tài sản và toàn bộ tiền chờ đều bằng 0. Bán hết không tự lưu trữ danh mục. Có thể khôi phục.",
+          "Lưu trữ khoản đầu tư khi vốn, giá trị tài sản và toàn bộ tiền chờ đều bằng 0. Bán hết không tự lưu trữ khoản đầu tư. Có thể khôi phục.",
         ],
         "Kết quả: lịch sử được giữ, sửa quá khứ không tự thay các định giá đã nhập ở mốc sau; bản sửa phải bảo toàn số dư.",
       ),
@@ -613,7 +636,7 @@ export const articles: HelpArticles = {
         "Khi tổng kết đầu tư trong một khoảng thời gian.",
         [
           "Chọn tháng/quý/năm hoặc khoảng ngày xuyên năm trong Báo cáo.",
-          "Lọc danh mục và loại giao dịch; xem vốn, giá trị tài sản, tiền chờ, tổng giá trị và lãi/lỗ phần đang giữ tại cuối kỳ.",
+          "Lọc khoản đầu tư và loại giao dịch; xem vốn, giá trị tài sản, tiền chờ, tổng giá trị và lãi/lỗ phần đang giữ tại cuối kỳ.",
           "Kiểm tra ngày định giá, cảnh báo giá cũ/thiếu; xuất bảng dữ liệu nếu cần, sao lưu toàn tài khoản tại Cài đặt.",
         ],
         "Kết quả: lọc loại giao dịch chỉ lọc hoạt động, không loại lịch sử cần để tính số dư. Không cộng tài sản cuối các tháng với nhau.",
@@ -649,7 +672,7 @@ export const articles: HelpArticles = {
       term(
         "living",
         "Mức sinh hoạt và hệ số mục tiêu",
-        "Mức sinh hoạt cộng mức cấu hình có hiệu lực của các hũ chi tháng đang hoạt động được bạn chọn. Không lấy thực chi, tiền thêm, ngoại lệ mức riêng từng tháng hoặc hũ tích lũy. Mục tiêu mỗi quỹ = ==mức sinh hoạt × hệ số bạn nhập==, làm tròn lên VND.",
+        "Mức sinh hoạt cộng mức cấu hình có hiệu lực của các hũ chi tháng đang hoạt động được bạn chọn. Không lấy số đã chi, tiền thêm, ngoại lệ mức riêng từng tháng hoặc hũ tích lũy. Mục tiêu mỗi quỹ = ==mức sinh hoạt × hệ số bạn nhập==, làm tròn lên VND.",
       ),
       term(
         "source",
@@ -659,7 +682,7 @@ export const articles: HelpArticles = {
       term(
         "locations",
         "Nơi giữ tiền và số dư độc lập",
-        "Nơi giữ riêng có thể là ngân hàng hoặc tiền mặt, dùng chung giữa các quỹ nhưng **số dư riêng từng quỹ**; số dư ban đầu khác phần thêm tiền mới. Bạn cũng có thể **gắn một danh mục tiền mặt hoặc tiền gửi của Tiết kiệm vào đúng một quỹ**: quỹ lấy theo số đang có của danh mục và tự đổi theo giao dịch Tiết kiệm. Quỹ không tự đồng bộ với Đầu tư hoặc Chi tiêu.",
+        "Nơi giữ riêng có thể là ngân hàng hoặc tiền mặt, dùng chung giữa các quỹ nhưng **số dư riêng từng quỹ**; số dư ban đầu khác phần thêm tiền mới. Bạn cũng có thể **gắn một khoản tiền mặt hoặc tiền gửi của Tiết kiệm vào đúng một quỹ**: quỹ lấy theo số đang có của khoản tiết kiệm và tự đổi theo giao dịch Tiết kiệm. Quỹ không tự đồng bộ với Đầu tư hoặc Chi tiêu.",
       ),
       term(
         "progress",
@@ -670,12 +693,12 @@ export const articles: HelpArticles = {
     [
       task(
         "setup",
-        "Thiết lập nền tảng sinh hoạt và mục tiêu",
+        "Đặt mục tiêu cho Quỹ an toàn",
         "Khi lần đầu tạo Quỹ an toàn.",
         [
-          "Mở thiết lập, chọn các hũ chi tháng phục vụ nhu cầu sinh hoạt.",
-          "Nhập hệ số cho Quỹ khẩn cấp, Quỹ phát sinh và Quỹ chi dự kiến; dùng nút lên/xuống để xếp ưu tiên.",
-          "Xem trước nguồn, mức sinh hoạt và mục tiêu rồi xác nhận.",
+          "Chọn Bắt đầu xây quỹ, rồi chọn các hũ chi tháng bạn vẫn phải chi khi mất thu nhập. Chưa có hũ nào thì tạo hũ trước.",
+          "Chọn muốn đủ sống mấy tháng: 3, 6, 9 hoặc số khác. Ứng dụng tính ngay số tiền cần có cho Quỹ khẩn cấp.",
+          "Quỹ phát sinh và Quỹ chi dự kiến không bắt buộc: đánh dấu quỹ muốn dùng và nhập số tháng. Khi dùng từ hai quỹ, bước cuối cho xếp thứ tự ưu tiên. Lần đầu lưu ngay; những lần sau có xem trước.",
         ],
         "Kết quả: mục tiêu được thiết lập, không tự tạo số dư. Mức sinh hoạt bằng 0 hoặc nguồn không phù hợp cần được sửa trước.",
       ),
@@ -696,7 +719,7 @@ export const articles: HelpArticles = {
         "Khi cần theo dõi tiền dự phòng tại một nơi cụ thể.",
         [
           "Mở Nơi giữ tiền và chọn Thêm nơi giữ tiền.",
-          "Để dùng tiền đã ghi ở Tiết kiệm, chọn Loại nguồn là Danh mục Tiết kiệm, chọn danh mục và quỹ được gắn.",
+          "Để dùng tiền đã ghi ở Tiết kiệm, chọn Loại nguồn là Khoản tiết kiệm, chọn khoản tiết kiệm và quỹ được gắn.",
           "Với nơi giữ riêng: nhập tên, xem trước rồi lưu; ghi số dư ban đầu cho từng cặp quỹ/nơi giữ trước các giao dịch khác của cặp đó.",
           "Chỉ ngừng nơi giữ riêng khi số dư mọi quỹ tại đó bằng 0; có thể khôi phục. Ngừng nơi giữ lấy từ Tiết kiệm để gỡ liên kết.",
         ],
@@ -919,7 +942,7 @@ export const articles: HelpArticles = {
         "Khi bạn muốn ghi dữ liệu ngay hôm nay.",
         [
           "Mở Thu nhập để ghi thực nhận cố định hoặc phát sinh.",
-          "Mở Chi tiêu để quản lý hũ và thực chi theo tháng.",
+          "Mở Chi tiêu để quản lý hũ và số đã chi theo tháng.",
           "Giao dịch của Tiết kiệm, Đầu tư và Quỹ an toàn được ghi trong từng trang tương ứng.",
         ],
         "Kết quả: sử dụng được sổ hiện có; dữ liệu giữa các mục không tự liên kết thành ledger chung.",
@@ -943,7 +966,7 @@ export const articles: HelpArticles = {
       term(
         "account",
         "Tài khoản và nơi giữ",
-        "Tiền mặt, ví điện tử hoặc ngân hàng là các nơi giữ tiền. Phương thức trong Chi tiêu hiện chỉ là phân loại; ví trong từng mục là sổ độc lập.",
+        "Tiền mặt, ví điện tử hoặc ngân hàng là các nơi giữ tiền. Nơi để tiền trong Chi tiêu hiện chỉ là phân loại; ví trong từng mục là sổ độc lập.",
       ),
     ],
     [
@@ -952,7 +975,7 @@ export const articles: HelpArticles = {
         "Theo dõi nơi giữ bằng chức năng hiện có",
         "Khi muốn tổ chức dữ liệu theo nơi tiền đang nằm.",
         [
-          "Trong Chi tiêu, dùng Phương thức để phân loại hũ theo nơi chi.",
+          "Trong Chi tiêu, dùng Nơi để tiền để phân loại hũ theo nơi chi.",
           "Trong Tiết kiệm/Đầu tư, dùng ví của mục đó; trong Quỹ an toàn, dùng Nơi giữ tiền.",
           "Đối chiếu với app ngân hàng và ghi điều chỉnh phù hợp trong từng sổ.",
         ],
@@ -960,7 +983,7 @@ export const articles: HelpArticles = {
       ),
     ],
     [
-      "Tên Ngân hàng A trong Phương thức của hũ giúp biết nơi dùng để chi. Nó chưa phải tài khoản ngân hàng được kết nối hay số dư tự cập nhật.",
+      "Tên Ngân hàng A trong Nơi để tiền của hũ giúp biết nơi dùng để chi. Nó chưa phải tài khoản ngân hàng được kết nối hay số dư tự cập nhật.",
     ],
     [
       "Không cộng máy móc các sổ nếu bạn đã ghi cùng một khoản tiền ở nhiều nơi. Chưa có kết nối ngân hàng hoặc đối soát tự động toàn ứng dụng.",
@@ -969,7 +992,7 @@ export const articles: HelpArticles = {
   goals: article(
     [
       "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử.",
-      "Mỗi danh mục Đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.",
+      "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.",
     ],
     [
       "Phân biệt khoản tiền cần chuẩn bị cho cuộc sống với cột mốc theo dõi tài chính.",

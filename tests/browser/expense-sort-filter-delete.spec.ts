@@ -1,6 +1,7 @@
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { closeMultiFilter, openMultiFilter } from "./helpers/multi-filter";
 import { test, expect, type Page } from "@playwright/test";
+import { jarNames } from "./helpers/save-form";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import type { ExpenseView } from "../../src/domain/expenses/types";
@@ -57,12 +58,12 @@ async function seed(page: Page) {
       ...jar,
     });
   await page.reload();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(3);
+  await expect(page.locator(jarNames)).toHaveCount(3);
 }
 /** Each name button shows the jar icon on a line of its own before the name. */
 const names = async (page: Page) =>
-  (await page.locator(".expense-name-button:visible").allInnerTexts()).map(
-    (text) => text.trim().split("\n").pop()!.trim(),
+  (await page.locator(jarNames).allInnerTexts()).map((text) =>
+    text.trim().split("\n").pop()!.trim(),
   );
 async function openFilters(page: Page) {
   const trigger = page.locator(".filter-options-trigger");
@@ -121,13 +122,13 @@ test("filters by several payment methods at once and resets", async ({
 }) => {
   await seed(page);
   await openFilters(page);
-  const trigger = page.getByRole("button", { name: /^Phương thức/ });
+  const trigger = page.getByRole("button", { name: /^Nơi để tiền/ });
   await expect(trigger).toContainText("Tất cả");
-  const methods = await openMultiFilter(page, "Phương thức");
+  const methods = await openMultiFilter(page, "Nơi để tiền");
   await methods
     .getByRole("checkbox", { name: "Tiền mặt", exact: true })
     .check();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(1);
+  await expect(page.locator(jarNames)).toHaveCount(1);
   await expect(trigger).toContainText("Tiền mặt");
   await methods.getByRole("checkbox", { name: "Ví", exact: true }).check();
   await expect(trigger).toContainText("2 đã chọn");
@@ -135,11 +136,11 @@ test("filters by several payment methods at once and resets", async ({
   await closeMultiFilter(page);
   await page.reload();
   // The filter panel only exists once the jars have loaded; opening it earlier is a no-op.
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(2);
+  await expect(page.locator(jarNames)).toHaveCount(2);
   await openFilters(page);
   await expect(trigger).toContainText("2 đã chọn");
   await expect(
-    (await openMultiFilter(page, "Phương thức")).getByRole("checkbox", {
+    (await openMultiFilter(page, "Nơi để tiền")).getByRole("checkbox", {
       name: "Ví",
       exact: true,
     }),
@@ -148,7 +149,7 @@ test("filters by several payment methods at once and resets", async ({
   await page
     .getByRole("button", { name: "Đặt lại bộ lọc", exact: true })
     .click();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(3);
+  await expect(page.locator(jarNames)).toHaveCount(3);
 });
 
 test("deleting a jar shows a readable preview and removes it everywhere", async ({
@@ -156,8 +157,8 @@ test("deleting a jar shows a readable preview and removes it everywhere", async 
 }) => {
   await seed(page);
   await page
-    .locator(".expense-name-button:visible", { hasText: "Beta" })
-    .first()
+    .getByRole("button", { name: "Beta", exact: true })
+    .filter({ visible: true })
     .click();
   await page.getByRole("button", { name: "Xóa hũ", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Xóa hũ chi tiêu" });
@@ -173,7 +174,7 @@ test("deleting a jar shows a readable preview and removes it everywhere", async 
     .getByRole("button", { name: "Xác nhận lưu", exact: true })
     .click();
   await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(2);
+  await expect(page.locator(jarNames)).toHaveCount(2);
   const data = await view(page);
   expect(data.rows.some((row) => row.name === "Beta")).toBe(false);
   expect(data.book?.jars.find((jar) => jar.deleted)).toBeTruthy();
@@ -229,8 +230,8 @@ test("the delete-usage confirmation keeps its preview table inside the dialog", 
     await page.setViewportSize(viewport);
     await page.reload();
     await page
-      .locator(".expense-name-button:visible", { hasText: "Du lịch" })
-      .first()
+      .getByRole("button", { name: "Du lịch", exact: true })
+      .filter({ visible: true })
       .click();
     const detail = page.getByRole("dialog");
     await detail.getByRole("tab", { name: /Các lần sử dụng/ }).click();
@@ -284,8 +285,8 @@ test("the edit-jar form changes the icon, and an icon-only change can be saved",
 }) => {
   await seed(page);
   await page
-    .locator(".expense-name-button:visible", { hasText: "Alpha" })
-    .first()
+    .getByRole("button", { name: "Alpha", exact: true })
+    .filter({ visible: true })
     .click();
   await page
     .getByRole("button", { name: "Sửa hũ / mức mặc định", exact: true })
@@ -317,10 +318,10 @@ test("the filter fields stay aligned, the dropdown stays in view and choosing a 
     await page.setViewportSize(viewport);
     await page.reload();
     // The filter panel only exists once the jars have loaded; opening it earlier is a no-op.
-    await expect(page.locator(".expense-name-button:visible")).toHaveCount(3);
+    await expect(page.locator(jarNames)).toHaveCount(3);
     await openFilters(page);
     const triggers = page.locator(".multi-filter-trigger");
-    // Loại hũ, Phương thức, Nhóm mục đích and Tình trạng bỏ hũ.
+    // Loại hũ, Nơi để tiền, Nhóm mục đích and Đã bỏ tiền chưa?.
     await expect(triggers).toHaveCount(4);
     const boxes = await triggers.evaluateAll((items) =>
       items.map((item) => {
@@ -342,9 +343,9 @@ test("the filter fields stay aligned, the dropdown stays in view and choosing a 
         if (index > 0) expect(box.y).toBeGreaterThan(boxes[index - 1].y + 40);
       }
     }
-    const method = page.getByRole("button", { name: /^Phương thức/ });
+    const method = page.getByRole("button", { name: /^Nơi để tiền/ });
     await method.scrollIntoViewIfNeeded();
-    const group = await openMultiFilter(page, "Phương thức");
+    const group = await openMultiFilter(page, "Nơi để tiền");
     const panel = (await group.boundingBox())!;
     expect(panel.x).toBeGreaterThanOrEqual(0);
     expect(panel.x + panel.width).toBeLessThanOrEqual(viewport.width);

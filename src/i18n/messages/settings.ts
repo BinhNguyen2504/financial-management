@@ -24,7 +24,7 @@ export const settings = {
     "The items below prevent restore. Counts include books, configuration, history and deleted or cancelled data; they are not transaction counts.",
   "Mở mục để xem dữ liệu": "Open section to review data",
   Trống: "Empty",
-  "Xóa/hủy giao dịch, ngừng sử dụng danh mục hoặc đưa số dư về 0 vẫn giữ lại sổ và lịch sử. Những thao tác này không làm tài khoản trống để khôi phục.":
+  "Xóa/hủy giao dịch, ngừng sử dụng một khoản hoặc đưa số dư về 0 vẫn giữ lại sổ và lịch sử. Những thao tác này không làm tài khoản trống để khôi phục.":
     "Deleting or cancelling transactions, archiving categories or reducing balances to zero retains books and history. These actions do not make the account empty for restore.",
   "Bạn có thể dùng tài khoản chưa có dữ liệu, hoặc chọn Làm trống dữ liệu tài chính bên dưới sau khi lưu bản sao lưu.":
     "Use an account without data, or choose Clear financial data below after saving a backup.",
@@ -49,7 +49,7 @@ export const settings = {
   "Đã tạo file": "File created",
   "Sau khi tạo bản sao lưu": "After creating a backup",
   "Dữ liệu sẽ xóa": "Data to be deleted",
-  "Xóa toàn bộ năm, sổ, danh mục, cấu hình, giao dịch, lịch sử và kỳ đã chốt của tất cả phân hệ, gồm cả Mục tiêu.":
+  "Xóa toàn bộ năm, sổ, các khoản đang theo dõi, cấu hình, giao dịch, lịch sử và kỳ đã chốt của tất cả phân hệ, gồm cả Mục tiêu.":
     "Deletes all years, books, categories, configuration, transactions, history and closed periods across all sections, including Goals.",
   "Không thể hoàn tác trực tiếp. Muốn lấy lại dữ liệu, bạn cần nhập bản sao lưu.":
     "There is no direct undo. To recover your data, you need to import a backup.",
@@ -85,7 +85,7 @@ export const settings = {
     "Included because Goals link to this page",
   "Mục tiêu được làm trống cùng Tiết kiệm, Đầu tư hoặc Quỹ an toàn vì chúng liên kết với nhau.":
     "Goals are cleared together with Savings, Investments or Safety Funds because they are linked.",
-  "Xóa toàn bộ năm, sổ, danh mục, cấu hình, giao dịch, lịch sử và kỳ đã chốt của các trang đã chọn. Các trang khác được giữ nguyên.":
+  "Xóa toàn bộ năm, sổ, các khoản đang theo dõi, cấu hình, giao dịch, lịch sử và kỳ đã chốt của các trang đã chọn. Các trang khác được giữ nguyên.":
     "Delete every year, book, category, setting, transaction, history entry and closed period of the selected pages. Other pages are unchanged.",
   "Dữ liệu của các trang không được chọn cũng được giữ nguyên.":
     "Data on pages you did not select is also kept.",
@@ -124,7 +124,7 @@ export const settings = {
   "Giao dịch chi tiêu (kể cả đã xóa)":
     "Expense transactions (including deleted)",
   "Năm và kỳ đã chốt": "Years and closed periods",
-  "Phương thức và nhóm chi tiêu": "Payment methods and expense groups",
+  "Nơi để tiền và nhóm chi tiêu": "Payment methods and expense groups",
   "Lịch sử thay đổi": "Change history",
   "Thông tin xử lý đã lưu": "Saved processing records",
   "Sổ thu nhập": "Income book",
@@ -133,7 +133,7 @@ export const settings = {
     "Monthly income (including zero amounts)",
   "Thu nhập phát sinh (kể cả đã xóa)": "One-off income (including deleted)",
   "Sổ tiết kiệm": "Savings book",
-  "Danh mục tiết kiệm (kể cả ngừng sử dụng)":
+  "Khoản tiết kiệm (kể cả ngừng sử dụng)":
     "Savings categories (including archived)",
   "Phiên bản giao dịch (kể cả đã hủy)":
     "Transaction revisions (including cancelled)",
@@ -141,7 +141,7 @@ export const settings = {
   "Lịch sử giá vàng": "Gold price history",
   "Lịch sử chốt và mở kỳ": "Period closing and reopening history",
   "Sổ đầu tư": "Investment book",
-  "Danh mục đầu tư (kể cả ngừng sử dụng)":
+  "Khoản đầu tư (kể cả ngừng sử dụng)":
     "Investment categories (including archived)",
   "Phiên bản định giá": "Valuation revisions",
   "Sổ quỹ": "Fund book",

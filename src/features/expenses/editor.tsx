@@ -41,6 +41,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
     moneyForm,
     hidden,
     commit,
+    direct,
     fieldErrors,
     prepare,
     selectionView,
@@ -52,14 +53,12 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
     classificationSaved,
   } = controller;
 
+  // After an unconfirmed save the same command is sent again, never a new one.
+  const confirming = !!preview || uncertain;
   return (
     <>
       <ExpenseModal
-        title={
-          editor.mode === "month" && editor.balanceOnly
-            ? tr("Cập nhật số còn lại")
-            : localizedTitles[editor.mode]
-        }
+        title={localizedTitles[editor.mode]}
         onClose={onClose}
         busy={busy || uncertain}
         size={
@@ -86,7 +85,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
               <X size={17} aria-hidden="true" />
               {tr("Hủy")}
             </button>
-            {preview && (
+            {confirming && (
               <button
                 form={formId}
                 aria-busy={busy}
@@ -109,7 +108,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
                     : tr("Xác nhận lưu")}
               </button>
             )}
-            {!preview && (
+            {!confirming && (
               <button
                 form={formId}
                 aria-busy={busy}
@@ -118,10 +117,18 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
               >
                 {busy ? (
                   <LoadingSpinner />
+                ) : direct ? (
+                  <Save size={17} aria-hidden="true" />
                 ) : (
                   <ScanEye size={17} aria-hidden="true" />
                 )}
-                {busy ? tr("Đang kiểm tra…") : tr("Xem trước thay đổi")}
+                {busy
+                  ? direct
+                    ? tr("Đang lưu…")
+                    : tr("Đang kiểm tra…")
+                  : direct
+                    ? tr("Lưu")
+                    : tr("Xem trước thay đổi")}
               </button>
             )}
           </>

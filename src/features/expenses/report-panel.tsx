@@ -164,10 +164,10 @@ export function ExpenseReports({
             <option value="months">{tr("Tổng chi từng tháng")}</option>
             <option value="trend">{tr("Diễn biến theo tháng")}</option>
             <option value="jars">{tr("Theo khoản chi")}</option>
-            <option value="methods">{tr("Theo phương thức")}</option>
+            <option value="methods">{tr("Theo nơi để tiền")}</option>
             <option value="groups">{tr("Theo nhóm mục đích")}</option>
             <option value="funding">
-              {tr("Tiền cần thêm theo phương thức")}
+              {tr("Tiền cần thêm theo nơi để tiền")}
             </option>
             <option value="accumulation">{tr("Tích lũy và sử dụng")}</option>
           </select>
@@ -181,10 +181,10 @@ export function ExpenseReports({
       {report.totals && (
         <div className="expense-report-totals">
           <span>
-            {tr("Thực chi:")} <strong>{money(report.totals.spent)}</strong>
+            {tr("Đã chi:")} <strong>{money(report.totals.spent)}</strong>
           </span>
           <span>
-            {tr("Đã bỏ hũ:")} <strong>{money(report.totals.funding)}</strong>
+            {tr("Đã bỏ vào:")} <strong>{money(report.totals.funding)}</strong>
           </span>
           <span>
             {tr("Mức kế hoạch:")} <strong>{money(report.totals.target)}</strong>
@@ -215,8 +215,8 @@ export function ExpenseReports({
                     ? tr("Tiền cần thêm")
                     : tr("Mức kế hoạch")}
                 </th>
-                <th>{tr("Đã bỏ hũ")}</th>
-                <th>{tr("Thực chi")}</th>
+                <th>{tr("Đã bỏ vào")}</th>
+                <th>{tr("Đã chi")}</th>
                 {accumulation ? (
                   <th>{tr("Còn lại")}</th>
                 ) : (

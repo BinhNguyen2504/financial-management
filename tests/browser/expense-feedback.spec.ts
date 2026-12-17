@@ -32,12 +32,8 @@ for (const kind of ["method", "group"]) {
         }),
       }),
     );
-    await dialog
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-      .click();
-    await dialog
-      .getByRole("button", { name: "Xác nhận lưu", exact: true })
-      .click();
+    // A classification moves no money, so it saves directly.
+    await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(dialog.locator(".expense-error")).toContainText(
       "hệ thống cần được cập nhật",
     );
@@ -62,17 +58,13 @@ for (const kind of ["method", "group"]) {
         "Phân loại đang nhập",
       );
     }
-    // A known rejection can be corrected and saved with a new preview.
+    // A known rejection can be corrected and saved again.
     await page.unroute("**/api/v1/expenses/commands?return=view");
     await dialog.getByLabel("Biểu tượng", { exact: true }).selectOption("");
-    await dialog
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-      .click();
-    await dialog
-      .getByRole("button", { name: "Xác nhận lưu", exact: true })
-      .click();
+    // A classification moves no money, so it saves directly.
+    await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(
-      page.getByRole("dialog", { name: "Phương thức và nhóm", exact: true }),
+      page.getByRole("dialog", { name: "Nơi để tiền và nhóm", exact: true }),
     ).toBeVisible();
     await expect(dialog.getByLabel("Tên", { exact: true })).toHaveCount(0);
     const after = await (await page.request.get("/api/v1/expenses")).json();
@@ -94,7 +86,7 @@ test("failed nested classification can be discarded without losing the jar draft
   await active.getByLabel("Tên hũ", { exact: true }).fill("Hũ đang nhập");
   await openJarOptions(page);
   await active
-    .getByRole("button", { name: "Thêm phương thức / nhóm", exact: true })
+    .getByRole("button", { name: "Thêm nơi để tiền / nhóm", exact: true })
     .click();
   await active.getByLabel("Tên", { exact: true }).fill("Ví mới");
   await active.getByLabel("Biểu tượng", { exact: true }).selectOption("wallet");
@@ -108,12 +100,8 @@ test("failed nested classification can be discarded without losing the jar draft
       }),
     }),
   );
-  await active
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await active
-    .getByRole("button", { name: "Xác nhận lưu", exact: true })
-    .click();
+  // A classification moves no money, so it saves directly.
+  await active.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
     active.getByRole("button", { name: "Hủy", exact: true }),
   ).toBeEnabled();
@@ -143,12 +131,8 @@ test("lost command response retries the same id without duplicating a saved clas
     if (ids.length === 1) await route.abort("failed");
     else await route.fulfill({ response });
   });
-  await dialog
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await dialog
-    .getByRole("button", { name: "Xác nhận lưu", exact: true })
-    .click();
+  // A classification moves no money, so it saves directly.
+  await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
     dialog.getByRole("status").filter({ hasText: "Chưa xác nhận kết quả lưu" }),
   ).toBeVisible();
@@ -159,7 +143,7 @@ test("lost command response retries the same id without duplicating a saved clas
     .getByRole("button", { name: "Xác nhận lưu", exact: true })
     .click();
   await expect(
-    page.getByRole("dialog", { name: "Phương thức và nhóm", exact: true }),
+    page.getByRole("dialog", { name: "Nơi để tiền và nhóm", exact: true }),
   ).toBeVisible();
   expect(ids).toHaveLength(2);
   expect(ids[1]).toBe(ids[0]);
@@ -257,7 +241,7 @@ test("classification controls, row alignment, transparent PNG brands and semanti
   await setup(page);
   await page.getByRole("button", { name: "Phân loại", exact: true }).click();
   const dialog = page.locator(".expense-dialog[open]:not([inert])");
-  for (const tab of ["Phương thức", "Nhóm mục đích"]) {
+  for (const tab of ["Nơi để tiền", "Nhóm mục đích"]) {
     await dialog.getByRole("tab", { name: new RegExp(`^${tab}`) }).click();
     const rows = dialog
       .locator(".dialog-compact-list > li")
@@ -296,7 +280,7 @@ test("classification controls, row alignment, transparent PNG brands and semanti
     await expect(remove).toBeFocused();
     await page.screenshot({ path: info.outputPath(`${tab}-layout.png`) });
   }
-  await dialog.getByRole("tab", { name: /^Phương thức/ }).click();
+  await dialog.getByRole("tab", { name: /^Nơi để tiền/ }).click();
   const img = dialog.locator(".label-visual img").first();
   await expect(img).toHaveAttribute("src", /\.png$/);
   expect(
@@ -309,7 +293,7 @@ test("classification controls, row alignment, transparent PNG brands and semanti
     dialog.getByRole("combobox", { name: "Loại", exact: true }),
   ).toHaveCount(0);
   await expect(dialog.locator(".form-readonly-value")).toHaveText(
-    "Phương thức",
+    "Nơi để tiền",
   );
   await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
   await dialog

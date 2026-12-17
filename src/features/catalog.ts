@@ -14,10 +14,10 @@ export const modules = [
     icon: "overview",
     label: "Bức tranh tài chính",
     description:
-      "Xem tiền đã thu, đã chi và các khoản tích lũy trong một trang.",
+      "Biết tháng này còn bao nhiêu trong các hũ, cùng tiền đã thu và các khoản tích lũy.",
     scope: [
       "Chọn các thẻ thông tin bạn muốn theo dõi",
-      "Biết khoản nào chưa nhập hoặc cần kiểm tra lại",
+      "Gọi tên hũ vượt mức, sắp hết và khoản cần kiểm tra lại",
       "Mở từng sổ để cập nhật và xem chi tiết",
     ],
     questions: [],
@@ -47,13 +47,13 @@ export const modules = [
       "Một nơi để ghi thu nhập, chi tiêu và chuyển tiền giữa các tài khoản.",
     scope: [
       "Thu nhập theo nguồn và thời điểm thực nhận",
-      "Chi tiêu theo danh mục, tài khoản và mục đích",
+      "Chi tiêu theo nhóm, tài khoản và mục đích",
       "Chuyển tiền liên kết hai tài khoản trong một giao dịch",
       "Mẫu nhập nhanh, giao dịch định kỳ và nhập bảng dữ liệu có xem trước",
     ],
     questions: [
       "Bạn muốn ghi từng giao dịch hay tổng hợp theo ngày/tháng?",
-      "Nguồn thu và danh mục chi nào cần theo dõi?",
+      "Nguồn thu và nhóm chi nào cần theo dõi?",
     ],
   },
   {
@@ -66,9 +66,10 @@ export const modules = [
       "Chia tiền theo mục đích, theo dõi khoản đã chi và số còn lại trong từng hũ.",
     scope: [
       "Đặt số tiền dự kiến dành cho từng hũ",
+      "Ghi khoản vừa chi để biết hũ còn bao nhiêu",
       "Theo dõi hũ chi tháng và hũ tích lũy",
       "Kiểm tra hũ vượt mức và tiền cần bổ sung",
-      "Đánh dấu hũ đã bỏ tiền và lọc hũ còn chưa bỏ",
+      "Bỏ tiền vào từng hũ hoặc tất cả bằng một lần bấm",
     ],
     questions: [
       "Tiền chưa chi có được cộng dồn sang tháng tiếp theo?",
@@ -116,7 +117,7 @@ export const modules = [
     icon: "investments",
     label: "Vốn và giá trị hiện tại",
     description:
-      "Biết tiền đã đầu tư, tài sản đang giữ và tiền chờ trong từng danh mục.",
+      "Biết tiền đã đầu tư, tài sản đang giữ và tiền chờ trong từng khoản đầu tư.",
     scope: [
       "Ghi mua, bán, nạp và rút tiền",
       "Cập nhật giá trị tài sản đang giữ",
@@ -133,9 +134,9 @@ export const modules = [
     description:
       "Chuẩn bị tiền cho biến cố lớn, chi phí bất ngờ và khoản chi đã dự kiến.",
     scope: [
-      "Đặt mục tiêu quỹ theo chi phí sinh hoạt",
+      "Chọn muốn đủ sống mấy tháng để biết số tiền cần có",
       "Ghi tiền đã dành riêng và nơi giữ tiền",
-      "Gắn danh mục tiền mặt hoặc tiền gửi của Tiết kiệm làm nguồn của một quỹ",
+      "Gắn khoản tiền mặt hoặc tiền gửi của Tiết kiệm làm nguồn của một quỹ",
       "Biết còn thiếu bao nhiêu và quỹ đủ trang trải mấy tháng",
     ],
     questions: [],
@@ -151,7 +152,7 @@ export const modules = [
     scope: [
       "Đặt số tiền cần đạt, hạn và sắp xếp ưu tiên có xem trước",
       "Liên kết khoản đã có hoặc ghi sổ góp riêng",
-      "Mỗi danh mục Đầu tư gồm tài sản và toàn bộ tiền chờ",
+      "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ",
       "Theo dõi tiến độ, hoàn thành hoặc tạm dừng",
     ],
     questions: [],

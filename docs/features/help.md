@@ -98,3 +98,7 @@ Help Cài đặt vi/en hướng người dùng xem mục có dữ liệu/trống
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
 Đã rà soát cách gọi, hướng dẫn bắt đầu/đọc số liệu và khả năng tìm thao tác theo [bảng đối chiếu nội dung và tác vụ](friendly-content-2026-11-04.md). Giữ nguyên nghiệp vụ và dữ liệu; kết quả kiểm chứng mới ghi riêng trong nhật ký validation.
+
+## Đợt 2 cho người mới — 18/12/2026
+
+Help Chi tiêu thêm hai thao tác **Bỏ tiền vào hũ đầu tháng** và **Ghi khoản vừa chi**; Tổng quan, Tiết kiệm và Quỹ an toàn đổi theo cách lưu ngay, số tháng và thẻ Cần chú ý mới (vi/en). Trên điện thoại, phần "Cách bắt đầu và đọc số liệu" chỉ còn trong Hướng dẫn cạnh tiêu đề để đầu trang ngắn.

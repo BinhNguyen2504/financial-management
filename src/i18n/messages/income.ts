@@ -8,7 +8,7 @@ export const income = {
   "{0} chưa nhập": "{0} not entered",
 
   "Cố định": "Regular",
-  "Thu phát sinh": "One-off income",
+  "Khoản thu khác": "One-off income",
   "Bảng thu nhập · VND": "Income table · VND",
   "Bấm ô — được đánh dấu để nhập khoản còn thiếu. 0 ₫ xác nhận không có thu nhập.":
     "Click a cell marked — to enter a missing amount. 0 ₫ confirms no income.",
@@ -23,8 +23,8 @@ export const income = {
   "Chưa đến kỳ nhập": "Not due yet",
   "Ngoài thời gian hoạt động hoặc chưa có số thu":
     "Outside the active period or no amount recorded",
-  "Thu phát sinh · xem chi tiết": "One-off income · view details",
-  "Thu phát sinh tháng {0}: {1}": "One-off income for month {0}: {1}",
+  "Khoản thu khác · xem chi tiết": "One-off income · view details",
+  "Khoản thu khác tháng {0}: {1}": "One-off income for month {0}: {1}",
   "Tổng đã ghi nhận": "Recorded total",
   "danh mục chưa nhập": "categories not entered",
   Quý: "Quarter",
@@ -33,7 +33,6 @@ export const income = {
   "Kiểu biểu đồ": "Chart type",
   "Cột theo tháng": "Monthly bars",
   "Đường xu hướng": "Trend line",
-  "Tỷ trọng danh mục": "Category allocation",
   "Cố định / Phát sinh": "Regular / One-off",
   "Đơn vị VND · chỉ gồm số đã ghi nhận. Bảng phía trên cung cấp số chính xác và dữ liệu chưa nhập.":
     "VND · recorded amounts only. The table above provides exact figures and missing entries.",
@@ -42,8 +41,6 @@ export const income = {
   "Cột tổng thu theo tháng, đơn vị VND": "Monthly income bars, VND",
   "Tổng đã ghi nhận theo tháng · VND": "Monthly recorded total · VND",
   ", chưa có dữ liệu": ", no data yet",
-  ", {0} danh mục chưa nhập": ", {0} categories not entered",
-  " · {0} danh mục chưa nhập": " · {0} categories not entered",
   "Tổng đã ghi nhận:": "Recorded total:",
   "Cố định:": "Regular:",
   "· Phát sinh:": "· One-off:",
@@ -71,8 +68,7 @@ export const income = {
   Sửa: "Edit",
   "Xóa {0}": "Delete {0}",
   Xóa: "Delete",
-  "Chưa có khoản thu phát sinh trong kỳ này.":
-    "No one-off income in this period.",
+  "Chưa có khoản thu khác trong kỳ này.": "No one-off income in this period.",
   "THỰC NHẬN THEO THÁNG": "MONTHLY RECEIPTS",
   "Thu nhập": "Income",
   "Ghi nguồn thu đều đặn và khoản phát sinh, theo dõi từng tháng trong năm.":
@@ -86,25 +82,19 @@ export const income = {
   "Đăng nhập": "Sign in",
   "Đang tải thu nhập…": "Loading income…",
   Năm: "Year",
-  "Thêm thu phát sinh": "Add one-off income",
+  "Thêm khoản thu khác": "Add one-off income",
   "Khu vực thu nhập": "Income sections",
   "Nhập thu nhập": "Enter income",
   "Báo cáo": "Reports",
   "Nguồn thu đều đặn": "Regular categories",
   "Tóm tắt thu nhập tháng": "Monthly income summary",
   "Tổng đã ghi nhận ·": "Recorded total ·",
-  "Tháng tương lai: chỉ xem danh mục, chưa ghi thực nhận.":
-    "Future month: view categories only; receipts cannot be recorded yet.",
-  "{0} danh mục chưa nhập trong {1}.": "{0} categories not entered in {1}.",
-  "Đã ghi nhận đủ các danh mục đến hạn.":
-    "All due categories have been recorded.",
   "Số thu không tự tăng số dư tài khoản hoặc cấp tiền vào hũ.":
     "Income entries do not automatically increase account balances or fund jars.",
   "Chưa nhập nghĩa là chưa ghi nhận thu nhập. Nhập 0 ₫ để xác nhận tháng này không có thu nhập từ danh mục này.":
     "Not entered means no receipt has been recorded. Enter 0 ₫ to confirm no income from this category this month.",
   "Nguồn thu đều đặn ·": "Regular categories ·",
   "Nguồn thu đều đặn là gì?": "What is a regular category?",
-  "Thêm danh mục": "Add category",
   "Chưa có danh mục hoạt động trong tháng này. Thêm danh mục để nhập thu nhập định kỳ.":
     "No active categories this month. Add a category to record regular income.",
   "Chưa nhập": "Not entered",
@@ -114,18 +104,14 @@ export const income = {
   "Sửa số thu": "Edit receipt",
   "Xóa số thu {0}": "Delete receipt {0}",
   "Xóa số thu": "Delete receipt",
-  "Thu phát sinh ·": "One-off income ·",
-  "Thu phát sinh là gì?": "What is one-off income?",
+  "Khoản thu khác ·": "One-off income ·",
+  "Khoản thu khác là gì?": "What is one-off income?",
   "Cấu hình tại": "Configuration at",
-  ". Danh mục tự tiếp tục qua năm mới; tiền mỗi tháng nhập riêng.":
-    ". Categories continue into the next year; amounts are entered separately each month.",
   "Chưa có nguồn thu đều đặn.": "No regular categories yet.",
   Từ: "From",
   "Chưa bắt đầu": "Not started",
   "Đang hoạt động": "Active",
   "Đã ngừng": "Stopped",
-  "Sửa danh mục {0}": "Edit category {0}",
-  "{0} danh mục {1}": "{0} category {1}",
   Ngừng: "Stop",
   "Ngừng từ tháng…": "Stop from month…",
   Kỳ: "Period",
@@ -137,12 +123,10 @@ export const income = {
   "Tất cả": "All",
   "Phát sinh": "One-off",
   "Danh mục": "Category",
-  "Tất cả danh mục": "All categories",
   "Xuất bảng dữ liệu": "Export data table",
   "Tổng đã ghi nhận trong kỳ": "Recorded total in period",
   "khoản thu cố định cần bổ sung.": "regular income entries need amounts.",
   "· tháng": "· month",
-  "danh mục ·": "categories ·",
   "khoản phát sinh": "one-off entries",
   "Mất kết nối. Nội dung đang nhập được giữ lại; hãy thử lại khi có mạng.":
     "Connection lost. Your draft is preserved; try again when connected.",
@@ -150,13 +134,9 @@ export const income = {
     "The server did not return valid data. Try again.",
   "Không thể tải dữ liệu.": "Could not load data.",
   "Thêm nguồn thu đều đặn": "Add regular category",
-  "Sửa danh mục": "Edit category",
-  "Ngừng danh mục": "Stop category",
-  "Xóa danh mục": "Delete category",
   "Nhập thu nhập tháng": "Enter monthly income",
   "Xóa số thu đã nhập": "Delete recorded receipt",
-  "Khoản thu phát sinh": "One-off income",
-  "Xóa khoản thu phát sinh": "Delete one-off income",
+  "Xóa khoản thu khác": "Delete one-off income",
   "Đã lưu thay đổi.": "Changes saved.",
   "Kiểm tra các trường được đánh dấu bên dưới.":
     "Check the highlighted fields below.",
@@ -181,8 +161,6 @@ export const income = {
     "Could not refresh data. Try again.",
   "Tải dữ liệu mới, giữ nội dung nhập": "Load new data, keep draft",
   "Thông tin thu nhập": "Income details",
-  "Xóa danh mục “{0}”? Danh mục hiện không còn số thu ở bất kỳ tháng nào. Lịch sử thay đổi vẫn được giữ.":
-    "Delete category “{0}”? It has no remaining receipts in any month. Change history is preserved.",
   "Xóa số thu {0} của {1}? Tổng đã ghi nhận sẽ được tính lại. Lịch sử thay đổi vẫn được giữ.":
     "Delete the {0} receipt for {1}? The recorded total will be recalculated. Change history is preserved.",
   Tên: "Name",
@@ -202,12 +180,12 @@ export const income = {
   "Chưa có": "None yet",
   "Không còn dòng trống": "No empty rows remain",
   " · Đã ngừng; giữ số đã ghi": " · Stopped; recorded amounts preserved",
-  "Thu phát sinh · {0}": "One-off income · {0}",
-  "Thu phát sinh trong kỳ": "One-off income in period",
-  "Tổng thu phát sinh trong kỳ đang xem":
+  "Khoản thu khác · {0}": "One-off income · {0}",
+  "Khoản thu khác trong kỳ": "One-off income in period",
+  "Tổng khoản thu khác trong kỳ đang xem":
     "One-off income total for the current period",
   "khoản thu": "income entries",
-  "Các khoản thu phát sinh": "One-off income entries",
+  "Các khoản thu khác": "One-off income entries",
   "Nội dung": "Description",
   "Số tiền": "Amount",
   "Thao tác": "Actions",
@@ -218,8 +196,6 @@ export const income = {
   "Nhận ngày {0}": "Receive day {0}",
   "Nhận ngày {0} hằng tháng": "Received on day {0} each month",
   "Chưa đến ngày nhận": "Before receive day",
-  "Đã ghi nhận đủ các danh mục đến ngày nhận. Còn {0} danh mục chưa đến ngày nhận.":
-    "Every source that has reached its receive day is recorded. {0} not yet at their receive day.",
   Lương: "Salary",
   "Thêm lương": "Add salary",
   "Số tiền đã nhận · {0} (tùy chọn)": "Amount received · {0} (optional)",
@@ -229,4 +205,37 @@ export const income = {
     "You have not added a regular income source yet, such as a salary.",
   "Tháng này chưa có nguồn thu đều đặn.":
     "No regular income source in this month.",
+  "Xóa nguồn thu “{0}”? Nguồn thu hiện không còn số thu ở bất kỳ tháng nào. Lịch sử thay đổi vẫn được giữ.":
+    "Delete category “{0}”? It has no remaining receipts in any month. Change history is preserved.",
+  "Tháng tương lai: chỉ xem nguồn thu, chưa ghi thực nhận.":
+    "Future month: view categories only; receipts cannot be recorded yet.",
+  "{0} nguồn thu chưa nhập trong {1}.": "{0} categories not entered in {1}.",
+  "Đã ghi nhận đủ các nguồn thu đến ngày nhận. Còn {0} nguồn thu chưa đến ngày nhận.":
+    "Every source that has reached its receive day is recorded. {0} not yet at their receive day.",
+  "Đã ghi nhận đủ các nguồn thu đến hạn.":
+    "All due categories have been recorded.",
+  "Thêm nguồn thu": "Add category",
+  "Thêm khoản đầu tư": "Add category",
+  "Thêm khoản tiết kiệm": "Add category",
+  ". Nguồn thu tự tiếp tục qua năm mới; tiền mỗi tháng nhập riêng.":
+    ". Categories continue into the next year; amounts are entered separately each month.",
+  "Sửa khoản tiết kiệm {0}": "Edit category {0}",
+  "Sửa nguồn thu {0}": "Edit category {0}",
+  "{0} nguồn thu {1}": "{0} category {1}",
+  "Nguồn thu": "Category",
+  Khoản: "Category",
+  "Khoản tiết kiệm": "Category",
+  "Khoản đầu tư": "Category",
+  "Tất cả khoản đầu tư": "All categories",
+  "Tất cả nguồn thu": "All categories",
+  "nguồn thu ·": "categories ·",
+  "Sửa khoản tiết kiệm": "Edit category",
+  "Sửa khoản đầu tư": "Edit category",
+  "Sửa nguồn thu": "Edit category",
+  "Ngừng nguồn thu": "Stop category",
+  "Xóa nguồn thu": "Delete category",
+  "nguồn thu chưa nhập": "categories not entered",
+  "Tỷ trọng nguồn thu": "Category allocation",
+  ", {0} nguồn thu chưa nhập": ", {0} categories not entered",
+  " · {0} nguồn thu chưa nhập": " · {0} categories not entered",
 } as const;

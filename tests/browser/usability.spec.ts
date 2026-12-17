@@ -148,10 +148,10 @@ test("every editor and Help retain mobile margins and reachable actions in short
   await login(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [route, action] of [
-    ["income", "Thêm thu phát sinh"],
+    ["income", "Thêm khoản thu khác"],
     ["budgets", "Chọn tháng bắt đầu"],
-    ["savings", "Thêm danh mục"],
-    ["investments", "Thêm danh mục"],
+    ["savings", "Thêm khoản tiết kiệm"],
+    ["investments", "Thêm khoản đầu tư"],
     ["funds", "Bắt đầu xây quỹ"],
   ]) {
     await page.goto(`/${route}`);
@@ -310,7 +310,7 @@ test("populated modules, nested dialogs and 200 percent text remain usable acros
   await page.goto("/income");
   await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   const { dialog } = await boundedDialog(page);
   await reachableControl(dialog.locator(".dialog-footer button").last());
@@ -342,9 +342,11 @@ test("shared month-year controls retain bounds, form drafts, localization and se
   await period
     .getByRole("combobox", { name: "Tháng", exact: true })
     .selectOption("1");
-  await expect(period.locator("select").first()).toHaveValue("2000");
+  await expect(
+    period.getByRole("combobox", { name: /(Năm|Year)$/ }),
+  ).toHaveValue("2000");
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await dialog
@@ -365,12 +367,7 @@ test("shared month-year controls retain bounds, form drafts, localization and se
       await page
         .getByRole("button", { name: "Chọn tháng bắt đầu", exact: true })
         .click();
-      await page
-        .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-        .click();
-      await page
-        .getByRole("button", { name: "Xác nhận lưu", exact: true })
-        .click();
+      await page.getByRole("button", { name: "Lưu", exact: true }).click();
       await expect(page.getByRole("dialog")).toBeHidden();
     }
     const controls = page.locator("main .month-year-controls").first();
@@ -378,14 +375,27 @@ test("shared month-year controls retain bounds, form drafts, localization and se
     for (const width of [320, 390, 768, 959, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const boxes = await controls.locator("select").evaluateAll((elements) =>
-        elements.map((e) => ({
-          width: e.getBoundingClientRect().width,
-          y: e.getBoundingClientRect().y,
-        })),
+        elements.map((e) => {
+          // The one-line viewer sizes each select to its value, so check
+          // that the value is whole rather than a fixed width.
+          const select = e as HTMLSelectElement;
+          const style = getComputedStyle(select);
+          const context = document.createElement("canvas").getContext("2d")!;
+          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          return {
+            fits:
+              context.measureText(select.selectedOptions[0].textContent || "")
+                .width <=
+              select.clientWidth -
+                parseFloat(style.paddingLeft) -
+                parseFloat(style.paddingRight) +
+                1,
+            y: e.getBoundingClientRect().y,
+          };
+        }),
       );
       expect(boxes).toHaveLength(2);
-      for (const box of boxes)
-        expect(box.width, `${route}/${width}`).toBeGreaterThanOrEqual(100);
+      for (const box of boxes) expect(box.fits, `${route}/${width}`).toBe(true);
       expect(
         Math.abs(boxes[0].y - boxes[1].y),
         `${route}/${width}`,
@@ -404,9 +414,9 @@ test("shared month-year controls retain bounds, form drafts, localization and se
   const today = (await (await page.request.get("/api/v1/savings")).json())
     .today as string;
   const currentMonth = Number(today.slice(5, 7));
-  await expect(viewing.locator("select").first()).toHaveValue(
-    today.slice(0, 4),
-  );
+  await expect(
+    viewing.getByRole("combobox", { name: /(Năm|Year)$/ }),
+  ).toHaveValue(today.slice(0, 4));
   if (currentMonth < 12)
     await expect(
       viewing.locator(`option[value="${currentMonth + 1}"]`).last(),
@@ -421,7 +431,8 @@ test("shared month-year controls retain bounds, form drafts, localization and se
     page
       .getByRole("combobox", { name: "Month", exact: true })
       .locator('option[value="1"]'),
-  ).toHaveText("January");
+    // The one-line month viewer uses short English names to fit 320px.
+  ).toHaveText("Jan");
 });
 
 test("responsive type roles and plain-language failures cover every application route", async ({

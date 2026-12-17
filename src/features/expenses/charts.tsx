@@ -58,7 +58,7 @@ export function DonutChart({
             viewBox="0 0 220 220"
             role="img"
             aria-label={tr(
-              "Cơ cấu thực chi. Chọn một mục trong chú giải để xem giá trị, đơn vị VND.",
+              "Cơ cấu số đã chi. Chọn một mục trong chú giải để xem giá trị, đơn vị VND.",
             )}
           >
             <circle
@@ -93,7 +93,7 @@ export function DonutChart({
             })}
           </svg>
           <div className="donut-center">
-            <span>{tr("Tổng thực chi")}</span>
+            <span>{tr("Tổng đã chi")}</span>
             <strong>{money(total)}</strong>
             <small>
               VND{items.some((r) => r.provisional) ? tr(" · tạm tính") : ""}
@@ -150,12 +150,12 @@ export function DonutChart({
           <div className="expense-table-scroll">
             <table>
               <caption className="sr-only">
-                {tr("Thực chi theo nhóm, đơn vị VND")}
+                {tr("Đã chi theo nhóm, đơn vị VND")}
               </caption>
               <thead>
                 <tr>
                   <th>{tr("Nhóm")}</th>
-                  <th>{tr("Thực chi")}</th>
+                  <th>{tr("Đã chi")}</th>
                   <th>{tr("Tỷ trọng")}</th>
                 </tr>
               </thead>
@@ -234,7 +234,7 @@ export function ReportChart({
           viewBox="0 0 700 240"
           role="img"
           aria-label={tr(
-            "Diễn biến tiền thực chi theo tháng, đơn vị VND. Các nút tháng bên dưới cung cấp giá trị chính xác.",
+            "Diễn biến tiền đã chi theo tháng, đơn vị VND. Các nút tháng bên dưới cung cấp giá trị chính xác.",
           )}
         >
           <defs>
@@ -340,7 +340,7 @@ export function ReportChart({
                 <span style={{ width: `${ratio(r.target, maximum)}%` }} />
               </div>
               <small className="expense-muted">
-                {tr("Thực chi")}
+                {tr("Đã chi")}
                 {r.planned ? tr(" chưa phát sinh") : ""}
               </small>
             </>

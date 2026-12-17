@@ -41,7 +41,7 @@ export function nextSort(
   return defaultExpenseSort;
 }
 
-/** "Đã bỏ hũ" is the regular funding plus the extra top-up, as shown in the table. */
+/** "Đã bỏ vào" is the regular funding plus the extra top-up, as shown in the table. */
 function amount(
   row: ExpenseRow,
   key: Exclude<ExpenseSortKey, "name">,

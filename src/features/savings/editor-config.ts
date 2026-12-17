@@ -5,10 +5,10 @@ import {
 import type { SavingsCategory } from "@/domain/savings/types";
 
 export const auditActionNames: Record<SavingsAction["type"], string> = {
-  createCategory: "Thêm danh mục",
-  configureCategory: "Sửa danh mục",
-  archiveCategory: "Lưu trữ danh mục",
-  restoreCategory: "Khôi phục danh mục",
+  createCategory: "Thêm khoản tiết kiệm",
+  configureCategory: "Sửa khoản tiết kiệm",
+  archiveCategory: "Lưu trữ khoản tiết kiệm",
+  restoreCategory: "Khôi phục khoản tiết kiệm",
   postTransaction: "Ghi giao dịch",
   reviseTransaction: "Sửa hoặc hủy giao dịch",
   setPrice: "Cập nhật giá vàng",
@@ -17,10 +17,10 @@ export const auditActionNames: Record<SavingsAction["type"], string> = {
 };
 
 export const transactionNames: Record<SavingsTransaction["kind"], string> = {
-  openingCash: "Số dư tiền mở đầu",
+  openingCash: "Số tiền đang có",
   openingDeposit: "Sổ tiền gửi mở đầu",
   openingGold: "Vàng mở đầu",
-  deposit: "Nạp tiền từ ngoài",
+  deposit: "Góp thêm tiền",
   withdraw: "Rút tiền ra ngoài",
   transfer: "Chuyển tiền nội bộ",
   openDeposit: "Mở sổ tiền gửi",
@@ -93,10 +93,10 @@ export type EditorMode =
   | { type: "price"; categoryId?: string }
   | { type: "close" | "reopen" };
 export const titles = {
-  create: "Thêm danh mục",
-  configure: "Sửa danh mục",
-  archive: "Lưu trữ danh mục",
-  restore: "Khôi phục danh mục",
+  create: "Thêm khoản tiết kiệm",
+  configure: "Sửa khoản tiết kiệm",
+  archive: "Lưu trữ khoản tiết kiệm",
+  restore: "Khôi phục khoản tiết kiệm",
   transaction: "Ghi giao dịch",
   void: "Hủy giao dịch",
   price: "Cập nhật giá vàng",

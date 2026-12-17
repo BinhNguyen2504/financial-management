@@ -298,7 +298,7 @@ export function applyAction(
       requireGoal(
         !sources.legacyItems?.includes(source) ||
           old?.links.some((l) => sourceKey(l) === sourceKey(link) && !l.scope),
-        "Chọn toàn bộ danh mục, bao gồm tài sản và tiền chờ.",
+        "Chọn toàn bộ khoản đầu tư, bao gồm tài sản và tiền chờ.",
       );
       requireGoal(
         source.active ||

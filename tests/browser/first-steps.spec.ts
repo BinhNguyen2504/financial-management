@@ -2,6 +2,7 @@ import { test, expect, type Page, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/shared/clock";
 import type { ExpenseView } from "../../src/domain/expenses/types";
+import { saveForm } from "./helpers/save-form";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 
 const current = vietnamClock().today.slice(0, 7);
@@ -32,11 +33,6 @@ async function command(page: Page, module: string, action: object) {
 }
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole("button", { name, exact: true });
-async function confirm(page: Page) {
-  await button(page, "Xem trước thay đổi").click();
-  await button(page, "Xác nhận lưu").click();
-  await expect(page.locator("dialog[open]")).toHaveCount(0);
-}
 async function capture(page: Page, info: TestInfo, name: string) {
   await page.waitForLoadState("networkidle");
   expect(
@@ -84,13 +80,13 @@ test("a new account goes from salary to a first jar without any setup", async ({
   await steps.getByRole("link", { name: "Tạo hũ", exact: true }).click();
   await expect(page).toHaveURL(/\/budgets$/);
   await button(page, "Chọn tháng bắt đầu").click();
-  await confirm(page);
+  await saveForm(page);
 
   // Nothing but a name, an amount and one tap for where the money is.
   await button(page, "Thêm hũ").click();
   await expect(dialog.locator(".jar-options")).not.toHaveAttribute("open");
   await capture(page, info, "04-jar-form");
-  await button(page, "Xem trước thay đổi").click();
+  await button(page, "Lưu").click();
   await expect(dialog.locator(".form-error-summary li")).toHaveCount(3);
   await dialog.getByLabel("Tên hũ", { exact: true }).fill("Ăn uống");
   await dialog.getByLabel("Mức mặc định mỗi tháng").fill("3000000");
@@ -99,7 +95,7 @@ test("a new account goes from salary to a first jar without any setup", async ({
     dialog.getByRole("radio", { name: "Ngân hàng", exact: true }),
   ).toBeChecked();
   await capture(page, info, "05-jar-filled");
-  await confirm(page);
+  await saveForm(page);
   const view: ExpenseView = await (
     await page.request.get("/api/v1/expenses")
   ).json();
@@ -114,12 +110,12 @@ test("a new account goes from salary to a first jar without any setup", async ({
   // The steps stay above the cards until something is set aside, or are hidden.
   await page.goto("/overview");
   await expect(steps.locator('li[data-done="true"]')).toHaveCount(2);
-  await expect(page.locator("[data-widget]")).toHaveCount(5);
+  await expect(page.locator("[data-widget]")).toHaveCount(7);
   await capture(page, info, "06-steps-with-cards");
   await button(page, "Ẩn phần này").click();
   await expect(steps).toHaveCount(0);
   await page.reload();
-  await expect(page.locator("[data-widget]")).toHaveCount(5);
+  await expect(page.locator("[data-widget]")).toHaveCount(7);
   await expect(steps).toHaveCount(0);
 });
 
@@ -147,12 +143,18 @@ test("a jar shows its money until the remaining amount is typed, then measures s
   const jar = page
     .locator(mobile ? ".expense-jar-card" : ".expense-desktop-table tbody tr")
     .first();
-  await button(page, "Đánh dấu Ăn uống đã bỏ hũ").click();
-  await expect(jar).toContainText("Chưa cập nhật số còn lại");
+  await page
+    .getByRole("button", { name: /^Bỏ tiền vào .+ · Ăn uống$/ })
+    .filter({ visible: true })
+    .click();
+  await expect(jar).toContainText("Chưa ghi khoản chi nào");
   await expect(jar).toContainText("3.000.000 ₫");
   await expect(jar).not.toContainText("Đã dùng 100%");
   await expect(page.locator(".expense-metrics")).toContainText(
-    "Tạm tính 1 hũ đã chi hết",
+    "Còn trong các hũ3.000.000 ₫",
+  );
+  await expect(page.locator("main")).toContainText(
+    "1 hũ chưa ghi khoản chi nào.",
   );
   await capture(page, info, "01-pending");
   await page.screenshot({
@@ -160,28 +162,20 @@ test("a jar shows its money until the remaining amount is typed, then measures s
     fullPage: true,
   });
 
-  const update = button(
-    page,
-    mobile ? "Cập nhật số còn lại" : "Cập nhật số còn lại của Ăn uống",
-  );
-  await update.click();
+  await button(page, "Vừa chi từ Ăn uống").filter({ visible: true }).click();
   const dialog = page.getByRole("dialog");
-  await expect(
-    dialog.getByRole("heading", { name: "Cập nhật số còn lại", exact: true }),
-  ).toBeVisible();
-  await expect(dialog.locator(".expense-amount")).toHaveCount(1);
+  await button(page, "Tôi chỉ biết số còn lại").click();
   await dialog.getByLabel("Hiện còn bao nhiêu trong hũ?").fill("1800000");
   await capture(page, info, "02-balance");
-  await confirm(page);
+  await saveForm(page);
   await expect(jar).toContainText("Đã dùng 40% mức tháng");
   await expect(jar).toContainText("1.800.000 ₫");
-  await expect(page.locator("main")).not.toContainText("Chưa cập nhật");
-  await expect(page.locator(".expense-metrics")).not.toContainText(
-    "Tạm tính 1",
+  await expect(page.locator("main")).not.toContainText(
+    "chưa ghi khoản chi nào",
   );
 });
 
-test("the preview of a new savings entry keeps words whole on a phone", async ({
+test("the preview of a savings withdrawal keeps words whole on a phone", async ({
   page,
 }, info) => {
   await login(page, "/savings");
@@ -195,6 +189,17 @@ test("the preview of a new savings entry keeps words whole on a phone", async ({
     unit: null,
     start: current,
   });
+  // This month's cash saves directly; a withdrawal is still compared first.
+  await command(page, "savings", {
+    type: "postTransaction",
+    transaction: {
+      id: randomUUID(),
+      kind: "deposit",
+      categoryId: id,
+      date: `${current}-01`,
+      amount: "30000000",
+    },
+  });
   await page.reload();
   await page.setViewportSize({ width: 360, height: 780 });
   await page
@@ -202,6 +207,9 @@ test("the preview of a new savings entry keeps words whole on a phone", async ({
     .first()
     .click();
   const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Loại giao dịch", { exact: true })
+    .selectOption("withdraw");
   await dialog
     .getByLabel(/^Số tiền/)
     .first()

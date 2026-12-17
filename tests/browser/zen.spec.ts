@@ -64,10 +64,21 @@ async function confirm(page: Page) {
     .getByRole("dialog")
     .getAttribute("aria-labelledby");
   const editor = page.locator(`dialog[aria-labelledby="${titleId}"]`);
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  const direct = editor.getByRole("button", { name: "Lưu", exact: true });
+  await expect(
+    direct.or(
+      editor.getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+    ),
+  ).toBeVisible();
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await page
+      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Xác nhận lưu", exact: true })
+      .click();
+  }
   await expect(editor).toBeHidden();
 }
 
@@ -251,7 +262,7 @@ test("emoji picker saves through commands and a separate session without changin
   ).toContainText("🏡");
   await page.getByRole("button", { name: "Cà phê", exact: true }).click();
   await page
-    .getByLabel("Phương thức", { exact: true })
+    .getByLabel("Nơi để tiền", { exact: true })
     .last()
     .selectOption("Ví");
   await page.getByLabel("Mức mặc định mỗi tháng").fill("200000");
@@ -440,25 +451,13 @@ test("keyboard emoji validates, survives reload and backup, and new Vietnamese b
   ).toBeVisible();
   await search.fill("");
   await expect(page.locator(".emoji-options button")).toHaveCount(90);
-  await input.fill("🦋");
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
-  ).toBeVisible();
+  // An icon moves no money, so it saves directly; an invalid one is refused.
   await input.fill("🦋🌱");
   await expect(input).toHaveAttribute("aria-invalid", "true");
+  // Two emoji are not one icon, so the draft is not a change that can be saved.
   await expect(
-    page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
-  ).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await expect(input).toBeFocused();
-  await expect(
-    page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
-  ).toHaveCount(0);
+    page.getByRole("button", { name: "Lưu", exact: true }),
+  ).toBeDisabled();
   await input.fill("🫶🏽");
   await page.setViewportSize({ width: 320, height: 740 });
   await page.screenshot({ path: info.outputPath("custom-emoji-320.png") });
@@ -487,7 +486,7 @@ test("keyboard emoji validates, survives reload and backup, and new Vietnamese b
     .getByRole("button", { name: "Thêm phân loại", exact: true })
     .click();
   const editor = page.getByRole("dialog", {
-    name: "Phương thức và nhóm",
+    name: "Nơi để tiền và nhóm",
     exact: true,
   });
   const brands = editor.getByLabel("Thương hiệu", { exact: true });
@@ -529,7 +528,7 @@ test("keyboard emoji validates, survives reload and backup, and new Vietnamese b
   ).toBe("viettelmoney");
   await expect(
     page
-      .getByRole("dialog", { name: "Phương thức và nhóm", exact: true })
+      .getByRole("dialog", { name: "Nơi để tiền và nhóm", exact: true })
       .locator(".expense-label-row")
       .filter({ hasText: "Viettel Money" })
       .locator("img"),

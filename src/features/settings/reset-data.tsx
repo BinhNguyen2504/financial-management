@@ -490,8 +490,8 @@ export function ResetData({
               <p>
                 {tr(
                   full
-                    ? "Xóa toàn bộ năm, sổ, danh mục, cấu hình, giao dịch, lịch sử và kỳ đã chốt của tất cả phân hệ, gồm cả Mục tiêu."
-                    : "Xóa toàn bộ năm, sổ, danh mục, cấu hình, giao dịch, lịch sử và kỳ đã chốt của các trang đã chọn. Các trang khác được giữ nguyên.",
+                    ? "Xóa toàn bộ năm, sổ, các khoản đang theo dõi, cấu hình, giao dịch, lịch sử và kỳ đã chốt của tất cả phân hệ, gồm cả Mục tiêu."
+                    : "Xóa toàn bộ năm, sổ, các khoản đang theo dõi, cấu hình, giao dịch, lịch sử và kỳ đã chốt của các trang đã chọn. Các trang khác được giữ nguyên.",
                 )}
               </p>
               <dl className="settings-reset-counts">

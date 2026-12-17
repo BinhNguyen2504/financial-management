@@ -16,7 +16,7 @@ export const canMarkFunded = (row: ExpenseRow) =>
 const keyOf = (row: ExpenseRow) => `${row.jarId}/${row.month}`;
 
 /**
- * One-tap "đã bỏ hũ" mark. It commits straight away, so a second tap undoes it.
+ * One-tap "đã bỏ tiền" mark. It commits straight away, so a second tap undoes it.
  * Taps on different jars are queued and sent one after another because every
  * command carries the book version; each jar shows its own pending state.
  */
@@ -45,9 +45,14 @@ export function useFundedToggle({
     queued.current.delete(key);
     setPending(new Set(queued.current));
   }
-  async function send(row: ExpenseRow, funded: boolean) {
+  /** Resolves to whether the mark was saved. */
+  async function send(
+    row: ExpenseRow,
+    funded: boolean,
+    quiet = false,
+  ): Promise<boolean> {
     const current = latest.current;
-    if (!current?.book || signedOut.current) return;
+    if (!current?.book || signedOut.current) return false;
     const command: ExpenseCommand = {
       id: crypto.randomUUID(),
       expectedVersion: current.book.version,
@@ -71,17 +76,19 @@ export function useFundedToggle({
         latest.current = result.view;
         acceptView(result.view);
       } else latest.current = await reload();
-      toast(
-        "success",
-        funded
-          ? tr("Đã đánh dấu {0} đã bỏ hũ.", { 0: row.name })
-          : tr("Đã bỏ đánh dấu bỏ hũ của {0}.", { 0: row.name }),
-      );
+      if (!quiet)
+        toast(
+          "success",
+          funded
+            ? tr("Đã bỏ tiền vào {0}.", { 0: row.name })
+            : tr("Đã hoàn tác bỏ tiền vào {0}.", { 0: row.name }),
+        );
+      return true;
     } catch (e) {
       if (e instanceof RequestError && e.status === 401) {
         signedOut.current = true;
         router.replace("/login?next=%2Fbudgets");
-        return;
+        return false;
       }
       const unknownWrite =
         !(e instanceof RequestError) ||
@@ -106,20 +113,37 @@ export function useFundedToggle({
       await reload()
         .then((next) => (latest.current = next))
         .catch(() => {});
+      return false;
     }
   }
-  function toggle(row: ExpenseRow) {
+  function enqueue(row: ExpenseRow, funded: boolean, quiet = false) {
     const key = keyOf(row);
-    if (!latest.current?.book || queued.current.has(key)) return;
-    const funded = !isFunded(row);
+    if (!latest.current?.book || queued.current.has(key))
+      return Promise.resolve(false);
     queued.current.add(key);
     setPending(new Set(queued.current));
-    chain.current = chain.current
-      .then(() => send(row, funded))
-      .finally(() => settle(key));
+    const result = chain.current.then(() => send(row, funded, quiet));
+    chain.current = result.then(() => settle(key));
+    return result;
+  }
+  /** Payday: mark several jars in one go, reported once, with one undo. */
+  async function markAll(rows: ExpenseRow[], funded = true) {
+    const saved = await Promise.all(
+      rows.map((row) => enqueue(row, funded, true)),
+    );
+    const done = rows.filter((_, index) => saved[index]);
+    // A failed jar already reported its own problem; do not cover that message.
+    if (done.length !== rows.length || !done.length) return;
+    if (funded)
+      toast("success", tr("Đã bỏ tiền vào {0} hũ.", { 0: done.length }), {
+        label: tr("Hoàn tác"),
+        run: () => void markAll(done, false),
+      });
+    else toast("success", tr("Đã hoàn tác {0} hũ.", { 0: done.length }));
   }
   return {
-    toggle,
+    toggle: (row: ExpenseRow) => void enqueue(row, !isFunded(row)),
+    markAll,
     isPending: (row: ExpenseRow) => pending.has(keyOf(row)),
     /** True while any mark is being saved; for the screen-reader status. */
     saving: pending.size > 0,

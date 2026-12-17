@@ -72,7 +72,13 @@ function Editor({
       setDiscard(true);
     else onClose();
   }
-  async function submit(save = false) {
+  // A new goal or a new order moves no money, so there is nothing to compare.
+  const direct =
+    action.type === "reorder" ||
+    (action.type === "saveGoal" &&
+      !view.book?.goals.some((g) => g.id === action.goal.id));
+  async function submit(confirmed = false) {
+    const save = confirmed || direct;
     const parsed = actionSchema.safeParse(action);
     if (!parsed.success) {
       setFields(fieldErrorsFromIssues(parsed.error.issues, true));
@@ -85,6 +91,7 @@ function Editor({
     }
     setBusy(true);
     setError("");
+    // An unconfirmed save must be retried with exactly the same request.
     const payload =
       save && command
         ? command
@@ -94,6 +101,7 @@ function Editor({
             expectedSources: view.sources.versions,
             action: parsed.data,
           };
+    if (save) setCommand(payload);
     try {
       if (save) {
         const result = await goalsJSON<{ view?: GoalView }>(
@@ -210,7 +218,17 @@ function Editor({
           className="expense-primary"
           disabled={busy || needsReload || unchangedOrder || invalidOrder}
         >
-          {tr(busy ? "Đang tải…" : "Xem trước thay đổi")}
+          {tr(
+            direct
+              ? busy
+                ? "Đang lưu…"
+                : uncertain
+                  ? "Xác nhận lưu"
+                  : "Lưu"
+              : busy
+                ? "Đang tải…"
+                : "Xem trước thay đổi",
+          )}
         </button>
       )}
     </>
@@ -288,7 +306,7 @@ function Editor({
               fields={fields}
               change={change}
               onSubmit={() => void submit()}
-              busy={busy}
+              busy={busy || uncertain}
             />
           )}
         </div>

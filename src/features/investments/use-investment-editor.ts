@@ -171,13 +171,13 @@ export function useInvestmentEditor({
   const financial = mode.type === "transaction" || mode.type === "revise";
   const title =
     mode.type === "create"
-      ? tr("Thêm danh mục")
+      ? tr("Thêm khoản đầu tư")
       : mode.type === "configure"
-        ? tr("Sửa danh mục")
+        ? tr("Sửa khoản đầu tư")
         : mode.type === "archive"
-          ? tr("Xóa / lưu trữ danh mục")
+          ? tr("Xóa / lưu trữ khoản đầu tư")
           : mode.type === "restore"
-            ? tr("Khôi phục danh mục")
+            ? tr("Khôi phục khoản đầu tư")
             : mode.type === "cancel"
               ? tr("Hủy giao dịch")
               : tr("Ghi giao dịch");
@@ -208,6 +208,13 @@ export function useInvestmentEditor({
       kind,
     });
   }
+  // Creating a category or adding this month's cash changes one figure the form
+  // already shows. Everything else still goes through a comparison first.
+  const direct =
+    mode.type === "create" ||
+    (mode.type === "transaction" &&
+      ["openingCash", "deposit"].includes(kind) &&
+      f.date.slice(0, 7) === view.today.slice(0, 7));
   async function submit() {
     if (unchanged) return;
     if (hidden) {
@@ -229,7 +236,7 @@ export function useInvestmentEditor({
               action: a,
             };
       pending.current = command;
-      if (!preview || preview.command.id !== command.id)
+      if (!direct && (!preview || preview.command.id !== command.id))
         setPreview({
           command,
           result: await investmentsJSON<CommandResult>(
@@ -356,6 +363,7 @@ export function useInvestmentEditor({
     formId,
     conflict,
     unchanged,
+    direct,
     preview,
     submit,
     kind,

@@ -130,15 +130,15 @@ test("context help preserves two underlying dialogs, unsaved values, focus and s
   await parent.getByLabel("Tên hũ", { exact: true }).fill("Hũ bản nháp Help");
   await openJarOptions(page);
   await parent
-    .getByRole("button", { name: "Thêm phương thức / nhóm", exact: true })
+    .getByRole("button", { name: "Thêm nơi để tiền / nhóm", exact: true })
     .click();
   const child = page.getByRole("dialog", {
-    name: "Phương thức và nhóm",
+    name: "Nơi để tiền và nhóm",
     exact: true,
   });
   await child.getByLabel("Tên", { exact: true }).fill("Ví bản nháp Help");
   const trigger = child.getByRole("button", {
-    name: "Giải thích: Phương thức và nhóm mục đích",
+    name: "Giải thích: Nơi để tiền và nhóm mục đích",
     exact: true,
   });
   await trigger.scrollIntoViewIfNeeded();

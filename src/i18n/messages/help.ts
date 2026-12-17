@@ -4,32 +4,16 @@ export const help = {
   "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở đầu trang. Lượt đọc lưu theo tab, ngoài backup tài chính.":
     "A moment of calm offers 200 notes in Vietnamese and English, each up to 35 words. A new note appears on page navigation or reload; changing language only changes its translation. Enable the card to place it in the Overview grid, or disable it to show it at the top. Reading progress stays in this tab, outside financial backups.",
   ...reports,
-  "Theo dõi phần tài sản đang giữ và tiền chờ của từng danh mục. Giá trị tài sản luôn đi kèm ngày định giá.":
-    "Track current holdings and each portfolio’s available cash. Asset values always include their valuation date.",
-  "Mỗi danh mục có ví tiền chờ riêng. Nạp 10 triệu, mua 7 triệu thì tiền chờ là 3 triệu. Tổng giá trị danh mục bằng giá trị tài sản đã mua cộng tiền chờ.":
-    "Each portfolio has its own cash wallets. Deposit 10 million and buy 7 million: 3 million remains in cash. Portfolio total equals current holdings value plus available cash.",
   "Lãi/lỗ phần đang giữ": "Gain/loss on current holdings",
   "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tham gia phép tính này. Bán hết thì vốn, giá trị tài sản và lãi/lỗ bằng 0; tiền bán vẫn trong ví. Mua lại theo dõi phần mua mới.":
     "Gain/loss equals current holdings value minus their remaining cost. Available cash is excluded. Selling all resets holdings cost, value and gain/loss to zero; proceeds remain in the wallet. New purchases start a new holding.",
   "Tỷ lệ lãi/lỗ": "Gain/loss rate",
   "Lãi/lỗ phần đang giữ chia vốn đang đầu tư. Khi vốn bằng 0, tỷ lệ hiển thị —. Không tính tỷ lệ cho tiền chờ.":
     "Current holdings gain/loss divided by their cost. With zero cost, the rate is shown as —. Available cash has no return rate.",
-  "Thêm danh mục đầu tư với tên và ngày bắt đầu; một ví tiền chờ được tạo cùng lúc. Có thể thêm ví trong chi tiết danh mục.":
-    "Create a portfolio with a name and start date; its default wallet is created at the same time. Add more wallets in portfolio details.",
-  "Xem trước rồi xác nhận; kiểm tra tài sản và các ví trong chi tiết danh mục.":
-    "Preview and confirm; review holdings and wallets in portfolio details.",
-  "Mở chi tiết danh mục, chọn nạp/rút hoặc chuyển ở ví tiền chờ.":
-    "Open portfolio details, then deposit, withdraw or transfer from a cash wallet.",
-  "Bấm Giao dịch ở danh mục (hoặc mở chi tiết), chọn mua hoặc bán và ví tiền chờ thuộc danh mục đó. Cần nạp đủ tiền vào ví trước khi mua.":
-    "Use Transactions on the portfolio (or open its details), choose buy or sell, and select one of its cash wallets. Fund the wallet before buying.",
   "Kết quả: mua tăng vốn bằng tiền mua + phí + thuế và trừ ví; bán giảm giá vốn phần bán và đưa tiền ròng về ví. Chỉ rút khỏi ví mới đưa tiền ra ngoài.":
     "Result: buying increases cost by price plus fees and taxes and debits the wallet. Selling reduces the sold portion’s cost and credits net proceeds to the wallet. Only a withdrawal takes money outside.",
   "Kết quả: giá trị tài sản và lãi/lỗ phần đang giữ thay đổi; tiền chờ và vốn không thay đổi.":
     "Result: holdings value and current gain/loss change; available cash and cost stay the same.",
-  "Lưu trữ danh mục khi vốn, giá trị tài sản và toàn bộ tiền chờ đều bằng 0. Bán hết không tự lưu trữ danh mục. Có thể khôi phục.":
-    "Archive a portfolio only when cost, holdings value and all cash balances are zero. Selling all does not archive it automatically. Archived portfolios can be restored.",
-  "Lọc danh mục và loại giao dịch; xem vốn, giá trị tài sản, tiền chờ, tổng giá trị và lãi/lỗ phần đang giữ tại cuối kỳ.":
-    "Filter by portfolio and transaction type; review end-of-period cost, holdings value, cash, total value and current holdings gain/loss.",
   "Nạp ==10.000.000 ₫==, mua ==7.000.000 ₫==: tiền chờ ==3.000.000 ₫==. Định giá phần đã mua thành ==8.000.000 ₫==: tổng giá trị ==11.000.000 ₫==, lãi ==1.000.000 ₫==.":
     "Deposit ==10,000,000 ₫== and buy ==7,000,000 ₫==: cash is ==3,000,000 ₫==. Revalue holdings to ==8,000,000 ₫==: total value is ==11,000,000 ₫== and gain is ==1,000,000 ₫==.",
 
@@ -58,22 +42,20 @@ export const help = {
   "Minh họa · Số liệu cố định để giải thích cách dùng, không phải dữ liệu tài khoản của bạn.":
     "Illustration · Fixed figures explaining how to use the app, not your account data.",
   "Điểm dễ hiểu nhầm": "Common misunderstandings",
-  "Dành cho lúc bạn muốn nhìn nhanh tháng hiện tại trước khi quyết định cần kiểm tra khoản nào. **Tổng quan hiện tập trung vào các hũ Chi tiêu**: kế hoạch, thực chi và tiền còn trong hũ.":
+  "Dành cho lúc bạn muốn nhìn nhanh tháng hiện tại trước khi quyết định cần kiểm tra khoản nào. **Tổng quan hiện tập trung vào các hũ Chi tiêu**: kế hoạch, số đã chi và tiền còn trong hũ.":
     "For a quick look at the current month before deciding what to check. **Overview currently focuses on Expenses jars**: plans, actual spending and remaining balances.",
   "==Bắt đầu từ bức tranh tháng==, sau đó đi vào hũ cần chú ý. Một con số tổng chỉ hữu ích khi bạn biết nó thuộc kỳ nào và đã đủ thông tin chưa.":
     "==Start with the monthly picture==, then open jars needing attention. A total is useful only when you know its period and whether its data is complete.",
   "Mức tháng": "Monthly plan",
   "Mức dự kiến dành cho các hũ trong tháng, không đồng nghĩa với số tiền đang nằm ở ngân hàng.":
     "The amount planned for jars this month, not the money actually held at a bank.",
-  "Thực chi và tạm tính": "Actual spending and provisional figures",
+  "Đã chi và tạm tính": "Actual spending and provisional figures",
   "Chi tháng được suy ra từ tiền có và số dư cuối tháng; hũ tích lũy dùng các lần sử dụng đã ghi. Số của tháng hiện tại có thể là tạm tính.":
     "Monthly spending is derived from available money and closing balances; accumulation jars use recorded usage. Current-month figures may be provisional.",
   "Còn trong hũ": "Remaining in jars",
-  "Phần tiền còn lại theo dữ liệu và quy tắc của các hũ; **không phải tổng tài sản ròng toàn ứng dụng**.":
-    "Money remaining under jar data and rules; **not total net worth across the application**.",
   "Đọc bức tranh tháng": "Read the monthly picture",
   "Khi muốn kiểm tra nhanh tình hình Chi tiêu.": "To check Expenses quickly.",
-  "Đọc tháng đang hiển thị cùng ba chỉ số Mức tháng, Thực chi, Còn trong hũ.":
+  "Đọc tháng đang hiển thị cùng ba chỉ số Mức tháng, Đã chi, Còn trong hũ.":
     "Read the displayed month and the three figures: Monthly plan, Actual spending and Remaining in jars.",
   "Xem phần Tiền đã đi đâu? và danh sách hũ để xác định khoản cần kiểm tra.":
     "Use Where did the money go? and the jar list to identify what needs checking.",
@@ -100,7 +82,7 @@ export const help = {
     "Continue reading structure and proportions; show amounts when you need to reconcile exact figures.",
   "Kết quả: số tiền được che trên giao diện; thao tác này không sửa dữ liệu.":
     "Result: amounts are hidden on screen; no data is changed.",
-  "Một hũ có mức tháng ==2.000.000 ₫== nhưng thực chi tạm tính cao hơn mức này là điểm cần kiểm tra. Mở Chi tiêu để đối chiếu tiền bổ sung và số dư đã nhập.":
+  "Một hũ có mức tháng ==2.000.000 ₫== nhưng số đã chi tạm tính cao hơn mức này là điểm cần kiểm tra. Mở Chi tiêu để đối chiếu tiền bổ sung và số dư đã nhập.":
     "A jar with a monthly plan of ==2,000,000 ₫== but higher provisional spending needs checking. Open Expenses to reconcile extra funding and entered balances.",
   "Tổng quan chưa cộng Thu nhập, Tiết kiệm, Đầu tư và Quỹ an toàn thành tài sản ròng.":
     "Overview does not combine Income, Savings, Investments and Safety funds into net worth.",
@@ -112,7 +94,7 @@ export const help = {
     "==Allocate first, spend later==: give each portion of money a job before using it. Each jar has a purpose; choose a suitable holding/spending method and keep that convention so transactions are easier to trace.",
   "Ví dụ bạn quy ước **ngân hàng A dùng cho sinh hoạt** thì hãy chi sinh hoạt từ đúng nơi đó. Nếu một nơi phục vụ nhiều hũ, cần tự phân biệt và đối chiếu các khoản; app không tự nhận diện giao dịch ngân hàng.":
     "For example, if **bank A is for living costs**, spend those costs from that place. If a location serves several jars, distinguish and reconcile them yourself; the app does not recognise bank transactions automatically.",
-  "Nhìn lại tổng thể mỗi tháng để điều chỉnh kế hoạch. Phần tích lũy được giữ lại cho lần dùng sau, thay vì coi tiền bỏ hũ là đã tiêu.":
+  "Nhìn lại tổng thể mỗi tháng để điều chỉnh kế hoạch. Phần tích lũy được giữ lại cho lần dùng sau, thay vì coi tiền bỏ vào hũ là đã tiêu.":
     "Review the whole picture monthly to adjust plans. Accumulated money stays for later use; contributing to a jar is not spending it.",
   "Hũ chi tiêu": "Spending jar",
   "Một phần tiền dành cho một mục đích cụ thể, như sinh hoạt hoặc bảo dưỡng. Hũ là cách tổ chức kế hoạch; không phải tài khoản ngân hàng do app tạo.":
@@ -120,15 +102,15 @@ export const help = {
   "Chi trong tháng và Tích lũy": "Monthly spending and Accumulation",
   "Hũ Chi trong tháng tự tính tiền cần thêm bằng phần còn thiếu so với mức tháng, tối thiểu 0. Hũ Tích lũy góp mặc định theo mức tháng và ghi từng lần sử dụng. **Loại hũ cố định sau khi tạo**.":
     "A Monthly spending jar calculates funding as the gap to its monthly plan, with a minimum of 0. An Accumulation jar contributes the monthly default and records each usage. **Jar type is fixed after creation**.",
-  "Phương thức và Nhóm mục đích": "Holding method and Purpose group",
-  "Phương thức chỉ nơi/kênh giữ và chi tiền, như ngân hàng A, ví điện tử hay tiền mặt. Nhóm mục đích gom các hũ theo nhu cầu, chẳng hạn thiết yếu hoặc chăm sóc bản thân. Phân loại này không tạo sổ ngân hàng hay lệnh chuyển tiền.":
-    "Holding method identifies where/how money is held and spent, such as bank A, an e-wallet or cash. Purpose group collects jars by need, such as essentials or self-care. Neither creates a bank ledger or payment order.",
+  "Nơi để tiền và Nhóm mục đích": "Where money is kept and Purpose group",
+  "Nơi để tiền chỉ nơi/kênh giữ và chi tiền, như ngân hàng A, ví điện tử hay tiền mặt. Nhóm mục đích gom các hũ theo nhu cầu, chẳng hạn thiết yếu hoặc chăm sóc bản thân. Phân loại này không tạo sổ ngân hàng hay lệnh chuyển tiền.":
+    "Where money is kept identifies where/how money is held and spent, such as bank A, an e-wallet or cash. Purpose group collects jars by need, such as essentials or self-care. Neither creates a bank ledger or payment order.",
   "Mức tháng, tiền thêm và bổ sung": "Monthly plan, funding and extra funding",
   "Mức tháng là kế hoạch. Tiền thêm theo tháng là phần cấp vào hũ, được suy ra theo loại hũ và có thể điều chỉnh theo thực tế. Tiền bổ sung là phần thêm ngoài mức đó. ==Tiền cần thêm của hũ chi tháng = max(mức tháng − dư chuyển sang, 0)==.":
     "The monthly amount is a plan. Monthly funding is the contribution derived from jar type, adjustable to actual circumstances. Extra funding is additional money. ==Monthly jar funding needed = max(monthly plan − carried balance, 0)==.",
-  "Dư chuyển tiếp, thực chi và tạm tính":
+  "Dư chuyển tiếp, số đã chi và tạm tính":
     "Carry-forward, actual spending and provisional figures",
-  "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **thực chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa cập nhật số còn lại”; các số tổng vẫn tạm tính là đã chi hết. Với hũ tích lũy: **thực chi là tổng các lần sử dụng**, dư còn lại được tính tự động.":
+  "==Tiền có = dư chuyển sang + tiền thêm theo tháng + bổ sung==. Với hũ chi tháng: **số đã chi = tiền có − dư cuối tháng**; dư cuối tháng mặc định là 0 nếu chưa có ngoại lệ. Khi bạn chưa nhập số còn lại của tháng hiện tại, hũ hiện số tiền đang có kèm nhãn “Chưa ghi khoản chi nào”; nếu để nguyên đến hết tháng, hũ được tính là đã chi hết. Với hũ tích lũy: **số đã chi là tổng các lần sử dụng**, dư còn lại được tính tự động.":
     "==Available money = carried balance + monthly funding + extra funding==. For monthly jars: **actual spending = available money − closing balance**; closing balance defaults to 0 unless overridden. Until you enter what is left this month, the jar shows the money in it with the label “Remaining amount not updated”, while totals still assume it is fully spent. For accumulation jars: **actual spending is recorded usage**, and remaining money is calculated.",
   "Tháng hiệu lực": "Effective month",
   "Mốc bắt đầu áp dụng một cấu hình hũ. Điều chỉnh riêng một tháng khác với thay mức mặc định từ tháng đó trở đi; luôn đọc phần xem trước trước khi xác nhận.":
@@ -139,18 +121,16 @@ export const help = {
   "Khởi tạo và thêm hũ": "Initialise and add jars",
   "Khi bắt đầu theo dõi hoặc cần một mục đích chi mới.":
     "When starting tracking or adding a new spending purpose.",
-  "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo thực chi.":
+  "Chọn tháng bắt đầu của sổ; những tháng trước đó không được tự tạo số đã chi.":
     "Choose the ledger start month; earlier months do not receive automatic spending entries.",
-  "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, phương thức (nơi để tiền) và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.":
+  "Chọn Thêm hũ, nhập tên, mức mặc định mỗi tháng, nơi để tiền và loại hũ. Có sẵn Tiền mặt, Ngân hàng và Ví điện tử; chọn Nơi khác để thêm tên riêng. Mở Thêm tùy chọn khi cần đổi tháng bắt đầu, số dư đầu kỳ, nhóm mục đích hoặc mô tả.":
     "Choose Add jar and enter its name, default monthly amount, holding method (where the money is kept) and type. Cash, Bank and E-wallets are ready to use; choose Somewhere else to add your own. Open More options to change the start month, opening balance, purpose group or description.",
-  "Chọn **Xem trước** thay đổi, đọc các tháng chịu ảnh hưởng rồi Xác nhận lưu.":
-    "Choose **Preview changes**, read the affected months and Confirm save.",
   "Kết quả: hũ xuất hiện từ tháng bắt đầu. Loại hũ không đổi được sau khi tạo; không nhập số dư đầu kỳ như tiền bổ sung lần nữa.":
     "Result: the jar appears from its start month. Its type cannot change; do not enter the opening balance again as extra funding.",
-  "Quản lý phương thức và nhóm": "Manage methods and groups",
+  "Quản lý nơi để tiền và nhóm": "Manage methods and groups",
   "Khi cần phân loại nơi giữ tiền hoặc mục đích.":
     "To organise holding locations or purposes.",
-  "Mở phần Phương thức và nhóm, chọn tab tương ứng để thêm hoặc sửa phân loại.":
+  "Mở phần Nơi để tiền và nhóm, chọn tab tương ứng để thêm hoặc sửa phân loại.":
     "Open Methods and groups and select the appropriate tab to add or edit a category.",
   "Khi nhập hũ, chọn phân loại từ danh sách; có thể thêm ngay qua dialog con rồi quay lại bản nháp hũ.":
     "Choose a category when entering a jar; add one in a nested dialog if needed, then return to your jar draft.",
@@ -161,11 +141,7 @@ export const help = {
   "Đối chiếu và điều chỉnh riêng tháng": "Reconcile and adjust one month",
   "Khi số cấp tiền hoặc số còn lại thực tế khác mặc định.":
     "When actual funding or remaining money differs from defaults.",
-  "Chọn năm và tháng, mở Điều chỉnh của hũ.":
-    "Choose year and month, then open Adjust for a jar.",
-  "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi số tiền còn trong hũ, dùng Cập nhật số còn lại.":
-    "Enter a monthly override, funding, extra funding or closing balance; leave optional fields blank to use defaults. To record only what is left in the jar, use Update remaining amount.",
-  "**Xem trước** và xác nhận. Kiểm tra thực chi và dư chuyển sang tháng sau.":
+  "**Xem trước** và xác nhận. Kiểm tra số đã chi và dư chuyển sang tháng sau.":
     "**Preview** and confirm. Check spending and the next month's carried balance.",
   "Kết quả: các tháng sau được tính lại khi cần. Dư cuối tháng không được lớn hơn tiền có; tháng tương lai chỉ là kế hoạch.":
     "Result: later months recalculate when needed. Closing balance cannot exceed available money; future months are plans only.",
@@ -178,13 +154,13 @@ export const help = {
     "Enter date, amount and note; the date must not be future and the jar must have enough money on that date.",
   "**Xem trước** rồi lưu; mở lại lần sử dụng để sửa hoặc xóa khi nhập sai.":
     "**Preview** and save; reopen the usage to edit or delete a mistake.",
-  "Kết quả: thực chi và dư hũ cập nhật, lịch sử được giữ. Tiền góp hàng tháng tự nó chưa phải thực chi.":
+  "Kết quả: số đã chi và dư hũ cập nhật, lịch sử được giữ. Tiền góp hàng tháng tự nó chưa phải tiền đã chi.":
     "Result: spending and jar balance update, with history preserved. Monthly contributions alone are not actual spending.",
   "Đổi cấu hình, ngừng cấp tiền và xem lịch sử":
     "Change configuration, stop funding and view history",
   "Khi muốn thay cách chia tiền từ một tháng cụ thể.":
     "To change allocations from a specific month.",
-  "Mở chi tiết hũ để đổi tên, mức mặc định, phương thức, nhóm hoặc biểu tượng; chọn tháng hiệu lực.":
+  "Mở chi tiết hũ để đổi tên, mức mặc định, nơi để tiền, nhóm hoặc biểu tượng; chọn tháng hiệu lực.":
     "Open jar details to change its name, defaults, holding method, group or icon; choose an effective month.",
   "Dùng thao tác ngừng cấp tiền nếu không muốn cấp mặc định từ tháng đó.":
     "Use Stop funding to stop default contributions from that month.",
@@ -197,9 +173,9 @@ export const help = {
     "To find the spending mix or over-budget months.",
   "Chọn khu vực Báo cáo và khoảng tháng/quý trong năm hiện tại.":
     "Open Reports and choose months/quarters within the current year.",
-  "Lọc theo loại hũ, hũ, phương thức hoặc nhóm; chuyển giữa Biểu đồ và Bảng.":
+  "Lọc theo loại hũ, hũ, nơi để tiền hoặc nhóm; chuyển giữa Biểu đồ và Bảng.":
     "Filter by jar type, jar, holding method or group; switch between Chart and Table.",
-  "Đọc nhãn tạm tính; so sánh kế hoạch, tiền bỏ hũ và thực chi theo cùng bộ lọc.":
+  "Đọc nhãn tạm tính; so sánh kế hoạch, tiền bỏ vào hũ và số đã chi theo cùng bộ lọc.":
     "Read provisional labels; compare plans, contributions and actual spending under the same filters.",
   "Kết quả: nhìn thấy nguyên nhân thừa thiếu. Không cộng các số dư tháng thành tổng tiền; chi từ hũ tích lũy không bị coi là vượt mức góp tháng.":
     "Result: understand surpluses and shortfalls. Do not add monthly balances together; accumulation usage is not treated as overspending its monthly contribution.",
@@ -215,15 +191,15 @@ export const help = {
     "Result: the closed year is view-only and **cannot be reopened**. Interactive reporting currently focuses on the current year.",
   "Quy ước: **hũ Sinh hoạt chi từ ngân hàng A**; **hũ Đi lại chi từ ví B**; khoản chi tiền mặt cần được đối chiếu đúng hũ trước khi cập nhật cuối tháng.":
     "Convention: **Living costs jar spends from bank A**; **Transport jar spends from wallet B**; reconcile cash payments to the correct jar before month-end updates.",
-  "Hũ chi tháng có dư chuyển sang ==300.000 ₫==, mức tháng ==2.000.000 ₫== → cần thêm ==1.700.000 ₫==. Bổ sung ==400.000 ₫==, dư cuối ==100.000 ₫== → thực chi ==2.300.000 ₫==, vượt mức ==300.000 ₫==.":
+  "Hũ chi tháng có dư chuyển sang ==300.000 ₫==, mức tháng ==2.000.000 ₫== → cần thêm ==1.700.000 ₫==. Bổ sung ==400.000 ₫==, dư cuối ==100.000 ₫== → số đã chi ==2.300.000 ₫==, vượt mức ==300.000 ₫==.":
     "A monthly jar carries ==300,000 ₫== with a ==2,000,000 ₫== plan → needs ==1,700,000 ₫==. Add ==400,000 ₫== extra funding and close at ==100,000 ₫== → spending is ==2,300,000 ₫==, exceeding the plan by ==300,000 ₫==.",
-  "Hũ tích lũy góp ==500.000 ₫== và chưa sử dụng thì thực chi vẫn ==0 ₫==; phần tiền ấy tiếp tục ở trong hũ.":
+  "Hũ tích lũy góp ==500.000 ₫== và chưa sử dụng thì số đã chi vẫn ==0 ₫==; phần tiền ấy tiếp tục ở trong hũ.":
     "An accumulation jar receiving ==500,000 ₫== with no usage still has ==0 ₫== spending; that money remains in the jar.",
   "App ghi nhận và tính toán; **không chuyển tiền thật** hoặc kiểm tra bạn có chi đúng ngân hàng đã quy ước không.":
     "The app records and calculates; it **does not transfer real money** or verify that you spent from the agreed bank.",
-  "Ghi Thu nhập **không tự cấp tiền vào hũ**. Phương thức có tên ngân hàng không phải kết nối ngân hàng.":
+  "Ghi Thu nhập **không tự cấp tiền vào hũ**. Nơi để tiền có tên ngân hàng không phải kết nối ngân hàng.":
     "Recording Income **does not automatically fund jars**. A bank name in a holding method is not a bank connection.",
-  "Mức mặc định có thể được suy ra thành tiền thêm; hãy điều chỉnh khi thực tế khác. Từ tháng 11/2026, mỗi hũ bắt đầu ở trạng thái **chưa bỏ hũ** (Đã bỏ hũ và Thực chi bằng 0) cho đến khi bạn đánh dấu đã bỏ tiền vào hũ. Thực chi tháng hiện tại có thể thay đổi khi cập nhật dư.":
+  "Mức mặc định có thể được suy ra thành tiền thêm; hãy điều chỉnh khi thực tế khác. Từ tháng 11/2026, mỗi hũ bắt đầu ở trạng thái **chưa bỏ tiền** (Đã bỏ vào và Đã chi bằng 0) cho đến khi bạn chọn Bỏ tiền vào hũ. Đã chi tháng hiện tại có thể thay đổi khi cập nhật dư.":
     "Defaults can determine funding; adjust when reality differs. From November 2026 each jar starts as **not funded yet** (Contributed and Actual spending are 0) until you mark that you have put the money in. Current-month spending can change as balances are updated.",
   "Sao lưu/khôi phục toàn tài khoản ở Cài đặt; bản xuất theo năm không dùng cho khôi phục toàn tài khoản.":
     "Whole-account backup/restore is in Settings; a yearly export cannot restore a whole account.",
@@ -234,24 +210,15 @@ export const help = {
   "Nguồn thu đều đặn": "Regular category",
   "Nguồn thu dùng lại qua các tháng từ tháng bắt đầu đến khi ngừng, ví dụ Lương. **Cố định là nguồn lặp lại, không phải số tiền bất biến**; app không tự ghi tiền cho bạn.":
     "An income source reused from its start month until stopped, such as Salary. **Regular means a repeating source, not an unchanging amount**; the app does not enter money for you.",
-  "Thu phát sinh": "One-off income",
-  "Khoản thu riêng lẻ có tên, tháng và số tiền dương, ví dụ thưởng dự án. Mỗi khoản độc lập và không tạo danh mục lặp lại.":
-    "An independent receipt with a name, month and positive amount, such as a project bonus. It does not create a repeating category.",
+  "Khoản thu khác": "One-off income",
   "Chưa nhập và đã nhập 0": "Not entered and entered as 0",
   "**Dấu — nghĩa là chưa ghi số thu**. ==0 ₫== nghĩa là **đã xác nhận thực nhận bằng 0**; hai trạng thái khác nhau. Tổng đã ghi nhận không bao gồm tiền chưa nhập.":
     "**— means no receipt entered**. ==0 ₫== means **confirmed zero received**; these are different states. Recorded totals exclude missing entries.",
-  "Tháng hiệu lực và ngừng danh mục": "Effective month and stopping a category",
   "Đổi tên/mô tả từ tháng chọn vẫn giữ thông tin trước đó. Ngừng bỏ các dòng trống từ tháng hiệu lực nhưng giữ số thu đã ghi và lịch sử.":
     "Renaming from a chosen month preserves earlier details. Stopping removes empty rows from the effective month while preserving recorded amounts and history.",
-  "Một số thực nhận mỗi danh mục–tháng":
-    "One received amount per category–month",
-  "Lưu lại số thu của cùng danh mục và tháng sẽ **thay thế giá trị trước, không cộng thêm**. Nếu nhận nhiều lần, ==nhập tổng thực nhận của tháng==.":
-    "Saving for the same category and month **replaces the previous value; it does not add to it**. If paid several times, ==enter the month's total received==.",
   "Tạo nguồn thu lặp lại": "Create a repeating income source",
   "Khi bắt đầu theo dõi một nguồn thu đều đặn.":
     "When starting to track a regular source.",
-  "Vào phần Nguồn thu đều đặn, chọn Thêm danh mục.":
-    "Open Regular categories and choose Add category.",
   "Nhập tên, số tiền đã nhận của tháng bắt đầu nếu có, ngày nhận tiền hằng tháng, tháng bắt đầu và mô tả nếu cần.":
     "Enter a name, the amount already received in the start month if any, the day of the month you receive it, the start month and an optional description.",
   "Ngày nhận tiền hằng tháng": "Day of month you receive it",
@@ -259,25 +226,19 @@ export const help = {
     "Each recurring source has a **day of the month** it arrives (default ==day 1==). You are only reminded from that day onward; **before it there is no reminder** and the row is labelled “Before receive day”, but you can still enter it if the money arrives early. Days 29–31 count as the last day in shorter months.",
   "Chọn Lưu; quay lại tháng cần nhập tiền.":
     "Save, then return to the month needing an amount.",
-  "Kết quả: danh mục xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.":
-    "Result: the category appears in effective months. The start month has a receipt if you entered one; other months are still not entered.",
   "Nhập, sửa hoặc xóa số thu tháng": "Enter, edit or delete monthly receipts",
   "Khi đã biết tổng thực nhận của một nguồn trong tháng.":
     "When you know the total received from a source this month.",
-  "Chọn tháng, dùng Nhập ở danh mục tương ứng.":
-    "Choose the month and Enter for the relevant category.",
   "Nhập số tiền thực nhận và ghi chú; có thể nhập 0. Chọn Lưu.":
     "Enter the amount received and a note; zero is allowed. Save.",
   "Mở lại để sửa tổng; dùng **Xóa số thu** để trả ô về chưa nhập khi cần.":
     "Reopen to edit the total; use **Delete receipt** to return the cell to not entered.",
-  "Kết quả: một số tiền cho danh mục–tháng. Không ghi thực nhận vào tháng tương lai; xóa số thu giữ lịch sử.":
-    "Result: one amount per category–month. Future-month receipts cannot be entered; deleting preserves history.",
-  "Ghi và quản lý thu phát sinh": "Record and manage one-off income",
+  "Ghi và quản lý khoản thu khác": "Record and manage one-off income",
   "Khi có tiền nhận một lần ngoài các nguồn lặp lại.":
     "For money received once outside repeating sources.",
-  "Chọn thêm khoản thu phát sinh, nhập tên, tháng, số tiền dương và mô tả nếu cần.":
+  "Chọn thêm khoản thu khác, nhập tên, tháng, số tiền dương và mô tả nếu cần.":
     "Add one-off income with a name, month, positive amount and optional description.",
-  "Chọn Lưu; mở chi tiết Thu phát sinh để xem các khoản.":
+  "Chọn Lưu; mở chi tiết Khoản thu khác để xem các khoản.":
     "Save and open One-off income details to view the entries.",
   "Tìm kiếm, chuyển trang và sửa/xóa đúng khoản; kiểm tra số tiền và tháng trước khi xác nhận xóa.":
     "Search, paginate and edit/delete the right entry; check amount and month before confirming deletion.",
@@ -294,29 +255,22 @@ export const help = {
     "Save, then continue checking the remaining entries under the same filters.",
   "Kết quả: báo cáo cập nhật và giữ vị trí. Tháng tương lai hoặc ngoài thời gian hoạt động không cho nhập.":
     "Result: the report updates and preserves position. Future months and inactive periods cannot be entered.",
-  "Sửa, ngừng hoặc xóa danh mục": "Edit, stop or delete categories",
   "Khi nguồn thu đổi tên hoặc không còn sử dụng.":
     "When an income source changes its name or is no longer used.",
-  "Mở quản lý danh mục và chọn sửa hoặc ngừng từ tháng phù hợp.":
-    "Open category management and edit or stop from a suitable month.",
   "Đọc xem trước ảnh hưởng từ tháng hiệu lực, kể cả các năm sau, rồi xác nhận.":
     "Review the impact from the effective month, including later years, then confirm.",
-  "**Chỉ dùng Xóa danh mục khi không còn số thu ở bất kỳ tháng/năm nào**, kể cả khi đã xóa hết số thu cũ. Nếu còn bản ghi, kể cả 0 đồng, dùng Ngừng từ tháng.":
-    "**Delete a category only when it has no remaining receipts in any month/year**, including after all previous receipts have been cleared. If a receipt remains, including zero, use Stop from month.",
   "Kết quả: tiền đã ghi không bị xóa dây chuyền. Nhập 0 cũng được coi là đã có số thu.":
     "Result: recorded money is not deleted in a cascade. Entering 0 also counts as a recorded receipt.",
   "Đọc báo cáo và xuất bảng dữ liệu": "Read reports and export CSV",
   "Khi cần tổng hợp theo nguồn hoặc thời gian.":
     "To summarise by source or time.",
-  "Chọn năm, cả năm/quý/khoảng tháng, loại cố định/phát sinh và danh mục.":
-    "Choose year, whole year/quarter/month range, regular/one-off type and category.",
   "So sánh Bảng và Biểu đồ, kiểm tra Tổng đã ghi nhận cùng cảnh báo chưa nhập.":
     "Compare Table and Chart, checking Recorded total and missing-entry warnings.",
   "Xuất bảng dữ liệu theo bộ lọc đang chọn khi cần đối chiếu bên ngoài.":
     "Export data under the current filters for external reconciliation.",
   "Kết quả: bảng, biểu đồ và file cùng phạm vi lọc. File xuất có số tiền đầy đủ, kể cả khi giao diện đang ẩn tiền.":
     "Result: table, chart and file share filters. CSV contains full amounts even when the screen hides them.",
-  "Nguồn Lương nhận ==20.000.000 ₫== tháng này và ==22.000.000 ₫== tháng sau vẫn là một nguồn thu đều đặn. Thưởng dự án ==3.000.000 ₫== chỉ một lần có thể ghi vào Thu phát sinh.":
+  "Nguồn Lương nhận ==20.000.000 ₫== tháng này và ==22.000.000 ₫== tháng sau vẫn là một nguồn thu đều đặn. Thưởng dự án ==3.000.000 ₫== chỉ một lần có thể ghi vào Khoản thu khác.":
     "Salary of ==20,000,000 ₫== this month and ==22,000,000 ₫== next month is still one regular category. A ==3,000,000 ₫== project bonus received once can be One-off income.",
   "Đã nhập Lương ==10.000.000 ₫==, sau đó nhận thêm ==5.000.000 ₫==: sửa số thực nhận tháng thành ==15.000.000 ₫==, không nhập ==5.000.000 ₫== để mong app cộng dồn.":
     "If Salary was ==10,000,000 ₫== then another ==5,000,000 ₫== arrived, edit the month to ==15,000,000 ₫==; entering ==5,000,000 ₫== will not add to it.",
@@ -335,45 +289,30 @@ export const help = {
   "Tiền/ví theo dõi số dư. Tiền gửi giữ từng sổ với gốc và kỳ hạn. Vàng giữ từng đợt mua cùng khối lượng và giá vốn; đơn vị chỉ, lượng/cây hoặc gram phải chọn rõ, chưa chuyển đổi giữa đơn vị.":
     "Cash/wallets track balances. Term deposits retain principal and terms per deposit. Gold retains purchase lots, quantity and cost basis; choose chi, luong/tael or gram explicitly, with no unit conversion yet.",
   "Giao dịch mở đầu": "Opening transaction",
-  "Tài sản đã có tại ngày bắt đầu theo dõi. Mở đầu **không phải tiền góp mới trong kỳ**; các khoản mở đầu cùng danh mục cần cùng ngày và đứng trước các phát sinh khác.":
-    "Assets already held when tracking starts. Opening balances **are not new contributions in the period**; openings within a category must share one date before later activity.",
   "Vốn nạp ròng và chuyển nội bộ": "Net capital and internal transfers",
-  "Vốn nạp ròng là tiền từ bên ngoài vào trừ tiền ra ngoài. Chuyển giữa các danh mục trong Tiết kiệm chỉ đổi nơi giữ, **không tạo thu nhập hay lợi nhuận**.":
-    "Net capital is external money in minus external money out. Transfers within Savings change the holding location, **not income or profit**.",
   "Định giá, giá vốn và lãi/lỗ": "Valuation, cost basis and profit/loss",
   "Giá vốn là chi phí hình thành tài sản, gồm phí/thuế mua. Vàng dùng giá bán lại dự kiến tại ngày định giá. Lãi đã chốt đến từ phần đã bán; lãi chưa chốt thuộc phần còn giữ.":
     "Cost basis includes purchase fees/taxes. Gold uses an estimated resale price on a valuation date. Realised profit belongs to sold gold; unrealised profit belongs to holdings.",
   "Chốt tháng và mở lại": "Close and reopen month",
   "Chốt lưu kết quả tháng đã kết thúc sau khi đủ thông tin. Mở lại cần lý do và làm mất hiệu lực các lần chốt sau đó; bản chốt cũ vẫn được giữ.":
     "Closing saves a completed month's results when information is complete. Reopening needs a reason and invalidates subsequent closes; old snapshots remain.",
-  "Thêm danh mục và tài sản mở đầu": "Add categories and opening assets",
   "Khi bắt đầu quản lý một khoản tiết kiệm.":
     "When starting to manage a savings asset.",
-  "Vào Quản lý, thêm danh mục với loại tài sản, tên, biểu tượng và tháng bắt đầu; vàng cần đơn vị.":
-    "Under Manage, add a category with asset type, name, icon and start month; gold requires a unit.",
   "Nếu đã có tài sản, ghi mở đầu đúng loại: tiền, từng sổ gửi hoặc từng đợt vàng với giá vốn và giá định giá.":
     "For existing assets, enter the appropriate opening: cash, individual deposits or gold lots with cost basis and valuation.",
-  "Xem trước thay đổi rồi xác nhận; kiểm tra chi tiết danh mục.":
-    "Preview and confirm, then check category details.",
   "Kết quả: số đầu kỳ được ghi riêng; không nhập lại thành một khoản nạp mới.":
     "Result: openings are recorded separately; do not enter them again as new deposits.",
   "Nạp, rút và chuyển tiền": "Deposit, withdraw and transfer",
   "Khi tiền tiết kiệm thật sự thay đổi nơi giữ hoặc ra/vào.":
     "When savings actually move between locations or into/out of the system.",
-  "Mở giao dịch hoặc chi tiết danh mục tiền; chọn danh mục trước, rồi chọn loại nạp/rút/chuyển phù hợp và đọc giải thích ngay bên dưới.":
-    "Open a transaction or cash category details; choose the category first, then deposit/withdraw/transfer and read the explanation below it.",
   "Chọn ngày, số tiền, nguồn/đích trong Tiết kiệm hoặc bên ngoài và ghi chú.":
     "Choose date, amount, internal or external source/destination and note.",
-  "Xem trước và xác nhận; kiểm tra lịch sử và số dư sau giao dịch.":
-    "Preview and confirm; check history and resulting balances.",
   "Kết quả: các phía liên quan cập nhật trong một lần lưu; không cho số dư âm tại bất kỳ thời điểm bị ảnh hưởng. Giao dịch làm giảm Quỹ an toàn hiện cảnh báo và cần bạn xác nhận trước khi lưu.":
     "Result: affected sides update in one save, with no negative balance at any affected date. A transaction that lowers a safety fund shows a warning and needs your confirmation before saving.",
   "Mở sổ, nhận lãi, rút gốc và tái tục":
     "Open deposits, receive interest, withdraw principal and renew",
   "Khi quản lý tiền gửi theo từng sổ.":
     "For managing individual term deposits.",
-  "Chọn danh mục tiền gửi rồi loại mở sổ, nhập gốc, ngày, kỳ hạn và nguồn tiền.":
-    "Choose a term deposit category, then the open deposit type; enter principal, date, term and source.",
   "Khi nhận lãi, chọn nhập gốc sổ hiện tại hoặc nhận tiền về ví/bên ngoài.":
     "When receiving interest, choose to capitalise it or receive cash in a wallet/outside.",
   "Khi rút trước hạn, nhập gốc, lãi và phí thực tế. Khi tái tục, chọn phần lãi nhập sổ tiếp theo và phần nhận bằng tiền.":
@@ -385,26 +324,16 @@ export const help = {
   "Mua, bán và định giá vàng": "Buy, sell and value gold",
   "Khi khối lượng vàng hoặc giá trị theo dõi thay đổi.":
     "When gold quantities or tracked values change.",
-  "Chọn danh mục vàng rồi loại mua vàng; nhập ngày, lượng, giá, phí/thuế và nguồn tiền.":
-    "Choose a gold category, then the buy gold type; enter date, quantity, price, fees/taxes and funding source.",
   "Khi bán, chọn một hoặc nhiều đợt và lượng bán mỗi đợt; nhập giá bán, phí/thuế và nơi nhận tiền.":
     "To sell, choose lots and quantities, then sale price, fees/taxes and cash destination.",
-  "Cập nhật giá bán lại dự kiến theo ngày trong phần định giá; dùng đúng đơn vị của danh mục.":
-    "Update estimated resale prices by date under valuations, in the category's own unit.",
   "Xem trước, lưu và kiểm tra vốn, lượng còn lại cùng lãi/lỗ.":
     "Preview, save and check cost basis, remaining quantity and profit/loss.",
   "Kết quả: không bán vượt lượng đang giữ. Giá giao dịch không tự thay cho lịch sử định giá, trừ mốc mở đầu được nhập rõ.":
     "Result: you cannot sell more than you hold. Trade prices do not replace valuation history, except explicitly entered opening valuations.",
-  "Tìm giao dịch, sửa/hủy và quản lý danh mục":
-    "Find transactions, edit/void and manage categories",
   "Khi cần đối chiếu hoặc sửa thông tin đã ghi.":
     "To reconcile or correct existing entries.",
-  "Mở chi tiết danh mục, lọc và chuyển trang ở Sổ tiền gửi/Đợt vàng/Giao dịch; hoặc lọc giao dịch theo tháng, danh mục và loại.":
-    "Open category details, filter and paginate Term deposits/Gold lots/Transactions; or filter transactions by month, category and type.",
   "Mở giao dịch để xem và sửa/hủy với lý do; đọc ảnh hưởng trước khi lưu.":
     "Open a transaction to edit/void with a reason; review the impact before saving.",
-  "Đổi thông tin danh mục theo tháng hiệu lực. Lưu trữ khi không còn tài sản, chọn tháng sau giao dịch cuối; có thể khôi phục.":
-    "Change category information by effective month. Archive only with no remaining assets and after the last transaction month; categories can be restored.",
   "Kết quả: giữ bản cũ và lý do thay đổi. Sửa quá khứ phải bảo toàn số dư và không được xuyên qua tháng đang chốt.":
     "Result: original records and reasons remain. Past edits must preserve balances and cannot cross a closed month.",
   "Chốt hoặc mở lại tháng": "Close or reopen a month",
@@ -421,8 +350,6 @@ export const help = {
   "Đọc báo cáo, xuất và sao lưu": "Read reports, export and back up",
   "Khi muốn phân biệt tăng tài sản do góp tiền với do lãi.":
     "To separate asset growth from contributions and returns.",
-  "Chọn kỳ và bộ lọc danh mục, loại tài sản hoặc giao dịch trong Báo cáo.":
-    "Choose a period and category, asset-type or transaction filters in Reports.",
   "Đọc tài sản, vốn nạp ròng, kết quả kỳ và lãi/lỗ; dùng Bảng hoặc chú thích biểu đồ để kiểm tra số.":
     "Read assets, net capital, period results and profit/loss; use Table or chart tooltips to check figures.",
   "Xuất bảng dữ liệu theo phạm vi báo cáo; dùng Cài đặt cho sao lưu/khôi phục toàn tài khoản.":
@@ -437,11 +364,8 @@ export const help = {
     "Savings assets are not application-wide net worth. Do not duplicate the same gold in Investments just to summarise it.",
   "Không ghi chuyển nội bộ thêm lần nữa thành thu nhập hoặc chi tiêu. Chọn Bên ngoài không tự tạo bản ghi ở mục khác.":
     "Do not record internal transfers again as income or spending. Choosing External does not create entries in another section.",
-  "Dành cho người muốn theo dõi vốn và giá trị đầu tư theo tổng danh mục, cùng nhiều ví tiền chờ bằng VND. Hiện không quản lý từng mã, khối lượng hoặc lô chứng khoán.":
-    "For tracking capital and value at portfolio level, with multiple VND cash wallets. Individual securities, quantities and security lots are not currently managed.",
   "Tách tiền góp khỏi kết quả đầu tư; tách tài sản đang đầu tư khỏi tiền đang chờ. Giá trị phải đi kèm ngày cập nhật để tránh hiểu một số cũ là số hiện tại.":
     "Separate contributions from investment results, and invested assets from waiting cash. Values need update dates so old figures are not mistaken for current ones.",
-  "Danh mục đầu tư và ví tiền chờ": "Investment portfolio and cash wallet",
   "Danh mục theo tổng vốn và tổng giá trị tài sản còn giữ. Ví tiền chờ theo số tiền chưa đầu tư. Tổng tài sản trong Đầu tư bao gồm cả hai; ví không có ROI.":
     "A portfolio tracks total capital and retained asset value. A cash wallet tracks uninvested money. Total Investments assets include both; cash wallets have no ROI.",
   "Mở đầu": "Opening",
@@ -460,12 +384,9 @@ export const help = {
   "ROI chưa chốt": "Unrealised ROI",
   "Lãi chưa chốt chia giá vốn còn lại. Khi vốn bằng 0 hoặc đang xem ví tiền chờ, ROI không có giá trị và hiển thị —.":
     "Unrealised profit divided by remaining cost basis. With zero capital or a cash wallet, ROI is unavailable and shown as —.",
-  "Tạo danh mục, ví và mở đầu": "Create portfolios, wallets and openings",
   "Khi bắt đầu theo dõi đầu tư.": "When starting investment tracking.",
   "Vào Quản lý, thêm danh mục đầu tư hoặc ví tiền chờ với tên và ngày bắt đầu.":
     "Under Manage, add an investment portfolio or cash wallet with a name and start date.",
-  "Nếu đã có tài sản, ghi mở đầu: vốn và giá trị thị trường riêng cho danh mục, số dư tiền cho ví.":
-    "For existing assets, record openings: separate capital and market value for a portfolio, cash balance for a wallet.",
   "Xem trước rồi xác nhận; kiểm tra phần Danh mục và Ví tiền chờ.":
     "Preview, confirm and check Portfolios and Cash wallets.",
   "Kết quả: có mốc bắt đầu rõ ràng; không ghi tài sản mở đầu như khoản nạp mới.":
@@ -495,14 +416,8 @@ export const help = {
   "Kết quả: mua làm tăng vốn bằng tiền mua + phí + thuế; bán nhận tiền ròng và ghi lãi đã chốt. **Không trừ phí lần thứ hai**.":
     "Result: buying adds purchase amount + fees + taxes to capital; selling receives net cash and records realised profit. **Do not deduct fees twice**.",
   "Cập nhật định giá": "Update valuations",
-  "Khi muốn cập nhật giá trị danh mục ở một ngày thực tế.":
-    "To update a portfolio's value on a real date.",
-  "Bấm Giao dịch ở danh mục rồi chọn loại Định giá (hoặc mở chi tiết), với ngày không vượt hôm nay.":
-    "Use Transactions on the portfolio and select Valuation (or open its details), with a date no later than today.",
   "Nhập tổng giá trị tài sản còn giữ, không cộng tiền chờ.":
     "Enter total retained asset value, excluding cash.",
-  "**Xem trước** và lưu; đối chiếu ngày định giá hiển thị trên danh mục.":
-    "**Preview** and save; check the valuation date on the portfolio.",
   "Kết quả: giá trị và lãi chưa chốt thay đổi, số dư ví và vốn không thay đổi.":
     "Result: value and unrealised profit change, while cash and capital do not.",
   "Xem, sửa/hủy và lưu trữ": "View, edit/void and archive",
@@ -543,25 +458,16 @@ export const help = {
   "Phân biệt ==mục tiêu dự phòng với tiền thực có==. **Thay mục tiêu không tự nạp tiền vào quỹ**.":
     "Separate ==reserve targets from money actually held==. **Changing a target does not deposit money into a fund**.",
   "Mức sinh hoạt và hệ số mục tiêu": "Living costs and target multipliers",
-  "Mức sinh hoạt cộng mức cấu hình có hiệu lực của các hũ chi tháng đang hoạt động được bạn chọn. Không lấy thực chi, tiền thêm, ngoại lệ mức riêng từng tháng hoặc hũ tích lũy. Mục tiêu mỗi quỹ = ==mức sinh hoạt × hệ số bạn nhập==, làm tròn lên VND.":
+  "Mức sinh hoạt cộng mức cấu hình có hiệu lực của các hũ chi tháng đang hoạt động được bạn chọn. Không lấy số đã chi, tiền thêm, ngoại lệ mức riêng từng tháng hoặc hũ tích lũy. Mục tiêu mỗi quỹ = ==mức sinh hoạt × hệ số bạn nhập==, làm tròn lên VND.":
     "Living costs sum effective configured amounts of your selected active monthly jars. They exclude actual spending, funding, monthly overrides and accumulation jars. Each target = ==living costs × your multiplier==, rounded up to VND.",
   "Nguồn đã xác nhận": "Confirmed source",
   "Bản chụp các hũ sinh hoạt dùng để tính mục tiêu. Khi nguồn Chi tiêu thay đổi, app đề xuất cập nhật; **mục tiêu chỉ đổi sau khi bạn xem trước và xác nhận**.":
     "A snapshot of living-cost jars used for targets. When Expenses sources change, the app suggests an update; **targets change only after preview and confirmation**.",
   "Nơi giữ tiền và số dư độc lập": "Holding locations and independent balances",
-  "Nơi giữ riêng có thể là ngân hàng hoặc tiền mặt, dùng chung giữa các quỹ nhưng **số dư riêng từng quỹ**; số dư ban đầu khác phần thêm tiền mới. Bạn cũng có thể **gắn một danh mục tiền mặt hoặc tiền gửi của Tiết kiệm vào đúng một quỹ**: quỹ lấy theo số đang có của danh mục và tự đổi theo giao dịch Tiết kiệm. Quỹ không tự đồng bộ với Đầu tư hoặc Chi tiêu.":
-    "Own locations can be banks or cash, shared by funds but with **separate balances per fund**; opening balances differ from new deposits. You can also **link one Savings cash or deposit category to exactly one fund**: the fund follows the category's current balance and changes with Savings transactions. Funds do not sync with Investments or Expenses.",
   "Tiến độ và còn thiếu": "Progress and shortfall",
   "Tiến độ so tiền đang có với mục tiêu. Tổng còn thiếu cộng phần thiếu của từng quỹ; **quỹ dư không tự bù cho quỹ khác**. Tỷ lệ có thể vượt 100%, hình minh họa giới hạn độ hoàn thiện. Quỹ có gắn Tiết kiệm hiện **100% · Đã đủ mức dự phòng** khi đạt mục tiêu.":
     "Progress compares held money with targets. Total shortfall sums individual fund gaps; **one fund's excess does not cover another automatically**. Percentages can exceed 100%; illustrations cap visual completion. A fund linked to Savings shows **100% · Reserve target met** once it reaches its target.",
-  "Thiết lập nền tảng sinh hoạt và mục tiêu": "Set living costs and targets",
   "Khi lần đầu tạo Quỹ an toàn.": "When first creating Safety funds.",
-  "Mở thiết lập, chọn các hũ chi tháng phục vụ nhu cầu sinh hoạt.":
-    "Open setup and choose monthly jars covering living needs.",
-  "Nhập hệ số cho Quỹ khẩn cấp, Quỹ phát sinh và Quỹ chi dự kiến; dùng nút lên/xuống để xếp ưu tiên.":
-    "Enter Emergency, Rainy Day and Sinking multipliers; use up/down controls for priority.",
-  "Xem trước nguồn, mức sinh hoạt và mục tiêu rồi xác nhận.":
-    "Preview sources, living costs and targets, then confirm.",
   "Kết quả: mục tiêu được thiết lập, không tự tạo số dư. Mức sinh hoạt bằng 0 hoặc nguồn không phù hợp cần được sửa trước.":
     "Result: targets are set, without creating balances. Zero living costs or unsuitable sources must be corrected first.",
   "Cập nhật mục tiêu khi Chi tiêu thay đổi":
@@ -747,7 +653,7 @@ export const help = {
   "Khi bạn muốn ghi dữ liệu ngay hôm nay.": "To record data today.",
   "Mở Thu nhập để ghi thực nhận cố định hoặc phát sinh.":
     "Open Income for regular or one-off receipts.",
-  "Mở Chi tiêu để quản lý hũ và thực chi theo tháng.":
+  "Mở Chi tiêu để quản lý hũ và số đã chi theo tháng.":
     "Open Expenses for jars and monthly actual spending.",
   "Giao dịch của Tiết kiệm, Đầu tư và Quỹ an toàn được ghi trong từng trang tương ứng.":
     "Savings, Investments and Safety fund transactions are recorded on their own pages.",
@@ -762,21 +668,21 @@ export const help = {
   "Phân biệt ==mục đích sử dụng với nơi giữ tiền==. Tên ngân hàng không tự cho biết tiền được dành cho việc gì.":
     "Separate ==spending purpose from holding location==. A bank name alone does not say what the money is for.",
   "Tài khoản và nơi giữ": "Accounts and holding locations",
-  "Tiền mặt, ví điện tử hoặc ngân hàng là các nơi giữ tiền. Phương thức trong Chi tiêu hiện chỉ là phân loại; ví trong từng mục là sổ độc lập.":
+  "Tiền mặt, ví điện tử hoặc ngân hàng là các nơi giữ tiền. Nơi để tiền trong Chi tiêu hiện chỉ là phân loại; ví trong từng mục là sổ độc lập.":
     "Cash, e-wallets and banks hold money. Expenses holding methods are categories; wallets inside each section are independent ledgers.",
   "Theo dõi nơi giữ bằng chức năng hiện có":
     "Track holding locations with available features",
   "Khi muốn tổ chức dữ liệu theo nơi tiền đang nằm.":
     "To organise data by where money is held.",
-  "Trong Chi tiêu, dùng Phương thức để phân loại hũ theo nơi chi.":
-    "In Expenses, use Holding method to categorise jars by spending location.",
+  "Trong Chi tiêu, dùng Nơi để tiền để phân loại hũ theo nơi chi.":
+    "In Expenses, use Where money is kept to categorise jars by spending location.",
   "Trong Tiết kiệm/Đầu tư, dùng ví của mục đó; trong Quỹ an toàn, dùng Nơi giữ tiền.":
     "In Savings/Investments use that section's wallets; in Safety funds use Holding locations.",
   "Đối chiếu với app ngân hàng và ghi điều chỉnh phù hợp trong từng sổ.":
     "Reconcile with your banking app and record suitable adjustments in each ledger.",
   "Kết quả: nhìn rõ nơi giữ trong phạm vi từng mục, chưa có số dư tài khoản chung tự đồng bộ.":
     "Result: clear locations within each section; no automatically synced shared account balance yet.",
-  "Tên Ngân hàng A trong Phương thức của hũ giúp biết nơi dùng để chi. Nó chưa phải tài khoản ngân hàng được kết nối hay số dư tự cập nhật.":
+  "Tên Ngân hàng A trong Nơi để tiền của hũ giúp biết nơi dùng để chi. Nó chưa phải tài khoản ngân hàng được kết nối hay số dư tự cập nhật.":
     "Bank A as a jar's holding method identifies where you spend. It is not a connected bank account or automatically updated balance.",
   "Không cộng máy móc các sổ nếu bạn đã ghi cùng một khoản tiền ở nhiều nơi. Chưa có kết nối ngân hàng hoặc đối soát tự động toàn ứng dụng.":
     "Do not simply add ledgers if the same money was recorded in several places. There is no banking connection or automatic application-wide reconciliation yet.",
@@ -840,8 +746,6 @@ export const help = {
     "If a draft number is invalid when another tab changes language, correct it using the format shown at the field; the old text is not reinterpreted.",
   "Kết quả: trang chủ, phần minh họa, đăng nhập, giao diện ứng dụng và Trợ giúp theo ngôn ngữ đã chọn, giữ bản nháp và bộ lọc. Lựa chọn lưu trên trình duyệt, không nằm trong bản sao lưu hoặc đồng bộ tài khoản.":
     "Result: the home page, preview, sign-in, app interface and Help follow your selected language, preserving drafts and filters. The browser saves your choice; it is not backed up or synced to your account.",
-  "Để dùng tiền đã ghi ở Tiết kiệm, chọn Loại nguồn là Danh mục Tiết kiệm, chọn danh mục và quỹ được gắn.":
-    "To use money recorded in Savings, set Source type to Savings category, then choose the category and its fund.",
   "Tab Tổng hợp mở đầu bằng tài sản đã ghi nhận và bốn chỉ số sức khỏe tài chính, rồi đến số liệu trong kỳ. Các bảng chi tiết được thu gọn.":
     "The Summary tab starts with recorded assets and four financial health indicators, followed by the period figures. Detail tables are collapsed.",
   "Tài sản đã ghi nhận cộng Tiết kiệm, Đầu tư và Quỹ an toàn, trừ phần Quỹ lấy từ Tiết kiệm. Chưa trừ nợ nên không phải tài sản ròng; tiến độ mục tiêu không được cộng vào tổng.":
@@ -852,4 +756,129 @@ export const help = {
     "Each indicator is rated on its own, with no combined score. Open How it is calculated for the formula and the months that were not counted; Incomplete data does not mean a poor result.",
   "Tiền bạn tự nhập ở hai sổ vẫn có thể bị cộng trùng trong tài sản đã ghi nhận; hãy đối chiếu các nơi giữ tiền.":
     "Money you entered by hand in two ledgers can still be counted twice in recorded assets; check where each amount is held.",
+  "Khoản thu riêng lẻ có tên, tháng và số tiền dương, ví dụ thưởng dự án. Mỗi khoản độc lập và không tạo nguồn thu lặp lại.":
+    "An independent receipt with a name, month and positive amount, such as a project bonus. It does not create a repeating category.",
+  "Tháng hiệu lực và ngừng nguồn thu":
+    "Effective month and stopping a category",
+  "Một số thực nhận mỗi nguồn thu–tháng":
+    "One received amount per category–month",
+  "Lưu lại số thu của cùng nguồn thu và tháng sẽ **thay thế giá trị trước, không cộng thêm**. Nếu nhận nhiều lần, ==nhập tổng thực nhận của tháng==.":
+    "Saving for the same category and month **replaces the previous value; it does not add to it**. If paid several times, ==enter the month's total received==.",
+  "Vào phần Nguồn thu đều đặn, chọn Thêm nguồn thu.":
+    "Open Regular categories and choose Add category.",
+  "Kết quả: nguồn thu xuất hiện trong các tháng hiệu lực. Tháng bắt đầu có số thu nếu bạn đã nhập; các tháng khác vẫn chưa nhập.":
+    "Result: the category appears in effective months. The start month has a receipt if you entered one; other months are still not entered.",
+  "Chọn tháng, dùng Nhập ở nguồn thu tương ứng.":
+    "Choose the month and Enter for the relevant category.",
+  "Kết quả: một số tiền cho nguồn thu–tháng. Không ghi thực nhận vào tháng tương lai; xóa số thu giữ lịch sử.":
+    "Result: one amount per category–month. Future-month receipts cannot be entered; deleting preserves history.",
+  "Sửa, ngừng hoặc xóa nguồn thu": "Edit, stop or delete categories",
+  "Mở quản lý nguồn thu và chọn sửa hoặc ngừng từ tháng phù hợp.":
+    "Open category management and edit or stop from a suitable month.",
+  "**Chỉ dùng Xóa nguồn thu khi không còn số thu ở bất kỳ tháng/năm nào**, kể cả khi đã xóa hết số thu cũ. Nếu còn bản ghi, kể cả 0 đồng, dùng Ngừng từ tháng.":
+    "**Delete a category only when it has no remaining receipts in any month/year**, including after all previous receipts have been cleared. If a receipt remains, including zero, use Stop from month.",
+  "Chọn năm, cả năm/quý/khoảng tháng, loại cố định/phát sinh và nguồn thu.":
+    "Choose year, whole year/quarter/month range, regular/one-off type and category.",
+  "Tài sản đã có tại ngày bắt đầu theo dõi. Mở đầu **không phải tiền góp mới trong kỳ**; các khoản mở đầu cùng khoản tiết kiệm cần cùng ngày và đứng trước các phát sinh khác.":
+    "Assets already held when tracking starts. Opening balances **are not new contributions in the period**; openings within a category must share one date before later activity.",
+  "Vốn nạp ròng là tiền từ bên ngoài vào trừ tiền ra ngoài. Chuyển giữa các khoản tiết kiệm trong Tiết kiệm chỉ đổi nơi giữ, **không tạo thu nhập hay lợi nhuận**.":
+    "Net capital is external money in minus external money out. Transfers within Savings change the holding location, **not income or profit**.",
+  "Thêm khoản tiết kiệm và tài sản mở đầu": "Add categories and opening assets",
+  "Mở giao dịch hoặc chi tiết khoản tiền; chọn khoản tiết kiệm trước, rồi chọn loại nạp/rút/chuyển phù hợp và đọc giải thích ngay bên dưới.":
+    "Open a transaction or cash category details; choose the category first, then deposit/withdraw/transfer and read the explanation below it.",
+  "Chọn khoản tiền gửi rồi loại mở sổ, nhập gốc, ngày, kỳ hạn và nguồn tiền.":
+    "Choose a term deposit category, then the open deposit type; enter principal, date, term and source.",
+  "Chọn khoản vàng rồi loại mua vàng; nhập ngày, lượng, giá, phí/thuế và nguồn tiền.":
+    "Choose a gold category, then the buy gold type; enter date, quantity, price, fees/taxes and funding source.",
+  "Cập nhật giá bán lại dự kiến theo ngày trong phần định giá; dùng đúng đơn vị của khoản tiết kiệm.":
+    "Update estimated resale prices by date under valuations, in the category's own unit.",
+  "Tìm giao dịch, sửa/hủy và quản lý khoản tiết kiệm":
+    "Find transactions, edit/void and manage categories",
+  "Mở chi tiết khoản tiết kiệm, lọc và chuyển trang ở Sổ tiền gửi/Đợt vàng/Giao dịch; hoặc lọc giao dịch theo tháng, khoản tiết kiệm và loại.":
+    "Open category details, filter and paginate Term deposits/Gold lots/Transactions; or filter transactions by month, category and type.",
+  "Đổi thông tin khoản tiết kiệm theo tháng hiệu lực. Lưu trữ khi không còn tài sản, chọn tháng sau giao dịch cuối; có thể khôi phục.":
+    "Change category information by effective month. Archive only with no remaining assets and after the last transaction month; categories can be restored.",
+  "Chọn kỳ và bộ lọc khoản tiết kiệm, loại tài sản hoặc giao dịch trong Báo cáo.":
+    "Choose a period and category, asset-type or transaction filters in Reports.",
+  "Dành cho người muốn theo dõi vốn và giá trị đầu tư theo tổng khoản đầu tư, cùng nhiều ví tiền chờ bằng VND. Hiện không quản lý từng mã, khối lượng hoặc lô chứng khoán.":
+    "For tracking capital and value at portfolio level, with multiple VND cash wallets. Individual securities, quantities and security lots are not currently managed.",
+  "Theo dõi phần tài sản đang giữ và tiền chờ của từng khoản đầu tư. Giá trị tài sản luôn đi kèm ngày định giá.":
+    "Track current holdings and each portfolio’s available cash. Asset values always include their valuation date.",
+  "Khoản đầu tư và ví tiền chờ": "Investment portfolio and cash wallet",
+  "Mỗi khoản đầu tư có ví tiền chờ riêng. Nạp 10 triệu, mua 7 triệu thì tiền chờ là 3 triệu. Tổng giá trị khoản đầu tư bằng giá trị tài sản đã mua cộng tiền chờ.":
+    "Each portfolio has its own cash wallets. Deposit 10 million and buy 7 million: 3 million remains in cash. Portfolio total equals current holdings value plus available cash.",
+  "Tạo khoản đầu tư, ví và mở đầu": "Create portfolios, wallets and openings",
+  "Thêm khoản đầu tư với tên và ngày bắt đầu; một ví tiền chờ được tạo cùng lúc. Có thể thêm ví trong chi tiết khoản đầu tư.":
+    "Create a portfolio with a name and start date; its default wallet is created at the same time. Add more wallets in portfolio details.",
+  "Nếu đã có tài sản, ghi mở đầu: vốn và giá trị thị trường riêng cho khoản đầu tư, số dư tiền cho ví.":
+    "For existing assets, record openings: separate capital and market value for a portfolio, cash balance for a wallet.",
+  "Xem trước rồi xác nhận; kiểm tra tài sản và các ví trong chi tiết khoản đầu tư.":
+    "Preview and confirm; review holdings and wallets in portfolio details.",
+  "Mở chi tiết khoản đầu tư, chọn nạp/rút hoặc chuyển ở ví tiền chờ.":
+    "Open portfolio details, then deposit, withdraw or transfer from a cash wallet.",
+  "Bấm Giao dịch ở khoản đầu tư (hoặc mở chi tiết), chọn mua hoặc bán và ví tiền chờ thuộc khoản đầu tư đó. Cần nạp đủ tiền vào ví trước khi mua.":
+    "Use Transactions on the portfolio (or open its details), choose buy or sell, and select one of its cash wallets. Fund the wallet before buying.",
+  "Khi muốn cập nhật giá trị khoản đầu tư ở một ngày thực tế.":
+    "To update a portfolio's value on a real date.",
+  "Bấm Giao dịch ở khoản đầu tư rồi chọn loại Định giá (hoặc mở chi tiết), với ngày không vượt hôm nay.":
+    "Use Transactions on the portfolio and select Valuation (or open its details), with a date no later than today.",
+  "**Xem trước** và lưu; đối chiếu ngày định giá hiển thị trên khoản đầu tư.":
+    "**Preview** and save; check the valuation date on the portfolio.",
+  "Lưu trữ khoản đầu tư khi vốn, giá trị tài sản và toàn bộ tiền chờ đều bằng 0. Bán hết không tự lưu trữ khoản đầu tư. Có thể khôi phục.":
+    "Archive a portfolio only when cost, holdings value and all cash balances are zero. Selling all does not archive it automatically. Archived portfolios can be restored.",
+  "Lọc khoản đầu tư và loại giao dịch; xem vốn, giá trị tài sản, tiền chờ, tổng giá trị và lãi/lỗ phần đang giữ tại cuối kỳ.":
+    "Filter by portfolio and transaction type; review end-of-period cost, holdings value, cash, total value and current holdings gain/loss.",
+  "Nơi giữ riêng có thể là ngân hàng hoặc tiền mặt, dùng chung giữa các quỹ nhưng **số dư riêng từng quỹ**; số dư ban đầu khác phần thêm tiền mới. Bạn cũng có thể **gắn một khoản tiền mặt hoặc tiền gửi của Tiết kiệm vào đúng một quỹ**: quỹ lấy theo số đang có của khoản tiết kiệm và tự đổi theo giao dịch Tiết kiệm. Quỹ không tự đồng bộ với Đầu tư hoặc Chi tiêu.":
+    "Own locations can be banks or cash, shared by funds but with **separate balances per fund**; opening balances differ from new deposits. You can also **link one Savings cash or deposit category to exactly one fund**: the fund follows the category's current balance and changes with Savings transactions. Funds do not sync with Investments or Expenses.",
+  "Để dùng tiền đã ghi ở Tiết kiệm, chọn Loại nguồn là Khoản tiết kiệm, chọn khoản tiết kiệm và quỹ được gắn.":
+    "To use money recorded in Savings, set Source type to Savings category, then choose the category and its fund.",
+  "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.":
+    "Shows how much is left in this month's jars, then summarises Income, Goals, Savings, Investments and the Safety fund. Seven cards are on by default; you can choose from 11 kinds.",
+  "Phần tiền còn lại theo những gì bạn đã ghi ở các hũ chi tháng này; **không phải số dư tài khoản ngân hàng** và không phải tổng tài sản.":
+    "What is left according to what you recorded in this month's spending jars; **not a bank balance** and not your total assets.",
+  "Đọc số Còn trong các hũ chi tháng này ở thẻ đầu tiên. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.":
+    "Read Left in this month's spending jars on the first card. Needs attention names each jar that is over or nearly empty, with the amount; choose View to open the right page.",
+  "Chọn Lưu. Nếu hũ bắt đầu từ một tháng đã qua, ứng dụng cho xem trước các tháng chịu ảnh hưởng rồi mới hỏi Xác nhận lưu.":
+    "Choose Save. If the jar starts in a past month, the app first shows the months affected and then asks you to confirm.",
+  "Chọn tháng, mở hũ rồi chọn Sửa kế hoạch tháng này (nút bút chì trên máy tính).":
+    "Choose the month, open the jar and select Edit this month's plan (the pencil button on a computer).",
+  "Nhập mức riêng, tiền thêm, bổ sung hoặc dư cuối tháng phù hợp; để trống trường tùy chọn nếu muốn dùng mặc định. Nếu chỉ cần ghi khoản vừa chi hoặc số tiền còn trong hũ, dùng Vừa chi.":
+    "Enter a special limit, money added, extra or closing balance; leave optional fields empty to keep the default. To record only a spend or what is left in the jar, use Just spent.",
+  "Chọn Thêm khoản tiết kiệm, nhập tên, biểu tượng, loại tài sản và tháng bắt đầu rồi Lưu; vàng cần đơn vị.":
+    "Choose Add category, enter the name, icon, asset type and starting month, then Save; gold needs a unit.",
+  "Ghi Số tiền đang có trong tháng này được lưu ngay; tháng cũ, sổ tiền gửi và vàng có bước xem trước.":
+    "Recording Money you already have for this month saves at once; past months, deposits and gold show a preview first.",
+  "Góp thêm tiền trong tháng này được lưu ngay. Rút, chuyển hoặc ghi cho tháng cũ có bước xem trước số dư rồi xác nhận.":
+    "Adding money this month saves at once. Withdrawing, transferring or recording a past month shows the balances first and asks you to confirm.",
+  "Đặt mục tiêu cho Quỹ an toàn": "Set the Safety fund goal",
+  "Chọn Bắt đầu xây quỹ, rồi chọn các hũ chi tháng bạn vẫn phải chi khi mất thu nhập. Chưa có hũ nào thì tạo hũ trước.":
+    "Choose Start building funds, then pick the monthly jars you would still have to pay if your income stopped. Create a jar first if you have none.",
+  "Chọn muốn đủ sống mấy tháng: 3, 6, 9 hoặc số khác. Ứng dụng tính ngay số tiền cần có cho Quỹ khẩn cấp.":
+    "Choose how many months to cover: 3, 6, 9 or another number. The app shows the amount needed for the Emergency fund straight away.",
+  "Quỹ phát sinh và Quỹ chi dự kiến không bắt buộc: đánh dấu quỹ muốn dùng và nhập số tháng. Khi dùng từ hai quỹ, bước cuối cho xếp thứ tự ưu tiên. Lần đầu lưu ngay; những lần sau có xem trước.":
+    "The Rainy day and Sinking funds are optional: tick the ones you want and enter the months. With two or more funds, the last step sets their order. The first setup saves at once; later changes show a preview.",
+  "Bỏ tiền vào hũ đầu tháng": "Put money into jars at the start of the month",
+  "Khi tháng mới bắt đầu hoặc vừa có lương.":
+    "When a new month starts or you have just been paid.",
+  "Trên mỗi hũ, nút Bỏ tiền vào cho biết đúng số tiền hũ còn cần. Bấm một lần là ghi xong.":
+    "On each jar, the Put … in button shows exactly how much the jar still needs. One tap records it.",
+  "Muốn làm một lượt, chọn Bỏ tiền vào tất cả ở đầu danh sách.":
+    "To do them all at once, choose Fund them all at the top of the list.",
+  "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.":
+    "If you tapped by mistake, choose Undo in the message or next to Funded.",
+  "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong các hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.":
+    "Result: the jar changes to Funded and Left in jars goes up. The app only records it; no real money moves.",
+  "Ghi khoản vừa chi": "Record what you just spent",
+  "Khi vừa trả tiền cho một việc đã có hũ.":
+    "When you have just paid for something that has a jar.",
+  "Chọn Vừa chi trên hũ, ở đầu trang, hoặc nút Ghi ở thanh dưới trên điện thoại.":
+    "Choose Just spent on the jar, at the top of the page, or from the Record button in the bottom bar on a phone.",
+  "Nhập số tiền, hoặc bấm các nút cộng thêm 20.000, 50.000, 100.000. Ô bên dưới cho biết hũ còn bao nhiêu sau khi lưu.":
+    "Enter the amount, or tap the buttons that add 20,000, 50,000 or 100,000. The box below shows what will be left in the jar.",
+  "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.":
+    "If you do not remember each spend, choose I only know what is left and enter the money still in the jar.",
+  "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.":
+    "Choose Save; use Undo in the message if you made a mistake.",
+  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng giữ số tổng của tháng, không giữ danh sách từng khoản.":
+    "Result: the jar's spent and remaining amounts change at once. For monthly jars the app keeps the month's total, not a list of individual spends.",
 } as const;

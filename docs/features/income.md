@@ -142,3 +142,7 @@ Mỗi nguồn thu đều đặn có **ngày nhận trong tháng** (`receiveDay`,
 - Khi chưa có nguồn thu đều đặn, nút chính là **Thêm lương**: mở form nguồn thu với tên "Lương" điền sẵn. Form tạo nguồn có ô **Số tiền đã nhận** tùy chọn cho tháng bắt đầu; để trống thì chỉ tạo nguồn như trước.
 - **API.** `createCategory` nhận thêm `amount` (chuỗi VND, tùy chọn). Nguồn thu và số thực nhận của tháng bắt đầu được lưu trong cùng một lệnh. Tháng bắt đầu ở tương lai kèm số tiền bị từ chối, theo quy tắc hiện có là chỉ ghi thực nhận ở tháng hiện tại hoặc quá khứ.
 - Khi chưa có nguồn nào, trang nói đúng là chưa thêm nguồn thu, không còn báo "Đã ghi nhận đủ". Thông báo đã ghi đủ chỉ hiện khi có ít nhất một nguồn cần ghi.
+
+## Cách gọi và lối tắt Ghi — 18/12/2026
+
+"Danh mục" → **nguồn thu**, "Thu phát sinh" → **Khoản thu khác**. Nút Ghi → **Vừa nhận tiền** ở thanh dưới mở `/income?add=income`: thiếu đúng một nguồn thu tháng này thì mở form nhập của nguồn đó, thiếu nhiều nguồn thì đưa về danh sách, chưa có nguồn thì mở form khoản thu khác. Không đổi dữ liệu hay API.

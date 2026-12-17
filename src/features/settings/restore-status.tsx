@@ -116,7 +116,7 @@ export function RestoreStatus({
             </summary>
             <p>
               {tr(
-                "Xóa/hủy giao dịch, ngừng sử dụng danh mục hoặc đưa số dư về 0 vẫn giữ lại sổ và lịch sử. Những thao tác này không làm tài khoản trống để khôi phục.",
+                "Xóa/hủy giao dịch, ngừng sử dụng một khoản hoặc đưa số dư về 0 vẫn giữ lại sổ và lịch sử. Những thao tác này không làm tài khoản trống để khôi phục.",
               )}
             </p>
           </details>

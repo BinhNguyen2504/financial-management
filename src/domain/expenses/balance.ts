@@ -21,3 +21,31 @@ export function isBalancePending(
       ?.closing == null
   );
 }
+
+/** Money to show as "still in the jar": nothing typed yet means nothing spent yet. */
+export const moneyLeft = (
+  row: Pick<ExpenseRow, "available" | "closing">,
+  pending: boolean,
+): string => (pending ? row.available : row.closing);
+
+/** Amount that marking this jar as funded will put in. */
+export const fundingDue = (
+  row: Pick<ExpenseRow, "required">,
+  input: Pick<MonthInput, "funding"> | undefined,
+): string => input?.funding ?? row.required;
+
+/**
+ * A jar worth looking at this month: over its limit, or with less than a fifth
+ * of the limit left. An untyped balance proves nothing, so it never counts.
+ */
+export function needsAttention(row: ExpenseRow, pending: boolean): boolean {
+  return (
+    row.kind === "monthly" &&
+    row.status === "provisional" &&
+    row.active &&
+    row.funded !== false &&
+    !pending &&
+    BigInt(row.target) > 0n &&
+    (BigInt(row.over) > 0n || BigInt(row.closing) * 5n < BigInt(row.target))
+  );
+}

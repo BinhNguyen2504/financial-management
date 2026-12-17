@@ -194,7 +194,7 @@ test("investment validation is readable, targets fields and preserves valid and 
     .click();
   await expect(dialog.locator("#investment-value")).toBeFocused();
   await dialog
-    .getByLabel("Danh mục / ví", { exact: true })
+    .getByLabel("Khoản đầu tư / ví", { exact: true })
     .selectOption(ids.asset);
   const amount = dialog.getByLabel("Tiền mua trước phí/thuế (VND)", {
     exact: true,

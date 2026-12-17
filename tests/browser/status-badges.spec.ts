@@ -38,7 +38,7 @@ async function loginWithSamples(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/savings$/);
   await expect(
-    page.getByRole("button", { name: "Thêm danh mục", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản tiết kiệm", exact: true }),
   ).toBeVisible();
   await page.waitForLoadState("networkidle");
   const db = postgres(process.env.TEST_DATABASE_ADMIN_URL!, {

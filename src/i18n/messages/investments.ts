@@ -1,18 +1,12 @@
 export const investments = {
   "Thêm thao tác": "More actions",
   "Tổng giá trị sau giao dịch": "Total value after transaction",
-  "Tài sản và tiền chờ của cùng danh mục":
-    "Holdings and available cash in the same portfolio",
   "Theo dõi vốn, tài sản đang giữ và tiền chờ riêng từng danh mục; cập nhật định giá để biết lãi/lỗ.":
     "Track cost, current holdings and each portfolio’s cash; update valuations to see gains and losses.",
   "Mỗi danh mục có ví tiền chờ riêng, theo tổng tiền VND":
     "Each portfolio has its own cash wallets, tracked in VND totals",
   "Lãi/lỗ chỉ tính trên phần đang giữ; bán về ví, rút khi cần":
     "Gain/loss covers current holdings; sale proceeds return to cash until withdrawn",
-  "Mỗi danh mục gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần đang giữ; cập nhật định giá không thay đổi tiền trong ví. Xem trước rồi xác nhận giao dịch. Trong ứng dụng, lọc theo ngày, danh mục/ví và loại; có thể hiện cả giao dịch đã hủy.":
-    "Each portfolio includes current holdings and available cash. Gain/loss covers holdings only; updating a valuation does not change wallet cash. Preview and confirm transactions. In the app, filter by date, portfolio/wallet and type; optionally include voided transactions.",
-  "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của danh mục.":
-    "Total value includes current holdings and the portfolio’s own available cash.",
   "Vốn đang đầu tư": "Current holdings cost",
   "Giá trị tài sản đã mua": "Current holdings value",
   "Tổng giá trị hiện tại": "Current total value",
@@ -22,38 +16,14 @@ export const investments = {
   Bitcoin: "Bitcoin",
   "Chọn ví tiền chờ": "Choose a cash wallet",
   "Thêm ví tiền chờ": "Add cash wallet",
-  "Tiền chưa mua tài sản vẫn nằm trong tổng giá trị danh mục. Tiền bán về ví; chỉ rút mới đưa tiền ra khỏi danh mục.":
-    "Uninvested cash remains part of the portfolio total. Sale proceeds return to the wallet; withdraw to take money outside.",
-  "Danh mục mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.":
-    "New portfolios include a default cash wallet. Record opening cash and holdings separately on the start date.",
   "Tổng giá trị gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần tài sản đang giữ.":
     "Total value includes current holdings and available cash. Gain/loss covers current holdings only.",
-  "Tạo danh mục với ví tiền chờ riêng. Nạp tiền vào ví rồi ghi mua, hoặc nhập tài sản mở đầu nếu đã có.":
-    "Create a portfolio with its own cash wallet. Deposit before buying, or record existing opening holdings.",
   "Lọc loại giao dịch chỉ áp dụng dòng tiền và giao dịch; số dư và lãi/lỗ phần đang giữ luôn dùng đầy đủ lịch sử.":
     "Transaction type filters apply to cash flows and transactions; balances and current holdings gain/loss always use complete history.",
   "Biểu đồ lãi/lỗ phần đang giữ theo tháng, đơn vị VND":
     "Monthly current holdings gain/loss chart, in VND",
   "Tài sản 8 triệu + tiền chờ 3 triệu · Vốn 7 triệu · Lãi 1 triệu":
     "Holdings 8m + cash 3m · Cost 7m · Gain 1m",
-  "Chọn ví tiền chờ thuộc danh mục.":
-    "Choose a cash wallet belonging to this portfolio.",
-  "Chọn danh mục sở hữu ví tiền chờ.":
-    "Choose the portfolio that owns this cash wallet.",
-  "Danh mục sở hữu ví chưa hoạt động tại ngày bắt đầu.":
-    "The owning portfolio is not active on the wallet start date.",
-  "Danh mục đầu tư không thể thuộc một danh mục khác.":
-    "An investment portfolio cannot belong to another portfolio.",
-  "Không đổi loại danh mục. Hãy tạo danh mục hoặc ví mới.":
-    "Category types cannot change. Create a new portfolio or wallet.",
-  "Không đổi danh mục sở hữu ví đã có giao dịch.":
-    "A wallet with transaction history cannot move to another portfolio.",
-  "Cần rút hết tiền chờ trước khi lưu trữ danh mục.":
-    "Withdraw all available cash before archiving the portfolio.",
-  "Ví tiền chờ chưa thuộc danh mục. Dữ liệu Đầu tư cũ cần tạo lại.":
-    "This cash wallet has no owning portfolio. Recreate the legacy investment test data.",
-  "Chọn ví tiền chờ thuộc danh mục đang mua/bán.":
-    "Choose a cash wallet belonging to the portfolio being traded.",
   "ví tiền chờ thiếu danh mục sở hữu; dữ liệu Đầu tư cũ không tương thích.":
     "cash wallet has no owning portfolio; legacy investment data is incompatible.",
   "danh mục đầu tư không có danh mục cha.":
@@ -83,7 +53,6 @@ export const investments = {
   "Tháng tham chiếu": "Reference month",
   "Từ ngày": "From date",
   "Đến ngày": "To date",
-  "Danh mục / ví báo cáo": "Report portfolio / wallet",
   "Tất cả danh mục và ví": "All portfolios and wallets",
   "Loại giao dịch báo cáo": "Report transaction type",
   "Tất cả loại": "All types",
@@ -123,7 +92,6 @@ export const investments = {
   "Thiếu định giá để tính tỷ trọng đầy đủ.":
     "Missing valuations prevent a complete allocation.",
   "Chưa có tài sản để tính tỷ trọng.": "No assets to calculate allocation yet.",
-  "Số liệu theo danh mục": "Figures by category",
   "Danh mục": "Category",
   "Đầu kỳ": "Opening",
   "Cuối kỳ": "Closing",
@@ -158,19 +126,15 @@ export const investments = {
   " · từ kỳ trước": " · from previous period",
   "Vốn và giá trị hiện tại": "Capital and current value",
   "Đầu tư": "Investments",
-  "Theo dõi từng danh mục, giữ rõ dòng tiền và những thay đổi theo thời gian.":
-    "Follow each portfolio, with clear cash flow and changes over time.",
   "Đầu tư chưa sẵn sàng": "Investments are not available yet",
   "Tính năng này chưa sẵn sàng. Bạn có thể thử lại sau.":
     "This feature is not available yet. Please try again later.",
   "Xem tài sản tại ngày": "View assets as at",
   "Ghi giao dịch": "Record transaction",
-  "Thêm danh mục": "Add category",
   "Tải lại": "Refresh",
   "Đăng nhập lại": "Sign in again",
   "Chưa tải được dữ liệu đầu tư. Hãy thử lại; nội dung đang nhập được giữ.":
     "Could not load investments. Try again; your draft is preserved.",
-  "Đang tải danh mục…": "Loading portfolios…",
   "Tài sản trong Đầu tư": "Assets in Investments",
   "Vốn còn giữ": "Capital retained",
   "Tiền chờ": "Investment cash",
@@ -182,7 +146,6 @@ export const investments = {
   "Bắt đầu từ những gì bạn đang có": "Start with what you have",
   "Tạo danh mục hoặc ví, rồi ghi số dư mở đầu tại ngày bắt đầu theo dõi. Có thể mua trực tiếp từ Bên ngoài.":
     "Create a portfolio or wallet, then record the opening balance on your tracking start date. Purchases can come directly from External.",
-  "Tạo danh mục đầu tiên": "Create your first category",
   "Danh mục đầu tư": "Investment portfolios",
   "Hiểu kết quả đầu tư": "Understand investment results",
   "Giá trị hiện tại": "Current value",
@@ -195,14 +158,12 @@ export const investments = {
     "No investment cash wallets yet. You can still buy/sell using External.",
   "Từ ngày giao dịch": "From transaction date",
   "Đến ngày giao dịch": "To transaction date",
-  "Danh mục / ví giao dịch": "Transaction portfolio / wallet",
   "Tất cả": "All",
   "Loại giao dịch lọc": "Transaction type filter",
   "Hiện cả giao dịch đã hủy": "Include voided transactions",
   "Nhật ký giao dịch": "Transaction journal",
   "Chưa có giao dịch phù hợp bộ lọc.": "No transactions match the filters.",
   "Xem giao dịch": "View transaction",
-  "Danh mục và ví": "Portfolios and wallets",
   "Xóa khỏi danh sách đang dùng bằng cách lưu trữ khi hết tài sản. Toàn bộ lịch sử vẫn được giữ.":
     "Archive an empty portfolio to remove it from the active list. All history is preserved.",
   "· từ": "· from",
@@ -211,7 +172,6 @@ export const investments = {
   "Mở đầu": "Opening",
   "Khôi phục": "Restore",
   "Xóa / lưu trữ": "Delete / archive",
-  "Chưa có danh mục.": "No categories yet.",
   "Số tiền đang được che.": "Amounts are hidden.",
   "Mất kết nối. Nội dung đang nhập được giữ; hãy thử lại khi có mạng.":
     "Connection lost. Your draft is preserved; try again when connected.",
@@ -223,14 +183,9 @@ export const investments = {
   "Chuyển ví": "Transfer between wallets",
   Mua: "Buy",
   Bán: "Sell",
-  "Sửa danh mục": "Edit category",
-  "Xóa / lưu trữ danh mục": "Delete / archive category",
-  "Khôi phục danh mục": "Restore category",
   "Hủy giao dịch": "Void transaction",
   "Đóng cửa sổ và bỏ nội dung chưa lưu?":
     "Close the form and discard unsaved changes?",
-  "Danh mục / ví": "Portfolio / wallet",
-  "Chọn danh mục / ví": "Choose a portfolio / wallet",
   "Hãy hiện tiền để kiểm tra trước khi lưu.":
     "Show amounts in this form to review before saving.",
   "Đã lưu thay đổi.": "Changes saved.",
@@ -250,13 +205,10 @@ export const investments = {
     "Understand capital, value and investment cash",
   "Chưa xác nhận kết quả lưu. Nội dung tạm giữ nguyên; bấm xác nhận lại để kiểm tra.":
     "We could not confirm whether your changes were saved. Your draft is temporarily locked; confirm again to check.",
-  "Thông tin giao dịch / danh mục": "Transaction / category details",
   "Cổ phiếu": "Shares",
   "Quỹ cổ phiếu": "Equity fund",
   "Quỹ trái phiếu": "Bond fund",
   "Tiền chờ TCBS": "TCBS investment cash",
-  "Tên danh mục": "Category name",
-  "Ghi chú danh mục": "Category note",
   "Loại danh mục": "Category type",
   "Ngày bắt đầu": "Start date",
   "Ngày hiệu lực": "Effective date",
@@ -264,8 +216,6 @@ export const investments = {
     "Record opening balances separately on the start date. The category type can change only before any activity.",
   "Chỉ lưu trữ khi vốn và giá trị tài sản, hoặc tiền ví đều bằng 0. Lịch sử được giữ nguyên; có thể khôi phục.":
     "Archive only when capital and asset value, or wallet cash, are all zero. History is preserved and the category can be restored.",
-  "Khôi phục danh mục để tiếp tục ghi giao dịch từ ngày hiệu lực.":
-    "Restore this category to continue recording transactions from the effective date.",
   "Loại giao dịch": "Transaction type",
   "Ngày giao dịch": "Transaction date",
   "Tiền bán trước phí/thuế (VND)": "Sale proceeds before fees/taxes (VND)",
@@ -286,8 +236,6 @@ export const investments = {
   "Giá trị tài sản còn giữ sau giao dịch (VND)":
     "Value of assets retained after transaction (VND)",
   "Giá trị định giá (VND)": "Valuation (VND)",
-  "Tổng giá trị của riêng danh mục, không gồm tiền chờ. Có thể nhập 0; không lấy giá vốn thay cho giá thị trường.":
-    "Total value of this portfolio alone, excluding cash. Zero is allowed; do not substitute cost basis for market value.",
   "Nguồn / đích bên ngoài (tùy chọn)":
     "External source / destination (optional)",
   "Ghi chú giao dịch": "Transaction note",
@@ -319,7 +267,6 @@ export const investments = {
   "Nội dung": "Description",
   "Đã hủy · Không còn hiệu lực": "Voided · No longer effective",
   "Biến động số dư": "Balance movement",
-  "Thông tin danh mục": "Category details",
   "Chưa có mô tả.": "No description yet.",
   "Đang hoạt động": "Active",
   "Đã lưu trữ": "Archived",
@@ -339,4 +286,69 @@ export const investments = {
   "Lần ghi": "Revision",
   "Nội dung thay đổi": "Changes",
   "Xem dữ liệu tại lần ghi này": "View data at this revision",
+  "Thêm nguồn thu": "Add category",
+  "Thêm khoản đầu tư": "Add category",
+  "Thêm khoản tiết kiệm": "Add category",
+  "Nguồn thu": "Category",
+  Khoản: "Category",
+  "Khoản tiết kiệm": "Category",
+  "Khoản đầu tư": "Category",
+  "Sửa khoản tiết kiệm": "Edit category",
+  "Sửa khoản đầu tư": "Edit category",
+  "Sửa nguồn thu": "Edit category",
+  "Thông tin cần nhập": "Transaction / category details",
+  "Tên khoản tiết kiệm": "Category name",
+  "Tên khoản đầu tư": "Category name",
+  "Tạo khoản tiết kiệm đầu tiên": "Create your first category",
+  "Tạo khoản đầu tư đầu tiên": "Create your first category",
+  "Khôi phục khoản đầu tư": "Restore category",
+  "Khôi phục khoản tiết kiệm": "Restore category",
+  "Chưa có khoản đầu tư.": "No categories yet.",
+  "Chưa có khoản tiết kiệm.": "No categories yet.",
+  "Thông tin khoản đầu tư": "Category details",
+  "Ghi chú khoản đầu tư": "Category note",
+  "Khoản đầu tư mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.":
+    "New portfolios include a default cash wallet. Record opening cash and holdings separately on the start date.",
+  "Khôi phục khoản đầu tư để tiếp tục ghi giao dịch từ ngày hiệu lực.":
+    "Restore this category to continue recording transactions from the effective date.",
+  "Khoản đầu tư / ví": "Portfolio / wallet",
+  "Chọn khoản đầu tư / ví": "Choose a portfolio / wallet",
+  "Tổng giá trị của riêng khoản đầu tư, không gồm tiền chờ. Có thể nhập 0; không lấy giá vốn thay cho giá thị trường.":
+    "Total value of this portfolio alone, excluding cash. Zero is allowed; do not substitute cost basis for market value.",
+  "Tiền chưa mua tài sản vẫn nằm trong tổng giá trị khoản đầu tư. Tiền bán về ví; chỉ rút mới đưa tiền ra khỏi khoản đầu tư.":
+    "Uninvested cash remains part of the portfolio total. Sale proceeds return to the wallet; withdraw to take money outside.",
+  "Xóa / lưu trữ khoản đầu tư": "Delete / archive category",
+  "Chọn ví tiền chờ thuộc khoản đầu tư.":
+    "Choose a cash wallet belonging to this portfolio.",
+  "Theo dõi từng khoản đầu tư, giữ rõ dòng tiền và những thay đổi theo thời gian.":
+    "Follow each portfolio, with clear cash flow and changes over time.",
+  "Đang tải khoản đầu tư…": "Loading portfolios…",
+  "Tạo khoản đầu tư với ví tiền chờ riêng. Nạp tiền vào ví rồi ghi mua, hoặc nhập tài sản mở đầu nếu đã có.":
+    "Create a portfolio with its own cash wallet. Deposit before buying, or record existing opening holdings.",
+  "Lọc giao dịch theo khoản đầu tư / ví": "Transaction portfolio / wallet",
+  "Khoản đầu tư và ví": "Portfolios and wallets",
+  "Lọc báo cáo theo khoản đầu tư / ví": "Report portfolio / wallet",
+  "Số liệu theo khoản đầu tư": "Figures by category",
+  "Chọn khoản đầu tư sở hữu ví tiền chờ.":
+    "Choose the portfolio that owns this cash wallet.",
+  "Khoản đầu tư sở hữu ví chưa hoạt động tại ngày bắt đầu.":
+    "The owning portfolio is not active on the wallet start date.",
+  "Khoản đầu tư không thể thuộc một khoản đầu tư khác.":
+    "An investment portfolio cannot belong to another portfolio.",
+  "Không đổi loại khoản đầu tư. Hãy tạo khoản đầu tư hoặc ví mới.":
+    "Category types cannot change. Create a new portfolio or wallet.",
+  "Không đổi khoản đầu tư sở hữu ví đã có giao dịch.":
+    "A wallet with transaction history cannot move to another portfolio.",
+  "Cần rút hết tiền chờ trước khi lưu trữ khoản đầu tư.":
+    "Withdraw all available cash before archiving the portfolio.",
+  "Ví tiền chờ chưa thuộc khoản đầu tư. Dữ liệu Đầu tư cũ cần tạo lại.":
+    "This cash wallet has no owning portfolio. Recreate the legacy investment test data.",
+  "Chọn ví tiền chờ thuộc khoản đầu tư đang mua/bán.":
+    "Choose a cash wallet belonging to the portfolio being traded.",
+  "Mỗi khoản đầu tư gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần đang giữ; cập nhật định giá không thay đổi tiền trong ví. Xem trước rồi xác nhận giao dịch. Trong ứng dụng, lọc theo ngày, khoản đầu tư/ví và loại; có thể hiện cả giao dịch đã hủy.":
+    "Each portfolio includes current holdings and available cash. Gain/loss covers holdings only; updating a valuation does not change wallet cash. Preview and confirm transactions. In the app, filter by date, portfolio/wallet and type; optionally include voided transactions.",
+  "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của khoản đầu tư.":
+    "Total value includes current holdings and the portfolio’s own available cash.",
+  "Tài sản và tiền chờ của cùng khoản đầu tư":
+    "Holdings and available cash in the same portfolio",
 } as const;

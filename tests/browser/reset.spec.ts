@@ -154,7 +154,7 @@ test("explains retained data and requires a saved backup before clearing and res
   await income(page);
   await page.goto("/income");
   await page
-    .getByRole("button", { name: "Thêm danh mục", exact: true })
+    .getByRole("button", { name: "Thêm nguồn thu", exact: true })
     .click();
   const editor = page.getByRole("dialog");
   await editor.getByLabel("Tên", { exact: true }).fill("Sau khi khôi phục");
@@ -441,7 +441,7 @@ test("retains and blocks a draft from another tab after reset", async ({
   try {
     await other.goto("/income");
     await other
-      .getByRole("button", { name: "Thêm danh mục", exact: true })
+      .getByRole("button", { name: "Thêm nguồn thu", exact: true })
       .click();
     const editor = other.getByRole("dialog");
     await editor.getByLabel("Tên", { exact: true }).fill("Bản nháp cần giữ");

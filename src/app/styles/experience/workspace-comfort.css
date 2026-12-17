@@ -15,6 +15,10 @@
 .overview-workspace > .daily-note .daily-note-message {
   font-size: var(--font-size-18);
 }
+/* On working pages the quote closes the page instead of opening it. */
+.app-shell main > .daily-note {
+  margin-block: 32px 0;
+}
 .app-shell .illustrated-heading.illustrated-heading {
   grid-template-columns: minmax(0, 1fr) 128px;
   grid-template-areas: "copy art" "actions actions";
@@ -192,21 +196,43 @@
   .mobile-menu .navigation-group > a:only-child {
     grid-column: 1 / -1;
   }
-  .app-shell .illustrated-heading.illustrated-heading {
-    grid-template-columns: minmax(0, 1fr) 64px;
+  /* Phones open on the figures: title and actions only, no introduction. */
+  .app-shell .illustrated-heading.illustrated-heading,
+  .app-shell .illustrated-heading:not(:has(> .heading-actions)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "copy actions";
     gap: 8px 12px;
+    margin-bottom: 8px;
   }
+  .app-shell .illustrated-heading > .heading-actions {
+    margin: 0;
+    justify-content: flex-end;
+  }
+  /* More than one action does not fit beside the title: give them their own row. */
+  .app-shell
+    .illustrated-heading.illustrated-heading:has(
+      > .heading-actions > :nth-child(2)
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "actions";
+  }
+  .app-shell
+    .illustrated-heading:has(> .heading-actions > :nth-child(2))
+    > .heading-actions {
+    justify-content: flex-start;
+  }
+  .app-shell
+    .illustrated-heading
+    :is(.eyebrow, .heading-art, .heading-copy > p:last-child),
   .app-shell .illustrated-heading > .heading-art {
-    align-self: start;
+    display: none;
   }
   .app-shell .illustrated-heading .help-page-title {
     gap: 4px 8px;
   }
-  .app-shell .illustrated-heading .eyebrow {
-    font-size: var(--font-size-12);
-  }
-  .app-shell .illustrated-heading > .heading-copy > p:last-child {
-    font-size: var(--font-size-14);
+  /* The same text opens from the help button beside the title. */
+  .app-shell .page-guide {
+    display: none;
   }
   .app-shell .expense-toolbar,
   .app-shell .savings-toolbar,

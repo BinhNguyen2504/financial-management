@@ -27,12 +27,8 @@ test("English gold units keep canonical values and decimal drafts survive langua
   await unit.selectOption({ label: "luong/tael" });
   await expect(unit).toHaveValue("lượng/cây");
   await unit.selectOption({ label: "chi" });
-  await dialog
-    .getByRole("button", { name: "Preview changes", exact: true })
-    .click();
-  await dialog
-    .getByRole("button", { name: "Confirm save", exact: true })
-    .click();
+  // A new category saves directly.
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   const view = await (await page.request.get("/api/v1/savings")).json();
   const category = view.book.categories.find(
@@ -70,19 +66,24 @@ test("English gold units keep canonical values and decimal drafts survive langua
     dialog.getByLabel("Quantity (chi)", { exact: true }),
   ).toHaveValue("1.25");
   let command: unknown;
-  await page.route("**/api/v1/savings/preview", async (route) => {
-    command = route.request().postDataJSON();
+  // Gold purchases are compared first; this month's cash would save directly.
+  await page.route(/\/api\/v1\/savings\/(preview|commands)/, async (route) => {
+    command ??= route.request().postDataJSON();
     await route.continue();
   });
-  await dialog
-    .getByRole("button", { name: "Preview changes", exact: true })
-    .click();
+  const direct = dialog.getByRole("button", { name: "Save", exact: true });
+  if (await direct.isVisible()) await direct.click();
+  else
+    await dialog
+      .getByRole("button", { name: "Preview changes", exact: true })
+      .click();
   await expect
     .poll(() => JSON.stringify(command))
     .toContain('"quantity":"1.25"');
-  await dialog
-    .getByRole("button", { name: "Confirm save", exact: true })
-    .click();
+  if (await dialog.isVisible())
+    await dialog
+      .getByRole("button", { name: "Confirm save", exact: true })
+      .click();
   await expect(dialog).toHaveCount(0);
   const saved = await (await page.request.get("/api/v1/savings")).json();
   const position = saved.state.positions.find(

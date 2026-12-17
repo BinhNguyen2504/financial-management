@@ -7,9 +7,11 @@ export async function selectMonthYear(
   value: string,
 ) {
   const group = scope.getByRole("group", { name: label, exact: true });
-  await group.locator("select").nth(0).selectOption(value.slice(0, 4));
+  // The viewed-period stepper shows month before year; forms show year first.
   await group
-    .locator("select")
-    .nth(1)
+    .getByRole("combobox", { name: /(Năm|Year)$/ })
+    .selectOption(value.slice(0, 4));
+  await group
+    .getByRole("combobox", { name: /(Tháng|Month)$/ })
     .selectOption(String(Number(value.slice(5, 7))));
 }

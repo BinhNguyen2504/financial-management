@@ -41,6 +41,7 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
     formId,
     conflict,
     unchanged,
+    direct,
     sensitive,
     preview,
     fundsAccepted,
@@ -87,16 +88,18 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
             >
               {busy ? (
                 <LoadingSpinner />
-              ) : preview ? (
+              ) : preview || direct ? (
                 <Save size={17} aria-hidden="true" />
               ) : (
                 <ScanEye size={17} aria-hidden="true" />
               )}
               {busy
                 ? tr("Đang xử lý…")
-                : preview
+                : preview || uncertain
                   ? tr("Xác nhận lưu")
-                  : tr("Xem trước thay đổi")}
+                  : direct
+                    ? tr("Lưu")
+                    : tr("Xem trước thay đổi")}
             </button>
           </>
         }

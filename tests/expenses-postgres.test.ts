@@ -78,6 +78,26 @@ afterAll(async () => {
   await admin.end();
 });
 describe("PostgreSQL transactions, retry, concurrency and owner isolation", () => {
+  it("records what was just spent once, however often the request is retried", async () => {
+    const user = await initialized();
+    const jarId = await jar(user);
+    const id = randomUUID();
+    const action: ExpenseAction = {
+      type: "quickSpend",
+      jarId,
+      month: "2027-01",
+      amount: "45000",
+    };
+    const first = await execute(user, 2, action, id);
+    expect(await execute(user, 2, action, id)).toEqual(first);
+    const view = await readExpenseView(repository, user, clock);
+    expect(
+      view.rows.find((r) => r.jarId === jarId && r.month === "2027-01"),
+    ).toMatchObject({ funded: true, closing: "1955000", spent: "45000" });
+    await expect(execute(user, 2, action)).rejects.toMatchObject({
+      code: "VERSION_CONFLICT",
+    });
+  });
   it("writes only the changed jar and new audit entry as history grows", async () => {
     const user = await initialized();
     const ids = Array.from({ length: 20 }, () => randomUUID());

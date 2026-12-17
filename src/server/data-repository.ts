@@ -475,7 +475,7 @@ export function postgresDataRepository(sql: postgres.Sql) {
           backup.tables.expense_month_inputs.some((i) => i.funded != null)
         )
           throw new BackupError(
-            "Một phần dữ liệu chưa sẵn sàng. Chưa thể khôi phục trạng thái đã bỏ hũ; hãy kiểm tra lại thiết lập hệ thống.",
+            "Một phần dữ liệu chưa sẵn sàng. Chưa thể khôi phục trạng thái đã bỏ tiền; hãy kiểm tra lại thiết lập hệ thống.",
             503,
             "SCHEMA_NOT_READY",
           );

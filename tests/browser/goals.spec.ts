@@ -48,13 +48,23 @@ async function save(page: Page) {
   const d = page.locator(
     "dialog[aria-labelledby=" + JSON.stringify(titleId) + "]",
   );
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+  // A new goal or a new order saves directly; other changes are compared first.
+  const direct = d.getByRole("button", { name: "Lưu", exact: true });
   await expect(
-    d.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    direct.or(
+      d.getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+    ),
   ).toBeVisible();
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await d
+      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+      .click();
+    await expect(
+      d.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    ).toBeVisible();
+    await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  }
   await expect(d).toBeHidden();
 }
 async function create(page: Page, name = "Mua xe") {
@@ -131,13 +141,7 @@ test("offers one investment portfolio with assets plus all owned cash and saves 
     path: `artifacts/goal-portfolio-source-${test.info().project.name}.png`,
     fullPage: true,
   });
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await expect(
-    d.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
-  ).toContainText("4.400.000");
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  await d.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(d).toBeHidden();
   let v = await view(page);
   expect(v.states[0].current).toBe("4400000");
@@ -172,17 +176,15 @@ test("offers one investment portfolio with assets plus all owned cash and saves 
     fullPage: true,
   });
 });
-test("creates a ledger only after confirmation and records exact contributions", async ({
+test("creates a ledger only on save and records exact contributions", async ({
   page,
 }) => {
   await login(page);
   const d = await create(page);
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
   expect((await view(page)).book).toBeNull();
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  await d.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(d).toBeHidden();
+  expect((await view(page)).book).not.toBeNull();
   await page
     .getByRole("button", { name: "Xem mục tiêu Mua xe", exact: true })
     .click();
@@ -202,7 +204,7 @@ test("creates a ledger only after confirmation and records exact contributions",
     .click();
   await expect(page.locator(".goal-card")).toContainText("40%");
 });
-test("links a source with a share and retains draft when the source changes after preview", async ({
+test("links a source with a share and retains draft when the source changes before saving", async ({
   page,
 }) => {
   await login(page);
@@ -232,9 +234,6 @@ test("links a source with a share and retains draft when the source changes afte
     .selectOption("linked");
   await d.getByRole("checkbox", { name: /Tiền mua xe/ }).check();
   await d.getByLabel("Tỷ lệ (%)", { exact: true }).fill("40");
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
   await savings(page, {
     type: "postTransaction",
     transaction: {
@@ -245,7 +244,7 @@ test("links a source with a share and retains draft when the source changes afte
       amount: "100",
     },
   });
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  await d.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(d.getByRole("alert")).toContainText("Nguồn tiền đã thay đổi");
   await d.getByRole("button", { name: "Tải dữ liệu mới", exact: true }).click();
   await expect(d.getByLabel("Tên mục tiêu", { exact: true })).toHaveValue(
@@ -313,9 +312,6 @@ test("handles a lost save response by retrying the same command once", async ({
 }) => {
   await login(page);
   const d = await create(page);
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
   let dropped = false;
   await page.route("**/api/v1/goals/commands*", async (route) => {
     if (!dropped) {
@@ -324,7 +320,7 @@ test("handles a lost save response by retrying the same command once", async ({
       await route.abort("failed");
     } else await route.continue();
   });
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  await d.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(d.getByRole("alert")).toBeVisible();
   await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
   await expect(d).toBeHidden();
@@ -566,10 +562,8 @@ test("stages multiple priorities, preserves filtered-out goals, and discards wit
   });
   await expect(editor.locator(".goal-priority-list > li")).toHaveCount(3);
   expect((await editor.boundingBox())!.height).toBeLessThan(800);
-  const preview = editor.getByRole("button", {
-    name: "Xem trước thay đổi",
-    exact: true,
-  });
+  // A new order moves no money, so it saves directly once it differs.
+  const preview = editor.getByRole("button", { name: "Lưu", exact: true });
   await expect(preview).toBeDisabled();
   await editor
     .getByRole("button", { name: "Ưu tiên Mua xe lên", exact: true })
@@ -621,16 +615,9 @@ test("stages multiple priorities, preserves filtered-out goals, and discards wit
   await expect(preview).toBeDisabled();
   await up.click();
   await up.click();
-  await preview.click();
-  await expect(
-    editor.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
-  ).toBeVisible();
-  await expect(
-    editor.getByRole("columnheader", { name: "Mục tiêu", exact: true }),
-  ).toBeVisible();
+  await expect(preview).toBeEnabled();
   expect(writes).toBe(0);
   expect((await view(page)).book!.version).toBe(before.version);
-  await editor.getByRole("button", { name: "Quay lại", exact: true }).click();
   await expect(editor.locator(".goal-priority-list strong")).toHaveText([
     "Học thêm",
     "Mua xe",

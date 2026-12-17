@@ -43,6 +43,21 @@ async function previewAndSave(page: Page) {
     .getByRole("button", { name: "Xác nhận lưu", exact: true })
     .click();
 }
+/** New labels and current-month jars save without a preview. */
+async function saveTop(page: Page) {
+  const dialog = page.getByRole("dialog").last();
+  const direct = dialog.getByRole("button", { name: "Lưu", exact: true });
+  const preview = dialog.getByRole("button", {
+    name: "Xem trước thay đổi",
+    exact: true,
+  });
+  await expect(direct.or(preview)).toBeVisible();
+  if (await direct.isVisible()) return direct.click();
+  await preview.click();
+  await dialog
+    .getByRole("button", { name: "Xác nhận lưu", exact: true })
+    .click();
+}
 
 test("navigation, persistent appearance, installation guidance and profile return", async ({
   page,
@@ -208,7 +223,7 @@ test("income missing cells, zero, unchanged drafts, stopped categories and chart
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Sửa danh mục Lương phản hồi", exact: true })
+    .getByRole("button", { name: "Sửa nguồn thu Lương phản hồi", exact: true })
     .click();
   const preview = page.getByRole("button", {
     name: "Xem trước thay đổi",
@@ -225,7 +240,10 @@ test("income missing cells, zero, unchanged drafts, stopped categories and chart
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Hủy", exact: true }).click();
   await page
-    .getByRole("button", { name: "Ngừng danh mục Lương phản hồi", exact: true })
+    .getByRole("button", {
+      name: "Ngừng nguồn thu Lương phản hồi",
+      exact: true,
+    })
     .click();
   await previewAndSave(page);
   await expect(page.locator(".income-item.is-inactive")).toContainText(
@@ -233,7 +251,7 @@ test("income missing cells, zero, unchanged drafts, stopped categories and chart
   );
   await expect(
     page.getByRole("button", {
-      name: "Ngừng danh mục Lương phản hồi",
+      name: "Ngừng nguồn thu Lương phản hồi",
       exact: true,
     }),
   ).toHaveCount(0);
@@ -259,11 +277,9 @@ test("expense closed selections, nested classification, brand backup, columns an
     page.getByLabel("Mức mặc định mỗi tháng", { exact: true }),
   ).toHaveValue("777");
   await expect(page.locator("datalist")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
-    page.getByRole("dialog").getByRole("radiogroup", { name: /^Phương thức/ }),
+    page.getByRole("dialog").getByRole("radiogroup", { name: /^Nơi để tiền/ }),
   ).toHaveAttribute("aria-invalid", "true");
   await page.getByRole("button", { name: "Nơi khác", exact: true }).click();
   await page
@@ -271,16 +287,16 @@ test("expense closed selections, nested classification, brand backup, columns an
     .getByLabel("Tên", { exact: true })
     .fill("MoMo");
   await page.getByLabel("Thương hiệu", { exact: true }).selectOption("momo");
-  await previewAndSave(page);
+  await saveTop(page);
   await expect(page.getByLabel("Tên hũ", { exact: true })).toHaveValue(
     "Hũ phản hồi",
   );
   await expect(
     page
       .getByRole("dialog")
-      .getByRole("combobox", { name: "Phương thức", exact: true }),
+      .getByRole("combobox", { name: "Nơi để tiền", exact: true }),
   ).toHaveValue("MoMo");
-  await previewAndSave(page);
+  await saveTop(page);
   await expect(page.getByRole("dialog")).toBeHidden();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole("button", { name: "Cột hiển thị", exact: true }).click();
@@ -353,7 +369,7 @@ test("unchanged drafts and field errors work consistently in savings and investm
     await page.goto(`/${feature}`);
     await page
       .getByRole("tab", {
-        name: feature === "savings" ? "Danh mục" : "Quản lý",
+        name: feature === "savings" ? "Khoản tiết kiệm" : "Quản lý",
         exact: true,
       })
       .click();
@@ -361,7 +377,7 @@ test("unchanged drafts and field errors work consistently in savings and investm
       .getByRole("button", {
         name:
           feature === "savings"
-            ? "Sửa danh mục Ví kiểm tra biểu mẫu"
+            ? "Sửa khoản tiết kiệm Ví kiểm tra biểu mẫu"
             : "Sửa Ví kiểm tra biểu mẫu",
         exact: true,
       })
@@ -371,7 +387,10 @@ test("unchanged drafts and field errors work consistently in savings and investm
       exact: true,
     });
     await expect(preview).toBeDisabled();
-    const name = page.getByLabel("Tên danh mục", { exact: true });
+    const name = page.getByLabel(
+      feature === "savings" ? "Tên khoản tiết kiệm" : "Tên khoản đầu tư",
+      { exact: true },
+    );
     await name.fill("Ví đã thay đổi");
     await expect(preview).toBeEnabled();
     await name.fill("Ví kiểm tra biểu mẫu");
@@ -383,14 +402,25 @@ test("unchanged drafts and field errors work consistently in savings and investm
       })
       .click();
     await expect(page.getByRole("dialog")).toBeHidden();
+    // On phones adding another one sits in the closed "Thao tác khác" menu.
+    const more = page.getByRole("button", {
+      name: "Thao tác khác",
+      exact: true,
+    });
+    if (await more.isVisible()) await more.click();
     await page
-      .getByRole("button", { name: "Thêm danh mục", exact: true })
+      .getByRole("button", {
+        name:
+          feature === "savings" ? "Thêm khoản tiết kiệm" : "Thêm khoản đầu tư",
+        exact: true,
+      })
       .click();
-    await page
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(
-      page.getByLabel("Tên danh mục", { exact: true }),
+      page.getByLabel(
+        feature === "savings" ? "Tên khoản tiết kiệm" : "Tên khoản đầu tư",
+        { exact: true },
+      ),
     ).toHaveAttribute("aria-invalid", "true");
     await page
       .getByRole("button", {

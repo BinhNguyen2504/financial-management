@@ -75,11 +75,11 @@ it("serializes concurrent first saves so only one wins", async () => {
   expect((await repo.read(owner)).revision).toBe(1);
 });
 
-it("keeps an existing six-widget layout unchanged after the default becomes five", async () => {
+it("keeps a saved layout unchanged when the default layout grows", async () => {
   const owner = randomUUID(),
     repo = postgresOverviewRepository(runtime);
   await admin`insert into auth.users(id) values(${owner})`;
-  const widgets = ["attention" as const, ...defaultLayout().widgets];
+  const widgets = ["income" as const, "expenses" as const, "savings" as const];
   const saved = await repo.save(owner, {
     schemaVersion: 1,
     widgets,
@@ -88,5 +88,5 @@ it("keeps an existing six-widget layout unchanged after the default becomes five
   });
   expect((await repo.read(owner)).widgets).toEqual(widgets);
   expect(await repo.read(owner)).toEqual(saved);
-  expect(defaultLayout().widgets).toHaveLength(5);
+  expect(defaultLayout().widgets).not.toEqual(widgets);
 });

@@ -1,11 +1,4 @@
 export const goals = {
-  "Mỗi danh mục Đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.":
-    "Each investment portfolio includes its assets and all owned cash. Current value uses asset value; remaining capital uses remaining cost basis. Both include cash.",
-  "Liên kết đã lưu vẫn theo từng phần. Bỏ chọn rồi chọn lại để dùng tổng danh mục; xem trước trước khi lưu.":
-    "Saved links still track individual parts. Uncheck and reselect to use the whole portfolio; preview before saving.",
-  "Chọn toàn bộ danh mục, bao gồm tài sản và tiền chờ.":
-    "Choose the whole portfolio, including assets and cash.",
-  "Toàn bộ danh mục": "Whole portfolio",
   "Liên kết theo từng phần": "Individual position link",
   "Tài sản đầu tư": "Invested assets",
   "Tiền chờ": "Available cash",
@@ -294,4 +287,11 @@ export const goals = {
     "60 million remaining, with a planned 5 million monthly contribution over 12 months.",
   "Cần tải bản sao lưu toàn tài khoản phiên bản 1, 2 hoặc 3 hợp lệ. Hãy chọn file JSON được xuất từ Cài đặt.":
     "Choose a valid whole-account backup in version 1, 2 or 3, exported as JSON from Settings.",
+  "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.":
+    "Each investment portfolio includes its assets and all owned cash. Current value uses asset value; remaining capital uses remaining cost basis. Both include cash.",
+  "Liên kết đã lưu vẫn theo từng phần. Bỏ chọn rồi chọn lại để dùng tổng khoản đầu tư; xem trước trước khi lưu.":
+    "Saved links still track individual parts. Uncheck and reselect to use the whole portfolio; preview before saving.",
+  "Toàn bộ khoản đầu tư": "Whole portfolio",
+  "Chọn toàn bộ khoản đầu tư, bao gồm tài sản và tiền chờ.":
+    "Choose the whole portfolio, including assets and cash.",
 } as const;

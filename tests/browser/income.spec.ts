@@ -69,7 +69,7 @@ async function selectHistory(page: Page) {
 }
 async function addCategory(page: Page, name = "Lương thử nghiệm") {
   await page
-    .getByRole("button", { name: "Thêm danh mục", exact: true })
+    .getByRole("button", { name: "Thêm nguồn thu", exact: true })
     .click();
   await page.getByRole("dialog").getByLabel("Tên", { exact: true }).fill(name);
   await selectMonthYear(page, "Tháng bắt đầu", january);
@@ -91,7 +91,7 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
   await record(page, "Lương thử nghiệm", "10000000");
   await record(page, "Lương thử nghiệm", "20000000");
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   await page
     .getByRole("dialog")
@@ -136,11 +136,11 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
     .selectOption("all");
   const category = (await view(page)).book!.categories[0];
   await page
-    .getByRole("combobox", { name: "Danh mục", exact: true })
+    .getByRole("combobox", { name: "Nguồn thu", exact: true })
     .selectOption(category.id);
   await expect(page.locator(".income-summary")).toContainText("20.000.000 ₫");
   await page
-    .getByRole("combobox", { name: "Danh mục", exact: true })
+    .getByRole("combobox", { name: "Nguồn thu", exact: true })
     .selectOption("");
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
@@ -169,7 +169,7 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
   }
   await page.setViewportSize(originalViewport);
   await page
-    .getByRole("button", { name: "Thu phát sinh · xem chi tiết", exact: true })
+    .getByRole("button", { name: "Khoản thu khác · xem chi tiết", exact: true })
     .click();
   await expect(page.getByRole("dialog")).toContainText("Thưởng một lần");
   await page.keyboard.press("Escape");
@@ -177,7 +177,10 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Sửa danh mục Lương thử nghiệm", exact: true })
+    .getByRole("button", {
+      name: "Sửa nguồn thu Lương thử nghiệm",
+      exact: true,
+    })
     .click();
   await page
     .getByRole("dialog")
@@ -202,7 +205,7 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Ngừng danh mục Lương mới", exact: true })
+    .getByRole("button", { name: "Ngừng nguồn thu Lương mới", exact: true })
     .click();
   await selectMonthYear(page, "Tháng hiệu lực", `${history}-03`);
   await confirmPreview(page);
@@ -239,7 +242,7 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Xóa danh mục Chưa có thu", exact: true })
+    .getByRole("button", { name: "Xóa nguồn thu Chưa có thu", exact: true })
     .click();
   await page.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
@@ -256,7 +259,7 @@ test("income network retry and independent session conflicts preserve drafts", a
   const address = email();
   const authURL = await login(page, address);
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   await page
     .getByRole("dialog")
@@ -317,11 +320,11 @@ test("income network retry and independent session conflicts preserve drafts", a
     await save(page);
     expect((await view(second)).book!.oneOffs).toHaveLength(1);
     await page
-      .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+      .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
       .click();
     await page.keyboard.press("Escape");
     await expect(
-      page.getByRole("button", { name: "Thêm thu phát sinh", exact: true }),
+      page.getByRole("button", { name: "Thêm khoản thu khác", exact: true }),
     ).toBeFocused();
   } finally {
     await other.close();
@@ -333,7 +336,7 @@ test("income retries a lost response after commit without duplicating income or 
 }) => {
   await login(page);
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   await page
     .getByRole("dialog")
@@ -427,7 +430,7 @@ test("income rollover shows empty next-year months and future is read-only", asy
     page.getByRole("button", { name: "Nhập Qua năm", exact: true }),
   ).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "Thêm thu phát sinh", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản thu khác", exact: true }),
   ).toBeDisabled();
 });
 
@@ -550,10 +553,10 @@ test("income category deletion follows remaining receipts across years, includin
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: `Ngừng danh mục ${name}`, exact: true }),
+    page.getByRole("button", { name: `Ngừng nguồn thu ${name}`, exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: `Xóa danh mục ${name}`, exact: true }),
+    page.getByRole("button", { name: `Xóa nguồn thu ${name}`, exact: true }),
   ).toHaveCount(0);
   expect(
     (
@@ -569,7 +572,7 @@ test("income category deletion follows remaining receipts across years, includin
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: `Ngừng danh mục ${name}`, exact: true }),
+    page.getByRole("button", { name: `Ngừng nguồn thu ${name}`, exact: true }),
   ).toBeVisible();
   const blocked = await command(page, {
     type: "deleteCategory",
@@ -589,7 +592,7 @@ test("income category deletion follows remaining receipts across years, includin
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
   await page
-    .getByRole("button", { name: `Xóa danh mục ${name}`, exact: true })
+    .getByRole("button", { name: `Xóa nguồn thu ${name}`, exact: true })
     .click();
   await expect(page.getByRole("dialog")).toContainText(
     "hiện không còn số thu ở bất kỳ tháng nào",
@@ -598,7 +601,7 @@ test("income category deletion follows remaining receipts across years, includin
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   const before = (await view(page)).book!;
   await page
-    .getByRole("button", { name: `Xóa danh mục ${name}`, exact: true })
+    .getByRole("button", { name: `Xóa nguồn thu ${name}`, exact: true })
     .click();
   await page.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
@@ -635,7 +638,7 @@ test("income rejects deletion when another session records a receipt after the d
     .click();
   await page
     .getByRole("button", {
-      name: "Xóa danh mục Nguồn thu phiên khác",
+      name: "Xóa nguồn thu Nguồn thu phiên khác",
       exact: true,
     })
     .click();
@@ -662,7 +665,7 @@ test("income rejects deletion when another session records a receipt after the d
     .click();
   await expect(
     page.getByRole("button", {
-      name: "Ngừng danh mục Nguồn thu phiên khác",
+      name: "Ngừng nguồn thu Nguồn thu phiên khác",
       exact: true,
     }),
   ).toBeVisible();
@@ -683,7 +686,7 @@ test("fixed income is only reminded from its receive day and shows three states"
   const current = today.slice(0, 7);
   async function add(name: string, receiveDay: number) {
     await page
-      .getByRole("button", { name: "Thêm danh mục", exact: true })
+      .getByRole("button", { name: "Thêm nguồn thu", exact: true })
       .click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Tên", { exact: true }).fill(name);
@@ -757,7 +760,7 @@ test("duplicate source names are rejected, category actions show text with icons
   await addCategory(page, "Lương trùng");
   // The same name with different case and spacing is refused under the field.
   await page
-    .getByRole("button", { name: "Thêm danh mục", exact: true })
+    .getByRole("button", { name: "Thêm nguồn thu", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Tên", { exact: true }).fill("  LƯƠNG   trùng ");
@@ -778,7 +781,7 @@ test("duplicate source names are rejected, category actions show text with icons
   await page
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
-  for (const label of [/^Sửa danh mục /, /^Xóa danh mục /]) {
+  for (const label of [/^Sửa nguồn thu /, /^Xóa nguồn thu /]) {
     const buttons = page.getByRole("button", { name: label });
     await expect(buttons).toHaveCount(2);
     for (const button of await buttons.all()) {

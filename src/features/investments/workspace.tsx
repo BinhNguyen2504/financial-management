@@ -254,7 +254,7 @@ function AccountInvestment(
           <HelpPageTitle>{tr("Đầu tư")}</HelpPageTitle>
           <p className="lead">
             {tr(
-              "Theo dõi từng danh mục, giữ rõ dòng tiền và những thay đổi theo thời gian.",
+              "Theo dõi từng khoản đầu tư, giữ rõ dòng tiền và những thay đổi theo thời gian.",
             )}
           </p>
         </div>
@@ -298,7 +298,7 @@ function AccountInvestment(
                 disabled={!view || loading}
                 onClick={() => open({ type: "create" })}
               >
-                {tr("Thêm danh mục")}
+                {tr("Thêm khoản đầu tư")}
               </button>
               <ActionOptions>
                 {" "}
@@ -359,7 +359,9 @@ function AccountInvestment(
               {tr(notice)}
             </p>
           )}
-          {loading && <LoadingStatus>{tr("Đang tải danh mục…")}</LoadingStatus>}
+          {loading && (
+            <LoadingStatus>{tr("Đang tải khoản đầu tư…")}</LoadingStatus>
+          )}
           {view && (
             <>
               <ScrollTabs
@@ -439,21 +441,21 @@ function AccountInvestment(
                         <EmptyState
                           title={tr("Bắt đầu từ những gì bạn đang có")}
                           description={tr(
-                            "Tạo danh mục với ví tiền chờ riêng. Nạp tiền vào ví rồi ghi mua, hoặc nhập tài sản mở đầu nếu đã có.",
+                            "Tạo khoản đầu tư với ví tiền chờ riêng. Nạp tiền vào ví rồi ghi mua, hoặc nhập tài sản mở đầu nếu đã có.",
                           )}
                         >
                           <button
                             className="expense-primary"
                             onClick={() => open({ type: "create" })}
                           >
-                            {tr("Tạo danh mục đầu tiên")}
+                            {tr("Tạo khoản đầu tư đầu tiên")}
                           </button>
                         </EmptyState>
                       </section>
                     ) : (
                       <>
                         <section className="panel investment-desktop">
-                          <h2>{tr("Danh mục đầu tư")}</h2>
+                          <h2>{tr("Khoản đầu tư")}</h2>
                           <HelpButton
                             pageId="investments"
                             sectionId="profit"
@@ -466,7 +468,7 @@ function AccountInvestment(
                             >
                               <thead>
                                 <tr>
-                                  <th>{tr("Danh mục")}</th>
+                                  <th>{tr("Khoản đầu tư")}</th>
                                   <th>{tr("Vốn đang đầu tư")}</th>
                                   <th>{tr("Giá trị tài sản đã mua")}</th>
                                   <th>{tr("Tiền chờ")}</th>
@@ -557,7 +559,7 @@ function AccountInvestment(
                             />
                           </label>
                           <label>
-                            {tr("Danh mục / ví giao dịch")}
+                            {tr("Lọc giao dịch theo khoản đầu tư / ví")}
                             <select
                               value={activityCategory}
                               onChange={(e) =>
@@ -639,7 +641,7 @@ function AccountInvestment(
                 {tab === "manage" && (
                   <>
                     <section className="panel">
-                      <h2>{tr("Danh mục và ví")}</h2>
+                      <h2>{tr("Khoản đầu tư và ví")}</h2>
                       <p className="expense-muted">
                         {tr(
                           "Xóa khỏi danh sách đang dùng bằng cách lưu trữ khi hết tài sản. Toàn bộ lịch sử vẫn được giữ.",
@@ -658,7 +660,7 @@ function AccountInvestment(
                                 <p>
                                   {c.kind === "cash"
                                     ? tr("Ví tiền chờ")
-                                    : tr("Danh mục đầu tư")}{" "}
+                                    : tr("Khoản đầu tư")}{" "}
                                   {tr("· từ")} {formatDate(c.start!, locale)}
                                   {r?.active === false
                                     ? tr(" · đã lưu trữ")
@@ -728,7 +730,9 @@ function AccountInvestment(
                             </article>
                           );
                         })}
-                      {!categories.length && <p>{tr("Chưa có danh mục.")}</p>}
+                      {!categories.length && (
+                        <p>{tr("Chưa có khoản đầu tư.")}</p>
+                      )}
                     </section>
                   </>
                 )}

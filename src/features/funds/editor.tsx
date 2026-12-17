@@ -38,6 +38,8 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
     uncertain,
     mode,
     step,
+    lastStep,
+    direct,
     preview,
     setStep,
     next,
@@ -76,7 +78,7 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
                 {tr("Quay lại")}
               </button>
             )}
-            {mode.type === "configure" && step < 2 && !preview ? (
+            {mode.type === "configure" && step < lastStep && !preview ? (
               <button
                 className="expense-primary"
                 disabled={busy}
@@ -93,12 +95,16 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
               >
                 {busy ? (
                   <LoadingSpinner />
-                ) : preview ? (
+                ) : preview || direct ? (
                   <Save size={17} aria-hidden="true" />
                 ) : (
                   <ScanEye size={17} aria-hidden="true" />
                 )}
-                {preview ? tr("Xác nhận lưu") : tr("Xem trước thay đổi")}
+                {preview || uncertain
+                  ? tr("Xác nhận lưu")
+                  : direct
+                    ? tr("Lưu")
+                    : tr("Xem trước thay đổi")}
               </button>
             )}
           </>

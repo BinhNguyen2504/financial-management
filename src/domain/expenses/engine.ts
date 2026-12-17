@@ -10,6 +10,7 @@ import type {
 } from "./types";
 import { expenseActionSchema, type ExpenseAction } from "./schema";
 import { nameKey, nameTaken } from "../shared/names";
+import { quickSpend } from "./quick-spend";
 
 export class ExpenseError extends Error {
   constructor(
@@ -314,7 +315,7 @@ export function applyAction(
       ) {
         const message =
           field === "method"
-            ? "Chọn một phương thức có sẵn trong Phân loại."
+            ? "Chọn một nơi để tiền có sẵn trong Phân loại."
             : "Chọn một nhóm mục đích có sẵn hoặc để trống.";
         throw new ExpenseError(message, 422, "INVALID_CLASSIFICATION", {
           [field]: message,
@@ -455,10 +456,10 @@ export function applyAction(
         throw new ExpenseError("Hũ chưa bắt đầu trong tháng này.");
       if (action.month > clock.today.slice(0, 7))
         throw new ExpenseError(
-          "Chỉ đánh dấu bỏ hũ cho tháng hiện tại hoặc đã qua.",
+          "Chỉ đánh dấu đã bỏ tiền cho tháng hiện tại hoặc đã qua.",
         );
       if (!ruleAt(jar.rules, action.month)?.active)
-        throw new ExpenseError("Hũ đã ngừng không cần đánh dấu bỏ hũ.");
+        throw new ExpenseError("Hũ đã ngừng không cần đánh dấu đã bỏ tiền.");
       const existing = book.inputs.find(
         (i) => i.jarId === action.jarId && i.month === action.month,
       );
@@ -473,6 +474,35 @@ export function applyAction(
           closing: null,
           funded: action.funded,
         });
+      break;
+    }
+    case "quickSpend": {
+      editable(book, action.month, clock);
+      const jar = findJar(action.jarId);
+      if (jar.kind !== "monthly")
+        throw new ExpenseError("Hũ tích lũy ghi từng lần sử dụng theo ngày.");
+      if (action.month !== clock.today.slice(0, 7))
+        throw new ExpenseError("Chỉ ghi khoản vừa chi cho tháng hiện tại.");
+      const row = materialize(book, clock, action.month).find(
+        (r) => r.jarId === jar.id,
+      );
+      if (!row) throw new ExpenseError("Hũ chưa bắt đầu trong tháng này.");
+      const existing = book.inputs.find(
+        (i) => i.jarId === jar.id && i.month === action.month,
+      );
+      const result = quickSpend(row, existing, action.amount);
+      const input: MonthInput = existing ?? {
+        jarId: jar.id,
+        month: action.month,
+        target: null,
+        funding: null,
+        extra: "0",
+        closing: null,
+      };
+      input.closing = result.after;
+      input.extra = (BigInt(input.extra) + BigInt(result.shortfall)).toString();
+      if (result.funds) input.funded = true;
+      if (!existing) book.inputs.push(input);
       break;
     }
     case "upsertSpend": {

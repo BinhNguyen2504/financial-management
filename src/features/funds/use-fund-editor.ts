@@ -82,13 +82,22 @@ export function useFundEditor({
       config?.living.items.map((i) => i.jarId) ?? [],
     ),
     [multipliers, setMultipliers] = useState(
-      config?.multipliers ?? { emergency: "", rainy_day: "", sinking: "" },
+      config?.multipliers ?? { emergency: "", rainy_day: "0", sinking: "0" },
     ),
     [priority, setPriority] = useState<FundId[]>(
       config?.priority ?? [...fundIds],
     ),
     [applyLiving, setApplyLiving] = useState(!config || initial.sourceChanged),
     [step, setStep] = useState(0);
+  // Kept apart from the value: typing "0,5" passes through "0".
+  const [usedFunds, setUsedFunds] = useState({
+    emergency: true,
+    rainy_day: !!config && config.multipliers.rainy_day !== "0",
+    sinking: !!config && config.multipliers.sinking !== "0",
+  });
+  const [customMonths, setCustomMonths] = useState(
+    !!config && !["3", "6", "9"].includes(config.multipliers.emergency),
+  );
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [fieldErrors, setFieldErrors] = useState<Record<string, string>>({}),
@@ -160,6 +169,26 @@ export function useFundEditor({
     );
     toast("error", message);
   }
+  const setMonths = (fund: FundId, value: string) => {
+    setMultipliers((s) => ({ ...s, [fund]: value }));
+    invalidate();
+  };
+  const setUsed = (fund: FundId, used: boolean) => {
+    setUsedFunds((s) => ({ ...s, [fund]: used }));
+    setMonths(fund, used ? "" : "0");
+  };
+  const activeFunds = priority.filter((fund) => usedFunds[fund]);
+  // Order only matters once there is more than one fund to fill.
+  const lastStep = activeFunds.length > 1 ? 2 : 1;
+  function move(fund: FundId, delta: number) {
+    const other = activeFunds[activeFunds.indexOf(fund) + delta];
+    setPriority((s) =>
+      s.map((id) => (id === fund ? other : id === other ? fund : id)),
+    );
+    invalidate();
+  }
+  // The first setup shows its amounts while choosing and has nothing to compare.
+  const direct = mode.type === "configure" && !config;
   function action(): FundAction {
     return buildFundAction({
       mode,
@@ -176,7 +205,7 @@ export function useFundEditor({
   }
   async function submit() {
     if (focusInvalidNumber(document.getElementById(`${id}-fields`))) return;
-    if (hidden) return;
+    if (hidden || !checkMonths()) return;
     setBusy(true);
     setError("");
     let writing = false;
@@ -187,7 +216,7 @@ export function useFundEditor({
         action: action(),
       };
       pending.current = command;
-      if (!preview)
+      if (!direct && !preview)
         setPreview({
           command,
           result: await fundsJSON<FundCommandResult>(
@@ -230,6 +259,27 @@ export function useFundEditor({
       setBusy(false);
     }
   }
+  /** A fund that is switched on needs a real number of months. */
+  function checkMonths() {
+    if (mode.type !== "configure" || step === 0) return true;
+    if (!multipliers.emergency) {
+      const message = tr("Chọn số tháng bạn muốn đủ sống.");
+      setFieldErrors({ emergency: message });
+      setError(message);
+      return false;
+    }
+    const entered = Object.fromEntries(
+      fundIds.map((fund) => [
+        fund,
+        usedFunds[fund] && multipliers[fund] === "0" ? "" : multipliers[fund],
+      ]),
+    );
+    const checked = z
+      .object({ multipliers: multipliersSchema })
+      .safeParse({ multipliers: entered });
+    if (!checked.success) report(checked.error);
+    return checked.success;
+  }
   function next() {
     if (focusInvalidNumber(document.getElementById(`${id}-fields`))) return;
     try {
@@ -237,8 +287,7 @@ export function useFundEditor({
         if (applyLiving || !config) selectLiving(view.source, jarIds);
         else if (!jarIds.length) throw new Error(tr("Chọn hũ sinh hoạt."));
       }
-      if (step === 1)
-        z.object({ multipliers: multipliersSchema }).parse({ multipliers });
+      if (step === 1 && !checkMonths()) return;
       setStep((s) => s + 1);
       setError("");
       setFieldErrors({});
@@ -357,9 +406,18 @@ export function useFundEditor({
     money,
     livingTotal,
     multipliers,
-    setMultipliers,
-    priority,
-    setPriority,
+    setMonths,
+    usedFunds,
+    setUsed,
+    customMonths,
+    setCustomMonths: (custom: boolean) => {
+      setCustomMonths(custom);
+      invalidate();
+    },
+    activeFunds,
+    lastStep,
+    move,
+    direct,
     location,
     localize,
     old,

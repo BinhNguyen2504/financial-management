@@ -126,7 +126,7 @@ export function SavingsDetails({
         <DialogFacts
           items={[
             { label: tr("Ngày giao dịch"), value: dateLabel(t.date, locale) },
-            { label: tr("Danh mục"), value: name(t.categoryId) },
+            { label: tr("Khoản tiết kiệm"), value: name(t.categoryId) },
             ...("cashCategoryId" in t
               ? [{ label: tr("Ví liên quan"), value: name(t.cashCategoryId) }]
               : []),

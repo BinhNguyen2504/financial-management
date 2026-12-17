@@ -388,20 +388,22 @@ button:disabled {
   margin: 0;
 }
 .jar-progress {
+  display: block;
   margin-top: 8px;
   max-width: 230px;
   color: var(--muted);
   font-size: var(--font-size-12);
   font-weight: var(--weight-regular);
 }
-.jar-progress > div {
+.jar-progress-bar {
+  display: block;
   height: 6px;
   border-radius: 10px;
   background: var(--surface-alt);
   overflow: hidden;
   margin-top: 7px;
 }
-.jar-progress > div > span {
+.jar-progress-bar > span {
   display: block;
   background: var(--primary);
   height: 100%;
@@ -410,10 +412,11 @@ button:disabled {
 .jar-progress.is-over {
   color: var(--accent);
 }
-.jar-progress.is-over > div > span {
+.jar-progress.is-over .jar-progress-bar > span {
   background: var(--accent);
 }
 .jar-growth {
+  display: block;
   margin-top: 9px;
   font-size: var(--font-size-12);
   color: var(--muted);
@@ -799,16 +802,6 @@ button:disabled {
   }
   .expense-setup h2 {
     font-size: var(--font-size-20);
-  }
-  .expense-jar-card {
-    padding: 20px;
-  }
-  .expense-jar-card .jar-progress {
-    max-width: none;
-    font-size: var(--font-size-12);
-  }
-  .expense-jar-card .expense-actions {
-    margin-top: 16px;
   }
   .expense-filters select {
     font-size: var(--font-size-16);

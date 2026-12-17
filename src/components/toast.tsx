@@ -13,9 +13,16 @@ import {
 } from "react";
 
 type ToastKind = "success" | "error" | "warning";
-type Toast = { id: number; kind: ToastKind; message: string };
+/** One follow-up, such as undo. Running it also closes the toast. */
+export type ToastAction = { label: string; run: () => void };
+type Toast = {
+  id: number;
+  kind: ToastKind;
+  message: string;
+  action?: ToastAction;
+};
 const ToastContext = createContext<{
-  show: (kind: ToastKind, message: string) => void;
+  show: (kind: ToastKind, message: string, action?: ToastAction) => void;
   activeDialog: HTMLDialogElement | null;
   toast: Toast | null;
   dismiss: () => void;
@@ -30,11 +37,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     null,
   );
   const nextId = useRef(0);
+  const openDialog = useRef<HTMLDialogElement | null>(null);
   useEffect(() => {
-    const sync = () =>
-      setActiveDialog(
-        document.querySelector<HTMLDialogElement>("dialog[open]:not([inert])"),
+    const sync = () => {
+      const next = document.querySelector<HTMLDialogElement>(
+        "dialog[open]:not([inert])",
       );
+      // Starting something new: an earlier success must not cover the form.
+      if (next && !openDialog.current)
+        setToast((current) => (current?.kind === "success" ? null : current));
+      openDialog.current = next;
+      setActiveDialog(next);
+    };
     window.addEventListener("fm-dialog-stack-change", sync);
     sync();
     return () => window.removeEventListener("fm-dialog-stack-change", sync);
@@ -43,7 +57,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     if (!toast || toast.kind !== "success" || hovered || focused) return;
     const timer = window.setTimeout(
       () => setToast((current) => (current?.id === toast.id ? null : current)),
-      5000,
+      // Leave time to read the message and decide on the follow-up.
+      toast.action ? 10000 : 5000,
     );
     return () => window.clearTimeout(timer);
   }, [toast, hovered, focused]);
@@ -54,10 +69,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setFocused(false);
   }, [activeDialog]);
   const value = {
-    show: (kind: ToastKind, message: string) => {
+    show: (kind: ToastKind, message: string, action?: ToastAction) => {
       setHovered(false);
       setFocused(false);
-      setToast({ id: ++nextId.current, kind, message });
+      setToast({ id: ++nextId.current, kind, message, action });
     },
     activeDialog,
     toast,
@@ -131,6 +146,18 @@ export function ToastViewport({
         <div className="app-toast-content">
           <strong className="app-toast-title">{tr(title)}</strong>
           <p className="app-toast-message">{tr(toast.message)}</p>
+          {toast.action && (
+            <button
+              type="button"
+              className="app-toast-action"
+              onClick={() => {
+                toast.action?.run();
+                dismiss();
+              }}
+            >
+              {toast.action.label}
+            </button>
+          )}
         </div>
         <button
           type="button"

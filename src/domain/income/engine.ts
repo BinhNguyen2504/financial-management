@@ -98,13 +98,13 @@ export function applyAction(
       ? book.categories.find((c) => c.id === action.categoryId && !c.deleted)
       : undefined;
   if ("categoryId" in action && !category)
-    throw new IncomeError("Không tìm thấy danh mục.", 404, "NOT_FOUND");
+    throw new IncomeError("Không tìm thấy nguồn thu.", 404, "NOT_FOUND");
   if ("month" in action && category && action.month < category.start)
-    throw new IncomeError("Tháng phải từ tháng bắt đầu danh mục.");
+    throw new IncomeError("Tháng phải từ tháng bắt đầu nguồn thu.");
   switch (action.type) {
     case "createCategory": {
       if (book.categories.some((c) => c.id === action.id))
-        throw new IncomeError("Danh mục đã tồn tại.", 409);
+        throw new IncomeError("Nguồn thu đã tồn tại.", 409);
       if (action.amount !== undefined && action.start > current)
         throw new IncomeError(
           "Chỉ ghi thực nhận ở tháng hiện tại hoặc quá khứ.",
@@ -139,7 +139,7 @@ export function applyAction(
       const previous = ruleAt(category!, action.month);
       if (!previous?.active)
         throw new IncomeError(
-          "Danh mục đã ngừng ở tháng này. Chọn tháng trước khi ngừng.",
+          "Nguồn thu đã ngừng ở tháng này. Chọn tháng trước khi ngừng.",
         );
       if (nameKey(action.name) !== nameKey(previous.name))
         ensureUniqueName(
@@ -171,7 +171,7 @@ export function applyAction(
     case "deleteCategory": {
       if (hasMonthlyIncome(book, category!.id))
         throw new IncomeError(
-          "Danh mục đã có số thu. Hãy chọn Ngừng từ tháng để giữ lịch sử.",
+          "Nguồn thu đã có số thu. Hãy chọn Ngừng từ tháng để giữ lịch sử.",
         );
       category!.deleted = true;
       break;
@@ -185,7 +185,7 @@ export function applyAction(
         (r) => r.categoryId === action.categoryId && r.month === action.month,
       );
       if (!existing && !ruleAt(category!, action.month)?.active)
-        throw new IncomeError("Danh mục đã ngừng ở tháng này.");
+        throw new IncomeError("Nguồn thu đã ngừng ở tháng này.");
       book.monthly = book.monthly.filter((r) => r !== existing);
       book.monthly.push({
         categoryId: action.categoryId,

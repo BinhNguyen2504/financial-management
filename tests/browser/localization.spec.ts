@@ -309,7 +309,7 @@ test("cross-tab switches preserve a form, raw invalid money, filters and exact v
     .getByRole("radio", { name: "Tiếng Việt", exact: true })
     .check();
   await expect(
-    dialog.getByRole("heading", { name: "Khoản thu phát sinh", exact: true }),
+    dialog.getByRole("heading", { name: "Khoản thu khác", exact: true }),
   ).toBeVisible();
   await expect(amount).toHaveValue("1.25");
   await expect(
@@ -556,24 +556,20 @@ test("English jar entry preserves an account name and submits exact grouped VND"
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Jar name", { exact: true }).fill("Tiết kiệm");
   await dialog
-    .getByLabel("Holding method", { exact: true })
+    .getByLabel("Where money is kept", { exact: true })
     .selectOption({ index: 1 });
   await dialog
     .getByLabel("Default monthly amount", { exact: true })
     .fill("1,000,000");
   let command: { action?: { name: string; amount: string } } | undefined;
-  await page.route("**/api/v1/expenses/preview", async (route) => {
+  // A jar starting this month saves directly.
+  await page.route("**/api/v1/expenses/commands*", async (route) => {
     command = route.request().postDataJSON();
     await route.continue();
   });
-  await dialog
-    .getByRole("button", { name: "Preview changes", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => command?.action?.amount).toBe("1000000");
   expect(command?.action?.name).toBe("Tiết kiệm");
-  await dialog
-    .getByRole("button", { name: "Confirm save", exact: true })
-    .click();
   await expect(dialog).toHaveCount(0);
   const view = await (await page.request.get("/api/v1/expenses")).json();
   expect(

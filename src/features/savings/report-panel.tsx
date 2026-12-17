@@ -367,7 +367,7 @@ export function SavingsReports({
                   setComposition(e.target.value);
                 }}
               >
-                <option value="category">{tr("Danh mục")}</option>
+                <option value="category">{tr("Khoản tiết kiệm")}</option>
                 <option value="kind">{tr("Loại tài sản")}</option>
               </select>
             </label>
@@ -464,20 +464,21 @@ export function SavingsReports({
         <>
           <section className="panel">
             <h2>
-              {tr("Tài sản theo danh mục ·")} {formatDate(r.asOf!, locale)}
+              {tr("Tài sản theo khoản tiết kiệm ·")}{" "}
+              {formatDate(r.asOf!, locale)}
             </h2>
             <div className="savings-table-scroll">
               <ColumnTable
                 tableId="savings-report-panel-2"
                 className="savings-table"
-                scrollLabel={tr("Tài sản theo danh mục")}
+                scrollLabel={tr("Tài sản theo khoản tiết kiệm")}
               >
                 <caption>
                   {tr("VND · Giá trị cuối kỳ, không cộng số dư các tháng")}
                 </caption>
                 <thead>
                   <tr>
-                    <th>{tr("Danh mục")}</th>
+                    <th>{tr("Khoản tiết kiệm")}</th>
                     <th>{tr("Đầu kỳ")}</th>
                     <th>{tr("Cuối kỳ")}</th>
                     <th>{tr("Số lượng")}</th>

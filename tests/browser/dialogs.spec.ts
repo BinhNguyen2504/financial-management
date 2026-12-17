@@ -358,7 +358,7 @@ test("income details retain their list after save and expenses keep tab context"
   await page.reload();
   await page.getByRole("button", { name: "Báo cáo", exact: true }).click();
   await page
-    .getByRole("button", { name: "Thu phát sinh · xem chi tiết", exact: true })
+    .getByRole("button", { name: "Khoản thu khác · xem chi tiết", exact: true })
     .click();
   await page.getByRole("dialog").getByRole("searchbox").fill(" ");
   await page
@@ -374,7 +374,7 @@ test("income details retain their list after save and expenses keep tab context"
   await editor.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(editor).toBeHidden();
   await expect(page.getByRole("dialog")).toHaveAccessibleName(
-    "Thu phát sinh trong kỳ",
+    "Khoản thu khác trong kỳ",
   );
   await expect(page.getByRole("dialog")).toContainText("Đã sửa trong chi tiết");
   await page.keyboard.press("Escape");

@@ -62,6 +62,7 @@ export function hiddenColumns(raw: string): string[] {
 }
 export function ColumnTable({
   tableId,
+  defaultHidden = [],
   showColumnPicker = true,
   scrollClassName,
   scrollLabel,
@@ -69,13 +70,18 @@ export function ColumnTable({
   ...props
 }: HTMLAttributes<HTMLTableElement> & {
   tableId: string;
+  /** Vietnamese column names hidden until the user asks for them. */
+  defaultHidden?: string[];
   showColumnPicker?: boolean;
   scrollClassName?: string;
   scrollLabel?: string;
 }) {
   const { t: tr } = useI18n();
 
-  const [raw] = usePreference(`fm-columns:${tableId}`, "[]");
+  const [raw] = usePreference(
+    `fm-columns:${tableId}`,
+    JSON.stringify(defaultHidden),
+  );
   const hidden = hiddenColumns(raw);
   const sections = nodes(children);
   const caption = sections.find((node) => node.type === "caption");
@@ -123,7 +129,7 @@ export function ColumnTable({
                   ? "actions"
                   : tableId === "income-months" ||
                       (column &&
-                        /mức|chuyển sang|cần thêm|bỏ hũ|dự kiến bỏ|thực chi|còn lại|số tiền|đầu kỳ|cuối kỳ|vốn|kết quả|nạp ngoài|rút ngoài|đã chốt|chưa chốt|vượt mức|tổng|tài sản|giá trị/i.test(
+                        /mức|chuyển sang|cần thêm|cần bỏ|còn dư|bỏ vào|dự kiến bỏ|đã chi|còn lại|số tiền|đầu kỳ|cuối kỳ|vốn|kết quả|nạp ngoài|rút ngoài|đã chốt|chưa chốt|vượt mức|tổng|tài sản|giá trị/i.test(
                           column.id,
                         ))
                     ? "money"
@@ -146,7 +152,11 @@ export function ColumnTable({
       {showColumnPicker &&
         (columns.length >= 5 || tableId === "income-months") && (
           <div className="column-table-toolbar">
-            <ColumnPicker tableId={tableId} columns={columns} />
+            <ColumnPicker
+              tableId={tableId}
+              columns={columns}
+              defaultHidden={defaultHidden}
+            />
           </div>
         )}
       <div
@@ -175,8 +185,10 @@ export function ColumnTable({
 export function ColumnPicker({
   tableId,
   columns: sourceColumns,
+  defaultHidden = [],
 }: {
   tableId: string;
+  defaultHidden?: string[];
   columns: { id: string; label?: string; fixed?: boolean }[];
 }) {
   const { t: tr } = useI18n();
@@ -186,7 +198,8 @@ export function ColumnPicker({
     id: translate("vi", column.id),
     label: column.label ?? column.id,
   }));
-  const [raw, set] = usePreference(`fm-columns:${tableId}`, "[]");
+  const initial = JSON.stringify(defaultHidden);
+  const [raw, set] = usePreference(`fm-columns:${tableId}`, initial);
   const hidden = hiddenColumns(raw);
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -328,9 +341,11 @@ export function ColumnPicker({
           <button
             type="button"
             className="expense-secondary"
-            disabled={selected === selectable.length}
+            disabled={
+              [...hidden].sort().join() === [...defaultHidden].sort().join()
+            }
             onClick={() => {
-              set("[]");
+              set(initial);
               // Reset disables this button. Keep keyboard focus in the popover
               // so Escape still dismisses just this layer and returns to its trigger.
               panel.current

@@ -40,14 +40,14 @@ export function IncomeDetails({
     <ExpenseModal
       title={
         month
-          ? tr("Thu phát sinh · {0}", { 0: monthName(month, locale) })
-          : tr("Thu phát sinh trong kỳ")
+          ? tr("Khoản thu khác · {0}", { 0: monthName(month, locale) })
+          : tr("Khoản thu khác trong kỳ")
       }
       size="detail"
       onClose={onClose}
     >
       <DialogSummary
-        label={tr("Tổng thu phát sinh trong kỳ đang xem")}
+        label={tr("Tổng khoản thu khác trong kỳ đang xem")}
         value={money(
           sorted
             .reduce((sum, r) => sum + BigInt(r.amount ?? "0"), 0n)
@@ -61,7 +61,7 @@ export function IncomeDetails({
       <DialogList
         items={sorted}
         rowKey={(r) => r.key}
-        label={tr("Các khoản thu phát sinh")}
+        label={tr("Các khoản thu khác")}
         searchText={(r) => `${r.name} ${r.description} ${r.note}`}
         columns={[
           { label: tr("Tháng"), render: (r) => monthName(r.month, locale) },

@@ -41,11 +41,12 @@ const benefits: Record<string, { heading: string; detail: string }> = {
   },
   investments: {
     heading: "Hiểu rõ vốn và giá trị hiện tại.",
-    detail: "Danh mục · Tiền chờ · Lãi/lỗ",
+    detail: "Khoản đầu tư · Tiền chờ · Lãi/lỗ",
   },
   savings: {
     heading: "Nhìn thấy hành trình tích lũy.",
-    detail: "Tiền · Sổ tiền gửi · Vàng · Danh mục và giao dịch rõ từng cột",
+    detail:
+      "Tiền · Sổ tiền gửi · Vàng · Khoản tiết kiệm và giao dịch rõ từng cột",
   },
 };
 

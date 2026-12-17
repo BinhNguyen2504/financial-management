@@ -12,13 +12,13 @@ export const pageGuidance: Record<
   },
   income: {
     start:
-      "Thêm nguồn thu đều đặn như lương, rồi nhập số thực nhận của tháng. Khoản chỉ nhận một lần được ghi ở Thu phát sinh.",
+      "Thêm nguồn thu đều đặn như lương, rồi nhập số thực nhận của tháng. Khoản chỉ nhận một lần được ghi ở Khoản thu khác.",
     reading:
       "Tổng thực nhận là tiền bạn đã ghi nhận. Chưa nhập khác với 0 đồng; sửa số thu tháng sẽ thay số cũ, không cộng thêm.",
   },
   budgets: {
     start:
-      "Tạo hũ theo mục đích như sinh hoạt, đặt số tiền dự kiến dành mỗi tháng và chọn nơi giữ tiền.",
+      "Tạo hũ theo mục đích như ăn uống, đặt mức mỗi tháng rồi bỏ tiền vào. Mỗi lần chi, bấm Vừa chi và nhập số tiền.",
     reading:
       "Hũ chi tháng tính tiền đã chi từ tiền có và số dư cuối tháng. Hũ tích lũy tính theo các lần dùng tiền đã ghi. Tiền dành cho hũ không có nghĩa là đã chi.",
   },
@@ -30,13 +30,13 @@ export const pageGuidance: Record<
   },
   investments: {
     start:
-      "Tạo danh mục, ghi tiền chờ rồi ghi mua tài sản. Nếu đã sở hữu tài sản, dùng thao tác nhập tài sản mở đầu.",
+      "Tạo khoản đầu tư, ghi tiền chờ rồi ghi mua tài sản. Nếu đã sở hữu tài sản, dùng thao tác nhập tài sản mở đầu.",
     reading:
-      "Tổng giá trị gồm tài sản đang giữ và tiền chờ. Lãi/lỗ đang giữ chỉ thuộc phần chưa bán; bán tài sản đưa tiền về ví của danh mục.",
+      "Tổng giá trị gồm tài sản đang giữ và tiền chờ. Lãi/lỗ đang giữ chỉ thuộc phần chưa bán; bán tài sản đưa tiền về ví của khoản đầu tư.",
   },
   funds: {
     start:
-      "Chọn chi phí sinh hoạt từ các hũ Chi tiêu, đặt quy mô quỹ rồi ghi tiền thực tế đã dành riêng.",
+      "Chọn các hũ bạn vẫn phải chi khi mất thu nhập, chọn muốn đủ sống mấy tháng, rồi ghi số tiền đã dành riêng.",
     reading:
       "Quỹ khẩn cấp dành cho biến cố lớn; Quỹ phát sinh dành cho chi phí nhỏ bất ngờ; Quỹ chi dự kiến dành cho khoản đã biết trước. Số tháng bảo vệ dựa trên mức sinh hoạt bạn xác nhận.",
   },

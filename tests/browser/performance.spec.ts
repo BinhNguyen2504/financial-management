@@ -83,7 +83,7 @@ test("cookie APIs verify Auth once, refresh expired cookies and reject revoked s
   }
 });
 
-test("Goals preview and save update the screen without a follow-up GET", async ({
+test("saving a new goal updates the screen without a follow-up GET", async ({
   page,
 }) => {
   await login(page);
@@ -103,18 +103,11 @@ test("Goals preview and save update the screen without a follow-up GET", async (
         path: new URL(request.url()).pathname,
       });
   });
-  await dialog
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
-  await expect(
-    dialog.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
-  ).toBeVisible();
+  // A new goal saves directly: there is nothing earlier to compare it with.
   const saved = page.waitForResponse(
     (response) => new URL(response.url()).pathname === "/api/v1/goals/commands",
   );
-  await dialog
-    .getByRole("button", { name: "Xác nhận lưu", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   const result = await saved;
   expect(new URL(result.url()).searchParams.get("return")).toBe("view");
   expect((await result.json()).view.book.version).toBe(1);
@@ -126,7 +119,6 @@ test("Goals preview and save update the screen without a follow-up GET", async (
     }),
   ).toBeVisible();
   expect(requests).toEqual([
-    { method: "POST", path: "/api/v1/goals/preview" },
     { method: "POST", path: "/api/v1/goals/commands" },
   ]);
 });
@@ -235,12 +227,7 @@ test("a late GET cannot replace a committed Goals view or discard its draft", as
     await expect(
       dialog.getByLabel("Tên mục tiêu", { exact: true }),
     ).toHaveValue("Giữ kết quả đã lưu");
-    await dialog
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-      .click();
-    await dialog
-      .getByRole("button", { name: "Xác nhận lưu", exact: true })
-      .click();
+    await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(dialog).toBeHidden();
     const heading = page.getByRole("heading", {
       name: "Giữ kết quả đã lưu",

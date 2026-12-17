@@ -227,7 +227,7 @@ export function GoalFields({
               </p>
               <p>
                 {tr(
-                  "Mỗi danh mục Đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.",
+                  "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ. Giá trị hiện tại dùng giá trị tài sản; vốn hiện còn dùng giá vốn còn lại, đều cộng tiền chờ.",
                 )}
               </p>
               {view.sources.items
@@ -305,7 +305,7 @@ export function GoalFields({
                           {legacy && (
                             <small>
                               {tr(
-                                "Liên kết đã lưu vẫn theo từng phần. Bỏ chọn rồi chọn lại để dùng tổng danh mục; xem trước trước khi lưu.",
+                                "Liên kết đã lưu vẫn theo từng phần. Bỏ chọn rồi chọn lại để dùng tổng khoản đầu tư; xem trước trước khi lưu.",
                               )}
                             </small>
                           )}

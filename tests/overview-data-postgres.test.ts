@@ -30,6 +30,8 @@ import { readIncomeView } from "../src/application/income";
 import { readSavingsView } from "../src/application/savings";
 import { readInvestmentView } from "../src/application/investments";
 import { readFundView } from "../src/application/funds";
+import { readGoalView, runGoalCommand } from "../src/application/goals";
+import { postgresGoalRepository } from "../src/server/goal-repository";
 import { readOverview } from "../src/application/overview";
 import {
   defaultLayout,
@@ -42,6 +44,7 @@ import {
   savingsSummary,
   investmentSummary,
   fundSummary,
+  goalSummary,
 } from "../src/domain/overview/summary";
 import * as before from "./helpers/overview-baseline";
 
@@ -108,11 +111,48 @@ async function views(owner: string) {
     ),
     readFundView(postgresFundRepository(sql), owner, clock),
   ]);
-  return { expenses, income, savings, investments, funds };
+  const goals = await readGoalView(postgresGoalRepository(sql), owner, clock);
+  return { expenses, income, savings, investments, funds, goals };
 }
 it("matches full module readers across historical balances, corrections, cancellations and optional lists", async () => {
   const owner = await seed(),
-    full = await views(owner);
+    goalRepository = postgresGoalRepository(sql),
+    { sources, book } = await readGoalView(goalRepository, owner, clock);
+  const savingsSource = sources.items.find(
+    (s) => s.kind === "savings" && s.active && s.value !== null,
+  )!;
+  // A linked goal makes the Overview read the ledger it follows.
+  await runGoalCommand(
+    goalRepository,
+    owner,
+    {
+      id: randomUUID(),
+      expectedVersion: book?.version ?? 0,
+      expectedSources: sources.versions,
+      action: {
+        type: "saveGoal",
+        goal: {
+          id: randomUUID(),
+          name: "Mua xe",
+          note: "",
+          purpose: "milestone",
+          mode: "linked",
+          basis: "value",
+          target: "900000000",
+          deadline: null,
+          monthly: "0",
+          links: [
+            { kind: "savings", sourceId: savingsSource.sourceId, share: 10000 },
+          ],
+        },
+      },
+    },
+    clock,
+  );
+  const full = await views(owner);
+  expect(goalSummary(full.goals).items).toMatchObject([
+    { name: "Mua xe", current: savingsSource.value },
+  ]);
   const result = await readOverview(
     [...widgetIds],
     repo.loaders(owner, clock, widgetIds),
@@ -124,6 +164,7 @@ it("matches full module readers across historical balances, corrections, cancell
     savings: { status: "ready", data: savingsSummary(full.savings) },
     investments: { status: "ready", data: investmentSummary(full.investments) },
     funds: { status: "ready", data: fundSummary(full.funds) },
+    goals: { status: "ready", data: goalSummary(full.goals) },
   });
   const other = randomUUID();
   await admin`insert into auth.users(id) values(${other})`;

@@ -9,15 +9,13 @@ import {
 import { useViewState } from "@/components/use-view-state";
 
 import { useI18n } from "@/i18n/provider";
-import { hiddenColumns } from "@/components/column-table";
 
 import { useMoney } from "@/components/privacy";
 
 import { useToast } from "@/components/toast";
-import { usePreference } from "@/components/ui-preferences";
 import { useForegroundRefresh } from "@/components/use-foreground-refresh";
 
-import { isBalancePending } from "@/domain/expenses/balance";
+import { isBalancePending, moneyLeft } from "@/domain/expenses/balance";
 import { vietnamClock } from "@/domain/expenses/engine";
 import { summarize } from "@/domain/expenses/reports";
 import type { ExpenseRow, ExpenseView } from "@/domain/expenses/types";
@@ -28,16 +26,12 @@ import { apiJSON } from "./api";
 import { type EditorMode } from "./editor-config";
 import { isFunded, useFundedToggle } from "./use-funded-toggle";
 import { sum } from "./format";
+import { spendableJars, type QuickEntry } from "./use-quick-spend";
 
 export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   const { t: tr, locale } = useI18n("expenses");
   const toast = useToast();
   const money = useMoney();
-  const [columnPreference] = usePreference(
-    "fm-columns:expenses-workspace-2",
-    "[]",
-  );
-  const hidden = hiddenColumns(columnPreference);
   const [view, setView] = useState<ExpenseView | null>(null);
   const [year, setYear] = useViewState<number | null>(
     "expenses",
@@ -96,6 +90,10 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   );
   const [editor, setEditor] = useState<EditorMode | null>(null);
   const [editorKey, setEditorKey] = useState(0);
+  const [quick, setQuick] = useState<{
+    jarId?: string;
+    entry?: QuickEntry;
+  } | null>(null);
   const [detailSelection, setDetail] = useState<ExpenseRow | null>(null);
   const [labelsOpen, setLabelsOpen] = useState(false);
   const [error, setError] = useState("");
@@ -139,6 +137,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
             setNeedsLogin(true);
             setView(null);
             setEditor(null);
+            setQuick(null);
             setDetail(null);
           }
           setError(
@@ -200,6 +199,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   async function saved(next?: ExpenseView) {
     if (editor?.mode === "deleteJar") setDetail(null);
     setEditor(null);
+    setQuick(null);
     setNotice("");
     if (next) {
       acceptView(next);
@@ -276,13 +276,27 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     selectedYear < currentYear ? summarize(yearRows, () => "year")[0] : null;
   const archivedMonths =
     selectedYear < currentYear ? summarize(yearRows, (r) => r.month) : [];
-  const total = (field: "target" | "required" | "spent" | "closing") =>
-    sum(rows.map((r) => r[field]));
+  // Same figures as the rows below: a jar nobody recorded spending for still
+  // holds its money. Reports and next month keep the engine's own convention.
+  const totals = {
+    target: sum(rows.map((r) => r.target)),
+    required: sum(rows.map((r) => r.required)),
+    spent: sum(rows.map((r) => (balancePending(r) ? "0" : r.spent))),
+    left: sum(rows.map((r) => moneyLeft(r, balancePending(r)))),
+  };
+  const currentMonth = !!view && selectedMonth === view.today.slice(0, 7);
   const future = view ? selectedMonth > view.today.slice(0, 7) : false;
   const funding = sum(
     rows.map((r) => (BigInt(r.funding) + BigInt(r.extra)).toString()),
   );
   return {
+    quick,
+    setQuick,
+    currentMonth,
+    canSpend:
+      currentMonth && !readonly && !!view && !!spendableJars(view).length,
+    inputOf: (row: ExpenseRow) =>
+      inputs.find((i) => i.jarId === row.jarId && i.month === row.month),
     balancePending,
     pendingCount: rows.filter(balancePending).length,
     acceptView,
@@ -327,12 +341,11 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     fundedCounts,
     fundedToggle,
     selectedMonth,
-    total,
+    totals,
     future,
     funding,
     rows,
     setDetail,
-    hidden,
     editor,
     editorKey,
     setEditor,

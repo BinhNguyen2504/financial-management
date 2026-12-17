@@ -68,23 +68,34 @@ test("every financial editor protects changed and invalid drafts on close", asyn
   test.setTimeout(180000);
   await login(page);
   for (const [route, action, field] of [
-    ["income", "Thêm thu phát sinh", "Tên"],
+    ["income", "Thêm khoản thu khác", "Tên"],
     ["budgets", "Thêm hũ", "Tên hũ"],
-    ["savings", "Thêm danh mục", "Tên danh mục"],
+    ["savings", "Thêm khoản tiết kiệm", "Tên khoản tiết kiệm"],
     ["funds", "Ghi giao dịch", "Số tiền (VND)"],
-    ["investments", "Thêm danh mục", "Tên danh mục"],
+    ["investments", "Thêm khoản đầu tư", "Tên khoản đầu tư"],
     ["goals", "Tạo mục tiêu", "Tên mục tiêu"],
   ]) {
     await go(page, route);
     const opener = page
       .getByRole("button", { name: action, exact: true })
       .first();
-    await opener.click();
+    // On phones a second "add" sits in the closed "Thao tác khác" menu.
+    const more = page.getByRole("button", {
+      name: "Thao tác khác",
+      exact: true,
+    });
+    await expect(page.locator("main h1")).toBeVisible();
+    const inMenu = !(await opener.isVisible()) && (await more.isVisible());
+    const open = async () => {
+      if (inMenu) await more.click();
+      await opener.click();
+    };
+    await open();
     let dialog = page.locator("dialog[open]").last();
     // An unchanged form must close without a confirmation.
     await dialog.getByRole("button", { name: "Đóng", exact: true }).click();
     await expect(page.locator("dialog[open]")).toHaveCount(0);
-    await opener.click();
+    await open();
     dialog = page.locator("dialog[open]").last();
     const input = dialog.getByLabel(field, { exact: true });
     await expect(input).toBeVisible();
@@ -113,7 +124,8 @@ test("every financial editor protects changed and invalid drafts on close", asyn
       .getByRole("button", { name: "Bỏ thay đổi", exact: true })
       .click();
     await expect(page.locator("dialog[open]")).toHaveCount(0);
-    await expect(opener).toBeFocused();
+    // Focus returns to what was pressed; a closed menu hands it to its button.
+    await expect(inMenu ? opener.or(more) : opener).toBeFocused();
   }
 });
 
@@ -128,7 +140,9 @@ test("periods tabs and filters survive navigation and reset without crossing acc
     Number(today.slice(5, 7)) === 1 ? 2 : Number(today.slice(5, 7)) - 1;
   for (const route of ["income", "budgets", "savings"]) {
     await go(page, route);
-    const selects = page.locator("main .month-year-field select");
+    const selects = page
+      .locator("main .month-year-field")
+      .getByRole("combobox", { name: /(Tháng|Month)$/ });
     await selects.last().selectOption(String(alternate));
     await go(page, "overview");
     await go(page, route);
@@ -171,7 +185,7 @@ test("periods tabs and filters survive navigation and reset without crossing acc
   await expect(kindTrigger).toContainText("Tất cả");
   await go(page, "income");
   await page
-    .locator("main .month-year-field select")
+    .locator('main .month-year-field select[id$="-month"]')
     .last()
     .selectOption(String(alternate));
   await page
@@ -187,7 +201,10 @@ test("periods tabs and filters survive navigation and reset without crossing acc
   await expect(page).toHaveURL(/\/$/);
   await login(page, false);
   await expect(
-    page.locator("main .month-year-field select").last(),
+    page
+      .locator("main .month-year-field")
+      .getByRole("combobox", { name: /(Tháng|Month)$/ })
+      .last(),
   ).toHaveValue(String(Number(today.slice(5, 7))));
   await expect(
     page.getByRole("button", { name: "Nhập thu nhập", exact: true }),

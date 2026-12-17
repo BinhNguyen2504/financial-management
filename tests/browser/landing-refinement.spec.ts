@@ -297,7 +297,7 @@ test("preview follows app hierarchy with a concise rail and working book actions
       await expect(preview.locator(".preview-period")).toBeHidden();
       await expect(
         preview.locator(".preview-overview-grid section"),
-      ).toHaveCount(5);
+      ).toHaveCount(6);
       const geometry = await preview.evaluate((el) => {
         const heading = el
           .querySelector(".preview-heading")!

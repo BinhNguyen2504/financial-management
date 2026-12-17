@@ -278,6 +278,16 @@ export function useSavingsEditor({
       old,
     });
   }
+  // Creating something or adding money this month changes one figure the form
+  // already shows. Everything else still goes through a comparison first.
+  const [previewRequired, setPreviewRequired] = useState(false);
+  const direct =
+    !previewRequired &&
+    !old &&
+    (mode.type === "create" ||
+      (mode.type === "transaction" &&
+        ["openingCash", "deposit"].includes(txKind) &&
+        f.date.slice(0, 7) === view.today.slice(0, 7)));
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (unchanged || (needsFundConsent && !fundsAccepted)) return;
@@ -296,14 +306,14 @@ export function useSavingsEditor({
               action: a,
             };
       pending.current = command;
-      if (!preview || preview.command.id !== command.id) {
+      if (!direct && (!preview || preview.command.id !== command.id)) {
         const result = await savingsJSON<
           CommandResult & { fundImpact?: FundImpactWarning | null }
         >("/preview", command, generation);
         setFundsAccepted(false);
         setPreview({ command, result });
       } else {
-        const impact = preview.result.fundImpact;
+        const impact = preview?.result.fundImpact;
         // A retry of an unconfirmed save must resend exactly this payload.
         const confirmed = impact
           ? { ...command, acknowledgedFundsVersion: impact.fundsVersion }
@@ -351,6 +361,8 @@ export function useSavingsEditor({
         setUncertain(false);
         pending.current = null;
         setPreview(null);
+        // The comparison is where the affected fund is shown and accepted.
+        setPreviewRequired(true);
       }
       focusFirstInvalid(
         document.querySelector(
@@ -414,6 +426,7 @@ export function useSavingsEditor({
     formId,
     conflict,
     unchanged,
+    direct,
     sensitive,
     preview,
     fundsAccepted,

@@ -125,7 +125,7 @@ export function transactionAdapter(
         hasFundedMark = schema.ready;
         if (!hasFundedMark && changedInputs.some((i) => i.funded != null))
           throw new ExpenseError(
-            "Chưa thể đánh dấu đã bỏ hũ vì hệ thống cần được cập nhật. Dữ liệu hiện tại không bị thay đổi.",
+            "Chưa thể đánh dấu đã bỏ tiền vì hệ thống cần được cập nhật. Dữ liệu hiện tại không bị thay đổi.",
             503,
             "FUNDED_MIGRATION_REQUIRED",
           );

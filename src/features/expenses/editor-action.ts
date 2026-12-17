@@ -32,6 +32,25 @@ export interface ExpenseActionInput {
   newId: () => string;
 }
 
+/**
+ * A preview earns its extra step only when the change reaches figures the user
+ * already recorded. New entries for the current month, names and icons change
+ * nothing that exists, so they are saved at once.
+ */
+export function savesDirectly(action: ExpenseAction, today: string): boolean {
+  const month = today.slice(0, 7);
+  switch (action.type) {
+    case "initialize":
+    case "upsertLabel":
+    case "setJarEmoji":
+      return true;
+    case "createJar":
+      return action.start >= month;
+    default:
+      return false;
+  }
+}
+
 /** Convert the editor draft without changing or submitting it. */
 export function buildExpenseAction({
   name,

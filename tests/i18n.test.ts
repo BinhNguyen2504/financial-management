@@ -27,7 +27,13 @@ import {
 import { localeOf } from "../src/i18n/locale";
 import { english, namespaces } from "../src/i18n/messages";
 import { help } from "../src/i18n/messages/help";
-import { describeMessage, translate, translator } from "../src/i18n/translate";
+import {
+  describeMessage,
+  translate,
+  translateConfig,
+  translator,
+} from "../src/i18n/translate";
+import { navigationModules } from "../src/features/catalog";
 
 function placeholders(value: string) {
   return [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -42,6 +48,19 @@ function files(directory: string): string[] {
         : [];
   });
 }
+
+describe("product configuration", () => {
+  it("keeps module statuses and slugs when the catalog is localized", () => {
+    // A message whose English text is "planned" once turned the status into
+    // Vietnamese and hid the planned modules from the navigation.
+    for (const locale of ["vi", "en"] as const) {
+      const items = translateConfig(navigationModules, translator(locale));
+      expect(items.map((item) => [item.slug, item.status])).toEqual(
+        navigationModules.map((item) => [item.slug, item.status]),
+      );
+    }
+  });
+});
 
 describe("locale and exact financial formats", () => {
   it("defaults to Vietnamese and accepts only the two supported values", () => {

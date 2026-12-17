@@ -27,3 +27,7 @@ Thêm/sửa nội dung phải giữ ID ổn định, cập nhật phiên bản c
 ### Cải thiện thao tác — 04/11/2026
 
 Đối chiếu [thiết kế dùng chung](workspace-comfort-2026-11-04.md): đầu trang gọn, bảo vệ nháp và giữ ngữ cảnh xem theo tài khoản trong phiên. Các lựa chọn nghiệp vụ, dữ liệu và lịch sử hiện có được giữ. Phần khôi phục/làm trống nằm sau lựa chọn giao diện trong Cài đặt; không thay điều kiện restore/reset.
+
+## Vị trí lời nhắn — 18/12/2026
+
+Giữ nguyên câu "Một chút bình yên". Tổng quan vẫn đặt lời nhắn ở đầu trang (hoặc trong thẻ nếu bật); các trang khác đưa lời nhắn xuống cuối nội dung để số liệu chính lên đầu.

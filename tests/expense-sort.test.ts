@@ -45,7 +45,7 @@ describe("expense table sorting", () => {
     expect(names(rows)).toEqual(before);
   });
 
-  it("sorts 'Đã bỏ hũ' by funding plus the extra top-up", () => {
+  it("sorts 'Đã bỏ vào' by funding plus the extra top-up", () => {
     expect(
       names(sortExpenseRows(rows, { key: "funded", direction: "desc" }, "vi")),
     ).toEqual(["A", "B", "C"]);

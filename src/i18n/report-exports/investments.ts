@@ -10,7 +10,7 @@ export function reportCSV(r: InvestmentReport, locale: Locale = "vi") {
     [
       "Loại",
       "Ngày",
-      "Danh mục",
+      "Khoản đầu tư",
       "Vốn đang đầu tư",
       "Giá trị tài sản đã mua",
       "Tiền chờ",
@@ -27,7 +27,7 @@ export function reportCSV(r: InvestmentReport, locale: Locale = "vi") {
   ];
   for (const p of r.portfolios)
     lines.push([
-      tr("Danh mục đầu tư"),
+      tr("Khoản đầu tư"),
       r.asOf,
       p.name,
       p.cost,

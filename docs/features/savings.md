@@ -162,3 +162,7 @@ Tạo danh mục mới hoặc đổi tên không được trùng tên danh mục
 ## Liên kết Quỹ an toàn — 26/11/2026
 
 Danh mục tiền mặt hoặc tiền gửi có thể được gắn vào một Quỹ an toàn (thiết lập tại trang Quỹ). Ghi, sửa hoặc hủy giao dịch làm tổng quỹ giảm hiện cảnh báo trong phần xem trước và yêu cầu chọn xác nhận trước khi lưu; server từ chối nếu thiếu xác nhận hoặc sổ Quỹ đã đổi. Công thức số dư, lịch sử, chốt tháng và biên nhận Tiết kiệm không đổi. Chi tiết ở [Quỹ an toàn](funds.md#nguồn-từ-tiết-kiệm-và-số-dư-khả-dụng--26112026).
+
+## Ghi nhanh và cách gọi dễ hiểu — 18/12/2026
+
+Tạo khoản tiết kiệm, ghi **Số tiền đang có** và **Góp thêm tiền** trong tháng hiện tại lưu ngay; tháng cũ, rút, chuyển, sổ tiền gửi và vàng giữ bước xem trước. Nếu giao dịch làm Quỹ an toàn giảm, server trả `FUND_IMPACT_CONFIRMATION_REQUIRED` và form chuyển sang xem trước để xác nhận như trước. Cách gọi: "danh mục" → **khoản tiết kiệm**, "Nạp tiền từ ngoài" → Góp thêm tiền, "Vốn nạp ròng tháng" → Đã góp thêm tháng này, "Kết quả tháng" → Tiền lãi/lỗ tháng này. Khi đã có khoản tiết kiệm, nút Thêm khoản tiết kiệm nằm trong Thao tác khác. Đầu tư dùng **khoản đầu tư** và lưu ngay khi tạo/góp tháng hiện tại. Không đổi dữ liệu, sao lưu hay định dạng số CSV.

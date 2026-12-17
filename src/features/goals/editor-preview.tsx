@@ -47,7 +47,7 @@ export function GoalPreview({
             items
               .map(
                 (l) =>
-                  `${linkedSource(view.sources, l)?.name ?? tr("Nguồn liên kết chưa sẵn sàng.")}${l.kind === "investments" ? ` · ${tr(l.scope === "portfolio" ? "Toàn bộ danh mục" : "Liên kết theo từng phần")}` : ""} (${formatDecimal(String(l.share / 100), locale)}%)`,
+                  `${linkedSource(view.sources, l)?.name ?? tr("Nguồn liên kết chưa sẵn sàng.")}${l.kind === "investments" ? ` · ${tr(l.scope === "portfolio" ? "Toàn bộ khoản đầu tư" : "Liên kết theo từng phần")}` : ""} (${formatDecimal(String(l.share / 100), locale)}%)`,
               )
               .join(", ") || "—";
           return [

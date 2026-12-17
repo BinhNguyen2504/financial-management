@@ -87,7 +87,16 @@ export function ActionOptions({ children }: { children: ReactNode }) {
       >
         {t("Thao tác khác")}
       </button>
-      <div ref={body} id={id} className="action-options-body">
+      {/* Picking an option ends the choice, so the menu no longer covers
+          the tabs and figures below it. */}
+      <div
+        ref={body}
+        id={id}
+        className="action-options-body"
+        onClick={(event) => {
+          if ((event.target as Element).closest("button")) setOpen(false);
+        }}
+      >
         {children}
       </div>
     </div>

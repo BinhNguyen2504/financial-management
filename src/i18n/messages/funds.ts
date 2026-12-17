@@ -41,8 +41,6 @@ export const funds = {
   "Thử tải lại": "Try loading again",
   "Chuẩn bị theo nhịp của bạn": "Prepare at your own pace",
   "Hiểu trước, bắt đầu từng chút.": "Understand first, start small.",
-  "Chọn chi phí sinh hoạt từ Chi tiêu, tự đặt quy mô cho ba quỹ rồi ghi lại tiền đã dành riêng. Mỗi quỹ có một vai trò, một hành trình lớn lên.":
-    "Choose living costs from Expenses, set the scale of your three funds and record money set aside. Each fund has its own role and journey.",
   "Bắt đầu xây quỹ": "Start building funds",
   "Tiền trong Fund được ghi độc lập; Financial Goals có không gian riêng.":
     "Fund balances are recorded independently; Financial Goals has its own workspace.",
@@ -81,7 +79,6 @@ export const funds = {
   Còn: "Remaining",
   "theo mục tiêu bạn chọn. Bắt đầu bằng một khoản vừa sức.":
     "to meet your chosen target. Start with an affordable amount.",
-  "Ba quỹ đã đủ mức bạn đặt.": "All three funds meet your targets.",
   "Duy trì dự phòng và xem lại khi nhu cầu sinh hoạt thay đổi.":
     "Maintain reserves and review them when living needs change.",
   "Thêm tiền": "Add money",
@@ -154,26 +151,16 @@ export const funds = {
   "Tải dữ liệu mới, giữ nội dung nhập": "Load new data, keep draft",
   Bước: "Step",
   "Chi phí sinh hoạt": "Living costs",
-  "Quy mô dự phòng": "Reserve scale",
   "Thứ tự ưu tiên": "Priority order",
-  "Living expense là chi phí thiết yếu để duy trì cuộc sống mỗi tháng. Chọn những hũ bạn cần tiếp tục chi ngay cả khi thu nhập bị gián đoạn.":
+  "Chi phí sinh hoạt là những khoản thiết yếu mỗi tháng. Chọn những hũ bạn cần tiếp tục chi ngay cả khi thu nhập bị gián đoạn.":
     "Living costs are the essentials needed each month. Choose jars you would still need to fund if income stopped.",
   "Dùng mức cấu hình của tháng": "Use the configuration for month",
   "; bỏ qua điều chỉnh riêng từng tháng và hũ tích lũy.":
     "; ignore month-specific adjustments and accumulation jars.",
   "Cập nhật mức sinh hoạt từ Chi tiêu hiện tại":
     "Update living costs from current Expenses",
-  "Chưa có hũ chi tháng đang hoạt động.":
-    "No active monthly spending jars yet.",
-  "Thiết lập tại Chi tiêu": "Set up in Expenses",
-  ", sau đó tải lại dữ liệu.": ", then refresh the data.",
   " · Không còn hoạt động": " · No longer active",
   "Mức sinh hoạt:": "Living costs:",
-  "Nhập số tháng muốn dự phòng cho từng quỹ. Ví dụ phép tính: 2 tháng × mức sinh hoạt. Chọn hệ số phù hợp hoàn cảnh của bạn.":
-    "Enter the months to reserve for each fund. Example: 2 months × living costs. Choose a multiplier that fits your circumstances.",
-  "{0} — hệ số x": "{0} — multiplier x",
-  "Mục tiêu bằng mức sinh hoạt đã xác nhận nhân x; số tiền làm tròn lên đồng VND.":
-    "The target equals confirmed living costs multiplied by x, rounded up to the next VND.",
   "Quỹ chưa đủ đầu tiên trong thứ tự này sẽ là bước tiếp theo của bạn. Bạn có thể đổi thứ tự sau.":
     "The first underfunded fund in this order becomes your next step. You can change the order later.",
   "Ưu tiên {0} lên": "Move {0} up",
@@ -251,21 +238,44 @@ export const funds = {
   "Chi tiết quỹ": "Fund details",
   "Loại nguồn": "Source type",
   "Nơi giữ riêng": "Own holding location",
-  "Danh mục Tiết kiệm": "Savings category",
-  "Không còn danh mục này": "This category no longer exists",
-  "Chưa có danh mục tiền mặt hoặc tiền gửi nào còn trống để gắn.":
-    "There is no unlinked cash or deposit category to use.",
   "Gắn vào quỹ": "Link to fund",
-  "Quỹ lấy theo số đang có của danh mục và tự đổi khi bạn ghi giao dịch Tiết kiệm. Ngừng sử dụng để gỡ liên kết.":
-    "The fund follows the category's current balance and changes when you record Savings transactions. Stop using it to remove the link.",
   "Số dư khả dụng: {0}": "Available balance: {0}",
   "Đang có tại nơi nhận: {0}": "Currently at destination: {0}",
   "Quỹ này còn lấy {0} từ Tiết kiệm ({1}). Phần đó tự cập nhật theo Tiết kiệm, không ghi giao dịch tại đây.":
     "This fund also takes {0} from Savings ({1}). That part updates from Savings and is not recorded here.",
   "Từ Tiết kiệm": "From Savings",
-  "Bạn có thể thêm nơi giữ riêng hoặc gắn một danh mục Tiết kiệm vào một quỹ.":
-    "You can add your own location or link a Savings category to one fund.",
-  "Danh mục Tiết kiệm này không còn; phần liên kết đang tính 0. Ngừng nơi giữ để gỡ liên kết.":
-    "This Savings category no longer exists, so the linked part counts as 0. Stop the location to remove the link.",
   "Gồm {0} từ Tiết kiệm": "Includes {0} from Savings",
+  "Số tiền cần có": "Amount needed",
+  "Mức sinh hoạt được cộng từ các hũ chi tháng, nên bạn cần ít nhất một hũ như ăn uống hoặc tiền nhà.":
+    "Living costs are added up from monthly spending jars, so you need at least one, such as food or rent.",
+  "Tạo hũ trước": "Create a jar first",
+  "Cần {0}": "You need {0}",
+  "{0} tháng × {1}": "{0} months × {1}",
+  "Số tháng của {0}": "Months for {0}",
+  "Muốn đủ sống mấy tháng?": "How many months should it cover?",
+  "Đây là Quỹ khẩn cấp: tiền để sống tiếp khi mất thu nhập. Trang Báo cáo xem từ 6 tháng là tốt; 3 tháng là mốc đầu tiên nên đạt.":
+    "This is the Emergency fund: money to live on if income stops. Reports treats 6 months or more as good; 3 months is a first milestone.",
+  "{0} tháng": "{0} months",
+  "Thêm quỹ khác (không bắt buộc)": "Add other funds (optional)",
+  "Bạn có thể bỏ qua và thêm sau.": "You can skip this and add them later.",
+  "Cho việc bất ngờ nhỏ, như sửa xe.": "For small surprises, such as a repair.",
+  "Cho khoản đã biết trước, như bảo dưỡng.":
+    "For costs you can see coming, such as maintenance.",
+  "Chọn các hũ chi thiết yếu, chọn muốn đủ sống mấy tháng và ứng dụng tính số tiền cần có. Bắt đầu với Quỹ khẩn cấp; hai quỹ còn lại thêm sau khi cần.":
+    "Choose your essential spending jars and how many months to cover, and the app works out the amount. Start with the Emergency fund; add the other two when needed.",
+  "Các quỹ đã đủ mức bạn đặt.": "Your funds have reached the levels you set.",
+  "Chưa đặt mục tiêu": "No target set",
+  "Bạn có thể thêm quỹ này sau.": "You can add this fund later.",
+  "Đặt mục tiêu": "Set a target",
+  "Khoản tiết kiệm": "Savings category",
+  "Không còn khoản tiết kiệm này": "This category no longer exists",
+  "Chưa có khoản tiền mặt hoặc tiền gửi nào còn trống để gắn.":
+    "There is no unlinked cash or deposit category to use.",
+  "Quỹ lấy theo số đang có của khoản tiết kiệm và tự đổi khi bạn ghi giao dịch Tiết kiệm. Ngừng sử dụng để gỡ liên kết.":
+    "The fund follows the category's current balance and changes when you record Savings transactions. Stop using it to remove the link.",
+  "Bạn có thể thêm nơi giữ riêng hoặc gắn một khoản tiết kiệm vào một quỹ.":
+    "You can add your own location or link a Savings category to one fund.",
+  "Khoản tiết kiệm này không còn; phần liên kết đang tính 0. Ngừng nơi giữ để gỡ liên kết.":
+    "This Savings category no longer exists, so the linked part counts as 0. Stop the location to remove the link.",
+  "Chọn số tháng bạn muốn đủ sống.": "Choose how many months to cover.",
 } as const;

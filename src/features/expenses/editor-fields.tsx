@@ -23,7 +23,7 @@ import { MethodChoices } from "./method-choices";
 import { type useExpenseEditor } from "./use-expense-editor";
 
 export const ExpenseErrors = createContext<Record<string, string>>({});
-function Amount({
+export function Amount({
   field = "amount",
   label,
   value,
@@ -216,7 +216,7 @@ export function ExpenseEditorFields({
     <HelpButton
       pageId="budgets"
       sectionId="classification"
-      label={tr("Phương thức và nhóm mục đích")}
+      label={tr("Nơi để tiền và nhóm mục đích")}
     />
   );
   const emojiPicker = (
@@ -227,7 +227,6 @@ export function ExpenseEditorFields({
       kind={row?.kind ?? kind}
     />
   );
-  const balanceOnly = editor.mode === "month" && !!editor.balanceOnly;
 
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
@@ -241,7 +240,7 @@ export function ExpenseEditorFields({
       {editor.mode === "initialize" && (
         <p>
           {tr(
-            "Chọn tháng bắt đầu. Những tháng trước đó sẽ không được tự tạo thực chi. Bạn nhập số dư đầu kỳ khi thêm từng hũ.",
+            "Chọn tháng bắt đầu. Những tháng trước đó sẽ không được tự tạo số đã chi. Bạn nhập số dư đầu kỳ khi thêm từng hũ.",
           )}
         </p>
       )}
@@ -305,7 +304,7 @@ export function ExpenseEditorFields({
             />
           ) : (
             <LabelSelect
-              name={tr("Phương thức")}
+              name={tr("Nơi để tiền")}
               value={method}
               onChange={setMethod}
               labels={selectionView.book?.labels ?? []}
@@ -350,7 +349,7 @@ export function ExpenseEditorFields({
                   field="opening"
                   value={opening}
                   onChange={setOpening}
-                  hint={tr("Tiền đã có, không tính là góp mới hoặc thực chi.")}
+                  hint={tr("Tiền đã có, không tính là góp mới hoặc số đã chi.")}
                 />
               )}
               <LabelSelect
@@ -367,7 +366,7 @@ export function ExpenseEditorFields({
                 onClick={() => setClassifying(true)}
               >
                 <Plus size={17} aria-hidden="true" />
-                {tr("Thêm phương thức / nhóm")}
+                {tr("Thêm nơi để tiền / nhóm")}
               </button>
               <label>
                 {tr("Mô tả")}
@@ -389,18 +388,7 @@ export function ExpenseEditorFields({
           )}
         </>
       )}
-      {balanceOnly && (
-        <Amount
-          label={tr("Hiện còn bao nhiêu trong hũ?")}
-          field="closing"
-          value={closing}
-          onChange={setClosing}
-          hint={tr("Hũ đang có {0}. Nhập 0 nếu đã chi hết.", {
-            0: money(row!.available),
-          })}
-        />
-      )}
-      {editor.mode === "month" && !balanceOnly && (
+      {editor.mode === "month" && (
         <>
           <p>
             {tr("Mức mặc định:")} {money(rule?.amount ?? "0")}
@@ -507,7 +495,7 @@ export function ExpenseEditorFields({
             {label ? (
               <span className="form-readonly-value">
                 {labelKind === "method"
-                  ? tr("Phương thức")
+                  ? tr("Nơi để tiền")
                   : tr("Nhóm mục đích")}
               </span>
             ) : (
@@ -517,7 +505,7 @@ export function ExpenseEditorFields({
                   setLabelKind(e.target.value as typeof labelKind)
                 }
               >
-                <option value="method">{tr("Phương thức")}</option>
+                <option value="method">{tr("Nơi để tiền")}</option>
                 <option value="group">{tr("Nhóm mục đích")}</option>
               </select>
             )}

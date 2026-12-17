@@ -81,7 +81,7 @@ test("slow data requests show readable progress across workspaces and themes", a
     ["/budgets", "**/api/v1/expenses", "Đang tải dữ liệu chi tiêu…"],
     ["/income", "**/api/v1/income?*", "Đang tải thu nhập…"],
     ["/savings", "**/api/v1/savings?*", "Đang mở sổ tiết kiệm…"],
-    ["/investments", "**/api/v1/investments?*", "Đang tải danh mục…"],
+    ["/investments", "**/api/v1/investments?*", "Đang tải khoản đầu tư…"],
     ["/settings", "**/api/v1/data/status", "Đang kiểm tra trạng thái dữ liệu…"],
   ] as const;
   for (const [path, pattern, message] of screens) {

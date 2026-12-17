@@ -33,12 +33,14 @@ import {
   Plus,
   Sparkles,
 } from "lucide-react";
+import { useAddRequest } from "@/components/use-add-request";
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { IncomeDetails } from "./details";
 import { IncomeEditor } from "./editor";
 
-import { MissingIncome } from "./missing-income";
+import { MissingIncome, missingIncomeRows } from "./missing-income";
 import { IncomeReports } from "./report-panel";
 import { useIncomeWorkspace } from "./use-income-workspace";
 
@@ -96,6 +98,24 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
     authLost,
     details,
   } = controller;
+  const thisMonth = today.slice(0, 7);
+  const addRequested = useAddRequest(
+    "income",
+    !!view && selectedMonth === thisMonth,
+    () => {
+      setTab("month");
+      const due = missingIncomeRows(fixedRows, today);
+      // One source is waiting: that is what arrived. With several, the list of
+      // missing sources at the top of the page is the choice to make.
+      if (due.length === 1) open({ type: "monthly", row: due[0] });
+      else if (!due.length) open({ type: "oneoff" });
+    },
+  );
+  useEffect(() => {
+    if (!addRequested || selectedMonth === thisMonth) return;
+    setYear(Number(thisMonth.slice(0, 4)));
+    setMonth(Number(thisMonth.slice(5, 7)));
+  }, [addRequested, selectedMonth, thisMonth, setYear, setMonth]);
   function oneOffList(list: IncomeRow[]) {
     return list.length ? (
       <div className="income-list">
@@ -107,7 +127,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                   <Sparkles size={17} aria-hidden="true" /> {r.name}
                 </h3>
                 <StatusBadge tone="info" size="compact">
-                  {tr("Thu phát sinh")}
+                  {tr("Khoản thu khác")}
                 </StatusBadge>
               </div>
               <p className="expense-muted">{monthName(r.month, locale)}</p>
@@ -214,6 +234,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
             <>
               <div className="expense-toolbar">
                 <MonthYearSelect
+                  stepper
                   value={`${year}-${String(month).padStart(2, "0")}`}
                   onChange={(period) => {
                     setYear(Number(period.slice(0, 4)));
@@ -251,7 +272,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                     disabled={future}
                   >
                     <Plus size={17} aria-hidden="true" />
-                    {tr("Thêm thu phát sinh")}
+                    {tr("Thêm khoản thu khác")}
                   </button>
                 </div>
               </div>
@@ -313,19 +334,19 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                               )
                           : future
                             ? tr(
-                                "Tháng tương lai: chỉ xem danh mục, chưa ghi thực nhận.",
+                                "Tháng tương lai: chỉ xem nguồn thu, chưa ghi thực nhận.",
                               )
                             : missing
-                              ? tr("{0} danh mục chưa nhập trong {1}.", {
+                              ? tr("{0} nguồn thu chưa nhập trong {1}.", {
                                   0: missing,
                                   1: monthName(selectedMonth, locale),
                                 })
                               : upcoming
                                 ? tr(
-                                    "Đã ghi nhận đủ các danh mục đến ngày nhận. Còn {0} danh mục chưa đến ngày nhận.",
+                                    "Đã ghi nhận đủ các nguồn thu đến ngày nhận. Còn {0} nguồn thu chưa đến ngày nhận.",
                                     { 0: upcoming },
                                   )
-                                : tr("Đã ghi nhận đủ các danh mục đến hạn.")}
+                                : tr("Đã ghi nhận đủ các nguồn thu đến hạn.")}
                       </p>
                     </article>
                     {(fixedRows.length > 0 || oneOffRows.length > 0) && (
@@ -387,7 +408,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       className="expense-secondary"
                       onClick={() => open({ type: "create" })}
                     >
-                      {tr("Thêm danh mục")}
+                      {tr("Thêm nguồn thu")}
                     </button>
                   </div>
                   {!fixedRows.length && (
@@ -489,12 +510,13 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                   </div>
                   <div className="expense-section-heading">
                     <h2>
-                      {tr("Thu phát sinh ·")} {monthName(selectedMonth, locale)}
+                      {tr("Khoản thu khác ·")}{" "}
+                      {monthName(selectedMonth, locale)}
                     </h2>
                     <HelpButton
                       pageId="income"
                       sectionId="oneoff"
-                      label={tr("Thu phát sinh là gì?")}
+                      label={tr("Khoản thu khác là gì?")}
                     />
                   </div>
                   {oneOffList(oneOffRows)}
@@ -508,13 +530,13 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       className="expense-primary"
                       onClick={() => open({ type: "create" })}
                     >
-                      {tr("Thêm danh mục")}
+                      {tr("Thêm nguồn thu")}
                     </button>
                   </div>
                   <p className="expense-muted income-configuration-note">
                     {tr("Cấu hình tại")} {monthName(selectedMonth, locale)}
                     {tr(
-                      ". Danh mục tự tiếp tục qua năm mới; tiền mỗi tháng nhập riêng.",
+                      ". Nguồn thu tự tiếp tục qua năm mới; tiền mỗi tháng nhập riêng.",
                     )}
                   </p>
                   {!categories.length && (
@@ -566,7 +588,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                               onClick={() =>
                                 open({ type: "configure", category: c })
                               }
-                              aria-label={tr("Sửa danh mục {0}", {
+                              aria-label={tr("Sửa nguồn thu {0}", {
                                 0: rule.name,
                               })}
                             >
@@ -589,7 +611,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                                     category: c,
                                   })
                                 }
-                                aria-label={tr("{0} danh mục {1}", {
+                                aria-label={tr("{0} nguồn thu {1}", {
                                   0: hasReceipts ? tr("Ngừng") : tr("Xóa"),
                                   1: rule.name,
                                 })}
@@ -699,13 +721,13 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       </select>
                     </label>
                     <label className="income-select">
-                      {tr("Danh mục")}
+                      {tr("Nguồn thu")}
                       <select
                         value={categoryId}
                         disabled={kind === "oneoff"}
                         onChange={(e) => setCategoryId(e.target.value)}
                       >
-                        <option value="">{tr("Tất cả danh mục")}</option>
+                        <option value="">{tr("Tất cả nguồn thu")}</option>
                         {categories.map((c) => (
                           <option key={c.id} value={c.id}>
                             {(ruleAt(c, `${year}-12`) ?? c.rules[0]).name}
@@ -738,7 +760,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                         {tr("Năm")} {year} {tr("· tháng")} {from}–{to}
                       </h3>
                       <p>
-                        {report.categories.length} {tr("danh mục ·")}{" "}
+                        {report.categories.length} {tr("nguồn thu ·")}{" "}
                         {report.oneOffs.length} {tr("khoản phát sinh")}
                       </p>
                     </article>

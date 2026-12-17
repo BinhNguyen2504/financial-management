@@ -326,7 +326,7 @@ export function applyAction(
           l.savings?.categoryId === link.categoryId,
       )
     )
-      fail("Danh mục Tiết kiệm này đã gắn vào một quỹ.");
+      fail("Khoản tiết kiệm này đã gắn vào một quỹ.");
     // An absent link stays absent, so restored history compares equal to older books.
     const next = {
       name: action.name,

@@ -51,7 +51,7 @@ export function MethodChoices({
   return (
     <div className="method-choices-field">
       <span id={`${id}-label`} className="method-choices-label">
-        {tr("Phương thức")}
+        {tr("Nơi để tiền")}
         <span className="required-mark" aria-hidden="true">
           *
         </span>

@@ -17,7 +17,7 @@ async function login(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/investments$/);
   await expect(
-    page.getByRole("button", { name: "Thêm danh mục", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),
   ).toBeEnabled();
 }
 async function view(page: Page): Promise<InvestmentView> {
@@ -40,20 +40,30 @@ async function save(page: Page) {
     .last()
     .getAttribute("aria-labelledby");
   const d = page.locator(`dialog[aria-labelledby="${titleId}"]`);
-  await d
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+  // A new category or this month's cash saves directly; the rest is compared.
+  const direct = d.getByRole("button", { name: "Lưu", exact: true });
   await expect(
-    d.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    direct.or(
+      d.getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+    ),
   ).toBeVisible();
-  await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await d
+      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+      .click();
+    await expect(
+      d.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    ).toBeVisible();
+    await d.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  }
   await expect(d).toBeHidden();
 }
 async function category(page: Page, name: string, kind = "investment") {
   await page
-    .getByRole("button", { name: "Thêm danh mục", exact: true })
+    .getByRole("button", { name: "Thêm khoản đầu tư", exact: true })
     .click();
-  await page.getByLabel("Tên danh mục", { exact: true }).fill(name);
+  await page.getByLabel("Tên khoản đầu tư", { exact: true }).fill(name);
   await page.getByLabel("Ngày bắt đầu", { exact: true }).fill(start);
   await save(page);
   const v = await view(page);
@@ -73,7 +83,7 @@ async function begin(page: Page, kind: string, id: string) {
     .selectOption(kind);
   await page.getByLabel("Ngày giao dịch", { exact: true }).fill(start);
   await page
-    .getByRole("combobox", { name: "Danh mục / ví", exact: true })
+    .getByRole("combobox", { name: "Khoản đầu tư / ví", exact: true })
     .selectOption(id);
 }
 async function fixture(page: Page) {
@@ -81,7 +91,7 @@ async function fixture(page: Page) {
   for (const a of data.actions) await command(page, a);
   await page.reload();
   await expect(
-    page.getByRole("tab", { name: "Danh mục", exact: true }),
+    page.getByRole("tab", { name: "Khoản đầu tư", exact: true }),
   ).toBeVisible();
   return data;
 }
@@ -367,10 +377,11 @@ test("sample portfolio, privacy scope, cross-year reports and full exports", asy
   await page
     .getByRole("button", { name: "Ghi giao dịch", exact: true })
     .click();
+  // Hidden amounts block saving whichever way this transaction saves.
   await expect(
     page
       .getByRole("dialog")
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+      .getByRole("button", { name: /^(Lưu|Xem trước thay đổi)$/ }),
   ).toBeDisabled();
   await page
     .getByRole("button", { name: "Hiện tiền trong cửa sổ này", exact: true })
@@ -378,7 +389,7 @@ test("sample portfolio, privacy scope, cross-year reports and full exports", asy
   await expect(
     page
       .getByRole("dialog")
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+      .getByRole("button", { name: /^(Lưu|Xem trước thay đổi)$/ }),
   ).toBeEnabled();
   await page
     .getByRole("dialog")
@@ -393,7 +404,7 @@ test("sample portfolio, privacy scope, cross-year reports and full exports", asy
     page.getByRole("heading", { name: "Bảng diễn biến", exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("tabpanel")).not.toContainText("3.000.000");
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).focus();
+  await page.getByRole("tab", { name: "Khoản đầu tư", exact: true }).focus();
   await page.keyboard.press("End");
   await expect(
     page.getByRole("tab", { name: "Quản lý", exact: true }),
@@ -416,7 +427,7 @@ test("sample portfolio, privacy scope, cross-year reports and full exports", asy
     ),
   ).toBeTruthy();
   await page.getByRole("button", { name: "Hiện số tiền", exact: true }).click();
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).click();
+  await page.getByRole("tab", { name: "Khoản đầu tư", exact: true }).click();
   await page.screenshot({
     path: `artifacts/investments-sample-${info.project.name}.png`,
     fullPage: true,
@@ -450,7 +461,7 @@ test("a portfolio row records any transaction type without losing its portfolio"
   page,
 }) => {
   await login(page);
-  const asset = await category(page, "Danh mục một nút");
+  const asset = await category(page, "Khoản đầu tư một nút");
   const wallet = (await view(page)).book!.categories.find(
     (c) => c.parentCategoryId === asset,
   )!.id;
@@ -458,7 +469,7 @@ test("a portfolio row records any transaction type without losing its portfolio"
   const row = page.locator(".investment-table tbody tr");
   await expect(row.getByRole("button")).toHaveCount(2);
   const record = row.getByRole("button", {
-    name: "Giao dịch Danh mục một nút",
+    name: "Giao dịch Khoản đầu tư một nút",
     exact: true,
   });
   await record.hover();
@@ -470,7 +481,7 @@ test("a portfolio row records any transaction type without losing its portfolio"
     exact: true,
   });
   const kind = editor.getByLabel("Loại giao dịch", { exact: true });
-  const target = editor.getByLabel("Danh mục / ví", { exact: true });
+  const target = editor.getByLabel("Khoản đầu tư / ví", { exact: true });
   await expect(kind).toHaveValue("buy");
   await expect(target).toHaveValue(asset);
   await expect(editor.getByLabel("Nguồn tiền", { exact: true })).toHaveValue(
@@ -495,7 +506,7 @@ test("a portfolio row records any transaction type without losing its portfolio"
   const card = page.locator(".investment-card");
   await expect(card.getByRole("button")).toHaveCount(2);
   await expect(
-    card.getByRole("button", { name: "Giao dịch Danh mục một nút" }),
+    card.getByRole("button", { name: "Giao dịch Khoản đầu tư một nút" }),
   ).toContainText("Giao dịch");
 });
 
@@ -503,12 +514,12 @@ test("portfolio-owned wallets follow 10/7/3/8, sell all, withdraw and restart cu
   page,
 }, info) => {
   await login(page);
-  const asset = await category(page, "Danh mục 10-7-3");
+  const asset = await category(page, "Khoản đầu tư 10-7-3");
   await page
-    .getByRole("button", { name: "Chi tiết Danh mục 10-7-3", exact: true })
+    .getByRole("button", { name: "Chi tiết Khoản đầu tư 10-7-3", exact: true })
     .click();
   const parent = page.getByRole("dialog", {
-    name: "Danh mục 10-7-3",
+    name: "Khoản đầu tư 10-7-3",
     exact: true,
   });
   await expect(
@@ -562,7 +573,7 @@ test("portfolio-owned wallets follow 10/7/3/8, sell all, withdraw and restart cu
   await parent
     .getByRole("button", { name: "Thêm ví tiền chờ", exact: true })
     .click();
-  await page.getByLabel("Tên danh mục", { exact: true }).fill("Ví phụ");
+  await page.getByLabel("Tên khoản đầu tư", { exact: true }).fill("Ví phụ");
   await save(page);
   await expect(parent.locator(".investment-wallet")).toHaveCount(2);
   await parent.getByRole("button", { name: "Bán", exact: true }).click();
@@ -585,7 +596,7 @@ test("portfolio-owned wallets follow 10/7/3/8, sell all, withdraw and restart cu
   });
   const cashWallet = parent
     .locator(".investment-wallet")
-    .filter({ hasText: "Danh mục 10-7-3" });
+    .filter({ hasText: "Khoản đầu tư 10-7-3" });
   await cashWallet
     .getByRole("button", { name: "Rút tiền", exact: true })
     .click();

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
+import { chooseFundMonths } from "./helpers/fund-months";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { visualThemeKeys } from "../../src/components/visual-theme";
 import { vietnamClock } from "../../src/domain/shared/clock";
@@ -131,7 +132,7 @@ test("empty state and two-button footer have real spacing at every viewport", as
   }
 });
 
-test("three-button preview and nested discard preserve order, draft and focus", async ({
+test("direct-save footer and nested discard preserve order, draft and focus", async ({
   page,
 }) => {
   await login(page);
@@ -141,24 +142,16 @@ test("three-button preview and nested discard preserve order, draft and focus", 
   await parent
     .getByLabel("Số tiền đích (VND)", { exact: true })
     .fill("100000000");
-  await parent
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+  // A new goal moves no money, so it saves without a comparison step.
   await expect(
-    parent.getByRole("button", { name: "Xác nhận lưu", exact: true }),
+    parent.getByRole("button", { name: "Lưu", exact: true }),
   ).toBeVisible();
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     const footer = parent.locator(".dialog-footer-actions");
     const geometry = await separated(footer, 12);
-    expect(geometry.controls).toHaveLength(3);
-    if (viewport.width <= 640) {
-      expect(geometry.controls[2].y).toBeGreaterThanOrEqual(
-        Math.max(...geometry.controls.slice(0, 2).map((c) => c.bottom)) + 11.5,
-      );
-    }
+    expect(geometry.controls).toHaveLength(2);
   }
-  await parent.getByRole("button", { name: "Quay lại", exact: true }).click();
   await expect(parent.getByLabel("Tên mục tiêu", { exact: true })).toHaveValue(
     "Mua xe",
   );
@@ -264,13 +257,11 @@ test("fund setup separates its call to action, priority controls and three-butto
   await page.getByLabel(/Sinh hoạt thiết yếu/).check();
   const footer = page.locator(".dialog-footer-actions");
   await footer.getByRole("button", { name: "Tiếp tục", exact: true }).click();
-  for (const [fund, value] of [
-    ["Quỹ khẩn cấp", "6"],
-    ["Quỹ phát sinh", "1"],
-    ["Quỹ chi dự kiến", "2"],
-  ]) {
-    await page.getByLabel(`${fund} — hệ số x`, { exact: true }).fill(value);
-  }
+  await chooseFundMonths(page, {
+    emergency: "6",
+    rainy_day: "1",
+    sinking: "2",
+  });
   await footer.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   expect((await separated(footer, 12)).controls).toHaveLength(3);
   for (const row of await page.locator(".fund-priorities li").all())
@@ -434,7 +425,7 @@ test("shared actions remain spaced across populated application pages and dialog
       path === "budgets"
         ? "Phân loại"
         : path === "income"
-          ? "Thêm thu phát sinh"
+          ? "Thêm khoản thu khác"
           : path === "savings" || path === "investments"
             ? "Ghi giao dịch"
             : path === "funds"

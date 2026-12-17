@@ -55,11 +55,11 @@ export function IncomeReports({
     chart === "types"
       ? [
           { id: "fixed", name: tr("Cố định"), total: report.fixed },
-          { id: "oneoff", name: tr("Thu phát sinh"), total: report.oneoff },
+          { id: "oneoff", name: tr("Khoản thu khác"), total: report.oneoff },
         ]
       : [
           ...categories,
-          { id: "oneoff", name: tr("Thu phát sinh"), total: report.oneoff },
+          { id: "oneoff", name: tr("Khoản thu khác"), total: report.oneoff },
         ];
   return (
     <>
@@ -169,14 +169,14 @@ export function IncomeReports({
             <tr>
               <th scope="row">
                 <button className="income-link" onClick={() => onDetails()}>
-                  {tr("Thu phát sinh · xem chi tiết")}
+                  {tr("Khoản thu khác · xem chi tiết")}
                 </button>
               </th>
               {report.months.map((m) => (
                 <td key={m.month}>
                   <button
                     className="income-link"
-                    aria-label={tr("Thu phát sinh tháng {0}: {1}", {
+                    aria-label={tr("Khoản thu khác tháng {0}: {1}", {
                       0: Number(m.month.slice(5)),
                       1: displayMoney(m.oneoff),
                     })}
@@ -197,7 +197,7 @@ export function IncomeReports({
                   {displayMoney(m.total)}
                   {m.missing > 0 && (
                     <StatusBadge tone="warning" size="compact">
-                      {m.missing} {tr("danh mục chưa nhập")}
+                      {m.missing} {tr("nguồn thu chưa nhập")}
                     </StatusBadge>
                   )}
                 </td>
@@ -226,7 +226,7 @@ export function IncomeReports({
             <select value={chart} onChange={(e) => setChart(e.target.value)}>
               <option value="columns">{tr("Cột theo tháng")}</option>
               <option value="line">{tr("Đường xu hướng")}</option>
-              <option value="shares">{tr("Tỷ trọng danh mục")}</option>
+              <option value="shares">{tr("Tỷ trọng nguồn thu")}</option>
               <option value="types">{tr("Cố định / Phát sinh")}</option>
             </select>
           </label>
@@ -286,13 +286,13 @@ export function IncomeReports({
                     key={m.month}
                     {...tooltip.trigger(
                       m.month,
-                      `${monthName(m.month, locale)}: ${displayMoney(m.total)}${m.total === null ? tr(", chưa có dữ liệu") : ""}${m.missing ? tr(", {0} danh mục chưa nhập", { 0: m.missing }) : ""}`,
+                      `${monthName(m.month, locale)}: ${displayMoney(m.total)}${m.total === null ? tr(", chưa có dữ liệu") : ""}${m.missing ? tr(", {0} nguồn thu chưa nhập", { 0: m.missing }) : ""}`,
                     )}
                   >
                     <title>
                       {formatMonth(m.month!, locale)}: {displayMoney(m.total)}
                       {m.missing
-                        ? tr(" · {0} danh mục chưa nhập", { 0: m.missing })
+                        ? tr(" · {0} nguồn thu chưa nhập", { 0: m.missing })
                         : ""}
                     </title>
                     {m.total !== null ? (
@@ -337,7 +337,7 @@ export function IncomeReports({
                   </span>
                   {activeMonth.missing > 0 && (
                     <StatusBadge tone="warning" size="compact">
-                      {activeMonth.missing} {tr("danh mục chưa nhập")}
+                      {activeMonth.missing} {tr("nguồn thu chưa nhập")}
                     </StatusBadge>
                   )}
                 </>

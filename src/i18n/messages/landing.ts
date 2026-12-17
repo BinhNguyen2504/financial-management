@@ -1,7 +1,5 @@
 // Public product copy and fixed illustrative data only; never account data.
 export const landing = {
-  "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Mỗi danh mục Đầu tư là một nguồn gồm tài sản và toàn bộ tiền chờ. Xem trước rồi xác nhận lưu.":
-    "Goals use linked sources or a separate ledger, with a contribution plan and history. Each investment portfolio is one source including its assets and all owned cash. Preview, then confirm saving.",
   "Kế hoạch góp": "Contribution plan",
   "Khám phá từng sổ với dữ liệu minh họa. Từ Tổng quan, chọn Mở để xem chi tiết hoặc thử che số tiền.":
     "Explore each ledger with sample data. From Overview, choose Open for details or try hiding amounts.",
@@ -9,7 +7,7 @@ export const landing = {
     "How much came in this month? What remains in your jars? Start with Overview and choose Open to explore each ledger with sample data.",
 
   Mở: "Open",
-  "Danh mục cố định là nguồn thu lặp lại, không có nghĩa số tiền cố định. Thu phát sinh là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa danh mục khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.":
+  "Danh mục cố định là nguồn thu lặp lại, không có nghĩa số tiền cố định. Khoản thu khác là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa danh mục khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.":
     "A fixed category is a recurring income source, not necessarily a fixed amount. Additional income is a one-off entry. Not entered is different from a recorded zero. Delete a category when no receipts remain in any month; otherwise use Stop.",
   "Emergency Fund đã chuẩn bị 50% mục tiêu":
     "Emergency Fund has reached 50% of its target",
@@ -23,8 +21,8 @@ export const landing = {
   "Tìm câu trả lời để bắt đầu tự tin hơn.":
     "Find the answers you need to get started with confidence.",
   "Kỳ minh họa cố định": "Fixed illustrative period",
-  "Hũ chi tháng và tích lũy, có emoji riêng, phân loại ngân hàng/ví, đánh dấu hũ đã bỏ tiền và bộ lọc hũ.":
-    "Monthly and accumulation jars, with custom emoji, bank and wallet categories, a funded mark per jar and jar filtering.",
+  "Bỏ tiền vào hũ đầu tháng, bấm Vừa chi mỗi lần chi và nhìn số còn lại của từng hũ.":
+    "Put money into jars at the start of the month, tap Just spent each time you spend, and see what is left in each jar.",
   "Vào ứng dụng": "Open app",
   "Bắt đầu hành trình của bạn": "Start your journey",
   "Bắt đầu sử dụng": "Get started",
@@ -125,16 +123,14 @@ export const landing = {
   "Bắt đầu từ hôm nay.": "Starts today.",
   "Một khoản thu. Một hũ chi tiêu. Một bước chủ động.":
     "One income entry. One spending jar. One step forward.",
-  "Chia trước, chi sau. Hũ là phần tiền dành cho một mục đích; ngân hàng, ví hay tiền mặt là nơi bạn quy ước để chi. Đối chiếu số còn lại để biết tháng này thừa thiếu ra sao.":
-    "Allocate first, spend later. A jar is money set aside for a purpose; a bank, wallet or cash is where you plan to spend from. Check the remaining balance to understand this month's surplus or shortfall.",
-  "Nguồn thu đều đặn là nguồn thu lặp lại, không có nghĩa số tiền cố định. Thu phát sinh là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa danh mục khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.":
-    "A fixed category is a recurring income source, not necessarily a fixed amount. Additional income is a one-off entry. Not entered is different from a recorded zero. Delete a category when no receipts remain in any month; otherwise use Stop.",
+  "Chia trước, chi sau. Hũ là phần tiền dành cho một mục đích; ngân hàng, ví hay tiền mặt là nơi bạn để tiền. Mỗi lần chi, bấm Vừa chi và nhập số tiền để biết hũ còn bao nhiêu.":
+    "Divide first, spend later. A jar is money set aside for one purpose; a bank, wallet or cash is where you keep it. Each time you spend, tap Just spent and enter the amount to see what is left in the jar.",
   "Tách tài sản mở đầu, tiền góp mới và lãi/lỗ. Chuyển giữa các khoản tiết kiệm chỉ đổi nơi giữ, không làm tăng tổng tài sản. Với vàng mở đầu, ghi tổng giá vốn và giá bán lại dự kiến cho một đơn vị đã chọn.":
     "Separate opening assets, new contributions and gains/losses. Moving savings between holdings changes where they are held, without increasing total assets. For opening gold, record total cost basis and estimated resale price per selected unit.",
   "Tách vốn, tiền chờ và kết quả đầu tư. Định giá có ngày giúp đọc đúng giá trị tài sản; cập nhật định giá không thay đổi tiền trong ví. Xem trước tác động trước khi lưu giao dịch.":
     "Separate capital, available cash and investment results. Dated valuations help you read asset values correctly; updating a valuation does not change wallet cash. Preview the impact before saving a transaction.",
-  "Ba quỹ có mục đích riêng. Mục tiêu lấy từ mức sinh hoạt đã xác nhận và hệ số bạn chọn. Cập nhật nguồn từ Chi tiêu cần xem trước và xác nhận; đổi mục tiêu không tự thêm tiền vào quỹ. Trong sổ giao dịch, dùng biểu tượng bút để sửa và thùng rác để hủy, có lưu lịch sử. Có thể gắn khoản tiền mặt hoặc tiền gửi trong Tiết kiệm vào một quỹ; giao dịch làm quỹ giảm sẽ được cảnh báo trước khi lưu.":
-    "Each fund has its own purpose. Targets use confirmed living costs and your chosen multipliers. Updates from Expenses need a preview and confirmation; changing a target does not add money to a fund. In the transaction ledger, use the pencil to edit and the bin to void; history is preserved. You can link Savings cash or deposits to one fund; a transaction that lowers a fund is flagged before saving.",
+  "Chọn muốn đủ sống mấy tháng, ứng dụng tính số tiền cần có từ các hũ sinh hoạt. Quỹ phát sinh và Quỹ chi dự kiến là tùy chọn. Đổi mục tiêu không tự thêm tiền vào quỹ. Có thể gắn khoản tiền mặt hoặc tiền gửi trong Tiết kiệm vào một quỹ; giao dịch làm quỹ giảm sẽ được cảnh báo trước khi lưu.":
+    "Choose how many months to cover and the app works out the amount from your living-cost jars. The Rainy day and Sinking funds are optional. Changing a target does not add money to a fund. You can link a cash or deposit category in Savings to one fund; a transaction that reduces the fund shows a warning before saving.",
   "Chuẩn bị từng quỹ dự phòng theo nhu cầu sinh hoạt của bạn.":
     "Build each reserve fund around your living expenses.",
   "3 tháng": "3 months",
@@ -161,11 +157,10 @@ export const landing = {
   "Kế hoạch tháng": "Monthly plan",
   "Chi hàng tháng · Đã dùng 65%": "Monthly spending · 65% used",
   "Chi hàng tháng · Đã dùng 56%": "Monthly spending · 56% used",
-  "THỰC CHI THEO THÁNG": "ACTUAL SPENDING BY MONTH",
+  "ĐÃ CHI THEO THÁNG": "SPENT BY MONTH",
   "Nhìn rõ những khoản đang đầu tư.": "See your investments clearly.",
   "Theo dõi tài sản và tiền chờ, kèm ngày cập nhật giá trị.":
     "Track your assets and available cash, with a valuation date.",
-  "1 danh mục · 1 ví": "1 portfolio · 1 wallet",
   "Định giá 30/06/2026": "Valued on 30/06/2026",
   "Tiền chờ · Không tính ROI": "Available cash · Excluded from ROI",
   "TÀI SẢN ĐẦU TƯ CUỐI THÁNG": "INVESTMENT ASSETS AT MONTH END",
@@ -173,8 +168,6 @@ export const landing = {
     "Read each portfolio clearly and review transactions by month and reporting period.",
   "Đối chiếu giao dịch theo tháng, kỳ báo cáo và lịch sử thay đổi theo dòng thời gian.":
     "Review transactions by month, reporting period and a timeline of changes.",
-  "Danh mục đang theo dõi": "Portfolios tracked",
-  "2 danh mục": "2 portfolios",
   "Tiền tích lũy": "Accumulated cash",
   "Tiền · Tích lũy đều đặn": "Cash · Regular saving",
   "Sổ tiết kiệm": "Term deposit",
@@ -204,7 +197,7 @@ export const landing = {
   "Quỹ khẩn cấp đã chuẩn bị 50% mục tiêu":
     "Emergency Fund has reached 50% of its target",
   "Đã chuẩn bị 50% · Mức sinh hoạt": "50% funded · Living costs",
-  "Minh họa mức thực chi khác nhau qua sáu tháng":
+  "Minh họa mức đã chi khác nhau qua sáu tháng":
     "Illustrative spending differences over six months",
   "Minh họa xu hướng qua sáu tháng": "Illustrative trend over six months",
   "T{0}": "M{0}",
@@ -229,10 +222,7 @@ export const landing = {
   "Hũ chi tháng · Hũ tích lũy · Ghi sử dụng tiền tích lũy":
     "Monthly jars · Accumulating jars · Record accumulated spending",
   "Hiểu rõ vốn và giá trị hiện tại.": "Understand capital and current value.",
-  "Danh mục · Tiền chờ · Lãi/lỗ": "Portfolios · Available cash · Gains/losses",
   "Nhìn thấy hành trình tích lũy.": "See your savings journey.",
-  "Tiền · Sổ tiền gửi · Vàng · Danh mục và giao dịch rõ từng cột":
-    "Cash · Term deposits · Gold · Clear portfolio and transaction columns",
   "TÀI CHÍNH CÁ NHÂN, THEO NHỊP CỦA BẠN": "PERSONAL FINANCES, AT YOUR OWN PACE",
   "Một nơi rõ ràng hơn": "A clearer place",
   cho: "for",
@@ -308,4 +298,15 @@ export const landing = {
     "On desktop, the collapse button is next to the logo. On your phone, tap outside the menu to close it.",
   "Quản lý tài chính cá nhân | Financial Manager":
     "Personal finance management | Financial Manager",
+  "Nguồn thu đều đặn là nguồn thu lặp lại, không có nghĩa số tiền cố định. Khoản thu khác là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa nguồn thu khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.":
+    "A fixed category is a recurring income source, not necessarily a fixed amount. Additional income is a one-off entry. Not entered is different from a recorded zero. Delete a category when no receipts remain in any month; otherwise use Stop.",
+  "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Mỗi khoản đầu tư là một nguồn gồm tài sản và toàn bộ tiền chờ. Xem trước rồi xác nhận lưu.":
+    "Goals use linked sources or a separate ledger, with a contribution plan and history. Each investment portfolio is one source including its assets and all owned cash. Preview, then confirm saving.",
+  "1 khoản đầu tư · 1 ví": "1 portfolio · 1 wallet",
+  "Khoản tiết kiệm đang theo dõi": "Portfolios tracked",
+  "2 khoản tiết kiệm": "2 portfolios",
+  "Khoản đầu tư · Tiền chờ · Lãi/lỗ":
+    "Portfolios · Available cash · Gains/losses",
+  "Tiền · Sổ tiền gửi · Vàng · Khoản tiết kiệm và giao dịch rõ từng cột":
+    "Cash · Term deposits · Gold · Clear portfolio and transaction columns",
 } as const;

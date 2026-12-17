@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   buildExpenseAction,
+  savesDirectly,
   type ExpenseActionInput,
 } from "../src/features/expenses/editor-action";
 import { buildIncomeAction } from "../src/features/income/editor-action";
@@ -17,6 +18,35 @@ const id = "00000000-0000-4000-8000-000000000001";
 const categoryId = "00000000-0000-4000-8000-000000000002";
 const lotId = "00000000-0000-4000-8000-000000000003";
 const large = "999999999999999999999999";
+
+describe("expense changes that need no comparison first", () => {
+  const today = "2026-12-17";
+  const create = (start: string) => ({
+    type: "createJar" as const,
+    id,
+    kind: "monthly" as const,
+    start,
+    opening: "0",
+    name: "Ăn uống",
+    description: "",
+    method: "Tiền mặt",
+    group: "",
+    amount: "3000000",
+  });
+  it("saves a new jar at once only when it changes no earlier month", () => {
+    expect(savesDirectly(create("2026-12"), today)).toBe(true);
+    expect(savesDirectly(create("2027-01"), today)).toBe(true);
+    expect(savesDirectly(create("2026-11"), today)).toBe(false);
+  });
+  it("keeps the comparison for changes that reach other months", () => {
+    expect(savesDirectly({ type: "initialize", start: "2026-12" }, today)).toBe(
+      true,
+    );
+    expect(
+      savesDirectly({ type: "stopJar", jarId: id, month: "2027-01" }, today),
+    ).toBe(false);
+  });
+});
 
 describe("editor draft to action compatibility", () => {
   it("preserves exact amounts and allocates IDs only for actions that create records", () => {

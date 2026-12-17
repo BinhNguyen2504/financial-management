@@ -32,7 +32,7 @@ async function setup(page: Page) {
   expect(response.ok(), await response.text()).toBe(true);
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "Thêm danh mục", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),
   ).toBeEnabled();
 }
 

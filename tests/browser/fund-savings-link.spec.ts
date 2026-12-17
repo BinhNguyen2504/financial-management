@@ -141,7 +141,7 @@ test("links a Savings category to a fund, shows balances and warns before a with
     .getByLabel("Loại nguồn", { exact: true })
     .selectOption("savings");
   await dialog
-    .getByLabel("Danh mục Tiết kiệm", { exact: true })
+    .getByLabel("Khoản tiết kiệm", { exact: true })
     .selectOption(category);
   await expect(
     dialog.getByLabel("Tên nơi giữ tiền", { exact: true }),

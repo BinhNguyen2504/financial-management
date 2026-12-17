@@ -187,10 +187,10 @@ export function SavingsEditorFields({
   }
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
-      <legend>{tr("Thông tin giao dịch / danh mục")}</legend>
+      <legend>{tr("Thông tin cần nhập")}</legend>
       {["create", "configure"].includes(mode.type) && (
         <>
-          {input("name", tr("Tên danh mục"))}
+          {input("name", tr("Tên khoản tiết kiệm"))}
           {input("description", tr("Mô tả"), "text", false, false)}
           {select(
             "emoji",
@@ -279,9 +279,9 @@ export function SavingsEditorFields({
         <>
           {select(
             "categoryId",
-            tr("Danh mục vàng"),
+            tr("Khoản vàng"),
             <>
-              <option value="">{tr("Chọn danh mục")}</option>
+              <option value="">{tr("Chọn khoản tiết kiệm")}</option>
               {categories
                 .filter((c) => c.kind === "gold")
                 .map((c) => (
@@ -306,9 +306,9 @@ export function SavingsEditorFields({
         <>
           {select(
             "categoryId",
-            tr("Danh mục"),
+            tr("Khoản tiết kiệm"),
             <>
-              <option value="">{tr("Chọn danh mục")}</option>
+              <option value="">{tr("Chọn khoản tiết kiệm")}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   {names(c)}

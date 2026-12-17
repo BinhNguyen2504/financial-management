@@ -112,7 +112,10 @@ test("imported review data renders across budgets, income, savings, overview and
   await page.getByRole("button", { name: "Đóng", exact: true }).click();
   await page.getByRole("tab", { name: "Báo cáo", exact: true }).click();
   await expect(
-    page.getByRole("region", { name: "Tài sản theo danh mục", exact: true }),
+    page.getByRole("region", {
+      name: "Tài sản theo khoản tiết kiệm",
+      exact: true,
+    }),
   ).toContainText("Techcombank");
   await page
     .getByLabel("Từ ngày", { exact: true })

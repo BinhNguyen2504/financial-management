@@ -425,4 +425,34 @@ describe("Fund scenes", () => {
         }).success,
       ).toBe(false);
   });
+  it("treats an unused fund as having no target, and still needs the emergency fund", () => {
+    const expense = expenses(),
+      source = livingSource(expense, "2026-10");
+    const config: FundAction = {
+      type: "configure",
+      id: randomUUID(),
+      jarIds: source.items.map((i) => i.jarId),
+      expectedExpenseVersion: 7,
+      sourceMonth: "2026-10",
+      applyLiving: true,
+      multipliers: { emergency: "3", rainy_day: "0", sinking: "0" },
+      priority: [...fundIds],
+    };
+    const book = applyAction(null, config, source, clock);
+    const state = replay(book);
+    expect(state.target).toBe("27000000");
+    expect(state.missing).toBe("27000000");
+    expect(state.funds[1]).toMatchObject({
+      target: "0",
+      missing: "0",
+      percent: "0.00",
+    });
+    expect(() => validateFundBook(book)).not.toThrow();
+    expect(
+      actionSchema.safeParse({
+        ...config,
+        multipliers: { ...config.multipliers, emergency: "0" },
+      }).success,
+    ).toBe(false);
+  });
 });

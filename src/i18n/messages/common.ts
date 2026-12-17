@@ -30,12 +30,12 @@ export const common = {
     "See how much you received this month and which sources still need an entry.",
   "Chưa nhập: bạn chưa ghi số thực nhận. Nhập 0 ₫ nếu tháng này không nhận tiền từ nguồn đó.":
     "Not entered means the actual receipt is missing. Enter 0 \u20ab if this source paid nothing this month.",
-  "Xem tiền đã thu, đã chi và các khoản tích lũy trong một trang.":
-    "See income, spending and savings on one page.",
+  "Biết tháng này còn bao nhiêu trong các hũ, cùng tiền đã thu và các khoản tích lũy.":
+    "See how much is left in this month's jars, with income and savings alongside.",
   "Chọn các thẻ thông tin bạn muốn theo dõi":
     "Choose the information cards you want to follow",
-  "Biết khoản nào chưa nhập hoặc cần kiểm tra lại":
-    "See missing entries and figures that need checking",
+  "Gọi tên hũ vượt mức, sắp hết và khoản cần kiểm tra lại":
+    "Names jars that are over or nearly empty, and entries to check",
   "Mở từng sổ để cập nhật và xem chi tiết":
     "Open each book to update it and review details",
   "Theo dõi số tiền thực nhận từ lương và các khoản thu thêm theo tháng.":
@@ -62,8 +62,6 @@ export const common = {
     "Review changes in a timeline",
   "Theo dõi sổ đến hạn và xem báo cáo":
     "Track maturing deposits and view reports",
-  "Biết tiền đã đầu tư, tài sản đang giữ và tiền chờ trong từng danh mục.":
-    "See invested money, current holdings and available cash in each portfolio.",
   "Ghi mua, bán, nạp và rút tiền":
     "Record purchases, sales, deposits and withdrawals",
   "Cập nhật giá trị tài sản đang giữ": "Update the value of current holdings",
@@ -71,8 +69,8 @@ export const common = {
     "Review unrealized gains and losses and transaction history",
   "Chuẩn bị tiền cho biến cố lớn, chi phí bất ngờ và khoản chi đã dự kiến.":
     "Prepare money for major disruptions, unexpected costs and planned expenses.",
-  "Đặt mục tiêu quỹ theo chi phí sinh hoạt":
-    "Set fund targets based on living costs",
+  "Chọn muốn đủ sống mấy tháng để biết số tiền cần có":
+    "Choose how many months to cover and see the amount needed",
   "Ghi tiền đã dành riêng và nơi giữ tiền":
     "Record money set aside and where it is held",
   "Biết còn thiếu bao nhiêu và quỹ đủ trang trải mấy tháng":
@@ -107,8 +105,6 @@ export const common = {
   "Chưa có khoản tiết kiệm. Thêm tiền tiết kiệm, sổ tiền gửi hoặc vàng bạn đang có.":
     "No savings recorded. Add cash savings, term deposits or gold you already own.",
   "Mở Tiết kiệm để cập nhật": "Open Savings to update values",
-  "Chưa có danh mục đầu tư. Tạo danh mục rồi ghi tiền chờ hoặc tài sản đang giữ.":
-    "No portfolio yet. Create one and record available cash or current holdings.",
   "Mở Đầu tư để cập nhật": "Open Investments to update values",
   "Chưa thiết lập quỹ. Chọn chi phí sinh hoạt và đặt mức dự phòng phù hợp với bạn.":
     "Funds are not set up yet. Choose living costs and reserve targets that suit you.",
@@ -118,24 +114,20 @@ export const common = {
     "Choose a section to track, record your actual figures there, then return here.",
   "Thu nhập và Chi tiêu theo tháng; Tiết kiệm, Đầu tư và Quỹ an toàn là giá trị hiện tại. Các sổ có thể theo dõi cùng một khoản tiền, nên không cộng thành tổng tài sản.":
     "Income and Expenses cover the month; Savings, Investments and Safety funds show current values. Books may track the same money, so they are not added into total assets.",
-  "Thêm nguồn thu đều đặn như lương, rồi nhập số thực nhận của tháng. Khoản chỉ nhận một lần được ghi ở Thu phát sinh.":
+  "Thêm nguồn thu đều đặn như lương, rồi nhập số thực nhận của tháng. Khoản chỉ nhận một lần được ghi ở Khoản thu khác.":
     "Add a regular income source such as salary, then enter the amount received this month. Record one-time receipts under One-off income.",
   "Tổng thực nhận là tiền bạn đã ghi nhận. Chưa nhập khác với 0 đồng; sửa số thu tháng sẽ thay số cũ, không cộng thêm.":
     "Total received is the money you have recorded. Missing is different from zero; editing a monthly receipt replaces its previous amount rather than adding to it.",
-  "Tạo hũ theo mục đích như sinh hoạt, đặt số tiền dự kiến dành mỗi tháng và chọn nơi giữ tiền.":
-    "Create a jar for a purpose such as living costs, set its monthly allocation and choose where the money is held.",
+  "Tạo hũ theo mục đích như ăn uống, đặt mức mỗi tháng rồi bỏ tiền vào. Mỗi lần chi, bấm Vừa chi và nhập số tiền.":
+    "Create a jar for a purpose such as food, set its monthly limit, then put money in. Each time you spend, tap Just spent and enter the amount.",
   "Hũ chi tháng tính tiền đã chi từ tiền có và số dư cuối tháng. Hũ tích lũy tính theo các lần dùng tiền đã ghi. Tiền dành cho hũ không có nghĩa là đã chi.":
     "Monthly jars calculate spending from available money and the closing balance. Accumulation jars use recorded spending entries. Allocating money to a jar does not mean it has been spent.",
   "Thêm một khoản tiết kiệm, rồi ghi số tiền đang có hoặc giao dịch đầu tiên. Chọn loại tiền, sổ tiết kiệm hoặc vàng phù hợp.":
     "Add a savings category, then record your opening balance or first transaction. Choose cash, a term deposit or gold as appropriate.",
   "Tiền gốc là phần bạn đã góp; giá trị hiện tại có thể gồm lãi hoặc thay đổi giá vàng. Kiểm tra ngày cập nhật giá trước khi đọc lãi/lỗ.":
     "Principal is the amount you contributed; current value may include interest or changes in gold prices. Check the valuation date before reading gains or losses.",
-  "Tạo danh mục, ghi tiền chờ rồi ghi mua tài sản. Nếu đã sở hữu tài sản, dùng thao tác nhập tài sản mở đầu.":
-    "Create a portfolio, record available cash, then record asset purchases. Use opening holdings for assets you already own.",
-  "Tổng giá trị gồm tài sản đang giữ và tiền chờ. Lãi/lỗ đang giữ chỉ thuộc phần chưa bán; bán tài sản đưa tiền về ví của danh mục.":
-    "Total value includes current holdings and available cash. Unrealized gains or losses cover only unsold holdings; selling returns money to the portfolio cash balance.",
-  "Chọn chi phí sinh hoạt từ các hũ Chi tiêu, đặt quy mô quỹ rồi ghi tiền thực tế đã dành riêng.":
-    "Choose living costs from your spending jars, set fund targets, then record the money you have actually set aside.",
+  "Chọn các hũ bạn vẫn phải chi khi mất thu nhập, chọn muốn đủ sống mấy tháng, rồi ghi số tiền đã dành riêng.":
+    "Pick the jars you would still have to pay if your income stopped, choose how many months to cover, then record the money already set aside.",
   "Quỹ khẩn cấp dành cho biến cố lớn; Quỹ phát sinh dành cho chi phí nhỏ bất ngờ; Quỹ chi dự kiến dành cho khoản đã biết trước. Số tháng bảo vệ dựa trên mức sinh hoạt bạn xác nhận.":
     "The emergency fund covers major disruptions; the rainy day fund covers small surprises; the sinking fund covers planned costs. Months of coverage use your confirmed living costs.",
   "Tạo mục tiêu và số tiền cần đạt, chọn liên kết khoản đã có hoặc tự ghi từng khoản góp. Hạn hoàn thành là tùy chọn.":
@@ -167,7 +159,6 @@ export const common = {
   "Đọc kết quả ra sao": "How to read the results",
 
   "Mở {0}": "Open {0}",
-  "Tạo danh mục đầu tiên": "Create your first category",
   "Kỳ trước có lưu ý": "Review the previous period notes",
   "Trong các sổ, ứng dụng nhớ kỳ xem, tab và bộ lọc theo tài khoản trong phiên trình duyệt. Khi đóng biểu mẫu có thay đổi, chọn Tiếp tục nhập hoặc Bỏ thay đổi.":
     "Each book remembers its viewing period, tab and filters for your account in this browser session. When closing a changed form, choose Keep editing or Discard changes.",
@@ -248,7 +239,7 @@ export const common = {
   "Chọn ngày đáo hạn hợp lệ.": "Choose a valid maturity date.",
   "Chọn thời điểm giao dịch hợp lệ theo giờ Việt Nam.":
     "Choose a valid transaction time in Vietnam time.",
-  "Chọn một danh mục có sẵn.": "Choose an existing category.",
+  "Chọn một khoản có sẵn.": "Choose an existing category.",
   "Chọn ví tiền phù hợp hoặc để trống nếu không bắt buộc.":
     "Choose a suitable cash wallet, or leave blank if optional.",
   "Chọn một sổ tiền gửi có sẵn.": "Choose an existing term deposit.",
@@ -518,4 +509,28 @@ export const common = {
   "Nhập số thập phân, ví dụ {0}.": "Enter a decimal quantity, for example {0}.",
   "Bản nháp này dùng định dạng {0}.": "This draft uses {0} number formats.",
   "Bảng dữ liệu": "Data table",
+  "Vừa chi": "Just spent",
+  "Trừ số tiền vừa chi khỏi một hũ.": "Take what you just spent out of a jar.",
+  "Vừa nhận tiền": "Just received money",
+  "Ghi lương hoặc một khoản thu khác.": "Record pay or other income.",
+  "Để dành": "Put aside",
+  "Ghi tiền vừa cất vào khoản tiết kiệm.":
+    "Record money just added to savings.",
+  "Điều hướng nhanh": "Quick navigation",
+  "Bạn muốn ghi gì?": "What do you want to record?",
+  "Tháng trước": "Previous month",
+  "Tháng sau": "Next month",
+  "Hoàn tác": "Undo",
+  "Xem chi tiết": "View details",
+  Ghi: "Record",
+  "Tạo khoản tiết kiệm đầu tiên": "Create your first category",
+  "Tạo khoản đầu tư đầu tiên": "Create your first category",
+  "Tạo khoản đầu tư, ghi tiền chờ rồi ghi mua tài sản. Nếu đã sở hữu tài sản, dùng thao tác nhập tài sản mở đầu.":
+    "Create a portfolio, record available cash, then record asset purchases. Use opening holdings for assets you already own.",
+  "Tổng giá trị gồm tài sản đang giữ và tiền chờ. Lãi/lỗ đang giữ chỉ thuộc phần chưa bán; bán tài sản đưa tiền về ví của khoản đầu tư.":
+    "Total value includes current holdings and available cash. Unrealized gains or losses cover only unsold holdings; selling returns money to the portfolio cash balance.",
+  "Chưa có khoản đầu tư. Tạo khoản rồi ghi tiền chờ hoặc tài sản đang giữ.":
+    "No portfolio yet. Create one and record available cash or current holdings.",
+  "Biết tiền đã đầu tư, tài sản đang giữ và tiền chờ trong từng khoản đầu tư.":
+    "See invested money, current holdings and available cash in each portfolio.",
 } as const;

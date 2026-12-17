@@ -103,7 +103,7 @@ test("stacked dialogs return to details and labels with focus and scroll intact"
     .click();
   await page.getByRole("button", { name: "Hủy", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveAccessibleName(
-    "Phương thức và nhóm",
+    "Nơi để tiền và nhóm",
   );
   await page.keyboard.press("Escape");
 });
@@ -115,10 +115,10 @@ test("income edit and delete cancellation return to the report detail", async ({
   await page.goto("/income");
   await page.getByRole("button", { name: "Báo cáo", exact: true }).click();
   await page
-    .getByRole("button", { name: "Thu phát sinh · xem chi tiết", exact: true })
+    .getByRole("button", { name: "Khoản thu khác · xem chi tiết", exact: true })
     .click();
   const parent = page.getByRole("dialog", {
-    name: "Thu phát sinh trong kỳ",
+    name: "Khoản thu khác trong kỳ",
     exact: true,
   });
   const before = await parent.innerText();
@@ -155,16 +155,15 @@ test("outside and Escape cannot interrupt a pending save; dragging out does not 
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/api/v1/expenses/preview", async (route) => {
+  // An icon saves directly, so the pending request is the save itself.
+  await page.route("**/api/v1/expenses/commands**", async (route) => {
     await gate;
     await route.continue();
   });
   try {
-    await page
-      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(
-      page.getByRole("button", { name: "Đang kiểm tra…", exact: true }),
+      page.getByRole("button", { name: "Đang lưu…", exact: true }),
     ).toBeDisabled();
     await page.mouse.click(2, 2);
     await page.keyboard.press("Escape");
@@ -172,13 +171,7 @@ test("outside and Escape cannot interrupt a pending save; dragging out does not 
   } finally {
     release();
   }
-  await expect(
-    page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
-  ).toBeEnabled();
-  await page.getByRole("button", { name: "Hủy", exact: true }).click();
-  // The newly picked emoji is unsaved, so cancelling asks before discarding it.
-  await expect(dialog).toHaveAccessibleName("Bỏ thay đổi?");
-  await page.getByRole("button", { name: "Bỏ thay đổi", exact: true }).click();
+  // Once saved, the jar's details come back.
   await expect(dialog).toHaveAccessibleName("Du lịch");
   await page.keyboard.press("Escape");
 });
@@ -236,11 +229,13 @@ test("financial layouts align values and actions across themes and viewport size
               const head = el.querySelectorAll("thead th");
               return [...el.querySelectorAll("tbody tr")].map((row) => {
                 const cells = row.querySelectorAll("td");
+                // Some columns start hidden; the actions are always last.
+                const actions = cells[cells.length - 1];
                 const range = document.createRange();
                 range.selectNodeContents(cells[0]);
                 const value = range.getBoundingClientRect();
                 const header = head[1].getBoundingClientRect();
-                const action = cells[6]
+                const action = actions
                   .querySelector("button")!
                   .getBoundingClientRect();
                 return {
@@ -254,7 +249,7 @@ test("financial layouts align values and actions across themes and viewport size
                   ),
                   // One-action and two-action rows center the whole action group.
                   actionCenter: (() => {
-                    const group = cells[6]
+                    const group = actions
                       .querySelector(".expense-row-actions")!
                       .getBoundingClientRect();
                     return group.x + group.width / 2;

@@ -20,6 +20,6 @@ export function investmentFieldErrors(
     }
   }
   if (errors.cashCategoryId)
-    errors.cashCategoryId = "Chọn ví tiền chờ thuộc danh mục.";
+    errors.cashCategoryId = "Chọn ví tiền chờ thuộc khoản đầu tư.";
   return errors;
 }

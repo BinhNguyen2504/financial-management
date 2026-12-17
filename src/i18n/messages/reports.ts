@@ -58,7 +58,7 @@ export const reports = {
   "Chênh lệch theo sổ": "Ledger difference",
   "Thu nhập đã ghi nhận": "Recorded income",
   "Chi tiêu theo sổ hũ": "Jar-ledger spending",
-  "Tiền đã bỏ hũ": "Jar funding",
+  "Tiền đã bỏ vào hũ": "Jar funding",
   "Thu nhập trừ Chi tiêu theo sổ hũ; chưa phải số dư tài khoản hoặc tiền có thể sử dụng.":
     "Recorded income minus jar-ledger spending; this is not an account balance or available cash.",
   "Tiết kiệm cuối kỳ": "Savings at period end",
@@ -115,16 +115,15 @@ export const reports = {
   "Chi tiêu theo tháng": "Spending by month",
   "Chi tiêu theo hũ": "Spending by jar",
   "Chi tiêu theo nhóm": "Spending by group",
-  "Chi tiêu theo phương thức": "Spending by payment method",
+  "Chi tiêu theo nơi để tiền": "Spending by payment method",
   "Tiết kiệm theo tháng": "Savings by month",
   "Phân bổ Tiết kiệm": "Savings allocation",
   "Đầu tư theo tháng": "Investments by month",
-  "Danh mục Đầu tư": "Investment portfolios",
   "Ngày định giá": "Valuation date",
   "Khoản chưa nhập": "Missing entries",
   "Nguồn thu": "Income sources",
   "Thu cố định": "Regular income",
-  "Thu phát sinh": "One-off income",
+  "Khoản thu khác": "One-off income",
   "Đã đạt": "Progress",
   "Số tiền đích": "Target amount",
   "Cách ghi nhận": "Tracking mode",
@@ -301,4 +300,5 @@ export const reports = {
   "Phần Quỹ lấy từ Tiết kiệm đã được trừ khỏi tổng":
     "Fund money taken from Savings, already left out of the total",
   "Tháng được tính": "Month counted",
+  "Khoản đầu tư": "Investment portfolios",
 } as const;

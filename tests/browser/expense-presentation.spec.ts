@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { jarNames } from "./helpers/save-form";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 
@@ -53,9 +54,7 @@ async function seed(page: Page, count = 3) {
       opening: "0",
     });
   await page.reload();
-  await expect(
-    page.locator(".expense-jar-meta").filter({ visible: true }).first(),
-  ).toBeVisible();
+  await expect(page.locator(jarNames).first()).toBeVisible();
 }
 async function withinViewport(page: Page) {
   const bounds = await page
@@ -126,12 +125,13 @@ test("column popover never moves the table; compact brands and preferences work 
 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
-    await page.setViewportSize({ width: 320, height: 740 });
+    // The narrowest width that still shows columns; phones show jar cards.
+    await page.setViewportSize({ width: 640, height: 740 });
     await trigger.click();
     await expect(popup).toBeVisible();
     await withinViewport(page);
     await page.screenshot({
-      path: info.outputPath(`column-320-${colorScheme}.png`),
+      path: info.outputPath(`column-640-${colorScheme}.png`),
     });
     await popup.getByRole("button", { name: "Đóng tùy chọn cột" }).click();
     expect(
@@ -147,20 +147,15 @@ test("column popover never moves the table; compact brands and preferences work 
   await popup.getByRole("checkbox").last().scrollIntoViewIfNeeded();
   await expect(popup.getByRole("checkbox").last()).toBeInViewport();
   await page.keyboard.press("Escape");
-  await page.setViewportSize({ width: 320, height: 740 });
+  await page.setViewportSize({ width: 640, height: 740 });
   await trigger.click();
   await popup
     .getByRole("checkbox", { name: "Hiện cột Mức tháng", exact: true })
     .uncheck();
   await page.keyboard.press("Escape");
-  await page.locator(".expense-jar-card .jar-details summary").first().click();
-  await expect(
-    page
-      .locator(".expense-jar-card")
-      .first()
-      .locator("dt")
-      .filter({ hasText: /^Mức tháng$/ }),
-  ).toHaveCount(0);
+  // Phone cards keep one status line, so there is no column choice there.
+  await page.setViewportSize({ width: 320, height: 740 });
+  await expect(trigger).toBeHidden();
   await page.reload();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(
@@ -228,7 +223,7 @@ test("classification rows stay balanced with long names, search, pagination and 
   await page.reload();
   await page.getByRole("button", { name: "Phân loại", exact: true }).click();
   const dialog = page.getByRole("dialog", {
-    name: "Phương thức và nhóm",
+    name: "Nơi để tiền và nhóm",
     exact: true,
   });
   const panel = dialog.getByRole("tabpanel").filter({ visible: true });
@@ -261,7 +256,7 @@ test("classification rows stay balanced with long names, search, pagination and 
     .getByRole("button", { name: `Sửa ${longName}`, exact: true })
     .click();
   await expect(
-    page.getByRole("dialog", { name: "Phương thức và nhóm", exact: true }),
+    page.getByRole("dialog", { name: "Nơi để tiền và nhóm", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Hủy", exact: true }).click();
   await expect(panel.getByLabel("Tìm kiếm", { exact: true })).toHaveValue(

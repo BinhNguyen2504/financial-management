@@ -48,7 +48,9 @@ test("savings history keeps its full scope, keyboard disclosure and long reasons
   await expect(history.locator("li")).toHaveCount(3);
   await expect(history.locator("li").first()).toContainText("Hủy giao dịch");
   await expect(history.locator("li").first()).toContainText("Lần ghi #3");
-  await expect(history.locator("li").last()).toContainText("Thêm danh mục");
+  await expect(history.locator("li").last()).toContainText(
+    "Thêm khoản tiết kiệm",
+  );
   await expect(history.locator(".savings-history-reason")).toHaveText(
     `Lý do thay đổi${reason}`,
   );
@@ -128,7 +130,7 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
   for (const [id, name] of [
     [cash, longName],
     [other, "Ví nhận chuyển nội bộ"],
-    [archived, "Danh mục đã lưu trữ"],
+    [archived, "Khoản tiết kiệm đã lưu trữ"],
   ]) {
     const response = await command(page, {
       type: "createCategory",
@@ -196,11 +198,13 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
     "Ví liên quan: Ví nhận chuyển nội bộ",
   );
   if (
-    !(await page.getByLabel("Danh mục giao dịch", { exact: true }).isVisible())
+    !(await page
+      .getByLabel("Lọc giao dịch theo khoản tiết kiệm", { exact: true })
+      .isVisible())
   )
     await page.locator(".filter-options-trigger").click();
   await page
-    .getByLabel("Danh mục giao dịch", { exact: true })
+    .getByLabel("Lọc giao dịch theo khoản tiết kiệm", { exact: true })
     .selectOption(other);
   await expect(monthlyTable.getByRole("row")).toHaveCount(2);
   await expect(page.locator(".savings-ledger-count")).toHaveText(
@@ -212,7 +216,9 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
   await expect(monthlyTable).toContainText(
     "Chưa có giao dịch trong bộ lọc này.",
   );
-  await page.getByLabel("Danh mục giao dịch", { exact: true }).selectOption("");
+  await page
+    .getByLabel("Lọc giao dịch theo khoản tiết kiệm", { exact: true })
+    .selectOption("");
   await page.getByLabel("Loại giao dịch lọc", { exact: true }).selectOption("");
   await monthlyTable
     .getByRole("button", { name: `Sửa giao dịch ${first}`, exact: true })
@@ -239,7 +245,7 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
     await page.setViewportSize(size);
     for (const [tab, title] of [
       ["Giao dịch", `Giao dịch tháng ${month}`],
-      ["Danh mục", "Danh mục tiết kiệm"],
+      ["Khoản tiết kiệm", "Khoản tiết kiệm"],
       ["Báo cáo", "Giao dịch nguồn trong kỳ"],
     ]) {
       await page.getByRole("tab", { name: tab, exact: true }).click();
@@ -273,7 +279,7 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
         .screenshot({
           path: info.outputPath(`ledger-${tab}-${size.width}.png`),
         });
-      if (tab === "Danh mục") {
+      if (tab === "Khoản tiết kiệm") {
         for (const action of await table.locator("tbody .icon-action").all()) {
           await expect(action.locator("svg")).toHaveCount(1);
           const size = (await action.boundingBox())!;
@@ -286,20 +292,20 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
         }
         const row = table
           .getByRole("row")
-          .filter({ hasText: "Danh mục đã lưu trữ" });
+          .filter({ hasText: "Khoản tiết kiệm đã lưu trữ" });
         await expect(row).toContainText("Đã lưu trữ");
         await expect(
           row.getByRole("button", {
-            name: "Khôi phục Danh mục đã lưu trữ",
+            name: "Khôi phục Khoản tiết kiệm đã lưu trữ",
             exact: true,
           }),
         ).toBeVisible();
       }
     }
   }
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).click();
+  await page.getByRole("tab", { name: "Khoản tiết kiệm", exact: true }).click();
   for (const action of [
-    "Khôi phục Danh mục đã lưu trữ",
+    "Khôi phục Khoản tiết kiệm đã lưu trữ",
     `Lưu trữ ${longName}`,
   ]) {
     const button = page.getByRole("button", { name: action, exact: true });
@@ -336,7 +342,7 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
   await expect(
     monthlyTable.getByRole("columnheader", { name: "Ngày", exact: true }),
   ).toHaveCount(0);
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).click();
+  await page.getByRole("tab", { name: "Khoản tiết kiệm", exact: true }).click();
   await page.evaluate(() => localStorage.setItem("fm-locale", "en"));
   await page
     .context()
@@ -346,7 +352,7 @@ test("savings ledgers keep fields, filters, privacy and actions usable across wi
   await page.reload();
   await page.getByRole("tab", { name: "Category", exact: true }).click();
   await expect(
-    page.getByRole("table", { name: "Savings categories", exact: true }),
+    page.getByRole("table", { name: "Category", exact: true }),
   ).toContainText("Archived");
   expect(errors).toEqual([]);
 });
@@ -395,7 +401,7 @@ async function login(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/savings$/);
   await expect(
-    page.getByRole("button", { name: "Thêm danh mục", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản tiết kiệm", exact: true }),
   ).toBeVisible();
 }
 async function view(page: Page): Promise<SavingsView> {
@@ -411,24 +417,46 @@ async function command(page: Page, action: unknown, version?: number) {
   });
 }
 async function save(page: Page) {
-  await page
+  // New categories and this month's cash save directly; the rest is compared.
+  const direct = page
     .getByRole("dialog")
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+    .getByRole("button", { name: "Lưu", exact: true });
   await expect(
-    page.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    direct.or(
+      page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+    ),
   ).toBeVisible();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Xác nhận lưu", exact: true })
-    .click();
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+      .click();
+    await expect(
+      page.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Xác nhận lưu", exact: true })
+      .click();
+  }
   await expect(page.getByRole("dialog")).toBeHidden();
 }
 async function category(page: Page, name: string, kind = "cash") {
+  // On phones adding another one sits in the closed "Thao tác khác" menu.
+  const more = page.getByRole("button", { name: "Thao tác khác", exact: true });
+  const add = page.getByRole("button", {
+    name: "Thêm khoản tiết kiệm",
+    exact: true,
+  });
+  await expect(add.or(more).first()).toBeVisible();
+  if (!(await add.isVisible())) await more.click();
   await page
-    .getByRole("button", { name: "Thêm danh mục", exact: true })
+    .getByRole("button", { name: "Thêm khoản tiết kiệm", exact: true })
     .click();
-  await page.getByLabel("Tên danh mục", { exact: true }).fill(name);
+  await page.getByLabel("Tên khoản tiết kiệm", { exact: true }).fill(name);
   await selectMonthYear(page, "Tháng bắt đầu", month);
   await page.getByLabel("Loại tài sản", { exact: true }).selectOption(kind);
   if (kind === "gold")
@@ -442,7 +470,7 @@ async function openTx(page: Page, kind: string, categoryName?: string) {
   if (categoryName)
     await page
       .getByRole("dialog")
-      .getByLabel("Danh mục", { exact: true })
+      .getByLabel("Khoản tiết kiệm", { exact: true })
       .selectOption({ label: categoryName });
   await page.getByLabel("Loại giao dịch", { exact: true }).selectOption(kind);
   await page.getByLabel("Ngày giao dịch", { exact: true }).fill(day);
@@ -478,7 +506,9 @@ test("gold price labels follow the category unit in Vietnamese and English", asy
     const dialog = page.locator(".expense-dialog[open]:not([inert])");
     for (const c of categories) {
       await dialog
-        .getByLabel(locale === "vi" ? "Danh mục" : "Category", { exact: true })
+        .getByLabel(locale === "vi" ? "Khoản tiết kiệm" : "Category", {
+          exact: true,
+        })
         .selectOption(c.id);
       await dialog
         .getByLabel(locale === "vi" ? "Loại giao dịch" : "Transaction type", {
@@ -509,7 +539,7 @@ test("transaction dialog picks the category first and explains each type", async
     .getByRole("button", { name: "Ghi giao dịch", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  const categorySelect = dialog.getByLabel("Danh mục", { exact: true });
+  const categorySelect = dialog.getByLabel("Khoản tiết kiệm", { exact: true });
   const kind = dialog.getByLabel("Loại giao dịch", { exact: true });
   const hint = dialog.locator("#savings-help-transactionKind");
   const kinds = () =>
@@ -871,7 +901,10 @@ test("savings UI CRUD, gold sale, reports, exports and responsive privacy", asyn
   await page.getByLabel("Từ ngày", { exact: true }).fill(day);
   await page.getByLabel("Đến ngày", { exact: true }).fill(`${year + 1}-01-31`);
   await expect(
-    page.getByRole("region", { name: "Tài sản theo danh mục", exact: true }),
+    page.getByRole("region", {
+      name: "Tài sản theo khoản tiết kiệm",
+      exact: true,
+    }),
   ).toContainText("114.000.000 ₫");
   await page.getByLabel("Biểu đồ", { exact: true }).selectOption("flow");
   await page.getByLabel("Phân bố theo", { exact: true }).selectOption("kind");
@@ -993,7 +1026,7 @@ test("deposits, atomic rollover, monthly locks, archive and historical reporting
   await (await workspaceAction(page, "Mở lại tháng")).click();
   await page.getByLabel("Lý do thay đổi").fill("Đối soát lại");
   await save(page);
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).click();
+  await page.getByRole("tab", { name: "Khoản tiết kiệm", exact: true }).click();
   await page
     .getByRole("button", { name: "Lưu trữ Sổ ngân hàng", exact: true })
     .click();
@@ -1040,6 +1073,7 @@ test("savings API auth, invalid input, origin, private responses and draft recov
   ).toBe("private, no-store");
   await openTx(page, "deposit");
   await page.getByLabel("Số tiền (VND)", { exact: true }).fill("12345");
+  // A deposit dated in an earlier month is still compared before saving.
   await page.route("**/api/v1/savings/preview", (r) => r.abort());
   await page
     .getByRole("button", { name: "Xem trước thay đổi", exact: true })
@@ -1131,7 +1165,7 @@ test("lost commit response retries once; empty categories archive and restore wi
     ).ok(),
   ).toBe(true);
   await (await workspaceAction(page, "Tải lại")).click();
-  await page.getByRole("tab", { name: "Danh mục", exact: true }).click();
+  await page.getByRole("tab", { name: "Khoản tiết kiệm", exact: true }).click();
   await page
     .getByRole("button", { name: "Lưu trữ Ví gốc", exact: true })
     .click();
@@ -1145,9 +1179,11 @@ test("lost commit response retries once; empty categories archive and restore wi
     .click();
   await save(page);
   await page
-    .getByRole("button", { name: "Sửa danh mục Ví gốc", exact: true })
+    .getByRole("button", { name: "Sửa khoản tiết kiệm Ví gốc", exact: true })
     .click();
-  await page.getByLabel("Tên danh mục", { exact: true }).fill("Ví đổi tên");
+  await page
+    .getByLabel("Tên khoản tiết kiệm", { exact: true })
+    .fill("Ví đổi tên");
   await save(page);
   await expect(
     page.getByRole("heading", { name: "Ví đổi tên", exact: true }),

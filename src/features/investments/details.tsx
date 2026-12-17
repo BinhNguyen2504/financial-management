@@ -170,7 +170,7 @@ export function InvestmentDetails({
           </div>
           <p className="expense-muted">
             {tr(
-              "Tiền chưa mua tài sản vẫn nằm trong tổng giá trị danh mục. Tiền bán về ví; chỉ rút mới đưa tiền ra khỏi danh mục.",
+              "Tiền chưa mua tài sản vẫn nằm trong tổng giá trị khoản đầu tư. Tiền bán về ví; chỉ rút mới đưa tiền ra khỏi khoản đầu tư.",
             )}
           </p>
           {portfolio.wallets.map((w) => (
@@ -281,7 +281,7 @@ export function InvestmentDetails({
       <AnimatedDetails className="dialog-secondary-section">
         <summary>
           <span className="status-meta">
-            <span>{tr("Thông tin danh mục")}</span>
+            <span>{tr("Thông tin khoản đầu tư")}</span>
             <StatusBadge size="compact" tone={p.active ? "success" : "neutral"}>
               {p.active ? tr("Đang hoạt động") : tr("Đã lưu trữ")}
             </StatusBadge>
@@ -325,7 +325,9 @@ export function InvestmentTransactionDetails({
   const effect = view.state.effects.find((e) => e.id === id);
   const name = (id: string) => {
     const c = view.book?.categories.find((c) => c.id === id);
-    return c ? (ruleAt(c, view.state.asOf) ?? c.rules[0]).name : tr("Danh mục");
+    return c
+      ? (ruleAt(c, view.state.asOf) ?? c.rules[0]).name
+      : tr("Khoản đầu tư");
   };
   const display = (v: string | null) =>
     v === null ? tr("Thiếu định giá") : money(v);
@@ -337,7 +339,7 @@ export function InvestmentTransactionDetails({
             label: tr("Ngày giao dịch"),
             value: dateLabel(transaction.date, locale),
           },
-          { label: tr("Danh mục"), value: name(transaction.categoryId) },
+          { label: tr("Khoản đầu tư"), value: name(transaction.categoryId) },
           ...("cashCategoryId" in transaction
             ? [
                 {

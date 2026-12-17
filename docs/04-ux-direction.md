@@ -410,3 +410,14 @@ Số dư khả dụng và gợi ý tiền là dòng phụ ngay dưới ô, liên
 ## Dành cho người mới bắt đầu — 17/12/2026
 
 Form tạo mới chỉ hiện những ô cần để lưu được; phần còn lại nằm trong "Thêm tùy chọn" và tự mở khi có lỗi bên trong. Không bắt người dùng lập danh mục phụ trước khi ghi khoản đầu tiên: đưa sẵn vài lựa chọn phổ biến. Số app tạm tính phải được ghi là tạm tính, không trình bày như số người dùng đã nhập. Khi chưa có dữ liệu, chỉ có một nút chính dẫn đến bước kế tiếp. Trên điện thoại, bảng so sánh trước/sau trong hộp thoại xếp dọc, mỗi ô rộng hết dòng.
+
+## Đợt 2 cho người mới — 18/12/2026
+
+- **Nút nói hành động, nhãn nói trạng thái.** Không dùng nút bật/tắt `aria-pressed` cho việc ghi tiền; nút ghi rõ việc sẽ làm kèm số tiền, trạng thái là nhãn, hoàn tác là nút phụ riêng.
+- **Số chính trong 300px đầu.** Trên điện thoại, đầu trang chỉ còn tiêu đề, Hướng dẫn và (nếu vừa) một thao tác; mô tả, chữ nhỏ phía trên tiêu đề, hình minh họa và phần "Cách bắt đầu" bị ẩn; lời nhắn xuống cuối trang (trừ Tổng quan). Bộ chọn tháng là một hàng có mũi tên trước/sau.
+- **Thanh dưới trên điện thoại (≤700px).** Tổng quan · Chi tiêu · Ghi · Tích lũy · Menu; Ghi và Tích lũy mở bảng chọn nhanh. Thanh có `safe-area-inset-bottom`, đẩy nội dung bằng `--bottom-nav-height` và ẩn khi một ô nhập chữ đang được gõ.
+- **Xem trước chỉ khi cần.** Lưu ngay khi thay đổi chỉ chạm tháng hiện tại và dễ hoàn tác; giữ xem trước cho tháng cũ, nhiều tháng, đổi cấu hình, xóa/ngừng và khi Quỹ an toàn bị ảnh hưởng. Nút là "Lưu"; khi có bước xác nhận là "Xác nhận lưu".
+- **Thông báo không che form mới.** Mở hộp thoại mới sẽ đóng thông báo thành công đang hiện.
+- **Menu "Thao tác khác" tự đóng sau khi chọn.** Chọn một mục (Tải lại, Thêm khoản tiết kiệm…) đóng menu để nó không che các tab và số liệu bên dưới trên điện thoại.
+- **Bộ chọn tháng một hàng giữ nguyên chữ.** Mỗi ô lấy chỗ theo giá trị dài nhất cần hiện ("Tháng 12", "2026") thay vì theo lựa chọn dài nhất, nên ở 320px vẫn đọc trọn; bản tiếng Anh dùng tên tháng ngắn (Jan, Sep) trong hàng này, còn form vẫn dùng tên đầy đủ.
+- **Từ ngữ.** Bảng đổi tên: bỏ hũ → bỏ tiền/bỏ vào hũ; Phương thức → Nơi để tiền; Thực chi → Đã chi; Thu phát sinh → Khoản thu khác; danh mục → nguồn thu / khoản tiết kiệm / khoản đầu tư; Số dư tiền mở đầu → Số tiền đang có; Nạp tiền từ ngoài → Góp thêm tiền; Living expense → Chi phí sinh hoạt. Áp dụng cho ứng dụng, Help, landing và bản tiếng Anh.

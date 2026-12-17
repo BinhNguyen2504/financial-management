@@ -43,12 +43,12 @@ export function replay(book: SavingsBook, asOf: string): SavingsState {
     sequence: number;
   }[] = [];
   function category(id: string, date: string, kind?: string) {
-    const v = values.get(id) ?? fail("Danh mục không tồn tại.");
+    const v = values.get(id) ?? fail("Khoản tiết kiệm không tồn tại.");
     const r = ruleAt(v.c, date.slice(0, 7));
     if (!r?.active || v.c.start > date.slice(0, 7))
-      fail("Danh mục chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
+      fail("Khoản tiết kiệm chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
     if (kind && v.c.kind !== kind)
-      fail("Loại danh mục không phù hợp với giao dịch.");
+      fail("Loại khoản tiết kiệm không phù hợp với giao dịch.");
     return v;
   }
   for (const { transaction: t, sequence } of activeTransactions(book)) {
@@ -56,7 +56,7 @@ export function replay(book: SavingsBook, asOf: string): SavingsState {
     const v = category(t.categoryId, t.date);
     const cashId = "cashCategoryId" in t ? t.cashCategoryId : null;
     if (cashId === t.categoryId)
-      fail("Hai phía giao dịch phải là hai danh mục khác nhau.");
+      fail("Hai phía giao dịch phải là hai khoản tiết kiệm khác nhau.");
     const wallet = cashId ? category(cashId, t.date, "cash") : null;
     const e: TransactionEffect = {
       id: t.id,
@@ -90,7 +90,7 @@ export function replay(book: SavingsBook, asOf: string): SavingsState {
       const c =
         contracts.get(id) ?? fail("Sổ tiền gửi không tồn tại hoặc chưa mở.");
       if (c.categoryId !== t.categoryId || c.principal <= 0n)
-        fail("Sổ không thuộc danh mục hoặc đã tất toán.");
+        fail("Sổ không thuộc khoản tiết kiệm hoặc đã tất toán.");
       return c;
     }
     function open(principal: bigint, previousId: string | null = null) {
@@ -233,7 +233,7 @@ export function replay(book: SavingsBook, asOf: string): SavingsState {
           const l = lots.get(a.lotId) ?? fail("Đợt mua chưa tồn tại.");
           const part = quantity(a.quantity);
           if (l.categoryId !== t.categoryId || part > l.quantity)
-            fail("Lượng bán vượt lượng còn lại hoặc sai danh mục.");
+            fail("Lượng bán vượt lượng còn lại hoặc sai khoản tiết kiệm.");
           const allocated =
             part === l.quantity ? l.cost : (l.cost * part) / l.quantity;
           l.quantity -= part;

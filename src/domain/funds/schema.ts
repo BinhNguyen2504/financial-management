@@ -11,16 +11,24 @@ const version = z.number().int().min(0).max(2147483646);
 export const multiplierSchema = z
   .string()
   .max(24)
-  .regex(/^(0|[1-9]\d*)(\.\d{1,2})?$/)
+  .regex(
+    /^(0|[1-9]\d*)(\.\d{1,2})?$/,
+    "Nhập số tháng lớn hơn 0, tối đa 2 chữ số thập phân.",
+  )
   .pipe(
     z
       .string()
-      .refine((v) => BigInt(v.replace(".", "")) > 0n, "Hệ số phải lớn hơn 0."),
+      .refine(
+        (v) => BigInt(v.replace(".", "")) > 0n,
+        "Số tháng phải lớn hơn 0.",
+      ),
   );
+/** "0" means the fund is not used yet: no target, so nothing is missing. */
+const optionalMultiplierSchema = z.union([z.literal("0"), multiplierSchema]);
 export const multipliersSchema = z.strictObject({
   emergency: multiplierSchema,
-  rainy_day: multiplierSchema,
-  sinking: multiplierSchema,
+  rainy_day: optionalMultiplierSchema,
+  sinking: optionalMultiplierSchema,
 });
 export const prioritySchema = z
   .array(fundIdSchema)

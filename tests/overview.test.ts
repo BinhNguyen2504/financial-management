@@ -6,6 +6,7 @@ import {
   savingsSummary,
   investmentSummary,
   fundSummary,
+  goalSummary,
   type OverviewData,
 } from "../src/domain/overview/summary";
 import { readOverview } from "../src/application/overview";
@@ -17,6 +18,8 @@ import { toView as fundView } from "../src/domain/funds/engine";
 import type { IncomeView } from "../src/domain/income/types";
 import type { ExpenseRow } from "../src/domain/expenses/types";
 import { isBalancePending } from "../src/domain/expenses/balance";
+import { view as goalView } from "../src/domain/goals/engine";
+import { goalSources } from "../src/domain/goals/sources";
 import { startState } from "../src/features/overview/start-steps";
 const clock = { today: "2026-10-29", now: "2026-10-29T00:00:00.000Z" };
 function empty(): OverviewData {
@@ -28,13 +31,25 @@ function empty(): OverviewData {
     funds: fundSummary(
       fundView(null, { expenseVersion: 0, month: "2026-10", items: [] }, clock),
     ),
+    goals: goalSummary(
+      goalView(
+        null,
+        goalSources(
+          { savings: null, investments: null, funds: null },
+          clock.today,
+        ),
+        clock,
+      ),
+    ),
   };
 }
 describe("overview contracts and financial summaries", () => {
-  it("has five defaults and rejects duplicate, unknown and excessive selections", () => {
+  it("opens with spending, warnings and goals by default and rejects duplicate, unknown and excessive selections", () => {
     expect(defaultLayout().widgets).toEqual([
-      "income",
       "expenses",
+      "attention",
+      "income",
+      "goals",
       "savings",
       "investments",
       "funds",

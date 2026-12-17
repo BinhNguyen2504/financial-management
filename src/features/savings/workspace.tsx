@@ -21,6 +21,7 @@ import type { CategoryPosition } from "@/domain/savings/types";
 import { HelpButton, HelpPageTitle } from "@/features/help/provider";
 import { formatDecimal } from "@/i18n/format";
 import { Download, Plus, RefreshCw } from "lucide-react";
+import { useAddRequest } from "@/components/use-add-request";
 import Link from "next/link";
 
 import { SavingsDetails } from "./details";
@@ -78,6 +79,14 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
     editor,
     toast,
   } = controller;
+  useAddRequest("deposit", !!view, () => {
+    // Money put aside just now belongs to today, whatever month was open last.
+    setMonth(today.slice(0, 7));
+    if (!categories.length) setEditor({ type: "create" });
+    else if (categories.some((c) => c.kind === "cash"))
+      setEditor({ type: "transaction", kind: "deposit" });
+    else setEditor({ type: "transaction" });
+  });
   function position(p: CategoryPosition) {
     return (
       <>
@@ -127,6 +136,16 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
       </>
     );
   }
+  const createButton = (
+    <button
+      className={categories.length ? "expense-secondary" : "expense-primary"}
+      onClick={() => setEditor({ type: "create" })}
+      disabled={loading}
+    >
+      {!categories.length && <Plus size={17} aria-hidden="true" />}
+      {tr("Thêm khoản tiết kiệm")}
+    </button>
+  );
   return (
     <div className="savings-workspace" onMouseDownCapture={focusPointerControl}>
       <div className="expense-page-heading illustrated-heading">
@@ -177,6 +196,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
             <>
               <div className="savings-toolbar">
                 <MonthYearSelect
+                  stepper
                   label={tr("Tháng đang xem")}
                   labelAccessory={
                     <StatusBadge
@@ -203,21 +223,22 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 </MonthYearSelect>
               </div>
               <div className="expense-actions savings-main-actions">
-                <button
-                  className="expense-primary"
-                  onClick={() => setEditor({ type: "transaction" })}
-                  disabled={!categories.length || loading}
-                >
-                  <Plus size={17} aria-hidden="true" />
-                  {tr("Ghi giao dịch")}
-                </button>
-                <button
-                  className="expense-secondary"
-                  onClick={() => setEditor({ type: "create" })}
-                >
-                  {tr("Thêm danh mục")}
-                </button>
+                {/* The first step stays in view until there is something to
+                    record against; after that it moves into the options. */}
+                {categories.length ? (
+                  <button
+                    className="expense-primary"
+                    onClick={() => setEditor({ type: "transaction" })}
+                    disabled={loading}
+                  >
+                    <Plus size={17} aria-hidden="true" />
+                    {tr("Ghi giao dịch")}
+                  </button>
+                ) : (
+                  createButton
+                )}
                 <ActionOptions>
+                  {categories.length > 0 && createButton}
                   <button
                     className="expense-secondary"
                     onClick={() => void load().catch(() => {})}
@@ -274,7 +295,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                   overview: tr("Tổng quan"),
                   transactions: tr("Giao dịch"),
                   reports: tr("Báo cáo"),
-                  categories: tr("Danh mục"),
+                  categories: tr("Khoản tiết kiệm"),
                 }).map(([id, label], i) => (
                   <button
                     id={`savings-tab-${id}`}
@@ -350,12 +371,12 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         </strong>
                       </article>
                       <article className="metric">
-                        <h3>{tr("Vốn nạp ròng tháng")}</h3>
+                        <h3>{tr("Đã góp thêm tháng này")}</h3>
                         <strong>{money(monthly.activity.external)}</strong>
                         <p>{tr("Không gồm chuyển nội bộ / mở đầu")}</p>
                       </article>
                       <article className="metric">
-                        <h3>{tr("Kết quả tháng")}</h3>
+                        <h3>{tr("Tiền lãi/lỗ tháng này")}</h3>
                         <strong>{display(monthly.result)}</strong>
                         <p>{tr("Đã loại vốn mở đầu và nạp/rút")}</p>
                       </article>
@@ -411,14 +432,14 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                           <EmptyState
                             title={tr("Bắt đầu bằng một khoản nhỏ")}
                             description={tr(
-                              "Thêm danh mục, rồi ghi số dư mở đầu hoặc giao dịch đầu tiên.",
+                              "Thêm khoản tiết kiệm, rồi ghi số dư mở đầu hoặc giao dịch đầu tiên.",
                             )}
                           >
                             <button
                               className="expense-secondary"
                               onClick={() => setEditor({ type: "create" })}
                             >
-                              {tr("Tạo danh mục đầu tiên")}
+                              {tr("Tạo khoản tiết kiệm đầu tiên")}
                             </button>
                           </EmptyState>
                         </div>
@@ -451,9 +472,11 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                     >
                       <div className="savings-filters">
                         <label>
-                          {tr("Danh mục giao dịch")}
+                          {tr("Lọc giao dịch theo khoản tiết kiệm")}
                           <select
-                            aria-label={tr("Danh mục giao dịch")}
+                            aria-label={tr(
+                              "Lọc giao dịch theo khoản tiết kiệm",
+                            )}
                             value={activityCategory}
                             onChange={(e) =>
                               setActivityCategory(e.target.value)
@@ -498,7 +521,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 )}
                 {tab === "categories" && (
                   <section className="panel">
-                    <h2>{tr("Danh mục tiết kiệm")}</h2>
+                    <h2>{tr("Khoản tiết kiệm")}</h2>
                     <p className="expense-muted">
                       {tr(
                         "Thay đổi theo tháng hiệu lực. Lưu trữ giữ nguyên lịch sử.",
@@ -578,9 +601,9 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         />
                       </label>
                       <label>
-                        {tr("Danh mục báo cáo")}
+                        {tr("Lọc báo cáo theo khoản tiết kiệm")}
                         <select
-                          aria-label={tr("Danh mục báo cáo")}
+                          aria-label={tr("Lọc báo cáo theo khoản tiết kiệm")}
                           value={filter.categoryId ?? ""}
                           onChange={(e) =>
                             setFilter((f) => ({

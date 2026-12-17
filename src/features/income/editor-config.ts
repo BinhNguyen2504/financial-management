@@ -8,11 +8,11 @@ export type EditorMode =
   | { type: "deleteOneOff"; row: IncomeRow };
 export const titles = {
   create: "Thêm nguồn thu đều đặn",
-  configure: "Sửa danh mục",
-  stop: "Ngừng danh mục",
-  deleteCategory: "Xóa danh mục",
+  configure: "Sửa nguồn thu",
+  stop: "Ngừng nguồn thu",
+  deleteCategory: "Xóa nguồn thu",
   monthly: "Nhập thu nhập tháng",
   clear: "Xóa số thu đã nhập",
-  oneoff: "Khoản thu phát sinh",
-  deleteOneOff: "Xóa khoản thu phát sinh",
+  oneoff: "Khoản thu khác",
+  deleteOneOff: "Xóa khoản thu khác",
 };

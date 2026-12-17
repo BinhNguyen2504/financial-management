@@ -1,6 +1,11 @@
 import type { WidgetId, SavedLayout } from "./layout";
 import type { ExpenseView, MonthInput } from "../expenses/types";
-import { isBalancePending } from "../expenses/balance";
+import {
+  isBalancePending,
+  moneyLeft,
+  needsAttention,
+} from "../expenses/balance";
+import type { GoalView } from "../goals/engine";
 import { summarize } from "../expenses/reports";
 import { isIncomeDue } from "../income/engine";
 import type { IncomeView, IncomeRow } from "../income/types";
@@ -26,8 +31,33 @@ export function expenseSummary(
     rows.filter((r) => isBalancePending(r, inputs)).map((r) => r.jarId),
   );
   const total = summarize(rows, () => "month")[0];
+  const monthly = rows.filter((r) => r.kind === "monthly");
   return {
     empty: !rows.length,
+    /** Money still in this month's spending jars, never an account balance. */
+    left: monthly.length
+      ? sum(monthly.map((r) => moneyLeft(r, pending.has(r.jarId))))
+      : null,
+    /** Jars over their limit first, then those running low. */
+    watch: rows
+      .filter(
+        (r) =>
+          !pending.has(r.jarId) &&
+          (BigInt(r.over) > 0n || needsAttention(r, false)),
+      )
+      .sort((a, b) =>
+        BigInt(a.over) === BigInt(b.over)
+          ? a.name.localeCompare(b.name)
+          : BigInt(a.over) > BigInt(b.over)
+            ? -1
+            : 1,
+      )
+      .map(({ jarId, name, over, closing }) => ({
+        jarId,
+        name,
+        over,
+        left: closing,
+      })),
     total: total
       ? {
           spent: total.spent,
@@ -156,12 +186,36 @@ export function fundSummary(view: FundView) {
     sourceUnavailable: view.sourceUnavailable,
   };
 }
+/** Goals still being pursued, in the user's own order of priority. */
+export function goalSummary(view: GoalView) {
+  const goals = (view.book?.goals ?? [])
+    .filter((g) => g.status === "active")
+    .sort((a, b) => a.rank - b.rank);
+  return {
+    empty: !goals.length,
+    count: goals.length,
+    items: goals.slice(0, 3).map((g) => {
+      const state = view.states.find((s) => s.id === g.id)!;
+      return {
+        id: g.id,
+        name: g.name,
+        target: g.target,
+        current: state.current,
+        percent: state.percent,
+      };
+    }),
+    overdue: goals
+      .filter((g) => view.states.find((s) => s.id === g.id)!.overdue)
+      .map((g) => ({ id: g.id, name: g.name })),
+  };
+}
 export interface OverviewData {
   expenses: ReturnType<typeof expenseSummary>;
   income: ReturnType<typeof incomeSummary>;
   savings: ReturnType<typeof savingsSummary>;
   investments: ReturnType<typeof investmentSummary>;
   funds: ReturnType<typeof fundSummary>;
+  goals: ReturnType<typeof goalSummary>;
 }
 export type SourceId = keyof OverviewData;
 export type SourceResult<T> =
@@ -184,6 +238,7 @@ export const widgetSources: Record<WidgetId, readonly SourceId[]> = {
   allocation: ["expenses"],
   jars: ["expenses"],
   maturities: ["savings"],
+  goals: ["goals"],
   peace: [],
 };
 

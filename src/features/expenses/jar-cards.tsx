@@ -1,0 +1,94 @@
+"use client";
+import { ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { useMoney } from "@/components/privacy";
+import { moneyLeft, needsAttention } from "@/domain/expenses/balance";
+import { jarEmoji } from "@/domain/expenses/emoji";
+import type { ExpenseRow } from "@/domain/expenses/types";
+import { useI18n } from "@/i18n/provider";
+import { JarProgress } from "./jar-progress";
+import { canMarkFunded, isFunded } from "./use-funded-toggle";
+
+/**
+ * Phone list: one short row per jar. Tapping it opens the jar with every figure
+ * and action; only the action that fits the jar right now stays on the row.
+ */
+export function JarCards({
+  rows,
+  grouped,
+  balancePending,
+  rowClass,
+  action,
+  onOpen,
+}: {
+  rows: ExpenseRow[];
+  /** The user's own sort order wins over "needs attention first". */
+  grouped: boolean;
+  balancePending: (row: ExpenseRow) => boolean;
+  rowClass: (row: ExpenseRow) => string;
+  action: (row: ExpenseRow) => ReactNode;
+  onOpen: (row: ExpenseRow) => void;
+}) {
+  const { t: tr } = useI18n("expenses");
+  const money = useMoney();
+  const attention = grouped
+    ? rows.filter((row) => needsAttention(row, balancePending(row)))
+    : [];
+  const rest = rows.filter((row) => !attention.includes(row));
+  const card = (row: ExpenseRow) => {
+    const pending = balancePending(row);
+    const waiting = canMarkFunded(row) && !isFunded(row);
+    return (
+      <li key={row.jarId} className={`expense-jar-card ${rowClass(row)}`}>
+        {/* Named by the jar like the desktop link; the figures are its description. */}
+        <button
+          type="button"
+          className="expense-jar-open"
+          aria-label={row.name}
+          aria-describedby={`jar-${row.jarId}-figures`}
+          onClick={() => onOpen(row)}
+        >
+          <span className="jar-emoji" aria-hidden="true">
+            {jarEmoji(row.name, row.kind, row.emoji)}
+          </span>
+          <span className="expense-jar-text">
+            <strong>{row.name}</strong>
+            {waiting ? (
+              <span className="jar-growth">{tr("Chưa bỏ tiền tháng này")}</span>
+            ) : row.active ? (
+              <JarProgress row={row} pending={pending} />
+            ) : (
+              <span className="jar-growth">{tr("Đã ngừng")}</span>
+            )}
+          </span>
+          <span className="expense-jar-left" id={`jar-${row.jarId}-figures`}>
+            <strong>{money(moneyLeft(row, pending))}</strong>
+            {BigInt(row.over) > 0n && !pending ? (
+              <span className="expense-over">
+                {tr("Vượt")} {money(row.over)}
+              </span>
+            ) : (
+              <span>
+                {row.status === "planned" ? tr("dự kiến") : tr("còn lại")}
+              </span>
+            )}
+          </span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+        {action(row)}
+      </li>
+    );
+  };
+  return (
+    <div className="expense-mobile-cards">
+      {attention.length > 0 && (
+        <>
+          <h3>{tr("Cần để ý")}</h3>
+          <ul>{attention.map(card)}</ul>
+          {rest.length > 0 && <h3>{tr("Các hũ khác")}</h3>}
+        </>
+      )}
+      {rest.length > 0 && <ul>{rest.map(card)}</ul>}
+    </div>
+  );
+}

@@ -136,14 +136,14 @@ export function InvestmentReports({
             />
           </label>
           <label>
-            {tr("Danh mục / ví báo cáo")}
+            {tr("Lọc báo cáo theo khoản đầu tư / ví")}
             <select
               value={filter.categoryId ?? ""}
               onChange={(e) =>
                 onFilter({ ...filter, categoryId: e.target.value || undefined })
               }
             >
-              <option value="">{tr("Tất cả danh mục")}</option>
+              <option value="">{tr("Tất cả khoản đầu tư")}</option>
               {categories
                 .filter((c) => c.kind === "investment")
                 .map((c) => (
@@ -419,7 +419,7 @@ export function InvestmentReports({
             </section>
           </div>
           <section className="panel">
-            <h2>{tr("Số liệu theo danh mục")}</h2>
+            <h2>{tr("Số liệu theo khoản đầu tư")}</h2>
             <div className="investment-table-scroll">
               <ColumnTable
                 tableId="investments-report-panel-1"
@@ -427,7 +427,7 @@ export function InvestmentReports({
               >
                 <thead>
                   <tr>
-                    <th>{tr("Danh mục")}</th>
+                    <th>{tr("Khoản đầu tư")}</th>
                     <th>{tr("Vốn đang đầu tư")}</th>
                     <th>{tr("Giá trị tài sản đã mua")}</th>
                     <th>{tr("Tiền chờ")}</th>

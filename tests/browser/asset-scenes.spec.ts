@@ -43,6 +43,9 @@ test("asset illustrations differ across modules and themes in light, dark and co
   >();
   const shapes = new Set<string>();
   for (const kind of ["savings", "investments"] as const) {
+    // Heading drawings show from tablet width; phones open on the figures.
+    if (info.project.name !== "desktop")
+      await page.setViewportSize({ width: 768, height: 1000 });
     await page.goto(`/${kind}`);
     await page.waitForLoadState("networkidle");
     const heading = page.locator(
@@ -154,6 +157,11 @@ test("asset illustrations differ across modules and themes in light, dark and co
       await page.evaluate(() => {
         document.documentElement.style.fontSize = "125%";
       });
+      // Phones open on the figures, so the heading drawing steps aside there.
+      if (viewport.width <= 700) {
+        await expect(scene).toBeHidden();
+        continue;
+      }
       await expect(scene).toBeVisible();
       const frame = await scene.boundingBox();
       expect(frame!.width).toBeGreaterThan(40);

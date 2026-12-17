@@ -27,13 +27,13 @@ export function SavingsCategoryTable({
   return (
     <div className="savings-ledger">
       <p className="savings-ledger-count">
-        {tr("{0} danh mục", { 0: categories.length })}
+        {tr("{0} khoản tiết kiệm", { 0: categories.length })}
       </p>
       <ColumnTable
         tableId="savings-categories"
         className="savings-ledger-table"
         role="table"
-        aria-label={tr("Danh mục tiết kiệm")}
+        aria-label={tr("Khoản tiết kiệm")}
       >
         <thead role="rowgroup">
           <tr role="row">
@@ -42,7 +42,7 @@ export function SavingsCategoryTable({
               role="columnheader"
               className="savings-ledger-identity"
             >
-              {tr("Danh mục")}
+              {tr("Khoản tiết kiệm")}
             </th>
             <th scope="col" role="columnheader" className="savings-ledger-text">
               {tr("Loại tài sản")}
@@ -112,7 +112,7 @@ export function SavingsCategoryTable({
                     <button
                       type="button"
                       className="expense-secondary icon-action action-edit"
-                      aria-label={tr("Sửa danh mục {0}", { 0: r.name })}
+                      aria-label={tr("Sửa khoản tiết kiệm {0}", { 0: r.name })}
                       data-tooltip={tr("Sửa")}
                       onClick={() => onEdit({ type: "configure", category: c })}
                     >
@@ -145,7 +145,7 @@ export function SavingsCategoryTable({
             <tr role="row">
               <td role="cell" colSpan={5} className="savings-ledger-empty">
                 {tr(
-                  "Thêm danh mục, rồi ghi số dư mở đầu hoặc giao dịch đầu tiên.",
+                  "Thêm khoản tiết kiệm, rồi ghi số dư mở đầu hoặc giao dịch đầu tiên.",
                 )}
               </td>
             </tr>
@@ -206,7 +206,7 @@ export function SavingsTransactionTable({
               {tr("Ngày")}
             </th>
             <th scope="col" role="columnheader">
-              {tr("Danh mục")}
+              {tr("Khoản tiết kiệm")}
             </th>
             <th
               scope="col"
@@ -245,7 +245,7 @@ export function SavingsTransactionTable({
                 </td>
                 <td role="cell">
                   <span className="savings-cell-label" aria-hidden="true">
-                    {tr("Danh mục")}
+                    {tr("Khoản tiết kiệm")}
                   </span>
                   <div>
                     {categoryName(t.categoryId, t.date)}

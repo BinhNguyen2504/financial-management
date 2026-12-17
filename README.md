@@ -1,5 +1,7 @@
 # Financial Manager
 
+Đợt 2 cho người mới 18/12/2026: nút **Vừa chi** trên từng hũ, **Bỏ tiền vào tất cả**, danh sách hũ gọn, thanh dưới trên điện thoại (Tổng quan · Chi tiêu · Ghi · Tích lũy · Menu), Tổng quan mở đầu bằng số còn trong các hũ chi tháng này, Quỹ an toàn đặt theo số tháng, ít bước xem trước hơn và cách gọi dễ hiểu (nơi để tiền, đã chi, khoản tiết kiệm). Xem [Chi tiêu](docs/features/expenses.md#vừa-chi-bỏ-tiền-một-lần-bấm-và-danh-sách-gọn--18122026), [Tổng quan](docs/features/overview.md#còn-bao-nhiêu-để-chi--18122026), [Quỹ](docs/features/funds.md#thiết-lập-theo-số-tháng--18122026) và [UX](docs/04-ux-direction.md#đợt-2-cho-người-mới--18122026). Không đổi công thức tiền, dữ liệu, sao lưu hay CSV; không có migration.
+
 Tinh chỉnh 05/11/2026: [ba bước khôi phục dữ liệu](docs/features/backup.md#căn-hàng-các-bước-khôi-phục--05112026) cùng hàng; bỏ khoảng lệch 16px của bước 2 và 3, giữ tự xuống hàng trên màn hình hẹp.
 
 Tinh chỉnh 05/11/2026: [dialog phân loại, giá vàng và Báo cáo Đầu tư](docs/features/feedback-2026-11-05.md). Lỗi thiếu schema logo/icon giữ bản nháp và cho đóng dialog; bảng danh mục tiết kiệm dùng icon lưu trữ/khôi phục; giá vàng ghi rõ từng đơn vị; bộ lọc báo cáo dùng grid. [SQL bổ sung schema](docs/operations/label-visuals-repair.sql) được chuẩn bị để chủ website chạy trên đúng project Supabase; chưa chạy cloud hoặc deploy.

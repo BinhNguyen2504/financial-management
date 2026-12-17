@@ -30,7 +30,8 @@ export function applyAction(
     book = structuredClone(input ?? emptyBook()),
     seq = book.version + 1;
   const cat = (id: string) =>
-    book.categories.find((c) => c.id === id) ?? fail("Danh mục không tồn tại.");
+    book.categories.find((c) => c.id === id) ??
+    fail("Khoản đầu tư không tồn tại.");
   const dateAllowed = (date: string) => {
     if (date > clock.today) fail("Không ghi dữ liệu trong tương lai.");
   };
@@ -53,27 +54,27 @@ export function applyAction(
         // Renames between the effective date and today count too.
         ...c.rules.filter((r) => r.date > dates[0]).map((r) => r.name),
       ]);
-    if (nameTaken(name, taken)) fail("Tên danh mục đã tồn tại.");
+    if (nameTaken(name, taken)) fail("Tên khoản đầu tư đã tồn tại.");
   };
   switch (action.type) {
     case "createCategory": {
       dateAllowed(action.start);
       if (book.categories.some((c) => c.id === action.id))
-        fail("Mã danh mục đã tồn tại.");
+        fail("Mã khoản đầu tư đã tồn tại.");
       if (action.kind === "investment")
         ensureUniqueName(action.name, [action.start, clock.today]);
       if (action.kind === "cash") {
         const parent = action.parentCategoryId
           ? cat(action.parentCategoryId)
-          : fail("Chọn danh mục sở hữu ví tiền chờ.");
+          : fail("Chọn khoản đầu tư sở hữu ví tiền chờ.");
         if (
           parent.kind !== "investment" ||
           parent.start > action.start ||
           !ruleAt(parent, action.start)?.active
         )
-          fail("Danh mục sở hữu ví chưa hoạt động tại ngày bắt đầu.");
+          fail("Khoản đầu tư sở hữu ví chưa hoạt động tại ngày bắt đầu.");
       } else if (action.parentCategoryId)
-        fail("Danh mục đầu tư không thể thuộc một danh mục khác.");
+        fail("Khoản đầu tư không thể thuộc một khoản đầu tư khác.");
       book.categories.push({
         id: action.id,
         start: action.start,
@@ -94,7 +95,7 @@ export function applyAction(
       if (action.kind === "investment") {
         const walletId = action.walletId ?? defaultWalletId(action.id);
         if (book.categories.some((c) => c.id === walletId))
-          fail("Mã danh mục đã tồn tại.");
+          fail("Mã khoản đầu tư đã tồn tại.");
         book.categories.push({
           id: walletId,
           start: action.start,
@@ -127,7 +128,9 @@ export function applyAction(
             ? c.parentCategoryId
             : action.parentCategoryId;
         if (c.kind !== action.kind)
-          fail("Không đổi loại danh mục. Hãy tạo danh mục hoặc ví mới.");
+          fail(
+            "Không đổi loại khoản đầu tư. Hãy tạo khoản đầu tư hoặc ví mới.",
+          );
         if (
           c.kind === "investment" &&
           nameKey(action.name) !== nameKey(old.name)
@@ -143,14 +146,14 @@ export function applyAction(
                     r.transaction.cashCategoryId === c.id)),
             )
           )
-            fail("Không đổi danh mục sở hữu ví đã có giao dịch.");
+            fail("Không đổi khoản đầu tư sở hữu ví đã có giao dịch.");
           const parent = parentId ? cat(parentId) : null;
           if (
             c.kind !== "cash" ||
             parent?.kind !== "investment" ||
             parent.start > c.start
           )
-            fail("Chọn danh mục sở hữu ví tiền chờ.");
+            fail("Chọn khoản đầu tư sở hữu ví tiền chờ.");
           c.parentCategoryId = parentId;
         }
       }
@@ -219,7 +222,7 @@ export function applyAction(
     const openings = linked.filter((r) =>
       r.transaction.kind.startsWith("opening"),
     );
-    if (openings.length > 1) fail("Mỗi danh mục chỉ có một số dư mở đầu.");
+    if (openings.length > 1) fail("Mỗi khoản đầu tư chỉ có một số dư mở đầu.");
     if (openings.length) {
       const o = openings[0];
       if (
@@ -232,7 +235,7 @@ export function applyAction(
         )
       )
         fail(
-          "Số mở đầu phải ở ngày bắt đầu, trước mọi phát sinh của danh mục.",
+          "Số mở đầu phải ở ngày bắt đầu, trước mọi phát sinh của khoản đầu tư.",
         );
     }
   }
@@ -262,7 +265,7 @@ export function applyAction(
                 ) !== 0n,
             )
         )
-          fail("Cần rút hết tiền chờ trước khi lưu trữ danh mục.");
+          fail("Cần rút hết tiền chờ trước khi lưu trữ khoản đầu tư.");
       }
     }
   book.version = seq;

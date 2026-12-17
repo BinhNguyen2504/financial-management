@@ -21,7 +21,7 @@ export async function GET(request: Request) {
           ? null
           : z
               .array(z.enum(widgetIds))
-              .max(10)
+              .max(widgetIds.length)
               .parse(raw ? raw.split(",") : []);
       const layout = await overviewRepository().read(owner);
       const widgets = requested ?? layout.widgets;

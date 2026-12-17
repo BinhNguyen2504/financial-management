@@ -62,9 +62,54 @@
   font-weight: var(--weight-regular, 400);
 }
 
+/* Viewing a period: "‹ Tháng 12 · 2026 ›" on one line. The visible part names
+   go away, the selects keep their accessible names. */
+.month-year-field.is-stepper {
+  max-width: 21rem;
+}
+/* Each select starts from the room its longest value needs ("Tháng 12",
+   "2026"), not from its longest option, so neither is cut at 320px. */
+.is-stepper > .month-year-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.is-stepper > .month-year-controls > label {
+  flex: 1 1 4.75rem;
+}
+.is-stepper > .month-year-controls > .month-year-month {
+  flex-basis: 6.75rem;
+}
+.is-stepper > .month-year-controls > .month-year-step {
+  flex: none;
+}
+/* A little less room around the value keeps "Tháng 12" whole at 320px;
+   the arrow still has 8px of clear space. */
+.month-year-field.is-stepper .month-year-controls select:not([multiple]) {
+  --select-padding-inline-end: 1.5rem;
+  padding-inline: 0.5rem 1.5rem;
+}
+.is-stepper .month-year-part {
+  display: none;
+}
+.month-year-step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--primary);
+}
+.month-year-step:hover:not(:disabled) {
+  background: var(--primary-soft);
+}
+
 /* Keep both values readable when system text size leaves too little room. */
 @container month-year (max-width: 12em) {
-  .month-year-controls {
+  .month-year-field:not(.is-stepper) > .month-year-controls {
     grid-template-columns: minmax(0, 1fr);
   }
 }

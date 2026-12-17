@@ -1,6 +1,4 @@
 export const catalog = {
-  "Mỗi danh mục Đầu tư gồm tài sản và toàn bộ tiền chờ":
-    "Each investment portfolio includes its assets and all owned cash",
   "Đặt số tiền cần đạt, hạn và sắp xếp ưu tiên có xem trước":
     "Set a target, deadline and preview priority changes",
   "Xây Emergency, Rainy Day và Sinking từ chi phí sinh hoạt, theo dõi dự phòng bằng những hình ảnh lớn dần.":
@@ -24,7 +22,7 @@ export const catalog = {
   "Đang phát triển": "In development",
   "Tổng quan": "Overview",
   "Bức tranh tài chính": "Your financial picture",
-  "Nhìn lại kế hoạch, thực chi và số còn trong hũ của tháng hiện tại.":
+  "Nhìn lại kế hoạch, số đã chi và số còn trong hũ của tháng hiện tại.":
     "Review the plan, actual spending and remaining jar balances for this month.",
   "Tài sản ròng và biến động theo thời gian": "Net worth and changes over time",
   "Thu, chi và phần tiền dành cho mục tiêu":
@@ -38,7 +36,7 @@ export const catalog = {
   "Theo dõi thu cố định, khoản phát sinh và báo cáo; nhận biết khoản còn thiếu và nhập ngay theo tháng.":
     "Track regular categories, one-off income and reports; spot missing entries and record amounts by month.",
   "Tổng thực nhận mỗi tháng theo danh mục": "Monthly receipts by category",
-  "Khoản thu phát sinh một lần": "One-off income entries",
+  "Khoản thu khác một lần": "One-off income entries",
   "Bảng, biểu đồ và xuất bảng dữ liệu": "Tables, charts and CSV export",
   "Chi tiết khoản phát sinh có tìm kiếm và phân trang":
     "Searchable, paginated one-off income details",
@@ -65,7 +63,7 @@ export const catalog = {
     "Manage monthly and accumulation jars, calculate funding needs and report within a year.",
   "Kế hoạch theo danh mục và tháng hiệu lực":
     "Plans by category and effective month",
-  "Thực chi, số còn lại và phần chuyển tiếp kỳ sau":
+  "Đã chi, số còn lại và phần chuyển tiếp kỳ sau":
     "Actual spending, remaining balance and carry-forward",
   "Phân biệt chi phí, trả nợ và tiền dành để tiết kiệm":
     "Separate expenses, debt payments and savings allocations",
@@ -197,10 +195,20 @@ export const catalog = {
     "Choose Vietnamese/English and appearance; back up, review restore requirements, clear financial data after saving a backup and install on your home screen.",
   "Tiếng Việt/English với định dạng vi-VN/en-GB; cùng tiền VND và giờ Việt Nam":
     "Vietnamese/English with vi-VN/en-GB formats; VND and Vietnam time",
-  "Gắn danh mục tiền mặt hoặc tiền gửi của Tiết kiệm làm nguồn của một quỹ":
-    "Link a Savings cash or deposit category as a fund's source",
   "Cảnh báo và hỏi xác nhận khi giao dịch làm giảm Quỹ an toàn":
     "Warn and ask for confirmation when a transaction lowers a safety fund",
   "Tài sản đã ghi nhận và sức khỏe tài chính theo từng chỉ số":
     "Recorded assets and indicator-by-indicator financial health",
+  "Bỏ tiền vào từng hũ hoặc tất cả bằng một lần bấm":
+    "Put money into one jar or all of them with a single tap",
+  "Gắn khoản tiền mặt hoặc tiền gửi của Tiết kiệm làm nguồn của một quỹ":
+    "Link a Savings cash or deposit category as a fund's source",
+  "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ":
+    "Each investment portfolio includes its assets and all owned cash",
+  "Ghi khoản vừa chi để biết hũ còn bao nhiêu":
+    "Record what you just spent to see what is left in the jar",
+  "Chi tiêu theo nhóm, tài khoản và mục đích":
+    "Spending by group, account and purpose",
+  "Nguồn thu và nhóm chi nào cần theo dõi?":
+    "Which income sources and spending groups should be tracked?",
 } as const;

@@ -25,6 +25,7 @@ import {
   savingsSummary,
   investmentSummary,
   fundSummary,
+  goalSummary,
 } from "../../src/domain/overview/summary";
 
 async function login(page: Page, seed = false) {
@@ -89,13 +90,13 @@ async function fits(page: Page) {
   ).toBe(true);
 }
 
-test("five defaults match all five source modules; reads do not create preferences or expose books", async ({
+test("seven defaults match all six source modules; reads do not create preferences or expose books", async ({
   page,
 }) => {
   const anon = await page.request.get("/api/v1/overview");
   expect(anon.status()).toBe(401);
   await login(page, true);
-  await expect(page.locator("[data-widget]")).toHaveCount(5);
+  await expect(page.locator("[data-widget]")).toHaveCount(7);
   expect((await layout(page)).revision).toBe(0);
   const r = await page.request.get("/api/v1/overview"),
     summary = await r.json();
@@ -108,6 +109,7 @@ test("five defaults match all five source modules; reads do not create preferenc
     savings: savingsSummary,
     investments: investmentSummary,
     funds: fundSummary,
+    goals: goalSummary,
   };
   for (const [key, reader] of Object.entries(readers)) {
     const view = await (await page.request.get(`/api/v1/${key}`)).json();
@@ -138,7 +140,7 @@ test("preview, cancel, keyboard reorder, watched jars, empty layout and defaults
     .getByRole("button", { name: "Tùy chỉnh Tổng quan", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.locator("[data-widget-option]")).toHaveCount(10);
+  await expect(dialog.locator("[data-widget-option]")).toHaveCount(11);
   await dialog.locator('[data-widget-option="jars"] > label input').check();
   const choices = dialog.locator(".overview-jar-options input");
   await expect(choices).toHaveCount(18);
@@ -146,12 +148,12 @@ test("preview, cancel, keyboard reorder, watched jars, empty layout and defaults
   await expect(choices.nth(5)).toBeDisabled();
   await dialog.locator('[data-widget-option="peace"] > label input').check();
   await dialog
-    .getByRole("button", { name: "Chuyển Chi tiêu tháng này lên", exact: true })
+    .getByRole("button", { name: "Chuyển Cần chú ý lên", exact: true })
     .focus();
   await page.keyboard.press("Enter");
   await expect(dialog.locator("[data-widget-option]").first()).toHaveAttribute(
     "data-widget-option",
-    "expenses",
+    "attention",
   );
   await dialog
     .getByRole("button", { name: "Xem thử bố cục", exact: true })
@@ -166,14 +168,14 @@ test("preview, cancel, keyboard reorder, watched jars, empty layout and defaults
     .click();
   await dialog.locator('[data-widget-option="peace"] > label input').check();
   await dialog
-    .getByRole("button", { name: "Chuyển Chi tiêu tháng này lên", exact: true })
+    .getByRole("button", { name: "Chuyển Cần chú ý lên", exact: true })
     .click();
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await page.reload();
   await expect(page.locator("[data-widget]").first()).toHaveAttribute(
     "data-widget",
-    "expenses",
+    "attention",
   );
   await expect(page.locator('[data-widget="peace"]')).toBeVisible();
   const context = await browser.newContext();
@@ -184,7 +186,7 @@ test("preview, cancel, keyboard reorder, watched jars, empty layout and defaults
     await expect(other.locator('[data-widget="peace"]')).toBeVisible();
     await expect(other.locator("[data-widget]").first()).toHaveAttribute(
       "data-widget",
-      "expenses",
+      "attention",
     );
   } finally {
     await context.close();
@@ -200,7 +202,7 @@ test("preview, cancel, keyboard reorder, watched jars, empty layout and defaults
     .click();
   expect((await layout(page)).widgets).toEqual([]);
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(page.locator("[data-widget]")).toHaveCount(5);
+  await expect(page.locator("[data-widget]")).toHaveCount(7);
   await expect(dialog).toHaveCount(0);
   expect((await layout(page)).widgets).toEqual(defaultLayout().widgets);
 });
@@ -295,7 +297,7 @@ test("partial source failure preserves successful widgets and labels retained fi
   ).toBeVisible();
 });
 
-test("all ten widgets fit small screens, themes, privacy and English without page errors", async ({
+test("all eleven widgets fit small screens, themes, privacy and English without page errors", async ({
   page,
 }, info) => {
   const errors: string[] = [];
@@ -309,7 +311,7 @@ test("all ten widgets fit small screens, themes, privacy and English without pag
     .map((j: { jarId: string }) => j.jarId);
   await save(page, widgetIds, ids);
   await page.reload();
-  await expect(page.locator("[data-widget]")).toHaveCount(10);
+  await expect(page.locator("[data-widget]")).toHaveCount(11);
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const dark of [false, true]) {

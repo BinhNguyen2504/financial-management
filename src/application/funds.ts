@@ -91,7 +91,7 @@ export async function runFundCommand(
         )
       )
         throw new FundError(
-          "Chọn danh mục Tiết kiệm tiền mặt hoặc tiền gửi đang hoạt động.",
+          "Chọn khoản tiết kiệm tiền mặt hoặc tiền gửi đang hoạt động.",
         );
       const result: FundCommandResult = {
         version: after.version,

@@ -21,6 +21,7 @@ import {
   Palette,
   Settings2,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import type { EditorMode } from "./editor-config";
 import { monthName } from "./format";
 import { LabelName } from "./label-visual";
@@ -30,10 +31,11 @@ const actionNames: Record<string, string> = {
   createJar: "Tạo hũ",
   setJarEmoji: "Đổi biểu tượng",
   configureJar: "Đổi cấu hình",
-  editMonth: "Điều chỉnh tháng",
-  setJarFunded: "Đánh dấu bỏ hũ",
+  editMonth: "Sửa kế hoạch tháng",
+  setJarFunded: "Đánh dấu đã bỏ tiền",
   stopJar: "Ngừng cấp tiền",
   deleteJar: "Xóa hũ",
+  quickSpend: "Ghi khoản vừa chi",
   upsertSpend: "Ghi / sửa lần sử dụng",
   deleteSpend: "Xóa lần sử dụng",
 };
@@ -43,6 +45,7 @@ export function ExpenseDetails({
   book,
   year,
   readonly,
+  actions,
   onClose,
   onEdit,
 }: {
@@ -51,6 +54,8 @@ export function ExpenseDetails({
   book: ExpenseBook;
   year: number;
   readonly: boolean;
+  /** What can be done with the jar in this month, most likely first. */
+  actions?: ReactNode;
   onClose(): void;
   onEdit(mode: EditorMode): void;
 }) {
@@ -60,7 +65,7 @@ export function ExpenseDetails({
   const money = useMoney();
   const pending = (r: ExpenseRow) => isBalancePending(r, book.inputs);
   const spent = (r: ExpenseRow) =>
-    pending(r) ? tr("Chưa cập nhật") : money(r.spent);
+    pending(r) ? tr("Chưa ghi") : money(r.spent);
   const months = yearRows
     .filter((r) => r.jarId === row.jarId)
     .slice()
@@ -105,12 +110,12 @@ export function ExpenseDetails({
           items={[
             { label: tr("Mức tháng"), value: money(row.target) },
             {
-              label: tr("Đã bỏ hũ"),
+              label: tr("Đã bỏ vào"),
               value: money(
                 (BigInt(row.funding) + BigInt(row.extra)).toString(),
               ),
             },
-            { label: tr("Thực chi"), value: spent(row) },
+            { label: tr("Đã chi"), value: spent(row) },
           ]}
         />
         {row.status !== "actual" && (
@@ -118,20 +123,33 @@ export function ExpenseDetails({
             {row.status === "planned"
               ? tr("Tháng kế hoạch")
               : pending(row)
-                ? tr("Chưa cập nhật số còn lại")
+                ? tr("Chưa ghi khoản chi nào")
                 : tr("Số liệu tạm tính")}
           </p>
         )}
       </DialogSummary>
-      {!readonly && row.kind === "accumulation" && (
-        <button
-          type="button"
-          className="expense-secondary"
-          onClick={() => onEdit({ mode: "spend", row })}
-        >
-          {tr("Ghi lần sử dụng")}
-        </button>
-      )}
+      <div className="expense-actions expense-detail-actions">
+        {actions}
+        {!readonly && row.kind === "accumulation" && (
+          <button
+            type="button"
+            className="expense-secondary"
+            onClick={() => onEdit({ mode: "spend", row })}
+          >
+            {tr("Ghi lần sử dụng theo ngày")}
+          </button>
+        )}
+        {!readonly && (
+          <button
+            type="button"
+            className="expense-secondary"
+            onClick={() => onEdit({ mode: "month", row })}
+          >
+            <EditActionIcon size={17} aria-hidden="true" />
+            {tr("Sửa kế hoạch tháng này")}
+          </button>
+        )}
+      </div>
       <DialogTabs
         tabs={[
           {
@@ -161,7 +179,7 @@ export function ExpenseDetails({
                         )}
                         {r.funded === false && (
                           <StatusBadge size="compact" tone="warning">
-                            {tr("Chưa bỏ hũ")}
+                            {tr("Chưa bỏ tiền")}
                           </StatusBadge>
                         )}
                       </span>
@@ -173,13 +191,13 @@ export function ExpenseDetails({
                     render: (r) => money(r.target),
                   },
                   {
-                    label: tr("Bỏ hũ"),
+                    label: tr("Đã bỏ vào"),
                     numeric: true,
                     render: (r) =>
                       money((BigInt(r.funding) + BigInt(r.extra)).toString()),
                   },
                   {
-                    label: tr("Thực chi"),
+                    label: tr("Đã chi"),
                     numeric: true,
                     render: spent,
                   },
@@ -188,7 +206,7 @@ export function ExpenseDetails({
                     numeric: true,
                     render: (r) => (
                       <strong>
-                        {pending(r) ? tr("Chưa cập nhật") : money(r.closing)}
+                        {money(pending(r) ? r.available : r.closing)}
                       </strong>
                     ),
                   },
@@ -396,7 +414,7 @@ export function ExpenseLabels({
 
   return (
     <ExpenseModal
-      title={tr("Phương thức và nhóm")}
+      title={tr("Nơi để tiền và nhóm")}
       stableTabs
       size="detail"
       description={tr(
@@ -418,14 +436,14 @@ export function ExpenseLabels({
       <DialogTabs
         tabs={(["method", "group"] as const).map((kind) => ({
           id: kind,
-          label: kind === "method" ? tr("Phương thức") : tr("Nhóm mục đích"),
+          label: kind === "method" ? tr("Nơi để tiền") : tr("Nhóm mục đích"),
           count: book.labels.filter((l) => l.kind === kind).length,
           content: (
             <DialogList
               items={book.labels.filter((l) => l.kind === kind)}
               rowKey={(l) => l.id}
               label={
-                kind === "method" ? tr("Phương thức") : tr("Nhóm mục đích")
+                kind === "method" ? tr("Nơi để tiền") : tr("Nhóm mục đích")
               }
               searchText={(l) => l.name}
               renderItem={(label) => (

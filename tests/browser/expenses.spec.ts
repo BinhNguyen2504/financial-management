@@ -41,13 +41,25 @@ async function command(page: Page, action: ExpenseAction) {
   });
 }
 async function confirm(page: Page) {
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
+  // A jar starting this month saves directly; other changes are compared first.
+  const direct = page.getByRole("button", { name: "Lưu", exact: true });
   await expect(
-    page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
+    direct.or(
+      page.getByRole("button", { name: "Xem trước thay đổi", exact: true }),
+    ),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await page
+      .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Xác nhận lưu", exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Xác nhận lưu", exact: true })
+      .click();
+  }
   await expect(page.getByRole("dialog")).toBeHidden();
 }
 async function ensureLabels(page: Page) {
@@ -83,7 +95,7 @@ async function create(page: Page, name: string, kind = "monthly") {
   await openJarOptions(page);
   await selectMonthYear(page, "Tháng bắt đầu", prior);
   await page
-    .getByLabel("Phương thức", { exact: true })
+    .getByLabel("Nơi để tiền", { exact: true })
     .last()
     .selectOption("Tiền mặt");
   await page.getByLabel("Nhóm mục đích (tùy chọn)").selectOption("Gia đình");
@@ -130,14 +142,35 @@ test("monthly balances, accumulation uses, reports, responsive light/dark", asyn
   expect(
     data.rows.find((r) => r.jarId === jar.id && r.month === current)?.required,
   ).toBe("1700000");
-  const edit =
-    page.viewportSize()!.width <= 639
-      ? page.getByRole("button", { name: "Điều chỉnh", exact: true }).first()
-      : page.getByRole("button", { name: "Điều chỉnh Sinh hoạt kiểm thử" });
-  await edit.click();
+  // Phones open the jar first; the table has a pencil on each row.
+  if (page.viewportSize()!.width <= 639) {
+    await page
+      .getByRole("button", { name: "Sinh hoạt kiểm thử", exact: true })
+      .filter({ visible: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Sửa kế hoạch tháng này", exact: true })
+      .click();
+  } else
+    await page
+      .getByRole("button", {
+        name: "Sửa kế hoạch tháng của Sinh hoạt kiểm thử",
+        exact: true,
+      })
+      .click();
   await page.getByLabel("Tiền bổ sung ngoài mức tháng").fill("400000");
   await page.getByLabel("Số dư cuối tháng", { exact: true }).fill("100000");
-  await confirm(page);
+  await page
+    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  // On phones the jar's details were open underneath the edit.
+  await expect(
+    page.getByLabel("Số dư cuối tháng", { exact: true }),
+  ).toBeHidden();
+  for (let i = 0; i < 2 && (await page.locator("dialog[open]").count()); i++)
+    await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   data = await view(page);
   expect(
     data.rows.find((r) => r.jarId === jar.id && r.month === current)?.spent,
@@ -156,10 +189,17 @@ test("monthly balances, accumulation uses, reports, responsive light/dark", asyn
       ).ok(),
     ).toBe(true);
   await page.reload();
-  await page.getByRole("button", { name: "Dùng tiền", exact: true }).click();
-  await page.getByLabel("Số tiền sử dụng").fill("1500000");
-  await page.getByLabel("Ghi chú").fill("Đợt học phí");
-  await confirm(page);
+  // Spending from an accumulation jar is recorded with "Vừa chi" too.
+  await page
+    .getByRole("button", { name: "Vừa chi từ Học phí kiểm thử", exact: true })
+    .filter({ visible: true })
+    .click();
+  await page.getByLabel("Bạn vừa chi bao nhiêu?").fill("1500000");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Lưu", exact: true })
+    .click();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   data = await view(page);
   expect(
     data.rows.find((r) => r.kind === "accumulation" && r.month === current)
@@ -213,28 +253,27 @@ test("network errors preserve drafts and Escape restores keyboard access", async
   await page.getByRole("button", { name: "Thêm hũ", exact: true }).click();
   await page.getByLabel("Tên hũ").fill("Bản nháp còn nguyên");
   await page
-    .getByLabel("Phương thức", { exact: true })
+    .getByLabel("Nơi để tiền", { exact: true })
     .last()
     .selectOption("Ví");
   await page.getByLabel("Mức mặc định mỗi tháng").fill("500000");
-  await page.route("**/api/v1/expenses/preview", (route) =>
+  // A jar starting this month saves directly, so a lost connection leaves the
+  // result unknown: the draft stays and the same command can be sent again.
+  await page.route("**/api/v1/expenses/commands*", (route) =>
     route.abort("failed"),
   );
-  await page.getByRole("button", { name: "Xem trước thay đổi" }).click();
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
     page.getByRole("dialog").locator(".expense-error"),
-  ).toContainText("Mất kết nối");
+  ).toContainText("Chưa xác nhận kết quả lưu");
   await expect(page.getByLabel("Tên hũ")).toHaveValue("Bản nháp còn nguyên");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.unroute("**/api/v1/expenses/preview");
-  await page.getByRole("button", { name: "Xem trước thay đổi" }).click();
-  await expect(
-    page.getByRole("button", { name: "Xác nhận lưu" }),
-  ).toBeVisible();
+  expect((await view(page)).book?.jars).toHaveLength(0);
+  await page.unroute("**/api/v1/expenses/commands*");
   await page.route("**/api/v1/expenses/commands*", async (route) => {
     await route.fetch();
     await route.abort("failed");
@@ -274,7 +313,7 @@ test("independent sessions detect conflicts, keep drafts, and reload without ove
   await page.getByRole("button", { name: "Thêm hũ", exact: true }).click();
   await page.getByLabel("Tên hũ").fill("Bản nháp đa thiết bị");
   await page
-    .getByLabel("Phương thức", { exact: true })
+    .getByLabel("Nơi để tiền", { exact: true })
     .last()
     .selectOption("Cash");
   await page.getByLabel("Mức mặc định mỗi tháng").fill("100000");
@@ -294,7 +333,7 @@ test("independent sessions detect conflicts, keep drafts, and reload without ove
         })
       ).ok(),
     ).toBe(true);
-    await page.getByRole("button", { name: "Xem trước thay đổi" }).click();
+    await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(
       page.getByRole("dialog").locator(".expense-error"),
     ).toContainText("phiên khác");

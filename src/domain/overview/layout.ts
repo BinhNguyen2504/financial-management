@@ -1,9 +1,10 @@
 import { z } from "zod";
 
 export const widgetIds = [
+  "expenses",
   "attention",
   "income",
-  "expenses",
+  "goals",
   "savings",
   "investments",
   "funds",
@@ -17,7 +18,7 @@ export const layoutSchema = z.strictObject({
   schemaVersion: z.literal(1),
   widgets: z
     .array(z.enum(widgetIds))
-    .max(10)
+    .max(widgetIds.length)
     .refine((v) => new Set(v).size === v.length, "Widget không được trùng."),
   jarIds: z
     .array(z.uuid())
@@ -32,7 +33,15 @@ export const saveLayoutSchema = layoutSchema.extend({
 export function defaultLayout(): SavedLayout {
   return {
     schemaVersion: 1,
-    widgets: ["income", "expenses", "savings", "investments", "funds"],
+    widgets: [
+      "expenses",
+      "attention",
+      "income",
+      "goals",
+      "savings",
+      "investments",
+      "funds",
+    ],
     jarIds: [],
     revision: 0,
   };
@@ -52,8 +61,13 @@ export const widgetCatalog: Record<
   },
   expenses: {
     title: "Chi tiêu tháng này",
-    description: "Thực chi tháng này và mức tháng.",
+    description: "Tiền còn trong các hũ chi, số đã chi và mức tháng.",
     href: "/budgets",
+  },
+  goals: {
+    title: "Mục tiêu",
+    description: "Tiến độ của các mục tiêu đang theo đuổi.",
+    href: "/goals",
   },
   savings: {
     title: "Tiết kiệm hiện tại",
@@ -72,7 +86,7 @@ export const widgetCatalog: Record<
   },
   allocation: {
     title: "Phân bổ chi tiêu",
-    description: "Thực chi tháng này theo nhóm mục đích.",
+    description: "Đã chi tháng này theo nhóm mục đích.",
     href: "/budgets",
   },
   jars: {

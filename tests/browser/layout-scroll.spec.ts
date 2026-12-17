@@ -193,8 +193,9 @@ test("income geometry: direct period selects, whole labels, equal rows and stati
             };
           }),
         );
-      expect(boxes).toHaveLength(2);
-      await expect(controls.getByRole("button")).toHaveCount(0);
+      // Previous month, month, year, next month on one line.
+      expect(boxes).toHaveLength(4);
+      await expect(controls.getByRole("button")).toHaveCount(2);
       for (let i = 1; i < boxes.length; i++) {
         expect(boxes[i].x).toBeGreaterThanOrEqual(boxes[i - 1].right);
         expect(Math.abs(boxes[i].bottom - boxes[0].bottom)).toBeLessThanOrEqual(

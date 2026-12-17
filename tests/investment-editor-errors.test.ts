@@ -24,8 +24,8 @@ describe("investment editor validation feedback", () => {
   it("gives field instructions for empty IDs and money without schema diagnostics", () => {
     const result = errors({ categoryId: "", amount: "", value: "" });
     expect(result).toEqual({
-      categoryId: "Chọn một danh mục có sẵn.",
-      cashCategoryId: "Chọn ví tiền chờ thuộc danh mục.",
+      categoryId: "Chọn một khoản có sẵn.",
+      cashCategoryId: "Chọn ví tiền chờ thuộc khoản đầu tư.",
       amount: "Nhập số tiền bằng VND.",
       value: "Nhập số tiền bằng VND.",
     });
@@ -72,7 +72,7 @@ describe("investment editor validation feedback", () => {
     expect(parsed.success).toBe(false);
     if (parsed.success) throw new Error("Expected invalid form");
     expect(investmentFieldErrors(parsed.error.issues, {})).toMatchObject({
-      cashCategoryId: "Chọn ví tiền chờ thuộc danh mục.",
+      cashCategoryId: "Chọn ví tiền chờ thuộc khoản đầu tư.",
       reason: "Nhập lý do thay đổi để giữ lịch sử rõ ràng.",
     });
   });

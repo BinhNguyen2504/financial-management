@@ -302,7 +302,7 @@ describe("Savings category names", () => {
     const b = setup();
     for (const name of ["ví", "  VÍ  ", "Ngân hàng"])
       expect(() => add(b, category(randomUUID(), "cash", name))).toThrow(
-        /Tên danh mục đã tồn tại/,
+        /Tên khoản tiết kiệm đã tồn tại/,
       );
     expect(() => add(b, category(randomUUID(), "cash", "Vi"))).not.toThrow();
     const rename = (categoryId: string, name: string) =>
@@ -314,7 +314,7 @@ describe("Savings category names", () => {
         description: "",
         emoji: "🌱",
       });
-    expect(() => rename(other, "ví")).toThrow(/Tên danh mục đã tồn tại/);
+    expect(() => rename(other, "ví")).toThrow(/Tên khoản tiết kiệm đã tồn tại/);
     expect(() => rename(cash, "VÍ")).not.toThrow();
     expect(() => rename(other, "Ví thứ hai")).not.toThrow();
   });
@@ -325,7 +325,7 @@ describe("Savings category names", () => {
     );
     expect(() =>
       add(startsLater, category(randomUUID(), "cash", "Quỹ mới")),
-    ).toThrow(/Tên danh mục đã tồn tại/);
+    ).toThrow(/Tên khoản tiết kiệm đã tồn tại/);
     const renamedLater = add(setup(), {
       type: "configureCategory",
       categoryId: other,
@@ -336,7 +336,7 @@ describe("Savings category names", () => {
     });
     expect(() =>
       add(renamedLater, category(randomUUID(), "cash", "Dự phòng")),
-    ).toThrow(/Tên danh mục đã tồn tại/);
+    ).toThrow(/Tên khoản tiết kiệm đã tồn tại/);
   });
   it("still counts an archived category", () => {
     const b = add(setup(), {
@@ -345,7 +345,7 @@ describe("Savings category names", () => {
       month: "2027-01",
     });
     expect(() => add(b, category(randomUUID(), "cash", "Ví khác"))).toThrow(
-      /Tên danh mục đã tồn tại/,
+      /Tên khoản tiết kiệm đã tồn tại/,
     );
   });
 });

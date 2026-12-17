@@ -12,7 +12,12 @@ import {
 } from "../src/domain/expenses/schema";
 import { buildReport } from "../src/domain/expenses/reports";
 import type { Clock, ExpenseBook } from "../src/domain/expenses/types";
-import { isBalancePending } from "../src/domain/expenses/balance";
+import {
+  isBalancePending,
+  moneyLeft,
+  needsAttention,
+} from "../src/domain/expenses/balance";
+import { quickSpend } from "../src/domain/expenses/quick-spend";
 import { methodChoices } from "../src/features/expenses/method-choices";
 import { sortExpenseRows } from "../src/features/expenses/sort";
 
@@ -1109,5 +1114,92 @@ describe("starter payment methods", () => {
     expect(
       methodChoices([label("Tiền mặt"), label("Techcombank")], same),
     ).toBeNull();
+  });
+});
+
+describe("Recording what was just spent", () => {
+  // Contributions wait for the funded mark from 2026-11 onwards.
+  const november: Clock = {
+    today: "2026-11-15",
+    now: "2026-11-15T09:00:00.000Z",
+  };
+  const spend = (
+    value: ExpenseBook,
+    amount: string,
+    month = "2026-11",
+    time = november,
+  ) =>
+    applyAction(value, { type: "quickSpend", jarId: id, month, amount }, time);
+  const funded = () =>
+    fund(book("monthly", "0", "2026-11", november), "2026-11", november);
+  it("lowers the remaining balance and adds up over several entries", () => {
+    let b = spend(funded(), "45000");
+    expect(row(b, "2026-11", november)).toMatchObject({
+      closing: "1955000",
+      spent: "45000",
+      over: "0",
+    });
+    b = spend(b, "55000");
+    expect(row(b, "2026-11", november)).toMatchObject({
+      closing: "1900000",
+      spent: "100000",
+    });
+  });
+  it("puts the money in first when the jar was not marked yet", () => {
+    const b = spend(book("monthly", "0", "2026-11", november), "500000");
+    expect(row(b, "2026-11", november)).toMatchObject({
+      funded: true,
+      funding: "2000000",
+      closing: "1500000",
+      spent: "500000",
+    });
+  });
+  it("records the part the jar could not cover as extra money, so spending stays exact", () => {
+    const b = spend(funded(), "2300000");
+    expect(row(b, "2026-11", november)).toMatchObject({
+      extra: "300000",
+      closing: "0",
+      spent: "2300000",
+      over: "300000",
+    });
+  });
+  it("gives the form the same figures the command will save", () => {
+    const b = edit(funded(), "2026-11", { closing: "700000" }, november);
+    const input = b.inputs.find((i) => i.month === "2026-11");
+    const shown = quickSpend(row(b, "2026-11", november), input, "900000");
+    expect(shown).toEqual({
+      before: "700000",
+      after: "0",
+      shortfall: "200000",
+      funds: false,
+    });
+    expect(row(spend(b, "900000"), "2026-11", november)).toMatchObject({
+      closing: shown.after,
+      extra: shown.shortfall,
+    });
+  });
+  it("refuses other months, zero amounts and accumulation jars", () => {
+    const accumulating = book("accumulation", "0", "2026-11", november);
+    expect(() => spend(accumulating, "1000")).toThrow(/tích lũy/);
+    const b = book("monthly", "0", "2026-10", november);
+    expect(() => spend(b, "1000", "2026-10")).toThrow(/tháng hiện tại/);
+    expect(
+      expenseActionSchema.safeParse({
+        type: "quickSpend",
+        jarId: id,
+        month: "2026-11",
+        amount: "0",
+      }).success,
+    ).toBe(false);
+  });
+  it("keeps money visible until spending is recorded and flags only proven shortages", () => {
+    const untouched = row(funded(), "2026-11", november);
+    expect(moneyLeft(untouched, true)).toBe("2000000");
+    expect(needsAttention(untouched, true)).toBe(false);
+    const low = row(spend(funded(), "1700000"), "2026-11", november);
+    expect(moneyLeft(low, false)).toBe("300000");
+    expect(needsAttention(low, false)).toBe(true);
+    const enough = row(spend(funded(), "1600000"), "2026-11", november);
+    expect(needsAttention(enough, false)).toBe(false);
   });
 });

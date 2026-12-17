@@ -39,7 +39,7 @@ export function applyAction(
   function cat(id: string) {
     return (
       book.categories.find((c) => c.id === id) ??
-      fail("Danh mục không tồn tại.")
+      fail("Khoản tiết kiệm không tồn tại.")
     );
   }
   /**
@@ -55,7 +55,7 @@ export function applyAction(
         // Later starts and renames count too, even future ones.
         ...c.rules.filter((r) => r.month > months[0]).map((r) => r.name),
       ]);
-    if (nameTaken(name, taken)) fail("Tên danh mục đã tồn tại.");
+    if (nameTaken(name, taken)) fail("Tên khoản tiết kiệm đã tồn tại.");
   }
   function dateAllowed(date: string) {
     if (date > clock.today)
@@ -66,7 +66,7 @@ export function applyAction(
     case "createCategory":
       ensureOpen(book, action.start);
       if (book.categories.some((c) => c.id === action.id))
-        fail("Mã danh mục đã tồn tại.");
+        fail("Mã khoản tiết kiệm đã tồn tại.");
       ensureUniqueName(action.name, [action.start, clock.today.slice(0, 7)]);
       if (action.kind === "gold" && !action.unit) fail("Cần chọn đơn vị vàng.");
       if (action.kind !== "gold" && action.unit)
@@ -151,7 +151,9 @@ export function applyAction(
               r.transaction.date !== t.date,
           )
         )
-          fail("Số mở đầu phải cùng ngày và trước mọi giao dịch của danh mục.");
+          fail(
+            "Số mở đầu phải cùng ngày và trước mọi giao dịch của khoản tiết kiệm.",
+          );
       }
       book.revisions.push({
         id: t.id,
@@ -201,7 +203,7 @@ export function applyAction(
         fail("Chỉ chốt tháng đã kết thúc.");
       const closed = closedMonths(book),
         first = book.categories.map((c) => c.start).sort()[0];
-      if (!first) fail("Chưa có danh mục.");
+      if (!first) fail("Chưa có khoản tiết kiệm.");
       let expected = first;
       while (closed.includes(expected)) expected = nextMonth(expected);
       if (action.month !== expected) fail(`Cần chốt tháng ${expected} trước.`);
@@ -247,7 +249,9 @@ export function applyAction(
       (openings.length && linked.some((t) => t.date < openings[0].date)) ||
       openings.some((t) => t.date !== openings[0].date)
     )
-      fail("Số mở đầu phải cùng ngày và trước mọi giao dịch của danh mục.");
+      fail(
+        "Số mở đầu phải cùng ngày và trước mọi giao dịch của khoản tiết kiệm.",
+      );
   }
   // Full replay validates downstream balances and links even for a historical edit.
   replay(book, clock.today);
@@ -260,7 +264,7 @@ export function applyAction(
         (p) => p.id === c.id,
       );
       if (p && (BigInt(p.cost) !== 0n || quantity(p.quantity) !== 0n))
-        fail("Danh mục lưu trữ vẫn còn tài sản.");
+        fail("Khoản tiết kiệm lưu trữ vẫn còn tài sản.");
     }
   book.version = seq;
   book.audit.push({ version: seq, at: clock.now, action });

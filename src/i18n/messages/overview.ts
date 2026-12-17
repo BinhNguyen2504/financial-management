@@ -94,15 +94,13 @@ export const overview = {
     "Things to check across the five sections.",
   "Thực nhận, cố định, phát sinh và khoản chưa nhập.":
     "Received income, recurring and one-off sources, and missing entries.",
-  "Mức tháng, thực chi và số còn trong hũ.":
-    "Monthly plan, spending and jar balances.",
   "Tiền, sổ tiết kiệm và vàng theo định giá đã nhập.":
     "Cash, deposits and gold using recorded valuations.",
   "Giá trị, vốn, lãi/lỗ chưa chốt và tiền chờ.":
     "Value, cost, unrealized results and available investment cash.",
   "Tiến độ ba quỹ và số tháng dự phòng.":
     "Three fund targets and months of emergency coverage.",
-  "Thực chi tháng này theo nhóm mục đích.": "This month’s spending by purpose.",
+  "Đã chi tháng này theo nhóm mục đích.": "This month’s spending by purpose.",
   "Chọn tối đa 5 hũ bạn muốn xem thường xuyên.":
     "Choose up to five jars to check regularly.",
   "Sổ đã đến hạn và sẽ đáo hạn trong 7 ngày.":
@@ -143,9 +141,9 @@ export const overview = {
     "No data yet. Open the section to get started.",
   "Tổng thực nhận": "Total received",
   "Thu cố định": "Recurring income",
-  "Thu phát sinh": "One-off income",
+  "Khoản thu khác": "One-off income",
   "{0} khoản thu cố định chưa nhập": "{0} recurring income entries missing",
-  "Thực chi": "Spending",
+  "Đã chi": "Spent",
   "Mức tháng": "Monthly plan",
   "Còn trong hũ": "Remaining in jars",
   "Tạm tính · đối chiếu số dư hũ để chính xác hơn.":
@@ -155,9 +153,6 @@ export const overview = {
   Tiền: "Cash",
   "Sổ tiết kiệm": "Deposits",
   Vàng: "Gold",
-  "{0} danh mục chưa định giá": "{0} categories without a valuation",
-  "{0} danh mục có định giá cũ hoặc thiếu giá":
-    "{0} categories with an old or missing valuation",
   "Giá trị đã biết trong Đầu tư": "Known value in Investments",
   "Giá trị trong Đầu tư": "Value in Investments",
   "Khoản đầu tư": "Investment holdings",
@@ -169,8 +164,8 @@ export const overview = {
   "Nguồn tính mục tiêu quỹ đã thay đổi. Mở Quỹ an toàn để kiểm tra.":
     "The expense source for fund targets has changed. Open Safety funds to review it.",
   Khác: "Other",
-  "Chưa có thực chi để phân bổ.": "No spending to break down yet.",
-  "Thực chi theo nhóm mục đích": "Spending by purpose",
+  "Chưa có khoản đã chi để phân bổ.": "No spending to break down yet.",
+  "Đã chi theo nhóm mục đích": "Spending by purpose",
   Nhóm: "Group",
   "Chưa phân nhóm": "Uncategorized",
   "Chọn hũ trong Tùy chỉnh Tổng quan để bắt đầu theo dõi.":
@@ -188,9 +183,6 @@ export const overview = {
   "Sổ đã hoặc sắp đến hạn": "Deposits due or approaching maturity",
   "Trong 7 ngày tới, gồm sổ đã đến hạn chưa xử lý.":
     "Within seven days, including outstanding matured deposits.",
-  "Hũ vượt mức tháng": "Jars over the monthly plan",
-  "Có số tạm tính; cần đối chiếu.":
-    "Includes provisional figures; reconciliation needed.",
   "Thu cố định chưa nhập": "Missing recurring income",
   "Trong tháng hiện tại.": "In the current month.",
   "Tiết kiệm cần kiểm tra định giá": "Savings valuations to review",
@@ -315,7 +307,6 @@ export const overview = {
     "Things to check in the sections currently shown.",
   "Tổng thực nhận tháng này và khoản chưa nhập.":
     "Total received this month and missing entries.",
-  "Thực chi tháng này và mức tháng.": "This month’s spending and monthly plan.",
   "Tổng giá trị tiết kiệm và trạng thái định giá.":
     "Total savings value and valuation status.",
   "Tổng giá trị và lãi/lỗ chưa chốt.":
@@ -338,9 +329,9 @@ export const overview = {
     "Deposits with remaining principal, already due or maturing within seven days, appear in Maturing deposits. Needs attention includes them only when Savings or Maturing deposits is enabled.",
   "5 thẻ số liệu chính · tùy chỉnh 10 loại thẻ thông tin theo tài khoản.":
     "5 key metric cards · customize 10 card types per account.",
-  "Năm thẻ mặc định giữ số chính và cảnh báo. Thêm, ẩn và sắp xếp 10 loại thẻ thông tin theo tài khoản; các sổ không cộng thành tài sản ròng.":
-    "Five default cards show key figures and warnings. Add, hide and arrange ten card types per account; independent ledgers are not combined into net worth.",
-  "Thực chi · Tạm tính": "Spending · Provisional",
+  "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Các sổ không cộng thành tài sản ròng.":
+    "The first card shows how much is left in this month's spending jars. Seven cards are on by default and you can choose from 11 kinds; Needs attention names each jar that is nearly empty. The books do not add up to net worth.",
+  "Đã chi · Tạm tính": "Spending · Provisional",
   "Bắt đầu với ba bước": "Start with three steps",
   "Làm bước nào trước cũng được. Mỗi bước mất một hai phút.":
     "Do them in any order. Each takes a minute or two.",
@@ -364,4 +355,26 @@ export const overview = {
   "Gồm {0} hũ chưa cập nhật số còn lại, đang tạm tính là đã chi hết.":
     "Includes {0} jars with no remaining amount yet, assumed fully spent.",
   "Chưa cập nhật số còn lại": "Remaining amount not updated",
+  "Tiền còn trong các hũ chi, số đã chi và mức tháng.":
+    "Money left in spending jars, amount spent and monthly plan.",
+  "Tiến độ của các mục tiêu đang theo đuổi.":
+    "Progress of the goals you are working towards.",
+  "Chưa có mục tiêu đang theo đuổi. Đặt tên cho điều bạn muốn và số tiền cần có.":
+    "No active goals. Name something you want and how much it needs.",
+  "Mở Mục tiêu để xem tiến độ": "Open Goals to see progress",
+  "Còn trong các hũ chi tháng này": "Left in this month's spending jars",
+  "Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.":
+    "Based on the jars you recorded, not an account balance.",
+  "Còn {0} mục tiêu khác.": "{0} more goals.",
+  "{0} vượt {1}": "{0} is over by {1}",
+  "{0} chỉ còn {1}": "{0} has only {1} left",
+  "Đã chi nhiều hơn mức tháng.": "Spending is above the monthly plan.",
+  "Dưới một phần năm mức tháng.": "Less than a fifth of the monthly plan.",
+  "{0} đã quá hạn": "{0} is overdue",
+  "Đổi hạn hoặc mức góp hằng tháng cho mục tiêu này.":
+    "Change this goal's deadline or monthly contribution.",
+  Xem: "View",
+  "{0} khoản chưa định giá": "{0} categories without a valuation",
+  "{0} khoản có định giá cũ hoặc thiếu giá":
+    "{0} categories with an old or missing valuation",
 } as const;

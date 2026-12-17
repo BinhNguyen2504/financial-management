@@ -219,10 +219,10 @@ describe("Investment portfolio sources for Goals", () => {
   it("requires new links to observe the whole portfolio", () => {
     const s = fixture();
     expect(() => applyAction(null, goal(s.wallet), s.sources, clock)).toThrow(
-      /toàn bộ danh mục/,
+      /toàn bộ khoản đầu tư/,
     );
     expect(() => applyAction(null, goal(s.asset), s.sources, clock)).toThrow(
-      /toàn bộ danh mục/,
+      /toàn bộ khoản đầu tư/,
     );
   });
   it("enforces capacity across old partial allocations and new portfolio allocations", () => {

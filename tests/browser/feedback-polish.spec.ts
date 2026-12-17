@@ -13,7 +13,7 @@ async function login(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/income$/);
   await expect(
-    page.getByRole("button", { name: "Thêm thu phát sinh", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản thu khác", exact: true }),
   ).toBeVisible();
 }
 
@@ -22,7 +22,7 @@ test("income schema validation keeps oversized amounts out of technical toasts",
 }) => {
   await login(page);
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Tên", { exact: true }).fill("Bản nháp số tiền");
@@ -112,9 +112,9 @@ test("compact required legend is shared across every editor and translated", asy
   await login(page);
   for (const [path, action] of [
     ["budgets", "Chọn tháng bắt đầu"],
-    ["income", "Thêm thu phát sinh"],
-    ["savings", "Thêm danh mục"],
-    ["investments", "Thêm danh mục"],
+    ["income", "Thêm khoản thu khác"],
+    ["savings", "Thêm khoản tiết kiệm"],
+    ["investments", "Thêm khoản đầu tư"],
     ["funds", "Bắt đầu xây quỹ"],
   ]) {
     await page.goto(`/${path}`);
@@ -141,7 +141,7 @@ test("API errors, uncertain results and successful retries have distinct readabl
   await login(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Tên", { exact: true }).fill("Bản nháp thông báo");
@@ -215,7 +215,7 @@ test("API errors, uncertain results and successful retries have distinct readabl
   await expect(toast).toBeVisible();
   await page.screenshot({ path: info.outputPath("toast-success.png") });
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .focus();
   await page.mouse.move(0, 0);
   await page.clock.fastForward(6000);

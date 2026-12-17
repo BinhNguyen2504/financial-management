@@ -156,7 +156,7 @@ export function InvestmentEditorFields({
     <div className="investment-editor-fields">
       {(mode.type === "create" || mode.type === "configure") &&
         group(
-          tr("Thông tin danh mục"),
+          tr("Thông tin khoản đầu tư"),
           <>
             {mode.type === "create" && f.kind !== "cash" && (
               <div className="investment-suggestions">
@@ -182,27 +182,27 @@ export function InvestmentEditorFields({
                 ))}
               </div>
             )}
-            {input("name", tr("Tên danh mục"))}
+            {input("name", tr("Tên khoản đầu tư"))}
             {input("emoji", "Emoji")}
             <p className="form-readonly-value">
-              {f.kind === "cash" ? tr("Ví tiền chờ") : tr("Danh mục đầu tư")}
+              {f.kind === "cash" ? tr("Ví tiền chờ") : tr("Khoản đầu tư")}
             </p>
             {input(
               mode.type === "create" ? "start" : "date",
               mode.type === "create" ? tr("Ngày bắt đầu") : tr("Ngày hiệu lực"),
               "date",
             )}
-            {input("description", tr("Ghi chú danh mục"), "text", true)}
+            {input("description", tr("Ghi chú khoản đầu tư"), "text", true)}
             <p className="expense-muted">
               {tr(
-                "Danh mục mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.",
+                "Khoản đầu tư mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.",
               )}
             </p>
           </>,
         )}
       {(mode.type === "archive" || mode.type === "restore") &&
         group(
-          tr("Thông tin danh mục"),
+          tr("Thông tin khoản đầu tư"),
           <>
             {input("date", tr("Ngày hiệu lực"), "date", true)}
             <p>
@@ -211,7 +211,7 @@ export function InvestmentEditorFields({
                     "Chỉ lưu trữ khi vốn và giá trị tài sản, hoặc tiền ví đều bằng 0. Lịch sử được giữ nguyên; có thể khôi phục.",
                   )
                 : tr(
-                    "Khôi phục danh mục để tiếp tục ghi giao dịch từ ngày hiệu lực.",
+                    "Khôi phục khoản đầu tư để tiếp tục ghi giao dịch từ ngày hiệu lực.",
                   )}
             </p>
           </>,
@@ -244,9 +244,9 @@ export function InvestmentEditorFields({
               {input("date", tr("Ngày giao dịch"), "date")}
               {select(
                 "categoryId",
-                tr("Danh mục / ví"),
+                tr("Khoản đầu tư / ví"),
                 <>
-                  <option value="">{tr("Chọn danh mục / ví")}</option>
+                  <option value="">{tr("Chọn khoản đầu tư / ví")}</option>
                   {eligible.map((category) => (
                     <option key={category.id} value={category.id}>
                       {ruleAt(category, f.date)?.name}
@@ -336,7 +336,7 @@ export function InvestmentEditorFields({
                   "money",
                   true,
                   tr(
-                    "Tổng giá trị của riêng danh mục, không gồm tiền chờ. Có thể nhập 0; không lấy giá vốn thay cho giá thị trường.",
+                    "Tổng giá trị của riêng khoản đầu tư, không gồm tiền chờ. Có thể nhập 0; không lấy giá vốn thay cho giá thị trường.",
                   ),
                 )}
             </>,

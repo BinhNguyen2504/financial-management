@@ -30,8 +30,12 @@ import {
   savingsSummary,
   investmentSummary,
   fundSummary,
+  goalSummary,
   overviewSources,
 } from "../domain/overview/summary";
+import { view as goalView } from "../domain/goals/engine";
+import { goalSources } from "../domain/goals/sources";
+import type { GoalBook } from "../domain/goals/schema";
 import { withOwnerTransaction } from "./owner-transaction";
 
 // Identifiers/expressions are fixed internal SQL, never request parameters.
@@ -80,7 +84,49 @@ export function postgresOverviewDataRepository(sql: postgres.Sql) {
             'prices',${data("savings_prices", "sequence")},
             'closes','[]'::jsonb,'audit','[]'::jsonb) as book
           from public.savings_books where owner_id=$1`));
+      // Goals may follow any of these three ledgers.
+      let investments: Promise<InvestmentBook | null> | undefined;
+      const investmentBook = () =>
+        (investments ??= read<InvestmentBook>(`
+          select jsonb_build_object('version',version,
+            'categories',${data("investments_categories", "id")},
+            'revisions',${data("investments_transactions", "sequence")} || ${data("investments_valuations", "sequence")},
+            'audit','[]'::jsonb) as book
+          from public.investments_books where owner_id=$1`).then((book) => {
+          book?.revisions.sort((a, b) => a.sequence - b.sequence);
+          return book;
+        }));
+      let funds: Promise<FundBook | null> | undefined;
+      const fundBook = () =>
+        (funds ??= read<FundBook>(`
+          select jsonb_build_object('version',version,
+            'funds',${rows("funds_definitions", "id", "id")},
+            'configurations',${data("funds_configurations", "sequence")},
+            'locations',${data("funds_locations", "id")},
+            'revisions',${data("funds_transactions", "sequence")},
+            'audit','[]'::jsonb) as book
+          from public.funds_books where owner_id=$1`));
       return {
+        goals: async () => {
+          const book = await read<GoalBook>(`
+            select jsonb_build_object('version',version,
+              'goals',${data("goals_definitions", "id")},
+              'revisions',${data("goals_transactions", "sequence")},
+              'audit','[]'::jsonb) as book
+            from public.goals_books where owner_id=$1`);
+          // Other ledgers are only needed when a goal follows them.
+          const linked = book?.goals.some((g) => g.links.length) ?? false;
+          const [savings, investments, funds] = linked
+            ? await Promise.all([savingsBook(), investmentBook(), fundBook()])
+            : [null, null, null];
+          return goalSummary(
+            goalView(
+              book,
+              goalSources({ savings, investments, funds }, clock.today),
+              clock,
+            ),
+          );
+        },
         expenses: async () => {
           const book = await expenseBook();
           return expenseSummary(
@@ -115,27 +161,11 @@ export function postgresOverviewDataRepository(sql: postgres.Sql) {
             widgets,
           ),
         investments: async () => {
-          const book = await read<InvestmentBook>(`
-            select jsonb_build_object('version',version,
-              'categories',${data("investments_categories", "id")},
-              'revisions',${data("investments_transactions", "sequence")} || ${data("investments_valuations", "sequence")},
-              'audit','[]'::jsonb) as book
-            from public.investments_books where owner_id=$1`);
-          if (book) book.revisions.sort((a, b) => a.sequence - b.sequence);
+          const book = await investmentBook();
           return investmentSummary(investmentView(book, clock.today, clock));
         },
         funds: async () => {
-          const [book, source] = await Promise.all([
-            read<FundBook>(`
-              select jsonb_build_object('version',version,
-                'funds',${rows("funds_definitions", "id", "id")},
-                'configurations',${data("funds_configurations", "sequence")},
-                'locations',${data("funds_locations", "id")},
-                'revisions',${data("funds_transactions", "sequence")},
-                'audit','[]'::jsonb) as book
-              from public.funds_books where owner_id=$1`),
-            expenseBook(),
-          ]);
+          const [book, source] = await Promise.all([fundBook(), expenseBook()]);
           return fundSummary(
             fundView(
               book,

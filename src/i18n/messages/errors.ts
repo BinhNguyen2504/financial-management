@@ -1,10 +1,5 @@
 export const errors = {
   "Nhập số tiền giao dịch.": "Enter the transaction amount.",
-  "Danh mục không tồn tại.": "Category does not exist.",
-  "Danh mục chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.":
-    "Category has not started or is archived on the transaction date.",
-  "Loại danh mục không phù hợp với giao dịch.":
-    "Category type does not match the transaction.",
   "Hai phía giao dịch phải khác nhau.": "The two sides must be different.",
   "Chọn ví nhận.": "Choose receiving wallet.",
   "Phí/thuế vượt tiền bán.": "Fees/taxes exceed sale proceeds.",
@@ -14,7 +9,6 @@ export const errors = {
   "Giá vốn bán vượt vốn còn lại tại ngày {0}.":
     "Cost basis sold exceeds remaining capital on {0}.",
   "Không ghi dữ liệu trong tương lai.": "Future entries are not allowed.",
-  "Mã danh mục đã tồn tại.": "Category ID already exists.",
   "Ngày hiệu lực trước ngày bắt đầu.":
     "Effective date is before the start date.",
   "Không đổi loại danh mục đã có phát sinh.":
@@ -23,10 +17,6 @@ export const errors = {
   "Giao dịch không còn hiệu lực.": "Transaction is no longer effective.",
   "Bản sửa phải giữ mã và loại giao dịch gốc.":
     "A revision must preserve the original transaction ID and type.",
-  "Mỗi danh mục chỉ có một số dư mở đầu.":
-    "Each category can have only one opening balance.",
-  "Số mở đầu phải ở ngày bắt đầu, trước mọi phát sinh của danh mục.":
-    "Opening entries must be on the start date, before all category activity.",
   "Cần hết giá vốn và giá trị tài sản, hoặc hết tiền ví, trước khi xóa/lưu trữ.":
     "Clear all cost basis and asset value, or all wallet cash, before deleting/archiving.",
   "Khoảng thời gian không hợp lệ.": "Invalid period.",
@@ -34,7 +24,7 @@ export const errors = {
     "The report start date is in the future.",
   Loại: "Type",
   Ngày: "Date",
-  "Danh mục / ID": "Category / ID",
+  "Khoản tiết kiệm / ID": "Category / ID",
   "Giá trị đầu kỳ VND": "Opening value VND",
   "Giá trị cuối kỳ VND": "Closing value VND",
   "Vốn còn lại VND": "Remaining capital VND",
@@ -154,7 +144,7 @@ export const errors = {
     "Holding location does not exist or is no longer in use.",
   "Thay đổi làm nơi giữ đã ngừng sử dụng có số dư. Khôi phục nơi giữ trước.":
     "This change gives an inactive location a balance. Restore the location first.",
-  "Hệ số phải lớn hơn 0.": "Multiplier must be greater than 0.",
+  "Số tháng phải lớn hơn 0.": "The number of months must be greater than 0.",
   "Mỗi quỹ xuất hiện đúng một lần.": "Each fund must appear exactly once.",
   "Nhập lý do rút tiền.": "Enter a withdrawal reason.",
   "Nhập lý do chuyển tiền.": "Enter a transfer reason.",
@@ -163,17 +153,8 @@ export const errors = {
   "Họ và tên tối đa 100 ký tự.": "Full name must not exceed 100 characters.",
   "Ngày sinh phải hợp lệ, từ năm 1900 đến hôm nay.":
     "Date of birth must be valid, from 1900 to today.",
-  "Không tìm thấy danh mục.": "Category not found.",
-  "Tháng phải từ tháng bắt đầu danh mục.":
-    "Month must be on or after the category start month.",
-  "Danh mục đã tồn tại.": "Category already exists.",
-  "Danh mục đã ngừng ở tháng này. Chọn tháng trước khi ngừng.":
-    "Category is stopped in this month. Choose an earlier month.",
-  "Danh mục đã có số thu. Hãy chọn Ngừng từ tháng để giữ lịch sử.":
-    "Category has recorded receipts. Use Stop from month to preserve history.",
   "Chỉ ghi thực nhận ở tháng hiện tại hoặc quá khứ.":
     "Record receipts only in the current or a past month.",
-  "Danh mục đã ngừng ở tháng này.": "Category is stopped in this month.",
   "Chưa có số thu để xóa.": "No receipt to delete.",
   "Khoản thu đã bị xóa.": "Income entry has been deleted.",
   "Không tìm thấy khoản thu.": "Income entry not found.",
@@ -185,7 +166,7 @@ export const errors = {
   "Mô tả / ghi chú": "Description / note",
   "Tổng đã ghi nhận": "Recorded total",
   "Chưa có dữ liệu": "No data yet",
-  "{0} danh mục chưa nhập": "{0} categories not entered",
+  "{0} nguồn thu chưa nhập": "{0} categories not entered",
   "Cố định": "Regular",
   "Phát sinh": "One-off",
   "Chưa nhập": "Not entered",
@@ -197,7 +178,6 @@ export const errors = {
   "Tên nguồn thu đã tồn tại.":
     "An income source with this name already exists.",
   "Tên hũ đã tồn tại.": "A jar with this name already exists.",
-  "Tên danh mục đã tồn tại.": "A category with this name already exists.",
   "Ngày nhận phải từ 1 đến 31.": "The receive day must be from 1 to 31.",
   "Ngày nhận phải là số nguyên từ 1 đến 31.":
     "The receive day must be a whole number from 1 to 31.",
@@ -264,15 +244,15 @@ export const errors = {
     "The jar cannot be deleted until the system is updated. Your data has not changed.",
   "Một phần dữ liệu chưa sẵn sàng. Chưa thể khôi phục các hũ đã xóa; hãy kiểm tra lại thiết lập hệ thống.":
     "Part of the data is not ready. Deleted jars cannot be restored yet; check the system setup.",
-  "Chỉ đánh dấu bỏ hũ cho tháng hiện tại hoặc đã qua.":
+  "Chỉ đánh dấu đã bỏ tiền cho tháng hiện tại hoặc đã qua.":
     "Only the current or a past month can be marked as funded.",
-  "Hũ đã ngừng không cần đánh dấu bỏ hũ.":
+  "Hũ đã ngừng không cần đánh dấu đã bỏ tiền.":
     "A stopped jar does not need a funded mark.",
-  "Chưa thể đánh dấu đã bỏ hũ vì hệ thống cần được cập nhật. Dữ liệu hiện tại không bị thay đổi.":
+  "Chưa thể đánh dấu đã bỏ tiền vì hệ thống cần được cập nhật. Dữ liệu hiện tại không bị thay đổi.":
     "The funded mark cannot be saved until the system is updated. Your data has not changed.",
-  "Một phần dữ liệu chưa sẵn sàng. Chưa thể khôi phục trạng thái đã bỏ hũ; hãy kiểm tra lại thiết lập hệ thống.":
+  "Một phần dữ liệu chưa sẵn sàng. Chưa thể khôi phục trạng thái đã bỏ tiền; hãy kiểm tra lại thiết lập hệ thống.":
     "Part of the data is not ready. Funded marks cannot be restored yet; check the system setup.",
-  "Chọn một phương thức có sẵn trong Phân loại.":
+  "Chọn một nơi để tiền có sẵn trong Phân loại.":
     "Choose an existing holding method from Categories.",
   "Chọn một nhóm mục đích có sẵn hoặc để trống.":
     "Choose an existing purpose group or leave blank.",
@@ -303,12 +283,8 @@ export const errors = {
   "Ngày không hợp lệ.": "Invalid date.",
   "Tháng này hoặc tháng sau đã chốt. Mở lại tháng bị ảnh hưởng trước khi sửa.":
     "This or a later month is closed. Reopen affected months before editing.",
-  "Hai phía giao dịch phải là hai danh mục khác nhau.":
-    "The two sides must use different categories.",
   "Sổ tiền gửi không tồn tại hoặc chưa mở.":
     "Term deposit does not exist or is not open yet.",
-  "Sổ không thuộc danh mục hoặc đã tất toán.":
-    "Deposit does not belong to this category or is already settled.",
   "Thiếu ngày đáo hạn.": "Maturity date is required.",
   "Ngày đáo hạn phải từ ngày gửi trở đi.":
     "Maturity must be on or after the deposit date.",
@@ -323,8 +299,6 @@ export const errors = {
   "Mỗi đợt mua chỉ chọn một lần.":
     "Each purchase lot can be selected only once.",
   "Đợt mua chưa tồn tại.": "Purchase lot does not exist yet.",
-  "Lượng bán vượt lượng còn lại hoặc sai danh mục.":
-    "Quantity sold exceeds holdings or belongs to a different category.",
   "Phí vượt tiền bán.": "Fees exceed sale proceeds.",
   "Không ghi giao dịch hoặc giá trong tương lai.":
     "Future transactions or prices are not allowed.",
@@ -334,21 +308,17 @@ export const errors = {
     "Effective month is before the start month.",
   "Cần rút, chuyển hoặc bán hết tài sản trước khi lưu trữ.":
     "Withdraw, transfer or sell all assets before archiving.",
-  "Số mở đầu phải cùng ngày và trước mọi giao dịch của danh mục.":
-    "Opening entries must share a date before all category transactions.",
   "Giao dịch thay thế phải giữ mã gốc.":
     "Replacement transaction must preserve the original ID.",
   "Chỉ cập nhật giá cho vàng.": "Prices can be updated only for gold.",
   "Mã giá đã tồn tại.": "Price ID already exists.",
   "Chỉ chốt tháng đã kết thúc.": "Only completed months can be closed.",
-  "Chưa có danh mục.": "No categories yet.",
   "Cần chốt tháng {0} trước.": "Close month {0} first.",
   "Cần nhập giá cho tất cả vàng đang giữ trước khi chốt.":
     "Enter prices for all gold held before closing.",
   "Cần xác nhận sử dụng giá từ tháng trước.":
     "Confirm use of prices from a previous month.",
   "Tháng chưa được chốt.": "Month is not closed.",
-  "Danh mục lưu trữ vẫn còn tài sản.": "Archived category still holds assets.",
   "Ngày / tháng": "Date / month",
   "Đầu kỳ VND": "Opening VND",
   "Cuối kỳ / giá trị VND": "Closing / value VND",
@@ -428,7 +398,7 @@ export const errors = {
   "Số dư cuối tháng": "Closing balance",
   "Mức riêng tháng": "Monthly override",
   "Mô tả": "Description",
-  "Phương thức": "Holding method",
+  "Nơi để tiền": "Where money is kept",
   "Nhóm mục đích": "Purpose group",
   "Tháng bắt đầu": "Start month",
   "Ngày sử dụng": "Usage date",
@@ -437,14 +407,64 @@ export const errors = {
   "Không tìm thấy năm.": "Year not found.",
   "Không đổi nguồn của nơi giữ đã tạo. Ngừng nơi giữ này rồi thêm nơi giữ mới.":
     "A location's source cannot change. Stop this location, then add a new one.",
-  "Danh mục Tiết kiệm này đã gắn vào một quỹ.":
-    "This Savings category is already linked to a fund.",
   "Nơi giữ lấy từ Tiết kiệm tự cập nhật số dư. Ghi nạp hoặc rút tại Tiết kiệm.":
     "A Savings-based location updates itself. Record deposits and withdrawals in Savings.",
-  "Chọn danh mục Tiết kiệm tiền mặt hoặc tiền gửi đang hoạt động.":
-    "Choose an active Savings cash or deposit category.",
   "Giao dịch này làm giảm Quỹ an toàn. Xem trước lại và xác nhận cảnh báo trước khi lưu.":
     "This transaction lowers your safety funds. Preview again and accept the warning before saving.",
   "Chưa đọc được Tiết kiệm liên kết với quỹ.":
     "Could not read the Savings linked to a fund.",
+  "Hũ tích lũy ghi từng lần sử dụng theo ngày.":
+    "Accumulation jars record each use by date.",
+  "Chỉ ghi khoản vừa chi cho tháng hiện tại.":
+    "Recent spending can only be recorded in the current month.",
+  "Nhập số tháng lớn hơn 0, tối đa 2 chữ số thập phân.":
+    "Enter a number of months above 0, with up to 2 decimal places.",
+  "Chọn số tháng lớn hơn 0, tối đa 2 chữ số thập phân.":
+    "Choose a number of months above 0, with up to 2 decimal places.",
+  "Chọn ít nhất một hũ để tính mức sinh hoạt.":
+    "Choose at least one jar to calculate living costs.",
+  "Không tìm thấy nguồn thu.": "Category not found.",
+  "Tháng phải từ tháng bắt đầu nguồn thu.":
+    "Month must be on or after the category start month.",
+  "Nguồn thu đã tồn tại.": "Category already exists.",
+  "Nguồn thu đã ngừng ở tháng này. Chọn tháng trước khi ngừng.":
+    "Category is stopped in this month. Choose an earlier month.",
+  "Nguồn thu đã có số thu. Hãy chọn Ngừng từ tháng để giữ lịch sử.":
+    "Category has recorded receipts. Use Stop from month to preserve history.",
+  "Nguồn thu đã ngừng ở tháng này.": "Category is stopped in this month.",
+  "Khoản tiết kiệm không tồn tại.": "Category does not exist.",
+  "Khoản đầu tư không tồn tại.": "Category does not exist.",
+  "Tên khoản tiết kiệm đã tồn tại.":
+    "A category with this name already exists.",
+  "Tên khoản đầu tư đã tồn tại.": "A category with this name already exists.",
+  "Mã khoản tiết kiệm đã tồn tại.": "Category ID already exists.",
+  "Mã khoản đầu tư đã tồn tại.": "Category ID already exists.",
+  "Số mở đầu phải cùng ngày và trước mọi giao dịch của khoản tiết kiệm.":
+    "Opening entries must share a date before all category transactions.",
+  "Chưa có khoản đầu tư.": "No categories yet.",
+  "Chưa có khoản tiết kiệm.": "No categories yet.",
+  "Khoản tiết kiệm lưu trữ vẫn còn tài sản.":
+    "Archived category still holds assets.",
+  "Khoản đầu tư chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.":
+    "Category has not started or is archived on the transaction date.",
+  "Khoản tiết kiệm chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.":
+    "Category has not started or is archived on the transaction date.",
+  "Loại khoản tiết kiệm không phù hợp với giao dịch.":
+    "Category type does not match the transaction.",
+  "Loại khoản đầu tư không phù hợp với giao dịch.":
+    "Category type does not match the transaction.",
+  "Hai phía giao dịch phải là hai khoản tiết kiệm khác nhau.":
+    "The two sides must use different categories.",
+  "Sổ không thuộc khoản tiết kiệm hoặc đã tất toán.":
+    "Deposit does not belong to this category or is already settled.",
+  "Lượng bán vượt lượng còn lại hoặc sai khoản tiết kiệm.":
+    "Quantity sold exceeds holdings or belongs to a different category.",
+  "Mỗi khoản đầu tư chỉ có một số dư mở đầu.":
+    "Each category can have only one opening balance.",
+  "Số mở đầu phải ở ngày bắt đầu, trước mọi phát sinh của khoản đầu tư.":
+    "Opening entries must be on the start date, before all category activity.",
+  "Khoản tiết kiệm này đã gắn vào một quỹ.":
+    "This Savings category is already linked to a fund.",
+  "Chọn khoản tiết kiệm tiền mặt hoặc tiền gửi đang hoạt động.":
+    "Choose an active Savings cash or deposit category.",
 } as const;

@@ -26,7 +26,7 @@ export function reportCSV(report: IncomeReport, locale: Locale = "vi") {
       m.total ?? "",
       m.total === null
         ? tr("Chưa có dữ liệu")
-        : tr("{0} danh mục chưa nhập", { 0: m.missing }),
+        : tr("{0} nguồn thu chưa nhập", { 0: m.missing }),
       "",
     ]);
   for (const r of report.rows)

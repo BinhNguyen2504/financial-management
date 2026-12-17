@@ -18,7 +18,7 @@ import { downloadInvestment, InvestmentAPIError, investmentsJSON } from "./api";
 import { type EditorMode } from "./editor-config";
 
 const tabs = [
-  ["portfolio", "Danh mục"],
+  ["portfolio", "Khoản đầu tư"],
   ["transactions", "Giao dịch"],
   ["reports", "Báo cáo"],
   ["manage", "Quản lý"],

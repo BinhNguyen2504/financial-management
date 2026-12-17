@@ -33,7 +33,7 @@ async function login(page: Page) {
   await completeTestEmailLogin(page, `${randomUUID()}@example.test`);
   await expect(page).toHaveURL(/\/investments$/);
   await expect(
-    page.getByRole("button", { name: "Thêm danh mục", exact: true }),
+    page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),
   ).toBeEnabled();
   return owner;
 }
@@ -190,7 +190,8 @@ async function controlsFit(scope: Locator) {
     expect(style.height).toBeGreaterThanOrEqual(43.5);
     expect(style.font).toBeGreaterThanOrEqual(16);
     expect(style.arrow).not.toBe("none");
-    expect(style.padding).toBeGreaterThanOrEqual(28);
+    // The one-line month viewer keeps 24px: the arrow ends 6px from the edge.
+    expect(style.padding).toBeGreaterThanOrEqual(24);
     expect(style.left).toBeGreaterThanOrEqual(0);
     expect(style.right).toBeLessThanOrEqual(style.viewport + 1);
   }
@@ -353,7 +354,7 @@ test("selects retain native selection and filter live and cancelled investment t
   await expect(rows).toHaveCount(3);
   await openFilters(page);
   const category = page.getByRole("combobox", {
-    name: "Danh mục / ví giao dịch",
+    name: "Lọc giao dịch theo khoản đầu tư / ví",
     exact: true,
   });
   await category.selectOption(wallet);
@@ -470,7 +471,7 @@ test("shared selects keep size and arrows across modules, dialogs and client nav
           ? page.getByRole("button", { name: "Thêm hũ", exact: true })
           : path === "income"
             ? page.getByRole("button", {
-                name: "Thêm thu phát sinh",
+                name: "Thêm khoản thu khác",
                 exact: true,
               })
             : path === "funds"

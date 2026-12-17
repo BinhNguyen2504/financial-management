@@ -1,7 +1,7 @@
 "use client";
 import { useDiscardChanges } from "@/components/discard-changes";
 import { generationOf, generationHeaders } from "@/lib/data-generation";
-import { buildExpenseAction } from "./editor-action";
+import { buildExpenseAction, savesDirectly } from "./editor-action";
 
 import { useI18n } from "@/i18n/provider";
 import type { CommandResult } from "@/application/expenses";
@@ -157,13 +157,17 @@ export function useExpenseEditor({
     (editor.mode === "spend" && !!spend) ||
     (editor.mode === "label" && !!label);
   const unchanged = editing && draft === initialDraft;
+  // Modes whose type or month decides; the final check uses the parsed action.
+  const direct =
+    ["initialize", "label", "emoji"].includes(editor.mode) ||
+    (editor.mode === "create" && period >= view.today.slice(0, 7));
   async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (unchanged || (moneyForm && hidden)) return;
     const formElement = event.currentTarget;
     const invalid = nativeErrors(formElement, locale);
     if (choices && !method)
-      invalid.method = `${tr("Phương thức")}: ${tr("Chọn nơi để tiền.")}`;
+      invalid.method = `${tr("Nơi để tiền")}: ${tr("Chọn nơi để tiền.")}`;
     setFieldErrors(invalid);
     if (Object.keys(invalid).length) {
       toast("error", tr("Kiểm tra các ô được đánh dấu."));
@@ -182,6 +186,11 @@ export function useExpenseEditor({
         expectedVersion: version,
         action: expenseActionSchema.parse(makeAction()),
       };
+      if (savesDirectly(next.action, view.today)) {
+        command.current = next;
+        await commit();
+        return;
+      }
       const result = await apiJSON<CommandResult>("/preview", {
         method: "POST",
         headers: generationHeaders(generation),
@@ -345,6 +354,7 @@ export function useExpenseEditor({
     moneyForm,
     hidden,
     commit,
+    direct,
     fieldErrors,
     prepare,
     setFieldErrors,

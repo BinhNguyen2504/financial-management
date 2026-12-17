@@ -2,6 +2,7 @@
 import { AppLogo } from "@/components/app-logo";
 import { useI18n } from "@/i18n/provider";
 
+import { BottomNavigation } from "@/components/bottom-navigation";
 import { Navigation } from "@/components/navigation";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { PrivacyProvider, PrivacyToggle } from "@/components/privacy";
@@ -74,8 +75,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <MobileNavigation />
                   </header>
                   <main id="main" tabIndex={-1}>
-                    <PageQuote />
                     {children}
+                    <PageQuote />
                   </main>
                   <footer className="footer">
                     <span>
@@ -84,6 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span>{tr("© 2026 Bình Nguyễn · VND · Giờ Việt Nam")}</span>
                   </footer>
                 </div>
+                <BottomNavigation />
               </HelpProvider>
             </ToastProvider>
           </QuoteProvider>

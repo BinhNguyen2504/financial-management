@@ -2,6 +2,7 @@ import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { closeMultiFilter, openMultiFilter } from "./helpers/multi-filter";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
+import { jarNames } from "./helpers/save-form";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import type { ExpenseView } from "../../src/domain/expenses/types";
 import type { ExpenseAction } from "../../src/domain/expenses/schema";
@@ -58,16 +59,31 @@ async function seed(page: Page) {
       amount,
     });
   await page.reload();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(3);
+  await expect(page.locator(jarNames)).toHaveCount(3);
 }
 const names = async (page: Page) =>
-  (await page.locator(".expense-name-button:visible").allInnerTexts()).map(
-    (text) => text.trim().split("\n").pop()!.trim(),
+  (await page.locator(jarNames).allInnerTexts()).map((text) =>
+    text.trim().split("\n").pop()!.trim(),
   );
 const rowOf = async (page: Page, name: string) =>
   (await view(page)).rows.find((r) => r.month === current && r.name === name)!;
-const markButton = (page: Page, name: string) =>
-  page.getByRole("button", { name: `Đánh dấu ${name} đã bỏ hũ`, exact: true });
+const fund = (page: Page, name: string) =>
+  page
+    .getByRole("button", { name: new RegExp(`^Bỏ tiền vào .+ · ${name}$`) })
+    .filter({ visible: true });
+/** The desktop table undoes on the row; on phones it is inside the jar. */
+async function undoFunding(page: Page, name: string) {
+  const undo = page
+    .getByRole("button", { name: `Hoàn tác bỏ tiền vào ${name}`, exact: true })
+    .filter({ visible: true });
+  if (!(await undo.count()))
+    await page.locator(".expense-jar-open:visible", { hasText: name }).click();
+  await undo.click();
+}
+const fundedRow = (page: Page, name: string) =>
+  page.locator(".is-funded:visible", { hasText: name }).first();
+const unfundedRow = (page: Page, name: string) =>
+  page.locator(".is-unfunded:visible", { hasText: name }).first();
 async function openFilters(page: Page) {
   const trigger = page.locator(".filter-options-trigger");
   if (
@@ -84,17 +100,15 @@ test("a new month starts unfunded and one tap marks and unmarks a jar", async ({
   const alpha = await rowOf(page, "Alpha");
   expect(alpha).toMatchObject({ funded: false, funding: "0", spent: "0" });
   expect(alpha.required).toBe("3000000");
-  const button = markButton(page, "Alpha");
-  await expect(button).toHaveAttribute("aria-pressed", "false");
-  // The row itself marks the state; the desktop table carries no status tag.
-  await expect(
-    page.locator(".is-unfunded:visible", { hasText: "Alpha" }).first(),
-  ).toBeVisible();
+  // The button says what it does, the row and its label say the state.
+  await expect(unfundedRow(page, "Alpha")).toBeVisible();
   await expect(
     page.locator(".expense-desktop-table tbody td [data-size]"),
   ).toHaveCount(0);
-  await button.click();
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(fund(page, "Alpha")).toContainText("Bỏ tiền vào 3.000.000");
+  await fund(page, "Alpha").click();
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  await expect(fund(page, "Alpha")).toHaveCount(0);
   await expect
     .poll(async () => (await rowOf(page, "Alpha")).funding)
     .toBe("3000000");
@@ -108,58 +122,47 @@ test("a new month starts unfunded and one tap marks and unmarks a jar", async ({
     funding: "0",
   });
   await page.reload();
-  await expect(markButton(page, "Alpha")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await markButton(page, "Alpha").click();
-  await expect(markButton(page, "Alpha")).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  await undoFunding(page, "Alpha");
   await expect.poll(async () => (await rowOf(page, "Alpha")).funding).toBe("0");
 });
 
 test("filters jars that still wait for money and resets", async ({ page }) => {
   await seed(page);
-  await markButton(page, "Beta").click();
-  await expect(markButton(page, "Beta")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await fund(page, "Beta").click();
+  await expect(fundedRow(page, "Beta")).toBeVisible();
   await openFilters(page);
-  const group = await openMultiFilter(page, "Tình trạng bỏ hũ");
-  await group.getByRole("checkbox", { name: /^Chưa bỏ hũ/ }).check();
+  const group = await openMultiFilter(page, "Đã bỏ tiền chưa?");
+  await group.getByRole("checkbox", { name: /^Chưa bỏ tiền/ }).check();
   await closeMultiFilter(page);
   expect((await names(page)).sort()).toEqual(["Alpha", "Gamma"]);
   await page.reload();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(2);
+  await expect(page.locator(jarNames)).toHaveCount(2);
   await openFilters(page);
   expect((await names(page)).sort()).toEqual(["Alpha", "Gamma"]);
-  const again = await openMultiFilter(page, "Tình trạng bỏ hũ");
-  await again.getByRole("checkbox", { name: /^Chưa bỏ hũ/ }).uncheck();
-  await again.getByRole("checkbox", { name: /^Đã bỏ hũ/ }).check();
+  const again = await openMultiFilter(page, "Đã bỏ tiền chưa?");
+  await again.getByRole("checkbox", { name: /^Chưa bỏ tiền/ }).uncheck();
+  await again.getByRole("checkbox", { name: /^Đã bỏ tiền/ }).check();
   await closeMultiFilter(page);
   expect(await names(page)).toEqual(["Beta"]);
   await page
     .getByRole("button", { name: "Đặt lại bộ lọc", exact: true })
     .click();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(3);
+  await expect(page.locator(jarNames)).toHaveCount(3);
 });
 
 test("a funded and an unfunded jar look different without relying on colour alone", async ({
   page,
 }) => {
   await seed(page);
-  await markButton(page, "Alpha").click();
-  await expect(markButton(page, "Alpha")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await fund(page, "Alpha").click();
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
   const funded = page.locator(".is-funded:visible", { hasText: "Alpha" });
   const unfunded = page.locator(".is-unfunded:visible", { hasText: "Beta" });
-  await expect(funded.first()).toContainText("Đã bỏ hũ");
-  await expect(unfunded.first()).toContainText("Chưa bỏ hũ");
+  await expect(funded.first()).toContainText(
+    (page.viewportSize()?.width ?? 0) >= 900 ? "Đã bỏ tiền" : "Vừa chi",
+  );
+  await expect(unfunded.first()).toContainText("Chưa bỏ tiền");
   // Table rows paint their cells, cards paint themselves.
   const paint = (el: Element) =>
     getComputedStyle(el.matches("tr") ? el.children[1] : el).backgroundColor;
@@ -224,7 +227,7 @@ test("shows progress while saving, queues quick taps and keeps every action on o
     amount: "500000",
   });
   await page.reload();
-  await expect(page.locator(".expense-name-button:visible")).toHaveCount(4);
+  await expect(page.locator(jarNames)).toHaveCount(4);
   if ((page.viewportSize()?.width ?? 0) >= 900) {
     const lines = await page
       .locator(".expense-row-actions:visible")
@@ -245,19 +248,16 @@ test("shows progress while saving, queues quick taps and keeps every action on o
     await new Promise((resolve) => setTimeout(resolve, 700));
     await route.continue();
   });
-  const alpha = markButton(page, "Alpha");
-  const beta = markButton(page, "Beta");
+  const alpha = fund(page, "Alpha");
+  const beta = fund(page, "Beta");
   await alpha.click();
-  await expect(alpha).toHaveAttribute("aria-busy", "true");
-  await expect(alpha).toBeDisabled();
+  const saving = page.locator('[aria-busy="true"]:visible');
+  await expect(saving.first()).toBeDisabled();
   await expect(page.locator(".is-updating:visible").first()).toBeVisible();
   // Another jar can be tapped while the first is still saving; both end up marked.
   await beta.click();
-  await expect(beta).toHaveAttribute("aria-busy", "true");
-  await expect(alpha).toHaveAttribute("aria-pressed", "true");
-  await expect(beta).toHaveAttribute("aria-pressed", "true");
-  await expect(alpha).toHaveAttribute("aria-busy", "false");
-  await expect(beta).toHaveAttribute("aria-busy", "false");
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  await expect(fundedRow(page, "Beta")).toBeVisible();
   await expect(page.locator(".is-updating")).toHaveCount(0);
   expect(await rowOf(page, "Alpha")).toMatchObject({ funded: true });
   expect(await rowOf(page, "Beta")).toMatchObject({ funded: true });

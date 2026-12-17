@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import type { FundView } from "../../src/domain/funds/types";
+import { chooseFundMonths } from "./helpers/fund-months";
 const clock = vietnamClock(),
   month = clock.today.slice(0, 7),
   stamp = new Date(Date.now() - 86400000).toISOString();
@@ -425,7 +426,7 @@ for (const locale of ["vi", "en"] as const) {
   });
 }
 
-test("onboarding links living expense, requires user x, previews without writing and saves priorities", async ({
+test("onboarding links living expense, asks for months and saves priorities", async ({
   page,
 }) => {
   await login(page);
@@ -435,33 +436,22 @@ test("onboarding links living expense, requires user x, previews without writing
   await page.getByRole("button", { name: "Bắt đầu xây quỹ" }).click();
   await page.getByLabel(/Sinh hoạt thiết yếu/).check();
   await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
-  const emergency = page.getByLabel("Quỹ khẩn cấp — hệ số x", {
-    exact: true,
+  // Nothing is chosen for the user: the months are their own decision.
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await chooseFundMonths(page, {
+    emergency: "6",
+    rainy_day: "1",
+    sinking: "2,5",
   });
-  await expect(emergency).toHaveValue("");
-  await emergency.fill("6");
-  await page.getByLabel("Quỹ phát sinh — hệ số x", { exact: true }).fill("1");
-  await page
-    .getByLabel("Quỹ chi dự kiến — hệ số x", { exact: true })
-    .fill("2,5");
+  await expect(page.locator(".fund-months-result").first()).toContainText(
+    "54.000.000",
+  );
   await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   await page
     .getByRole("button", { name: "Ưu tiên Quỹ phát sinh lên", exact: true })
     .click();
-  await page
-    .getByRole("button", { name: "Xem trước thay đổi", exact: true })
-    .click();
   expect((await view(page)).book).toBeNull();
-  await expect(
-    page.getByRole("region", { name: "Xem trước thay đổi" }),
-  ).toContainText("54.000.000");
-  await expect(
-    page.getByRole("table", { name: "Các giá trị thay đổi" }),
-  ).toContainText("Trước");
-  await expect(
-    page.getByRole("table", { name: "Các giá trị thay đổi" }),
-  ).toContainText("Chênh lệch");
-  await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.locator('[data-toast-kind="success"]')).toContainText(
     "Đã lưu thay đổi",

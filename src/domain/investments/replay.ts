@@ -22,7 +22,9 @@ export function replay(
           p.start <= c.start,
       )
     )
-      fail("Ví tiền chờ chưa thuộc danh mục. Dữ liệu Đầu tư cũ cần tạo lại.");
+      fail(
+        "Ví tiền chờ chưa thuộc khoản đầu tư. Dữ liệu Đầu tư cũ cần tạo lại.",
+      );
   const entries = new Map(
     book.categories.map((c) => [
       c.id,
@@ -44,19 +46,23 @@ export function replay(
       v.c.kind === "cash" ? v.cash.toString() : (v.value?.toString() ?? null),
   });
   function category(id: string, date: string, seq: number, kind?: string) {
-    const v = entries.get(id) ?? fail("Danh mục không tồn tại.");
+    const v = entries.get(id) ?? fail("Khoản đầu tư không tồn tại.");
     if (date < v.c.start || !ruleAt(v.c, date, seq)?.active)
-      fail("Danh mục chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
+      fail("Khoản đầu tư chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
     if (kind && v.c.kind !== kind)
-      fail("Loại danh mục không phù hợp với giao dịch.");
+      fail("Loại khoản đầu tư không phù hợp với giao dịch.");
     if (v.c.kind === "cash") {
       const parent =
         (v.c.parentCategoryId ? entries.get(v.c.parentCategoryId) : null) ??
-        fail("Ví tiền chờ chưa thuộc danh mục. Dữ liệu Đầu tư cũ cần tạo lại.");
+        fail(
+          "Ví tiền chờ chưa thuộc khoản đầu tư. Dữ liệu Đầu tư cũ cần tạo lại.",
+        );
       if (parent.c.kind !== "investment")
-        fail("Ví tiền chờ chưa thuộc danh mục. Dữ liệu Đầu tư cũ cần tạo lại.");
+        fail(
+          "Ví tiền chờ chưa thuộc khoản đầu tư. Dữ liệu Đầu tư cũ cần tạo lại.",
+        );
       if (date < parent.c.start || !ruleAt(parent.c, date, seq)?.active)
-        fail("Danh mục chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
+        fail("Khoản đầu tư chưa bắt đầu hoặc đã lưu trữ tại ngày giao dịch.");
     }
     return v;
   }
@@ -70,7 +76,7 @@ export function replay(
       (t.kind === "buy" || t.kind === "sell") &&
       (!wallet || wallet.c.parentCategoryId !== t.categoryId)
     )
-      fail("Chọn ví tiền chờ thuộc danh mục đang mua/bán.");
+      fail("Chọn ví tiền chờ thuộc khoản đầu tư đang mua/bán.");
     const e: TransactionEffect = {
       id: t.id,
       date: t.date,

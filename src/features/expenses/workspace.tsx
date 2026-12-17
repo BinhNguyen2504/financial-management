@@ -10,14 +10,13 @@ import { AnimatedDetails } from "@/components/animated-details";
 import { StatusBadge } from "@/components/status-badge";
 import { MonthYearSelect } from "@/components/month-year-select";
 import { ScrollTabs } from "@/components/scroll-tabs";
-import { useI18n } from "@/i18n/provider";
 import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { focusPointerControl } from "@/components/pointer-focus";
 
-import { ThemeIcon, ThemeText } from "@/components/theme-decoration";
-
+import { useAddRequest } from "@/components/use-add-request";
+import { fundingDue, moneyLeft } from "@/domain/expenses/balance";
 import { jarEmoji } from "@/domain/expenses/emoji";
 
 import type { ExpenseRow } from "@/domain/expenses/types";
@@ -26,67 +25,42 @@ import {
   Archive,
   ArrowUpRight,
   Check,
-  CircleDashed,
+  PiggyBank,
   Pencil,
   Plus,
+  Receipt,
   Settings2,
-  Wallet,
 } from "lucide-react";
 import Link from "next/link";
 
 import { ExpenseDetails, ExpenseLabels } from "./details";
 import { ExpenseEditor } from "./editor";
 
-import { monthName, ratio } from "./format";
+import { JarCards } from "./jar-cards";
+import { spendableJars } from "./use-quick-spend";
+import { JarProgress } from "./jar-progress";
+import { QuickSpendDialog } from "./quick-spend-dialog";
+import { monthName } from "./format";
 import { JarClassification } from "./label-visual";
 import { ExpenseReports } from "./report-panel";
 import { useExpenseWorkspace } from "./use-expense-workspace";
 import { canMarkFunded, isFunded } from "./use-funded-toggle";
-function JarProgress({ row, pending }: { row: ExpenseRow; pending: boolean }) {
-  const { t: tr, numberLocale } = useI18n("expenses");
-
-  if (row.kind === "accumulation")
-    return (
-      <p className="jar-growth">
-        <ThemeIcon size={16} kind="sprout" />{" "}
-        {row.status === "planned" ? (
-          tr("Dành sẵn cho tương lai")
-        ) : (
-          <ThemeText name="accumulation" />
-        )}
-      </p>
-    );
-  if (row.status === "planned")
-    return <p className="jar-growth">{tr("Kế hoạch cho tháng tới")}</p>;
-  // Without a typed balance there is nothing to measure: an "used 100%" bar
-  // would read as if the money just put in were already gone.
-  if (pending)
-    return <p className="jar-growth">{tr("Chưa cập nhật số còn lại")}</p>;
-  if (BigInt(row.target) === 0n)
-    return <p className="jar-growth">{tr("Chưa đặt mức tháng")}</p>;
-  const used = ratio(row.spent, row.target);
-  return (
-    <div className={`jar-progress ${used > 100 ? "is-over" : ""}`}>
-      <span>
-        {tr("Đã dùng")}{" "}
-        {used.toLocaleString(numberLocale, { maximumFractionDigits: 1 })}
-        {tr("% mức tháng")}
-      </span>
-      <div aria-hidden="true">
-        <span style={{ width: `${Math.min(100, used)}%` }} />
-      </div>
-    </div>
-  );
-}
 export function ExpenseWorkspace(
   props: Parameters<typeof useExpenseWorkspace>[0],
 ) {
   const { user } = useUser();
   return <AccountExpense key={user?.id ?? "guest"} {...props} />;
 }
+/** Columns that explain where the money came from; shown on request. */
+const defaultHiddenColumns = ["Còn dư từ tháng trước", "Cần bỏ thêm"];
 function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   const controller = useExpenseWorkspace(props);
   const {
+    quick,
+    setQuick,
+    currentMonth,
+    canSpend,
+    inputOf,
     balancePending,
     pendingCount,
     tr,
@@ -130,12 +104,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     fundedCounts,
     fundedToggle,
     selectedMonth,
-    total,
+    totals,
     future,
     funding,
     rows,
     setDetail,
-    hidden,
     editor,
     editorKey,
     setEditor,
@@ -153,10 +126,10 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   const sortNames: Record<ExpenseSortKey, string> = {
     name: tr("Khoản chi"),
     target: tr("Mức tháng"),
-    opening: tr("Chuyển sang"),
-    required: tr("Cần thêm"),
-    funded: future ? tr("Dự kiến bỏ") : tr("Đã bỏ hũ"),
-    spent: tr("Thực chi"),
+    opening: tr("Còn dư từ tháng trước"),
+    required: tr("Cần bỏ thêm"),
+    funded: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+    spent: tr("Đã chi"),
     closing: tr("Còn lại"),
   };
   // A plain function (not a component) so ColumnTable can still read the header text.
@@ -187,41 +160,79 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     );
   };
 
-  // One-tap mark; the label stays constant and aria-pressed carries the state.
-  // While its command is saving the icon becomes a spinner and the button stays
-  // in place, so the row does not jump.
-  const fundedButton = (row: ExpenseRow) => {
-    if (readonly || !canMarkFunded(row)) return null;
+  // Without a jar there is nothing to spend from: offer the step that is missing.
+  useAddRequest("spend", !!view, () => {
+    if (!view?.book) openEditor({ mode: "initialize" });
+    else if (spendableJars(view).length) setQuick({});
+    else openEditor({ mode: "create" });
+  });
+  const waiting = rows.filter((row) => canMarkFunded(row) && !isFunded(row));
+  const due = (row: ExpenseRow) => fundingDue(row, inputOf(row));
+  const dueTotal = waiting
+    .reduce((sum, row) => sum + BigInt(due(row)), 0n)
+    .toString();
+  // The button says what it does. While its command is saving the icon becomes
+  // a spinner and the button stays in place, so the row does not jump.
+  const fundButton = (row: ExpenseRow) => {
     const saving = fundedToggle.isPending(row);
+    const text =
+      BigInt(due(row)) > 0n
+        ? tr("Bỏ tiền vào {0}", { 0: money(due(row)) })
+        : tr("Hũ đã đủ tiền");
     return (
       <button
         type="button"
         className="expense-fund-button"
-        aria-pressed={isFunded(row)}
         aria-busy={saving}
-        aria-label={tr("Đánh dấu {0} đã bỏ hũ", { 0: row.name })}
+        aria-label={`${text} · ${row.name}`}
         disabled={saving}
         onClick={() => fundedToggle.toggle(row)}
       >
-        {saving ? (
-          <LoadingSpinner />
-        ) : isFunded(row) ? (
-          <Check size={16} aria-hidden="true" />
-        ) : (
-          <CircleDashed size={16} aria-hidden="true" />
-        )}
-        {tr("Đã bỏ hũ")}
+        {saving ? <LoadingSpinner /> : <PiggyBank size={17} aria-hidden />}
+        {text}
       </button>
     );
   };
-  const updateBalance = (row: ExpenseRow) =>
-    openEditor({ mode: "month", row, balanceOnly: true });
-  const fundedBadge = (row: ExpenseRow) =>
-    canMarkFunded(row) ? (
-      <StatusBadge tone={isFunded(row) ? "success" : "warning"} size="compact">
-        {isFunded(row) ? tr("Đã bỏ hũ") : tr("Chưa bỏ hũ")}
-      </StatusBadge>
+  // The label says the state; undoing is a separate, quieter control.
+  const fundedState = (row: ExpenseRow) => {
+    const saving = fundedToggle.isPending(row);
+    return (
+      <span className="expense-funded-state">
+        {saving ? <LoadingSpinner /> : <Check size={14} aria-hidden="true" />}
+        {tr("Đã bỏ tiền")}
+        {!readonly && (
+          <button
+            type="button"
+            aria-busy={saving}
+            aria-label={tr("Hoàn tác bỏ tiền vào {0}", { 0: row.name })}
+            disabled={saving}
+            onClick={() => fundedToggle.toggle(row)}
+          >
+            {tr("Hoàn tác")}
+          </button>
+        )}
+      </span>
+    );
+  };
+  const spendButton = (row: ExpenseRow) =>
+    currentMonth && row.active ? (
+      <button
+        type="button"
+        className="expense-spend-button"
+        aria-label={tr("Vừa chi từ {0}", { 0: row.name })}
+        onClick={() => setQuick({ jarId: row.jarId })}
+      >
+        <Receipt size={17} aria-hidden="true" />
+        {tr("Vừa chi")}
+      </button>
     ) : null;
+  /** The one thing this jar most likely needs next. */
+  const mainAction = (row: ExpenseRow) =>
+    readonly
+      ? null
+      : canMarkFunded(row) && !isFunded(row)
+        ? fundButton(row)
+        : spendButton(row);
   // Figures that are still zero only because the money has not been put in yet.
   const pendingFigure = (row: ExpenseRow) =>
     canMarkFunded(row) && !isFunded(row) ? "expense-figure-pending" : undefined;
@@ -232,6 +243,22 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     ]
       .filter(Boolean)
       .join(" ");
+  // On the desktop these sit beside the title, on phones beside the list.
+  const listActions = (
+    <>
+      <button className="expense-secondary" onClick={() => setLabelsOpen(true)}>
+        <Settings2 size={17} /> {tr("Phân loại")}
+      </button>
+      {!readonly && (
+        <button
+          className={canSpend ? "expense-secondary" : "expense-primary"}
+          onClick={() => openEditor({ mode: "create" })}
+        >
+          <Plus size={18} /> {tr("Thêm hũ")}
+        </button>
+      )}
+    </>
+  );
   return (
     <div
       className="expenses-workspace"
@@ -250,18 +277,13 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         </div>
         {view?.book && (
           <div className="expense-actions heading-actions">
-            <button
-              className="expense-secondary"
-              onClick={() => setLabelsOpen(true)}
-            >
-              <Settings2 size={17} /> {tr("Phân loại")}
-            </button>
-            {!readonly && (
+            {listActions}
+            {canSpend && (
               <button
-                className="expense-primary"
-                onClick={() => openEditor({ mode: "create" })}
+                className="expense-primary heading-spend"
+                onClick={() => setQuick({})}
               >
-                <Plus size={18} /> {tr("Thêm hũ")}
+                <Receipt size={18} aria-hidden="true" /> {tr("Vừa chi")}
               </button>
             )}
           </div>
@@ -314,7 +336,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               <h2>{tr("Bắt đầu từ tháng bạn chọn")}</h2>
               <p>
                 {tr(
-                  "Thêm các khoản chi định kỳ và khoản cần tích lũy. Ứng dụng tự tính tiền cần bỏ hũ; bạn chỉ điều chỉnh những tháng có thay đổi.",
+                  "Thêm các khoản chi định kỳ và khoản cần tích lũy. Ứng dụng tự tính tiền cần bỏ vào hũ; bạn chỉ điều chỉnh những tháng có thay đổi.",
                 )}
               </p>
               <button
@@ -348,6 +370,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               <div className="expense-toolbar">
                 <div className="expense-filters">
                   <MonthYearSelect
+                    stepper
                     monthDisabled={(period) => period < view.book!.start}
                     value={`${selectedYear}-${String(month ?? 1).padStart(2, "0")}`}
                     onChange={(period) => {
@@ -369,7 +392,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       const entry = view.book!.years.find(
                         (item) => item.year === value,
                       );
-                      return `${value}${entry?.closedAt ? tr(" · Đã chốt") : !entry ? tr(" · Chưa có dữ liệu") : value === currentYear ? tr(" · Hiện tại") : tr(" · Chưa chốt")}`;
+                      return `${value}${entry?.closedAt ? tr(" · Đã chốt") : !entry ? tr(" · Chưa có dữ liệu") : value === currentYear ? "" : tr(" · Chưa chốt")}`;
                     }}
                   >
                     {selectedMonth !== view.today.slice(0, 7) && (
@@ -455,11 +478,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                         <strong>{money(archivedTotals.opening)}</strong>
                       </span>
                       <span>
-                        {tr("Bỏ hũ:")}{" "}
+                        {tr("Đã bỏ vào hũ:")}{" "}
                         <strong>{money(archivedTotals.funding)}</strong>
                       </span>
                       <span>
-                        {tr("Thực chi:")}{" "}
+                        {tr("Đã chi:")}{" "}
                         <strong>{money(archivedTotals.spent)}</strong>
                       </span>
                       <span>
@@ -477,8 +500,8 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       <thead>
                         <tr>
                           <th>{tr("Tháng")}</th>
-                          <th>{tr("Bỏ hũ")}</th>
-                          <th>{tr("Thực chi")}</th>
+                          <th>{tr("Đã bỏ vào")}</th>
+                          <th>{tr("Đã chi")}</th>
                           <th>{tr("Còn lại")}</th>
                         </tr>
                       </thead>
@@ -504,42 +527,33 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   })}
                 >
                   {[
-                    { name: tr("Mức tháng"), value: total("target") },
                     {
-                      name: tr("Cần thêm mặc định"),
-                      value: total("required"),
+                      name: future
+                        ? tr("Số dư dự kiến")
+                        : tr("Còn trong các hũ"),
+                      value: totals.left,
                     },
                     {
                       name: future
-                        ? tr("Dự kiến bỏ hũ")
-                        : tr("Đã ghi nhận bỏ hũ"),
+                        ? tr("Chưa chi")
+                        : currentMonth
+                          ? tr("Đã chi (chưa chốt)")
+                          : tr("Đã chi"),
+                      value: totals.spent,
+                    },
+                    { name: tr("Mức tháng"), value: totals.target },
+                    {
+                      name: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
                       value: funding,
                     },
                     {
-                      name: future
-                        ? tr("Thực chi chưa phát sinh")
-                        : selectedMonth === view.today.slice(0, 7)
-                          ? tr("Thực chi · tạm tính")
-                          : tr("Thực chi"),
-                      value: total("spent"),
-                      assumed: pendingCount > 0,
-                    },
-                    {
-                      name: future ? tr("Số dư dự kiến") : tr("Số còn lại"),
-                      value: total("closing"),
-                      assumed: pendingCount > 0,
+                      name: tr("Cần bỏ thêm tháng này"),
+                      value: future ? totals.required : dueTotal,
                     },
                   ].map((metric) => (
                     <article className="metric" key={metric.name}>
                       <h2>{metric.name}</h2>
                       <p>{money(metric.value)}</p>
-                      {metric.assumed && (
-                        <small>
-                          {tr("Tạm tính {0} hũ đã chi hết", {
-                            0: pendingCount,
-                          })}
-                        </small>
-                      )}
                     </article>
                   ))}
                 </section>
@@ -576,7 +590,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   />
                   <MultiSelectFilter
                     labels={multiLabels}
-                    legend={tr("Phương thức")}
+                    legend={tr("Nơi để tiền")}
                     value={method}
                     onChange={setMethod}
                     options={methods.map((m) => ({ value: m, label: m }))}
@@ -590,17 +604,17 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   />
                   <MultiSelectFilter
                     labels={multiLabels}
-                    legend={tr("Tình trạng bỏ hũ")}
+                    legend={tr("Đã bỏ tiền chưa?")}
                     value={funded}
                     onChange={setFunded}
                     options={[
                       {
                         value: "unfunded",
-                        label: `${tr("Chưa bỏ hũ")} (${fundedCounts.unfunded})`,
+                        label: `${tr("Chưa bỏ tiền")} (${fundedCounts.unfunded})`,
                       },
                       {
                         value: "funded",
-                        label: `${tr("Đã bỏ hũ")} (${fundedCounts.funded})`,
+                        label: `${tr("Đã bỏ tiền")} (${fundedCounts.funded})`,
                       },
                     ]}
                   />
@@ -619,7 +633,8 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               ) : (
                 <>
                   <div className="expense-section-heading">
-                    <h2>{monthName(selectedMonth, locale)}</h2>
+                    <h2>{tr("Các hũ")}</h2>
+                    <div className="expense-list-actions">{listActions}</div>
                     <div className="expense-section-tools">
                       <span className="expense-muted">
                         {rows.length} {tr("hũ")}
@@ -677,14 +692,15 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       {rows.length > 0 && (
                         <ColumnPicker
                           tableId="expenses-workspace-2"
+                          defaultHidden={defaultHiddenColumns}
                           columns={[
                             { id: tr("Khoản chi"), fixed: true },
                             ...[
                               tr("Mức tháng"),
-                              tr("Chuyển sang"),
-                              tr("Cần thêm"),
-                              future ? tr("Dự kiến bỏ") : tr("Đã bỏ hũ"),
-                              tr("Thực chi"),
+                              tr("Còn dư từ tháng trước"),
+                              tr("Cần bỏ thêm"),
+                              future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+                              tr("Đã chi"),
                               tr("Còn lại"),
                             ].map((id) => ({ id })),
                             { id: tr("Thao tác"), fixed: true },
@@ -693,10 +709,30 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       )}
                     </div>
                   </div>
+                  {!readonly && waiting.length > 1 && (
+                    <div className="expense-notice expense-fund-all">
+                      <p>
+                        {tr("{0} hũ chưa được bỏ tiền tháng này.", {
+                          0: waiting.length,
+                        })}
+                      </p>
+                      <button
+                        type="button"
+                        className="expense-primary"
+                        disabled={fundedToggle.saving}
+                        onClick={() => void fundedToggle.markAll(waiting)}
+                      >
+                        <PiggyBank size={18} aria-hidden="true" />
+                        {tr("Bỏ tiền vào tất cả · {0}", {
+                          0: money(dueTotal),
+                        })}
+                      </button>
+                    </div>
+                  )}
                   {pendingCount > 0 && (
                     <p className="expense-notice">
                       {tr(
-                        "{0} hũ chưa cập nhật số còn lại, nên số tổng ở trên tạm tính là đã chi hết. Khi bạn nhập số tiền còn trong hũ, số tổng và tháng sau sẽ tính theo số đó.",
+                        "{0} hũ chưa ghi khoản chi nào. Nếu để nguyên đến hết tháng, ứng dụng tính là đã chi hết và tháng sau hũ bắt đầu từ 0.",
                         { 0: pendingCount },
                       )}
                     </p>
@@ -706,6 +742,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       <div className="expense-desktop-table expense-table-scroll">
                         <ColumnTable
                           tableId="expenses-workspace-2"
+                          defaultHidden={defaultHiddenColumns}
                           showColumnPicker={false}
                         >
                           <caption className="sr-only">
@@ -729,26 +766,32 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                             {rows.map((row) => (
                               <tr key={row.jarId} className={fundedClass(row)}>
                                 <th>
-                                  <button
-                                    className="expense-name-button"
-                                    onClick={() => setDetail(row)}
-                                  >
-                                    <span
-                                      className="jar-emoji"
-                                      aria-hidden="true"
+                                  <div className="expense-jar-name">
+                                    <button
+                                      className="expense-name-button"
+                                      onClick={() => setDetail(row)}
                                     >
-                                      {jarEmoji(row.name, row.kind, row.emoji)}
-                                    </span>
-                                    {row.name}
-                                    <ArrowUpRight
-                                      size={14}
-                                      aria-hidden="true"
+                                      <span
+                                        className="jar-emoji"
+                                        aria-hidden="true"
+                                      >
+                                        {jarEmoji(
+                                          row.name,
+                                          row.kind,
+                                          row.emoji,
+                                        )}
+                                      </span>
+                                      {row.name}
+                                      <ArrowUpRight
+                                        size={14}
+                                        aria-hidden="true"
+                                      />
+                                    </button>
+                                    <JarClassification
+                                      row={row}
+                                      labels={view.book?.labels}
                                     />
-                                  </button>
-                                  <JarClassification
-                                    row={row}
-                                    labels={view.book?.labels}
-                                  />
+                                  </div>
                                   <JarProgress
                                     row={row}
                                     pending={balancePending(row)}
@@ -757,34 +800,24 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                                 <td>{money(row.target)}</td>
                                 <td>{money(row.opening)}</td>
                                 <td>{money(row.required)}</td>
-                                {/* The row itself (background, edge bar, muted figures) shows the state; the text is for assistive tech. */}
                                 <td className={pendingFigure(row)}>
                                   {money(
                                     (
                                       BigInt(row.funding) + BigInt(row.extra)
                                     ).toString(),
                                   )}
-                                  {canMarkFunded(row) && (
-                                    <span className="sr-only">
-                                      {" "}
-                                      {isFunded(row)
-                                        ? tr("Đã bỏ hũ")
-                                        : tr("Chưa bỏ hũ")}
-                                    </span>
-                                  )}
                                   {canMarkFunded(row) &&
-                                    !isFunded(row) &&
-                                    BigInt(row.required) > 0n && (
+                                    (isFunded(row) ? (
+                                      fundedState(row)
+                                    ) : (
                                       <small className="expense-fund-need">
-                                        {tr("Cần bỏ {0}", {
-                                          0: money(row.required),
-                                        })}
+                                        {tr("Chưa bỏ tiền")}
                                       </small>
-                                    )}
+                                    ))}
                                 </td>
                                 <td className={pendingFigure(row)}>
                                   {balancePending(row)
-                                    ? tr("Chưa cập nhật")
+                                    ? tr("Chưa ghi")
                                     : money(row.spent)}
                                   {BigInt(row.over) > 0n &&
                                     !balancePending(row) && (
@@ -794,37 +827,24 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                                     )}
                                 </td>
                                 <td>
-                                  {money(
-                                    balancePending(row)
-                                      ? row.available
-                                      : row.closing,
-                                  )}
-                                  {!readonly && balancePending(row) && (
-                                    <button
-                                      type="button"
-                                      className="expense-balance-button"
-                                      aria-label={tr(
-                                        "Cập nhật số còn lại của {0}",
-                                        { 0: row.name },
-                                      )}
-                                      onClick={() => updateBalance(row)}
-                                    >
-                                      {tr("Cập nhật")}
-                                    </button>
-                                  )}
+                                  <strong>
+                                    {money(moneyLeft(row, balancePending(row)))}
+                                  </strong>
                                 </td>
                                 <td>
                                   <div className="expense-row-actions">
-                                    {fundedButton(row)}
+                                    {mainAction(row)}
                                     {!readonly && (
                                       <button
                                         className="expense-icon-button expense-edit-action"
-                                        aria-label={tr("Điều chỉnh {0}", {
-                                          0: row.name,
-                                        })}
-                                        data-tooltip={tr("Điều chỉnh {0}", {
-                                          0: row.name,
-                                        })}
+                                        aria-label={tr(
+                                          "Sửa kế hoạch tháng của {0}",
+                                          { 0: row.name },
+                                        )}
+                                        data-tooltip={tr(
+                                          "Sửa kế hoạch tháng của {0}",
+                                          { 0: row.name },
+                                        )}
                                         onClick={() =>
                                           openEditor({ mode: "month", row })
                                         }
@@ -832,23 +852,6 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                                         <Pencil size={17} aria-hidden="true" />
                                       </button>
                                     )}
-                                    {!readonly &&
-                                      !future &&
-                                      row.kind === "accumulation" && (
-                                        <button
-                                          className="expense-icon-button expense-spend-action"
-                                          aria-label={tr("Dùng tiền")}
-                                          data-tooltip={tr("Dùng tiền")}
-                                          onClick={() =>
-                                            openEditor({ mode: "spend", row })
-                                          }
-                                        >
-                                          <Wallet
-                                            size={17}
-                                            aria-hidden="true"
-                                          />
-                                        </button>
-                                      )}
                                   </div>
                                 </td>
                               </tr>
@@ -856,123 +859,14 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                           </tbody>
                         </ColumnTable>
                       </div>
-                      <div className="expense-mobile-cards">
-                        {rows.map((row) => (
-                          <article
-                            key={row.jarId}
-                            className={`panel expense-jar-card ${fundedClass(row)}`}
-                          >
-                            <div>
-                              <button
-                                className="expense-name-button"
-                                onClick={() => setDetail(row)}
-                              >
-                                <span className="jar-emoji" aria-hidden="true">
-                                  {jarEmoji(row.name, row.kind, row.emoji)}
-                                </span>
-                                {row.name}
-                                <ArrowUpRight size={16} />
-                              </button>
-                              <JarClassification
-                                row={row}
-                                labels={view.book?.labels}
-                              />
-                              {fundedBadge(row)}
-                            </div>
-                            <div className="jar-balance">
-                              <span>
-                                {future
-                                  ? tr("Số dư dự kiến")
-                                  : balancePending(row)
-                                    ? tr("Có trong hũ")
-                                    : tr("Còn trong hũ")}
-                              </span>
-                              <strong>
-                                {money(
-                                  balancePending(row)
-                                    ? row.available
-                                    : row.closing,
-                                )}
-                              </strong>
-                            </div>
-                            <JarProgress
-                              row={row}
-                              pending={balancePending(row)}
-                            />
-                            <AnimatedDetails className="jar-details">
-                              <summary>{tr("Các khoản trong hũ")}</summary>
-                              <dl>
-                                {[
-                                  [tr("Mức tháng"), row.target],
-                                  [tr("Chuyển sang"), row.opening],
-                                  [tr("Cần thêm"), row.required],
-                                  [
-                                    future ? tr("Dự kiến bỏ") : tr("Đã bỏ hũ"),
-                                    (
-                                      BigInt(row.funding) + BigInt(row.extra)
-                                    ).toString(),
-                                  ],
-                                  [
-                                    tr("Thực chi"),
-                                    balancePending(row) ? null : row.spent,
-                                  ],
-                                  [
-                                    tr("Còn lại"),
-                                    balancePending(row) ? null : row.closing,
-                                  ],
-                                ]
-                                  .filter(([label]) => !hidden.includes(label!))
-                                  .map(([label, value]) => (
-                                    <div key={label}>
-                                      <dt>{label}</dt>
-                                      <dd>
-                                        {value === null
-                                          ? tr("Chưa cập nhật")
-                                          : money(value)}
-                                      </dd>
-                                    </div>
-                                  ))}
-                              </dl>
-                            </AnimatedDetails>
-                            {BigInt(row.over) > 0n && !balancePending(row) && (
-                              <p className="expense-over">
-                                {tr("Vượt mức")} {money(row.over)}
-                              </p>
-                            )}
-                            {!readonly && (
-                              <div className="expense-actions">
-                                {fundedButton(row)}
-                                {balancePending(row) && (
-                                  <button
-                                    className="expense-secondary"
-                                    onClick={() => updateBalance(row)}
-                                  >
-                                    {tr("Cập nhật số còn lại")}
-                                  </button>
-                                )}
-                                <button
-                                  className="expense-secondary"
-                                  onClick={() =>
-                                    openEditor({ mode: "month", row })
-                                  }
-                                >
-                                  {tr("Điều chỉnh")}
-                                </button>
-                                {row.kind === "accumulation" && !future && (
-                                  <button
-                                    className="expense-primary"
-                                    onClick={() =>
-                                      openEditor({ mode: "spend", row })
-                                    }
-                                  >
-                                    {tr("Dùng tiền")}
-                                  </button>
-                                )}
-                              </div>
-                            )}
-                          </article>
-                        ))}
-                      </div>
+                      <JarCards
+                        rows={rows}
+                        grouped={!sort.key}
+                        balancePending={balancePending}
+                        rowClass={fundedClass}
+                        action={mainAction}
+                        onOpen={setDetail}
+                      />
                     </>
                   ) : (
                     <section className="panel expense-empty">
@@ -1033,6 +927,16 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           onReload={reload}
         />
       )}
+      {quick && view && (
+        <QuickSpendDialog
+          {...quick}
+          view={view}
+          onClose={() => setQuick(null)}
+          onSaved={saved}
+          onView={acceptView}
+          onReload={reload}
+        />
+      )}
       {detail && view?.book && (
         <ExpenseDetails
           key={detail.jarId}
@@ -1041,6 +945,27 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           book={view.book}
           year={selectedYear}
           readonly={readonly}
+          actions={
+            <>
+              {mainAction(detail)}
+              {currentMonth &&
+                !readonly &&
+                detail.active &&
+                detail.kind === "monthly" &&
+                isFunded(detail) && (
+                  <button
+                    type="button"
+                    className="expense-secondary"
+                    onClick={() =>
+                      setQuick({ jarId: detail.jarId, entry: "balance" })
+                    }
+                  >
+                    {tr("Cập nhật số còn lại")}
+                  </button>
+                )}
+              {canMarkFunded(detail) && isFunded(detail) && fundedState(detail)}
+            </>
+          }
           onClose={() => setDetail(null)}
           onEdit={openEditor}
         />

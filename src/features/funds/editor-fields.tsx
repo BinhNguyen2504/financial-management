@@ -22,6 +22,7 @@ import {
   transactionNames as transactionNamesSource,
 } from "./content";
 
+import { FundMonths } from "./fund-months";
 import { fundDisplay } from "./linked";
 import { type useFundEditor } from "./use-fund-editor";
 
@@ -52,10 +53,9 @@ export function FundEditorFields({
     jarIds,
     money,
     livingTotal,
-    multipliers,
-    setMultipliers,
-    priority,
-    setPriority,
+    activeFunds,
+    lastStep,
+    move,
     location,
     localize,
     old,
@@ -227,18 +227,18 @@ export function FundEditorFields({
       {mode.type === "configure" ? (
         <>
           <p className="eyebrow">
-            {tr("Bước")} {step + 1}/3 ·{" "}
+            {tr("Bước")} {step + 1}/{lastStep + 1} ·{" "}
             {step === 0
               ? tr("Chi phí sinh hoạt")
               : step === 1
-                ? tr("Quy mô dự phòng")
+                ? tr("Số tiền cần có")
                 : tr("Thứ tự ưu tiên")}
           </p>
           {step === 0 && (
             <>
               <p>
                 {tr(
-                  "Living expense là chi phí thiết yếu để duy trì cuộc sống mỗi tháng. Chọn những hũ bạn cần tiếp tục chi ngay cả khi thu nhập bị gián đoạn.",
+                  "Chi phí sinh hoạt là những khoản thiết yếu mỗi tháng. Chọn những hũ bạn cần tiếp tục chi ngay cả khi thu nhập bị gián đoạn.",
                 )}
               </p>
               <p className="fund-note">
@@ -276,11 +276,16 @@ export function FundEditorFields({
                 </div>
               )}
               {!view.source.items.length && (
-                <p>
-                  {tr("Chưa có hũ chi tháng đang hoạt động.")}{" "}
-                  <Link href="/budgets">{tr("Thiết lập tại Chi tiêu")}</Link>
-                  {tr(", sau đó tải lại dữ liệu.")}
-                </p>
+                <div className="expense-notice">
+                  <p>
+                    {tr(
+                      "Mức sinh hoạt được cộng từ các hũ chi tháng, nên bạn cần ít nhất một hũ như ăn uống hoặc tiền nhà.",
+                    )}
+                  </p>
+                  <Link className="expense-primary" href="/budgets">
+                    {tr("Tạo hũ trước")}
+                  </Link>
+                </div>
               )}
               <fieldset
                 className="fund-jar-selection"
@@ -320,42 +325,7 @@ export function FundEditorFields({
               </p>
             </>
           )}
-          {step === 1 && (
-            <>
-              <p>
-                {tr(
-                  "Nhập số tháng muốn dự phòng cho từng quỹ. Ví dụ phép tính: 2 tháng × mức sinh hoạt. Chọn hệ số phù hợp hoàn cảnh của bạn.",
-                )}
-              </p>
-              {fundIds.map((k) =>
-                field(
-                  `multipliers.${k}`,
-                  tr("{0} — hệ số x", { 0: tr(fundNames[k]) }),
-                  <LocalizedInput
-                    numberKind="decimal"
-                    precision={2}
-                    key={k}
-                    id={fieldId(`multipliers.${k}`)}
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={multipliers[k]}
-                    onValueChange={(value) => {
-                      setMultipliers((s) => ({
-                        ...s,
-                        [k]: value,
-                      }));
-                      invalidate();
-                    }}
-                  />,
-                ),
-              )}
-              <p className="fund-note">
-                {tr(
-                  "Mục tiêu bằng mức sinh hoạt đã xác nhận nhân x; số tiền làm tròn lên đồng VND.",
-                )}
-              </p>
-            </>
-          )}
+          {step === 1 && <FundMonths controller={controller} />}
           {step === 2 && (
             <>
               <p>
@@ -364,7 +334,7 @@ export function FundEditorFields({
                 )}
               </p>
               <ol className="fund-priorities">
-                {priority.map((k, i) => (
+                {activeFunds.map((k, i) => (
                   <li key={k}>
                     <span>{tr(fundNames[k])}</span>
                     <button
@@ -376,14 +346,7 @@ export function FundEditorFields({
                         0: tr(fundNames[k]),
                       })}
                       disabled={i === 0}
-                      onClick={() => {
-                        setPriority((s) => {
-                          const n = [...s];
-                          [n[i - 1], n[i]] = [n[i], n[i - 1]];
-                          return n;
-                        });
-                        invalidate();
-                      }}
+                      onClick={() => move(k, -1)}
                     >
                       <ArrowUp size={18} aria-hidden="true" />
                     </button>
@@ -395,15 +358,8 @@ export function FundEditorFields({
                       data-tooltip={tr("Ưu tiên {0} xuống", {
                         0: tr(fundNames[k]),
                       })}
-                      disabled={i === 2}
-                      onClick={() => {
-                        setPriority((s) => {
-                          const n = [...s];
-                          [n[i + 1], n[i]] = [n[i], n[i + 1]];
-                          return n;
-                        });
-                        invalidate();
-                      }}
+                      disabled={i === activeFunds.length - 1}
+                      onClick={() => move(k, 1)}
                     >
                       <ArrowDown size={18} aria-hidden="true" />
                     </button>
@@ -429,24 +385,24 @@ export function FundEditorFields({
                 }}
               >
                 <option value="own">{tr("Nơi giữ riêng")}</option>
-                <option value="savings">{tr("Danh mục Tiết kiệm")}</option>
+                <option value="savings">{tr("Khoản tiết kiệm")}</option>
               </select>,
             )}
           {f.source === "savings" && (
             <>
               {location ? (
                 <p>
-                  {tr("Danh mục Tiết kiệm")}:{" "}
+                  {tr("Khoản tiết kiệm")}:{" "}
                   <strong>
                     {linkedCategory
                       ? `${linkedCategory.name} · ${money(linkedCategory.amount)}`
-                      : tr("Không còn danh mục này")}
+                      : tr("Không còn khoản tiết kiệm này")}
                   </strong>
                 </p>
               ) : (
                 field(
                   "categoryId",
-                  tr("Danh mục Tiết kiệm"),
+                  tr("Khoản tiết kiệm"),
                   <select
                     id={fieldId("categoryId")}
                     value={f.categoryId}
@@ -456,7 +412,7 @@ export function FundEditorFields({
                       set("categoryId", e.target.value);
                     }}
                   >
-                    <option value="">{tr("Chọn danh mục")}</option>
+                    <option value="">{tr("Chọn khoản tiết kiệm")}</option>
                     {freeCategories.map((s) => (
                       <option key={s.categoryId} value={s.categoryId}>
                         {s.emoji} {s.name} · {money(s.amount)}
@@ -468,7 +424,7 @@ export function FundEditorFields({
               {!location && !freeCategories.length && (
                 <p>
                   {tr(
-                    "Chưa có danh mục tiền mặt hoặc tiền gửi nào còn trống để gắn.",
+                    "Chưa có khoản tiền mặt hoặc tiền gửi nào còn trống để gắn.",
                   )}{" "}
                   <Link href="/savings">{tr("Mở Tiết kiệm")}</Link>
                 </p>
@@ -490,7 +446,7 @@ export function FundEditorFields({
           <p className="fund-note">
             {f.source === "savings"
               ? tr(
-                  "Quỹ lấy theo số đang có của danh mục và tự đổi khi bạn ghi giao dịch Tiết kiệm. Ngừng sử dụng để gỡ liên kết.",
+                  "Quỹ lấy theo số đang có của khoản tiết kiệm và tự đổi khi bạn ghi giao dịch Tiết kiệm. Ngừng sử dụng để gỡ liên kết.",
                 )
               : tr(
                   "Nơi giữ là nhãn ghi sổ trong Fund. Số dư được tách cho từng quỹ.",

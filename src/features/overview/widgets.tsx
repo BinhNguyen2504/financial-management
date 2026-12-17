@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/provider";
-import { formatDate, formatMonth } from "@/i18n/format";
+import { formatDate, formatDecimal, formatMonth } from "@/i18n/format";
 import { useMoney } from "@/components/privacy";
 import { EmptyState } from "@/components/empty-state";
 import { DailyNote } from "@/components/daily-note";
@@ -86,8 +86,13 @@ export function OverviewWidget({
     },
     investments: {
       empty:
-        "Chưa có danh mục đầu tư. Tạo danh mục rồi ghi tiền chờ hoặc tài sản đang giữ.",
+        "Chưa có khoản đầu tư. Tạo khoản rồi ghi tiền chờ hoặc tài sản đang giữ.",
       action: "Mở Đầu tư để cập nhật",
+    },
+    goals: {
+      empty:
+        "Chưa có mục tiêu đang theo đuổi. Đặt tên cho điều bạn muốn và số tiền cần có.",
+      action: "Mở Mục tiêu để xem tiến độ",
     },
     funds: {
       empty:
@@ -129,7 +134,8 @@ export function OverviewWidget({
         ) : (
           <>
             <dl>
-              {metric("Thực chi", v.total.spent, true)}
+              {metric("Còn trong các hũ chi tháng này", v.left, true)}
+              {metric("Đã chi", v.total.spent)}
               {metric("Mức tháng", v.total.target)}
             </dl>
             {v.over > 0 && (
@@ -137,6 +143,9 @@ export function OverviewWidget({
                 {t("{0} hũ vượt mức tháng", { 0: number(v.over) })}
               </p>
             )}
+            <p className="expense-muted">
+              {t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")}
+            </p>
             {v.total.provisional && (
               <p className="expense-muted">
                 {v.pending > 0
@@ -166,12 +175,12 @@ export function OverviewWidget({
           </dl>
           {v.missing > 0 && (
             <p className="overview-warning">
-              {t("{0} danh mục chưa định giá", { 0: number(v.missing) })}
+              {t("{0} khoản chưa định giá", { 0: number(v.missing) })}
             </p>
           )}
           {v.stale > 0 && (
             <p className="expense-muted">
-              {t("{0} danh mục có định giá cũ hoặc thiếu giá", {
+              {t("{0} khoản có định giá cũ hoặc thiếu giá", {
                 0: number(v.stale),
               })}
             </p>
@@ -198,8 +207,49 @@ export function OverviewWidget({
           </dl>
           {(v.missing > 0 || v.stale > 0) && (
             <p className="overview-warning">
-              {t("{0} danh mục có định giá cũ hoặc thiếu giá", {
+              {t("{0} khoản có định giá cũ hoặc thiếu giá", {
                 0: number(v.stale),
+              })}
+            </p>
+          )}
+        </>
+      );
+  }
+  if (id === "goals") {
+    const v = data("goals");
+    if (v)
+      content = v.empty ? (
+        empty
+      ) : (
+        <>
+          <ul className="overview-goals">
+            {v.items.map((goal) => (
+              <li key={goal.id}>
+                <div>
+                  <strong>{goal.name}</strong>
+                  <span>
+                    {goal.percent === null
+                      ? t("Chưa đủ dữ liệu")
+                      : `${formatDecimal(goal.percent, locale)}%`}
+                  </span>
+                </div>
+                {goal.percent !== null && (
+                  <progress
+                    max={100}
+                    value={Math.min(100, Number(goal.percent))}
+                    aria-label={t("Tiến độ {0}", { 0: goal.name })}
+                  />
+                )}
+                <small>
+                  {amount(goal.current)} / {money(goal.target)}
+                </small>
+              </li>
+            ))}
+          </ul>
+          {v.count > v.items.length && (
+            <p className="expense-muted">
+              {t("Còn {0} mục tiêu khác.", {
+                0: number(v.count - v.items.length),
               })}
             </p>
           )}
@@ -248,17 +298,17 @@ export function OverviewWidget({
               ]
             : groups;
       content = !items.length ? (
-        <p>{t("Chưa có thực chi để phân bổ.")}</p>
+        <p>{t("Chưa có khoản đã chi để phân bổ.")}</p>
       ) : (
         <>
           <table className="overview-allocation">
             <caption className="sr-only">
-              {t("Thực chi theo nhóm mục đích")}
+              {t("Đã chi theo nhóm mục đích")}
             </caption>
             <thead className="sr-only">
               <tr>
                 <th>{t("Nhóm")}</th>
-                <th>{t("Thực chi")}</th>
+                <th>{t("Đã chi")}</th>
               </tr>
             </thead>
             <tbody>
@@ -374,39 +424,68 @@ export function OverviewWidget({
       i = data("income"),
       s = data("savings"),
       inv = data("investments"),
-      f = data("funds");
-    const items = [
+      f = data("funds"),
+      g = data("goals");
+    const items: {
+      key: string;
+      count: number;
+      label: string;
+      values?: Record<string, string>;
+      href: string;
+      hint: string;
+    }[] = [
       {
+        key: "due",
         count: s?.dueCount ?? 0,
         label: "Sổ đã hoặc sắp đến hạn",
         href: "/savings",
         hint: "Trong 7 ngày tới, gồm sổ đã đến hạn chưa xử lý.",
       },
-      {
-        count: e?.over ?? 0,
-        label: "Hũ vượt mức tháng",
+      ...(e?.watch ?? []).map((jar) => ({
+        key: jar.jarId,
+        count: 1,
+        label: BigInt(jar.over) > 0n ? "{0} vượt {1}" : "{0} chỉ còn {1}",
+        values: {
+          0: jar.name,
+          1: money(BigInt(jar.over) > 0n ? jar.over : jar.left),
+        },
         href: "/budgets",
-        hint: e?.total?.provisional ? "Có số tạm tính; cần đối chiếu." : "",
-      },
+        hint:
+          BigInt(jar.over) > 0n
+            ? "Đã chi nhiều hơn mức tháng."
+            : "Dưới một phần năm mức tháng.",
+      })),
+      ...(g?.overdue ?? []).map((goal) => ({
+        key: goal.id,
+        count: 1,
+        label: "{0} đã quá hạn",
+        values: { 0: goal.name },
+        href: "/goals",
+        hint: "Đổi hạn hoặc mức góp hằng tháng cho mục tiêu này.",
+      })),
       {
+        key: "income",
         count: i?.missing ?? 0,
         label: "Thu cố định chưa nhập",
         href: "/income",
         hint: "Trong tháng hiện tại.",
       },
       {
+        key: "savings",
         count: s?.stale ?? 0,
         label: "Tiết kiệm cần kiểm tra định giá",
         href: "/savings",
         hint: "Giá đã cũ theo tháng hoặc chưa có giá.",
       },
       {
+        key: "investments",
         count: inv?.stale ?? 0,
         label: "Đầu tư cần kiểm tra định giá",
         href: "/investments",
         hint: "Giá đã cũ theo tháng hoặc chưa có giá.",
       },
       {
+        key: "funds",
         count: f?.sourceChanged ? 1 : 0,
         label: "Nguồn tính quỹ thay đổi",
         href: "/funds",
@@ -435,13 +514,13 @@ export function OverviewWidget({
         )}
         <ul className="overview-attention">
           {(expanded ? items : items.slice(0, 5)).map((item) => (
-            <li key={item.label}>
+            <li key={item.key}>
               <Link href={item.href}>
                 <span>
-                  <strong>{t(item.label)}</strong>
+                  <strong>{t(item.label, item.values)}</strong>
                   <small>{t(item.hint)}</small>
                 </span>
-                <span>{number(item.count)} →</span>
+                <span>{item.values ? t("Xem") : number(item.count)} →</span>
               </Link>
             </li>
           ))}

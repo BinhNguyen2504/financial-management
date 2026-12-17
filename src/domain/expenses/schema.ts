@@ -80,6 +80,18 @@ export const expenseActionSchema = z.discriminatedUnion("type", [
     .strict(),
   z
     .object({
+      /** "I just spent this": lowers a monthly jar's remaining balance. */
+      type: z.literal("quickSpend"),
+      jarId: id,
+      month: monthSchema,
+      amount: moneySchema.refine(
+        (v) => BigInt(v) > 0n,
+        "Số tiền phải lớn hơn 0.",
+      ),
+    })
+    .strict(),
+  z
+    .object({
       type: z.literal("upsertSpend"),
       id,
       jarId: id,

@@ -76,7 +76,7 @@ export function IncomeEditorFields({
         <p className="expense-notice">
           {mode.type === "deleteCategory"
             ? tr(
-                "Xóa danh mục “{0}”? Danh mục hiện không còn số thu ở bất kỳ tháng nào. Lịch sử thay đổi vẫn được giữ.",
+                "Xóa nguồn thu “{0}”? Nguồn thu hiện không còn số thu ở bất kỳ tháng nào. Lịch sử thay đổi vẫn được giữ.",
                 { 0: config?.name },
               )
             : tr(

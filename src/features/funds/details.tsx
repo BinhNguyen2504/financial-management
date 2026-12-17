@@ -92,7 +92,7 @@ export function FundLocations({
           "Số dư riêng cho từng quỹ. Chuyển tiền giữa nơi giữ không làm tăng tổng dự phòng.",
         )}{" "}
         {tr(
-          "Bạn có thể thêm nơi giữ riêng hoặc gắn một danh mục Tiết kiệm vào một quỹ.",
+          "Bạn có thể thêm nơi giữ riêng hoặc gắn một khoản tiết kiệm vào một quỹ.",
         )}
       </p>
       {!places.length && (
@@ -135,9 +135,9 @@ export function FundLocations({
             {l.savings && (
               <p className="fund-note">
                 {category
-                  ? `${tr("Danh mục Tiết kiệm")}: ${category.name}${category.active ? "" : ` · ${tr("Đã lưu trữ")}`}`
+                  ? `${tr("Khoản tiết kiệm")}: ${category.name}${category.active ? "" : ` · ${tr("Đã lưu trữ")}`}`
                   : tr(
-                      "Danh mục Tiết kiệm này không còn; phần liên kết đang tính 0. Ngừng nơi giữ để gỡ liên kết.",
+                      "Khoản tiết kiệm này không còn; phần liên kết đang tính 0. Ngừng nơi giữ để gỡ liên kết.",
                     )}
               </p>
             )}

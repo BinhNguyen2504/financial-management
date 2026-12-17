@@ -264,7 +264,7 @@ test("hidden/offline returns wait; reconnection refreshes fresh data without los
 }) => {
   const { now } = await setup(page, "/income");
   await page
-    .getByRole("button", { name: "Thêm thu phát sinh", exact: true })
+    .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
   const draft = page.getByRole("dialog").getByLabel("Tên", { exact: true });
   await draft.fill("Bản nháp được giữ lại");

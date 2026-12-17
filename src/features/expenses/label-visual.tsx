@@ -185,7 +185,7 @@ export function LabelSelect({
           aria-describedby={error ? `${id}-error` : `${id}-hint`}
         >
           <option value="">
-            {kind === "method" ? tr("Chọn phương thức") : tr("Không chọn nhóm")}
+            {kind === "method" ? tr("Chọn nơi để tiền") : tr("Không chọn nhóm")}
           </option>
           {legacy && (
             <option value={value}>
@@ -208,7 +208,7 @@ export function LabelSelect({
         {available.length
           ? tr("Chỉ chọn từ danh sách đã tạo trong Phân loại.")
           : tr(
-              "Chưa có lựa chọn. Thêm phương thức hoặc nhóm trong Phân loại trước khi lưu hũ.",
+              "Chưa có lựa chọn. Thêm nơi để tiền hoặc nhóm trong Phân loại trước khi lưu hũ.",
             )}
       </small>
     </div>
