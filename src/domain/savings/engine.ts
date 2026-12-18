@@ -86,6 +86,28 @@ export function applyAction(
           },
         ],
       });
+      if (action.opening) {
+        if (action.kind !== "cash")
+          fail("Chỉ khoản tiền mặt nhận số tiền hiện có khi tạo.");
+        const date = `${action.start}-01`;
+        dateAllowed(date);
+        if (book.revisions.some((r) => r.rootId === action.opening!.id))
+          fail("Mã giao dịch đã tồn tại.");
+        book.revisions.push({
+          id: action.opening.id,
+          rootId: action.opening.id,
+          sequence: seq,
+          transaction: {
+            id: action.opening.id,
+            date,
+            categoryId: action.id,
+            note: "",
+            kind: "openingCash",
+            amount: action.opening.amount,
+          },
+          reason: "",
+        });
+      }
       break;
     case "configureCategory":
     case "archiveCategory":

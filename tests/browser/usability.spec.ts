@@ -131,7 +131,6 @@ test("mobile navigation dismisses outside, on focus departure, Escape and deskto
   await expect(menu).not.toHaveAttribute("open", "");
   await page.setViewportSize({ width: 844, height: 390 });
   await trigger.click();
-  await menu.locator(".navigation-planned > summary").click();
   const lastLink = menu.locator("a").last();
   await lastLink.focus();
   await reachableControl(lastLink);
@@ -336,15 +335,16 @@ test("shared month-year controls retain bounds, form drafts, localization and se
       ".income-workspace > .expense-toolbar .month-year-field, .income-workspace .expense-toolbar .month-year-field",
     )
     .first();
+  const oldest = String(new Date().getFullYear() - 10);
   await period
     .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption("2000");
+    .selectOption(oldest);
   await period
     .getByRole("combobox", { name: "Tháng", exact: true })
     .selectOption("1");
   await expect(
     period.getByRole("combobox", { name: /(Năm|Year)$/ }),
-  ).toHaveValue("2000");
+  ).toHaveValue(oldest);
   await page
     .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
@@ -352,7 +352,7 @@ test("shared month-year controls retain bounds, form drafts, localization and se
   await dialog
     .getByLabel("Tên", { exact: true })
     .fill("Khoản thu dùng bộ chọn chung");
-  await selectMonthYear(dialog, "Tháng", "2000-01");
+  await selectMonthYear(dialog, "Tháng", `${oldest}-01`);
   await dialog
     .getByLabel("Số tiền thực nhận (VND)", { exact: true })
     .fill("1000");

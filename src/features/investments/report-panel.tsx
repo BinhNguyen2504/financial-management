@@ -1,7 +1,8 @@
 "use client";
 import { StatusBadge } from "@/components/status-badge";
 import { MonthYearSelect } from "@/components/month-year-select";
-import { formatDate, formatMonth } from "@/i18n/format";
+import { formatDate, formatMonth, formatMonthTick } from "@/i18n/format";
+import { tickEvery, useMeasuredWidth } from "@/components/use-measured-width";
 import { useI18n } from "@/i18n/provider";
 
 import { ColumnTable } from "@/components/column-table";
@@ -14,6 +15,7 @@ import type {
 import type { InvestmentCategory } from "@/domain/investments/types";
 import { useState } from "react";
 import { transactionNames } from "./editor-config";
+import { ProfitLoss } from "@/components/profit-loss";
 export function InvestmentReports({
   report,
   filter,
@@ -81,7 +83,12 @@ export function InvestmentReports({
     1n,
   );
   const scale = (v: string) => Number((BigInt(v) * 10000n) / max) / 10000;
-  const x = (i: number) => 44 + (i * 590) / Math.max(1, months.length - 1),
+  // Drawn at the real width so labels stay 12px on a phone.
+  const [plot, plotWidth] = useMeasuredWidth<HTMLDivElement>(680);
+  const width = Math.max(280, plotWidth),
+    every = tickEvery(months.length, width - 60, 56);
+  const x = (i: number) =>
+      44 + (i * (width - 90)) / Math.max(1, months.length - 1),
     y = (v: string) =>
       chart === "profit" ? 120 - scale(v) * 80 : 190 - scale(v) * 150;
   const total = report?.after.total;
@@ -231,13 +238,16 @@ export function InvestmentReports({
             <article className="panel metric">
               <span>{tr("Lãi/lỗ phần đang giữ")}</span>
               <strong>
-                {display(
-                  report.portfolios.some((p) => p.unrealized === null)
-                    ? null
-                    : report.portfolios
-                        .reduce((n, p) => n + BigInt(p.unrealized ?? "0"), 0n)
-                        .toString(),
-                )}
+                <ProfitLoss
+                  value={
+                    report.portfolios.some((p) => p.unrealized === null)
+                      ? null
+                      : report.portfolios
+                          .reduce((n, p) => n + BigInt(p.unrealized ?? "0"), 0n)
+                          .toString()
+                  }
+                  missing={tr("Thiếu định giá")}
+                />
               </strong>
               <p>
                 {tr("Phí/thuế:")} {money(report.activity.fees)}
@@ -265,113 +275,121 @@ export function InvestmentReports({
                   </select>
                 </label>
               </div>
-              {months.length && values.some((v) => v !== null) ? (
-                <svg
-                  viewBox="0 0 680 240"
-                  role="img"
-                  aria-label={
-                    chart === "flow"
-                      ? tr(
-                          "Biểu đồ nạp và rút bên ngoài theo tháng, đơn vị VND",
-                        )
-                      : chart === "profit"
+              <div ref={plot}>
+                {months.length && values.some((v) => v !== null) ? (
+                  <svg
+                    viewBox={`0 0 ${width} 240`}
+                    role="img"
+                    aria-label={
+                      chart === "flow"
                         ? tr(
-                            "Biểu đồ lãi/lỗ phần đang giữ theo tháng, đơn vị VND",
+                            "Biểu đồ nạp và rút bên ngoài theo tháng, đơn vị VND",
                           )
-                        : tr("Biểu đồ tài sản cuối tháng, đơn vị VND")
-                  }
-                >
-                  <line
-                    x1="30"
-                    x2="650"
-                    y1={chart === "profit" ? 120 : 190}
-                    y2={chart === "profit" ? 120 : 190}
-                    stroke="var(--border)"
-                  />
-                  {months.map((m, i) => {
-                    const v = values[i],
-                      o = others[i];
-                    if (v === null) return null;
-                    const text = `${m.month}: ${chart === "flow" ? tr("nạp {0}, rút {1}", { 0: money(v), 1: money(o ?? "0") }) : money(v)}${m.provisional ? tr(", tạm tính") : ""}`;
-                    return (
-                      <g key={m.month}>
-                        {chart === "value" &&
-                          i > 0 &&
-                          values[i - 1] !== null && (
-                            <line
-                              x1={x(i - 1)}
-                              y1={y(values[i - 1]!)}
-                              x2={x(i)}
-                              y2={y(v)}
-                              stroke="var(--primary)"
-                              strokeWidth="3"
-                            />
-                          )}
-                        {chart === "value" ? (
-                          <circle
-                            cx={x(i)}
-                            cy={y(v)}
-                            r="5"
-                            fill="var(--primary)"
-                          />
-                        ) : (
-                          <>
-                            <rect
-                              x={x(i) - 10}
-                              y={Math.min(y(v), chart === "profit" ? 120 : 190)}
-                              width="9"
-                              height={Math.max(
-                                1,
-                                Math.abs(
-                                  y(v) - (chart === "profit" ? 120 : 190),
-                                ),
-                              )}
-                              rx="3"
-                              fill="var(--primary)"
-                            />
-                            {chart === "flow" && o !== null && (
-                              <rect
-                                x={x(i) + 1}
-                                y={y(o)}
-                                width="9"
-                                height={Math.max(1, 190 - y(o))}
-                                fill="var(--chart-2)"
-                                rx="3"
+                        : chart === "profit"
+                          ? tr(
+                              "Biểu đồ lãi/lỗ phần đang giữ theo tháng, đơn vị VND",
+                            )
+                          : tr("Biểu đồ tài sản cuối tháng, đơn vị VND")
+                    }
+                  >
+                    <line
+                      x1="30"
+                      x2={width - 30}
+                      y1={chart === "profit" ? 120 : 190}
+                      y2={chart === "profit" ? 120 : 190}
+                      stroke="var(--border)"
+                    />
+                    {months.map((m, i) => {
+                      const v = values[i],
+                        o = others[i];
+                      if (v === null) return null;
+                      const text = `${formatMonth(m.month!, locale)}: ${chart === "flow" ? tr("nạp {0}, rút {1}", { 0: money(v), 1: money(o ?? "0") }) : money(v)}${m.provisional ? tr(", tạm tính") : ""}`;
+                      return (
+                        <g key={m.month}>
+                          {chart === "value" &&
+                            i > 0 &&
+                            values[i - 1] !== null && (
+                              <line
+                                x1={x(i - 1)}
+                                y1={y(values[i - 1]!)}
+                                x2={x(i)}
+                                y2={y(v)}
+                                stroke="var(--primary)"
+                                strokeWidth="3"
                               />
                             )}
-                          </>
-                        )}
-                        <rect
-                          x={x(i) - 18}
-                          y={y(v) - 22}
-                          width="36"
-                          height="44"
-                          fill="transparent"
-                          tabIndex={0}
-                          role="img"
-                          aria-label={text}
-                        >
-                          <title>{text}</title>
-                        </rect>
-                        {(i % Math.max(1, Math.ceil(months.length / 6)) === 0 ||
-                          i === months.length - 1) && (
-                          <text
-                            x={x(i)}
-                            y="225"
-                            textAnchor="middle"
-                            fill="var(--muted)"
-                            fontSize="11"
+                          {chart === "value" ? (
+                            <circle
+                              cx={x(i)}
+                              cy={y(v)}
+                              r="5"
+                              fill="var(--primary)"
+                            />
+                          ) : (
+                            <>
+                              <rect
+                                x={x(i) - 10}
+                                y={Math.min(
+                                  y(v),
+                                  chart === "profit" ? 120 : 190,
+                                )}
+                                width="9"
+                                height={Math.max(
+                                  1,
+                                  Math.abs(
+                                    y(v) - (chart === "profit" ? 120 : 190),
+                                  ),
+                                )}
+                                rx="3"
+                                fill="var(--primary)"
+                              />
+                              {chart === "flow" && o !== null && (
+                                <rect
+                                  x={x(i) + 1}
+                                  y={y(o)}
+                                  width="9"
+                                  height={Math.max(1, 190 - y(o))}
+                                  fill="var(--chart-2)"
+                                  rx="3"
+                                />
+                              )}
+                            </>
+                          )}
+                          <rect
+                            x={x(i) - 18}
+                            y={y(v) - 22}
+                            width="36"
+                            height="44"
+                            fill="transparent"
+                            tabIndex={0}
+                            role="img"
+                            aria-label={text}
                           >
-                            {formatMonth(m.month!, locale)}
-                          </text>
-                        )}
-                      </g>
-                    );
-                  })}
-                </svg>
-              ) : (
-                <p>{tr("Chưa có số liệu trong khoảng ngày này.")}</p>
-              )}
+                            <title>{text}</title>
+                          </rect>
+                          {(months.length - 1 - i) % every === 0 && (
+                            <text
+                              x={x(i)}
+                              y="225"
+                              textAnchor="middle"
+                              fill="var(--muted)"
+                              fontSize="12"
+                            >
+                              {formatMonthTick(
+                                m.month!,
+                                locale,
+                                i < every || m.month!.endsWith("-01"),
+                              )}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })}
+                  </svg>
+                ) : (
+                  <p>{tr("Chưa có số liệu trong khoảng ngày này.")}</p>
+                )}
+              </div>
               <p className="expense-muted">
                 {chart === "flow" ? tr("Cột trái: nạp · cột phải: rút. ") : ""}
                 {tr(
@@ -448,7 +466,7 @@ export function InvestmentReports({
                       <td>
                         {c.kind === "cash"
                           ? tr("Theo giao dịch")
-                          : `${c.valueDate ?? tr("Chưa có")}${c.stale ? tr(" · cũ") : ""}`}
+                          : `${c.valueDate ? formatDate(c.valueDate, locale) : tr("Chưa có")}${c.stale ? tr(" · cũ") : ""}`}
                       </td>
                     </tr>
                   ))}
@@ -503,7 +521,10 @@ export function InvestmentReports({
                       <td>
                         {m.valuationDates.map((p) => (
                           <small key={p.name}>
-                            {p.name}: {p.date ?? tr("Chưa có")}
+                            {p.name}:{" "}
+                            {p.date
+                              ? formatDate(p.date, locale)
+                              : tr("Chưa có")}
                             {p.stale ? tr(" · cũ") : ""}
                           </small>
                         ))}

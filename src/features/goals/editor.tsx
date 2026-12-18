@@ -79,7 +79,12 @@ function Editor({
       !view.book?.goals.some((g) => g.id === action.goal.id));
   async function submit(confirmed = false) {
     const save = confirmed || direct;
-    const parsed = actionSchema.safeParse(action);
+    // An empty planned contribution means none.
+    const parsed = actionSchema.safeParse(
+      action.type === "saveGoal" && !action.goal.monthly.trim()
+        ? { ...action, goal: { ...action.goal, monthly: "0" } }
+        : action,
+    );
     if (!parsed.success) {
       setFields(fieldErrorsFromIssues(parsed.error.issues, true));
       setError(tr("Kiểm tra các trường được đánh dấu."));

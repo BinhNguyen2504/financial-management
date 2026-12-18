@@ -361,11 +361,9 @@
 .savings-chart svg {
   width: 100%;
 }
-.savings-chart-scroll svg {
-  min-width: 400px;
-}
 .savings-chart svg text {
-  font: 11px sans-serif;
+  font-size: 12px;
+  font-family: inherit;
   fill: var(--muted);
 }
 .savings-axis {

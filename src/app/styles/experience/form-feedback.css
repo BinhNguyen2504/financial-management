@@ -353,3 +353,14 @@ textarea[aria-invalid="true"],
 .dialog-stable-tabs .dialog-body {
   flex: 1;
 }
+/* Phones: page messages sit at the bottom, above the bottom bar, where the
+   thumb and eyes already are, instead of covering the page title. */
+@media (max-width: 700px) {
+  .toast-viewport:not(.toast-viewport--dialog) {
+    top: auto;
+    right: 16px;
+    left: 16px;
+    bottom: calc(var(--bottom-nav-height, 0px) + 12px);
+    width: auto;
+  }
+}

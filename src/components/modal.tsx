@@ -47,6 +47,8 @@ export function Modal({
 
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // Where focus starts depends on what the dialog was opened as.
+  const openedAs = useRef(size);
   const outsidePointer = useRef(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -94,7 +96,24 @@ export function Modal({
     openDialogs.add(element);
     element.showModal();
     updateDialogStack();
-    initialFocusRef?.current?.focus({ preventScroll: true });
+    if (initialFocusRef?.current)
+      initialFocusRef.current.focus({ preventScroll: true });
+    else if (openedAs.current === "form") {
+      // Opening a form should not land on "×". With a mouse and keyboard the
+      // first field is ready to type in; on touch the title is read first so
+      // the keyboard does not cover the form.
+      const field = window.matchMedia("(pointer: fine) and (min-width: 701px)")
+        .matches
+        ? [
+            ...element.querySelectorAll<HTMLElement>(
+              ".dialog-body :is(input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea):not(:disabled):not([readonly])",
+            ),
+          ].find((control) => control.getClientRects().length > 0)
+        : undefined;
+      (
+        field ?? element.querySelector<HTMLElement>(`#${CSS.escape(titleId)}`)
+      )?.focus({ preventScroll: true });
+    }
     const viewport = window.visualViewport;
     const fitViewport = () => {
       // Pinch zoom must remain browser-controlled; keyboard resizing has scale 1.
@@ -151,7 +170,7 @@ export function Modal({
           document.querySelector<HTMLElement>("main")?.focus();
       }
     };
-  }, [initialFocusRef]);
+  }, [initialFocusRef, titleId]);
   return (
     <dialog
       ref={dialog}
@@ -240,7 +259,9 @@ export function Modal({
     >
       <div className="expense-dialog-heading">
         <div>
-          <h2 id={titleId}>{title}</h2>
+          <h2 id={titleId} tabIndex={-1}>
+            {title}
+          </h2>
           {description && (
             <p id={`${titleId}-description`} className="dialog-description">
               {description}

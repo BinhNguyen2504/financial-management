@@ -534,3 +534,15 @@
     min-height: 180px;
   }
 }
+/* One sentence that answers the period before any card. */
+.reports-conclusion {
+  margin: 0;
+  font-size: var(--font-size-18, 1.125rem);
+  line-height: 1.5;
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  text-wrap: pretty;
+}
+.reports-empty {
+  padding-block: 24px;
+}

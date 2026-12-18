@@ -113,6 +113,29 @@ export function applyAction(
           ],
         });
       }
+      if (action.opening) {
+        if (action.kind !== "investment")
+          fail("Chỉ khoản đầu tư nhận giá trị hiện có khi tạo.");
+        if (book.revisions.some((r) => r.rootId === action.opening!.id))
+          fail("Mã giao dịch đã tồn tại.");
+        book.revisions.push({
+          id: action.opening.id,
+          rootId: action.opening.id,
+          sequence: seq,
+          at: clock.now,
+          transaction: {
+            id: action.opening.id,
+            date: action.start,
+            categoryId: action.id,
+            note: "",
+            counterparty: "",
+            kind: "openingInvestment",
+            cost: action.opening.cost,
+            value: action.opening.value,
+          },
+          reason: "",
+        });
+      }
       break;
     }
     case "configureCategory":

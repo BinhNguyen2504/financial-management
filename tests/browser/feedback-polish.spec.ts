@@ -31,7 +31,10 @@ test("income schema validation keeps oversized amounts out of technical toasts",
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(amount).toHaveAttribute("aria-invalid", "true");
   await expect(amount).toBeFocused();
-  await expect(dialog.locator('[data-toast-kind="error"]')).toContainText(
+  // Input problems stay beside the fields and in the summary, never in a
+  // floating message.
+  await expect(dialog.locator('[data-toast-kind="error"]')).toHaveCount(0);
+  await expect(dialog).toContainText(
     "Kiểm tra các trường được đánh dấu bên dưới.",
   );
   await expect(dialog).not.toContainText(

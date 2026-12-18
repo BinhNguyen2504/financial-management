@@ -85,7 +85,7 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
               onClick={close}
               disabled={busy || uncertain}
             >
-              <X size={17} aria-hidden="true" /> {tr("Đóng cửa sổ")}
+              <X size={17} aria-hidden="true" /> {tr("Hủy")}
             </button>
             <button
               form={formId}

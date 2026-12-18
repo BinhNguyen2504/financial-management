@@ -36,6 +36,7 @@ import { InvestmentEditor } from "./editor";
 
 import { transactionNames } from "./editor-config";
 import { formatROI } from "./format";
+import { ProfitLoss } from "@/components/profit-loss";
 import { InvestmentReports } from "./report-panel";
 import { useInvestmentWorkspace } from "./use-investment-workspace";
 
@@ -100,7 +101,8 @@ function AccountInvestment(
     setEditor,
     hidden,
   } = controller;
-  /** The table shows icons with tooltips; touch-first cards keep the text. */
+  /** Both the table and the cards show words; the table's are shorter and
+   * its accessible names add the position ("Chi tiết Bitcoin"). */
   function positionActions(p: Position, compact: boolean) {
     const actions = [
       {
@@ -127,13 +129,17 @@ function AccountInvestment(
           <button
             type="button"
             key={label}
-            className={compact ? "expense-icon-button" : "expense-secondary"}
+            className={
+              compact ? "expense-secondary is-compact" : "expense-secondary"
+            }
             aria-label={compact ? `${label} ${p.name}` : undefined}
-            data-tooltip={compact ? hint : undefined}
+            title={compact ? hint : undefined}
             onClick={run}
           >
-            <Icon size={18} aria-hidden="true" />
-            {!compact && (
+            <Icon size={compact ? 16 : 18} aria-hidden="true" />
+            {compact ? (
+              label
+            ) : (
               <>
                 {label} <span className="sr-only">{p.name}</span>
               </>
@@ -161,7 +167,9 @@ function AccountInvestment(
           </div>
           <div>
             <dt>{tr("Lãi/lỗ phần đang giữ")}</dt>
-            <dd>{display(p.unrealized)}</dd>
+            <dd>
+              <ProfitLoss value={p.unrealized} missing={tr("Thiếu định giá")} />
+            </dd>
           </div>
           <div>
             <dt>{tr("Tiền chờ")}</dt>
@@ -176,7 +184,9 @@ function AccountInvestment(
           {p.kind === "cash"
             ? tr("Số dư theo giao dịch")
             : tr("Định giá {0}{1}", {
-                0: p.valueDate ?? tr("chưa có"),
+                0: p.valueDate
+                  ? formatDate(p.valueDate, locale)
+                  : tr("chưa có"),
                 1: p.stale ? tr(" · từ kỳ trước") : "",
               })}
         </p>
@@ -262,7 +272,10 @@ function AccountInvestment(
           <AssetScene kind="investments" />
         </div>
       </header>
-      <PageGuide pageId="investments" />
+      <PageGuide
+        pageId="investments"
+        hasData={view ? categories.length > 0 : undefined}
+      />
       {!configured ? (
         <section className="panel">
           <h2>{tr("Đầu tư chưa sẵn sàng")}</h2>
@@ -367,7 +380,7 @@ function AccountInvestment(
               <ScrollTabs
                 role="tablist"
                 aria-label={tr("Đầu tư")}
-                className="investment-tabs"
+                className="investment-tabs page-tabs"
               >
                 {localizedTabs.map(([id, label], i) => (
                   <button
@@ -426,7 +439,16 @@ function AccountInvestment(
                       ].map(([label, v]) => (
                         <article className="panel metric" key={label}>
                           <span>{label}</span>
-                          <strong>{display(v)}</strong>
+                          <strong>
+                            {label === tr("Lãi/lỗ phần đang giữ") ? (
+                              <ProfitLoss
+                                value={v}
+                                missing={tr("Thiếu định giá")}
+                              />
+                            ) : (
+                              display(v)
+                            )}
+                          </strong>
                         </article>
                       ))}
                     </div>
@@ -491,13 +513,20 @@ function AccountInvestment(
                                       <td>{money(p.cash)}</td>
                                       <td>{display(p.total)}</td>
                                       <td>
-                                        {display(p.unrealized)}
-                                        <small>
-                                          {formatROI(p.roi, locale)}
-                                        </small>
+                                        <ProfitLoss
+                                          value={p.unrealized}
+                                          percent={
+                                            p.roi === null
+                                              ? undefined
+                                              : formatROI(p.roi, locale)
+                                          }
+                                          missing={tr("Thiếu định giá")}
+                                        />
                                       </td>
                                       <td>
-                                        {p.valueDate ?? tr("Chưa có")}
+                                        {p.valueDate
+                                          ? formatDate(p.valueDate, locale)
+                                          : tr("Chưa có")}
                                         {p.stale && (
                                           <small>{tr("Từ kỳ trước")}</small>
                                         )}

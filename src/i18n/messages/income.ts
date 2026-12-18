@@ -238,4 +238,5 @@ export const income = {
   "Tỷ trọng nguồn thu": "Category allocation",
   ", {0} nguồn thu chưa nhập": ", {0} categories not entered",
   " · {0} nguồn thu chưa nhập": " · {0} categories not entered",
+  "Đã thêm nguồn thu {0}.": "Added the income source {0}.",
 } as const;

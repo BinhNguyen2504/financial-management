@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ColumnTable } from "@/components/column-table";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useI18n } from "@/i18n/provider";
-import { formatDecimal } from "@/i18n/format";
+import { formatDate, formatDecimal, formatMonth } from "@/i18n/format";
 import type { Table } from "@/domain/reports/model";
 
 export function ReportTable({
@@ -117,15 +117,20 @@ export function ReportTable({
                           ? hidden
                             ? "••• %"
                             : `${formatDecimal(value, locale)}%`
-                          : productText
-                            ? t(value)
-                            : table.id.startsWith("funds.") && c.key === "name"
-                              ? ({
-                                  emergency: t("Quỹ khẩn cấp"),
-                                  rainy_day: t("Quỹ phát sinh"),
-                                  sinking: t("Quỹ chi dự kiến"),
-                                }[value] ?? value)
-                              : value;
+                          : /^\d{4}-\d{2}$/.test(value)
+                            ? formatMonth(value, locale)
+                            : /^\d{4}-\d{2}-\d{2}$/.test(value)
+                              ? formatDate(value, locale)
+                              : productText
+                                ? t(value)
+                                : table.id.startsWith("funds.") &&
+                                    c.key === "name"
+                                  ? ({
+                                      emergency: t("Quỹ khẩn cấp"),
+                                      rainy_day: t("Quỹ phát sinh"),
+                                      sinking: t("Quỹ chi dự kiến"),
+                                    }[value] ?? value)
+                                  : value;
                   return (
                     <td
                       key={c.key}

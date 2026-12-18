@@ -382,7 +382,7 @@ export function InvestmentTransactionDetails({
             </button>
             <button
               type="button"
-              className="expense-secondary"
+              className="expense-secondary action-delete"
               onClick={() => onEdit({ type: "cancel", transaction: current })}
             >
               <DeleteCommandGlyph size={17} aria-hidden="true" />

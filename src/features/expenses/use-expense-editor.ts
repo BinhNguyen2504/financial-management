@@ -170,7 +170,7 @@ export function useExpenseEditor({
       invalid.method = `${tr("Nơi để tiền")}: ${tr("Chọn nơi để tiền.")}`;
     setFieldErrors(invalid);
     if (Object.keys(invalid).length) {
-      toast("error", tr("Kiểm tra các ô được đánh dấu."));
+      // The summary and the fields say what is wrong; no floating message.
       focusFirstInvalid(
         formElement,
         formElement.querySelector<HTMLElement>(".form-error-summary"),
@@ -216,7 +216,9 @@ export function useExpenseEditor({
           : tr("Không thể lưu. Vui lòng thử lại.");
     setError(message);
     setConflict(e instanceof RequestError && e.code === "VERSION_CONFLICT");
-    toast("error", message);
+    // Input problems are shown beside the fields and in the summary; a
+    // floating message would only cover them.
+    if (!(e instanceof ZodError)) toast("error", message);
     focusFirstInvalid(
       document.querySelector(".expense-dialog[open]:not([inert]) .dialog-body"),
       errorRef.current,
@@ -235,7 +237,14 @@ export function useExpenseEditor({
           body: JSON.stringify(command.current),
         },
       );
-      toast("success", tr("Đã lưu thay đổi."));
+      // Say what was done when it is something new.
+      const done = command.current.action;
+      toast(
+        "success",
+        done.type === "createJar"
+          ? tr("Đã thêm hũ {0}.", { 0: done.name })
+          : tr("Đã lưu thay đổi."),
+      );
       await onSaved(result.view);
     } catch (e) {
       if (e instanceof RequestError && e.status === 401) {

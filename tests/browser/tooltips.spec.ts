@@ -54,14 +54,11 @@ test("icon commands explain themselves on hover and keyboard focus", async ({
     name: "Chi tiết Quỹ thử",
     exact: true,
   });
+  // Table commands show their words, so no tooltip is needed for them.
+  await expect(details).toContainText("Chi tiết");
   await details.hover();
-  await expect(tooltip).toHaveText("Chi tiết");
-  // The scrolling table must not clip it.
-  const hint = (await tooltip.boundingBox())!;
-  const button = (await details.boundingBox())!;
-  expect(hint.y + hint.height).toBeLessThanOrEqual(button.y);
-  await page.mouse.move(0, 0);
   await expect(tooltip).toHaveCount(0);
+  await page.mouse.move(0, 0);
 
   await details.click();
   const dialog = page.getByRole("dialog", { name: "Quỹ thử", exact: true });

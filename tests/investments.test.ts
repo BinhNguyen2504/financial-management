@@ -822,3 +822,50 @@ it("replays an earlier same-day transaction before an additional wallet existed"
   expect(earlier.total).toBe("100");
   expect(earlier.positions.some((p) => p.id === wallet)).toBe(false);
 });
+describe("Investment opening position on create", () => {
+  it("saves what is already held with the category, dated its start", () => {
+    const id = randomUUID(),
+      opening = randomUUID();
+    const book = applyAction(
+      emptyBook(),
+      actionSchema.parse({
+        type: "createCategory",
+        id,
+        walletId: randomUUID(),
+        start,
+        kind: "investment",
+        name: "Quỹ mở",
+        opening: { id: opening, cost: "1000", value: "1200" },
+      }),
+      clock,
+    );
+    expect(book.version).toBe(1);
+    expect(activeTransactions(book).map((r) => r.transaction)).toEqual([
+      {
+        id: opening,
+        date: start,
+        categoryId: id,
+        note: "",
+        counterparty: "",
+        kind: "openingInvestment",
+        cost: "1000",
+        value: "1200",
+      },
+    ]);
+    expect(() =>
+      applyAction(
+        book,
+        actionSchema.parse({
+          type: "createCategory",
+          id: randomUUID(),
+          start,
+          kind: "cash",
+          name: "Ví",
+          parentCategoryId: id,
+          opening: { id: randomUUID(), cost: "1", value: "1" },
+        }),
+        clock,
+      ),
+    ).toThrow(/Chỉ khoản đầu tư/);
+  });
+});

@@ -167,7 +167,13 @@ export function useFundEditor({
       document.querySelector(".expense-dialog[open]:not([inert]) .dialog-body"),
       errorRef.current,
     );
-    toast("error", message);
+    // Input problems are shown beside the fields and in the summary; a
+    // floating message would only cover them.
+    if (!(
+      e instanceof z.ZodError ||
+      (e instanceof FundAPIError && e.fieldErrors)
+    ))
+      toast("error", message);
   }
   const setMonths = (fund: FundId, value: string) => {
     setMultipliers((s) => ({ ...s, [fund]: value }));

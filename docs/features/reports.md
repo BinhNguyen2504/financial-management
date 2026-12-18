@@ -85,3 +85,10 @@ Mỗi bảng trong mọi tab có card riêng với viền và khoảng cách 24p
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
 Đã rà soát cách gọi, hướng dẫn bắt đầu/đọc số liệu và khả năng tìm thao tác theo [bảng đối chiếu nội dung và tác vụ](friendly-content-2026-11-04.md). Giữ nguyên nghiệp vụ và dữ liệu; kết quả kiểm chứng mới ghi riêng trong nhật ký validation.
+
+## Mở bằng kết luận — 18/12/2026
+
+- Tab Tổng hợp mở bằng một câu, ví dụ "Tháng 12/2026 bạn thu 25.100.000 ₫, chi 12.900.000 ₫, còn lại 12.200.000 ₫." (chi nhiều hơn thu thì nói rõ), tiếp theo là Sức khỏe tài chính rồi Tài sản. Mỗi thẻ sức khỏe ghi tháng được đánh giá ("Tốt · tháng 11/2026", hoặc số tháng/ngày số dư).
+- Các lưu ý về số liệu gom vào một mục "N điều cần lưu ý về số liệu"; lỗi tải nguồn vẫn hiện riêng.
+- Khi mọi sổ đều trống: "Cần ít nhất một tháng số liệu" với nút tới Thu nhập/Chi tiêu còn thiếu.
+- Ngày và tháng trong bảng, chi tiết và trục biểu đồ hiển thị theo định dạng chung; CSV giữ nguyên. Danh sách năm từ 10 năm trước đến năm sau.

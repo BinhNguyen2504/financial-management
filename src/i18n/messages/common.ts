@@ -533,4 +533,10 @@ export const common = {
     "No portfolio yet. Create one and record available cash or current holdings.",
   "Biết tiền đã đầu tư, tài sản đang giữ và tiền chờ trong từng khoản đầu tư.":
     "See invested money, current holdings and available cash in each portfolio.",
+  Lãi: "Gain",
+  Lỗ: "Loss",
+  "Hòa vốn": "Break-even",
+  "(không bắt buộc)": "(optional)",
+  "Hiện đang có bao nhiêu?": "How much is there now?",
+  "Sắp có": "Coming soon",
 } as const;

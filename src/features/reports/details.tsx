@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Modal } from "@/components/modal";
 import { LoadingStatus } from "@/components/loading";
 import { useI18n } from "@/i18n/provider";
+import { formatDate } from "@/i18n/format";
 import type { DetailResult, Metric, Report } from "@/domain/reports/model";
 import { reportsJSON } from "./api";
 import { ReportTable } from "./table";
@@ -19,7 +20,7 @@ export function ReportDetails({
   onClose(): void;
   onRefresh(): void;
 }) {
-  const { t } = useI18n("reports"),
+  const { t, locale } = useI18n("reports"),
     [page, setPage] = useState(1),
     [data, setData] = useState<DetailResult | null>(null),
     [error, setError] = useState("");
@@ -72,7 +73,8 @@ export function ReportDetails({
       }
     >
       <p>
-        {t(metric.label)} · {report.period.from} – {report.period.asOf}
+        {t(metric.label)} · {formatDate(report.period.from, locale)} –{" "}
+        {formatDate(report.period.asOf, locale)}
       </p>
       {error ? (
         <div role="alert">

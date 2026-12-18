@@ -563,7 +563,9 @@ test("transaction dialog picks the category first and explains each type", async
     "transfer",
     "fee",
   ]);
-  await expect(kind).toHaveValue("deposit");
+  // Nothing recorded yet, so the first entry is what the category holds now.
+  await expect(kind).toHaveValue("openingCash");
+  await kind.selectOption("deposit");
   await expect(hint).toHaveText("Đưa tiền từ bên ngoài Tiết kiệm vào ví này.");
   await expect(kind).toHaveAttribute(
     "aria-describedby",
@@ -580,11 +582,12 @@ test("transaction dialog picks the category first and explains each type", async
     "interest",
     "rollover",
   ]);
-  await expect(kind).toHaveValue("openDeposit");
+  await expect(kind).toHaveValue("openingDeposit");
 
   await categorySelect.selectOption({ label: "Vàng chọn sau" });
   expect(await kinds()).toEqual(["openingGold", "buyGold", "sellGold"]);
-  await expect(kind).toHaveValue("buyGold");
+  await expect(kind).toHaveValue("openingGold");
+  await kind.selectOption("buyGold");
   await expect(hint).toContainText("Mua thêm vàng");
   await expect(categorySelect.locator("option")).toHaveCount(4);
 
@@ -619,9 +622,10 @@ test("savings schema validation keeps oversized amounts out of technical toasts"
     .click();
   await expect(amount).toHaveAttribute("aria-invalid", "true");
   await expect(amount).toBeFocused();
-  await expect(dialog.locator('[data-toast-kind="error"]')).toContainText(
-    "Kiểm tra các trường được đánh dấu.",
-  );
+  // Input problems stay beside the fields and in the summary, never in a
+  // floating message.
+  await expect(dialog.locator('[data-toast-kind="error"]')).toHaveCount(0);
+  await expect(dialog).toContainText("Kiểm tra các trường được đánh dấu.");
   await expect(dialog).not.toContainText(
     /invalid_format|"pattern"|"origin"|"path"/,
   );
@@ -699,7 +703,10 @@ test("savings chart tooltips show hovered data, preserve keyboard focus and mask
   const tooltip = page.getByRole("tooltip");
   await expect(point).toHaveAttribute(
     "aria-label",
-    new RegExp(`${month}.*11.000.000`),
+    // Months read as words ("Tháng 12/2025"), never as "2025-12".
+    new RegExp(
+      `Tháng ${Number(month.slice(5))}/${month.slice(0, 4)}.*11.000.000`,
+    ),
   );
   if (info.project.use.hasTouch) await point.tap();
   else await point.click();

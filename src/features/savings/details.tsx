@@ -522,7 +522,7 @@ export function SavingsDetails({
                 </button>
                 <button
                   type="button"
-                  className="expense-secondary"
+                  className="expense-secondary action-delete"
                   onClick={() =>
                     onEdit({ type: "void", transaction: selectedRow.t })
                   }

@@ -238,7 +238,7 @@ test("archive guard, sell all, restore and valuation correction history", async 
   await expect(
     page.getByRole("dialog").locator(".expense-error"),
   ).toContainText("hết giá vốn");
-  await page.getByRole("button", { name: "Đóng cửa sổ", exact: true }).click();
+  await page.getByRole("button", { name: "Hủy", exact: true }).click();
   await begin(page, "sell", asset);
   await page
     .getByLabel("Tiền bán trước phí/thuế (VND)", { exact: true })
@@ -472,8 +472,9 @@ test("a portfolio row records any transaction type without losing its portfolio"
     name: "Giao dịch Khoản đầu tư một nút",
     exact: true,
   });
-  await record.hover();
-  await expect(page.getByRole("tooltip")).toHaveText("Ghi giao dịch");
+  // The command shows its word; the longer hint is its title.
+  await expect(record).toContainText("Giao dịch");
+  await expect(record).toHaveAttribute("title", "Ghi giao dịch");
   await record.click();
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   const editor = page.getByRole("dialog", {
@@ -498,9 +499,7 @@ test("a portfolio row records any transaction type without losing its portfolio"
   await expect(editor.getByLabel("Nơi nhận tiền", { exact: true })).toHaveValue(
     wallet,
   );
-  await editor
-    .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-    .click();
+  await editor.getByRole("button", { name: "Hủy", exact: true }).click();
   // Cards below the table breakpoint keep visible command names.
   await page.setViewportSize({ width: 390, height: 900 });
   const card = page.locator(".investment-card");

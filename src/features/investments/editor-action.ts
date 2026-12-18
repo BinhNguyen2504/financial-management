@@ -37,6 +37,16 @@ export function buildInvestmentAction({
       name: f.name,
       emoji: f.emoji,
       description: f.description,
+      // What is already held is saved with the category, dated its start.
+      ...(f.kind === "investment" && (f.openingCost || f.openingValue)
+        ? {
+            opening: {
+              id: originalId,
+              cost: normalizeInteger(f.openingCost) || "0",
+              value: normalizeInteger(f.openingValue) || "0",
+            },
+          }
+        : {}),
     });
   if (mode.type === "configure")
     return actionSchema.parse({

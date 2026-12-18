@@ -35,6 +35,18 @@ export function ReportHealth({
       value: hidden ? "•••" : formatDecimal(value, locale),
     });
   };
+  /** Which month a rating is about, so "Tốt" is never read as "today". */
+  function evaluated(item: Indicator) {
+    if (item.rating === "insufficient") return null;
+    if (item.id === "emergency") return formatDate(asOf, locale);
+    const used = item.months.filter((m) => !m.excluded);
+    if (used.length === 1) {
+      const month = formatMonth(used[0].month, locale);
+      return locale === "vi" ? month.toLocaleLowerCase("vi") : month;
+    }
+    if (used.length > 1) return t("{count} tháng", { count: used.length });
+    return null;
+  }
   function basis(item: Indicator) {
     if (item.id === "emergency")
       return t("Số dư tại ngày {date}.", { date: formatDate(asOf, locale) });
@@ -76,13 +88,15 @@ export function ReportHealth({
             </ul>
           );
           const unrated = item.rating === "insufficient";
-          const note = basis(item);
+          const note = basis(item),
+            when = evaluated(item);
           return (
             <article key={item.id} data-indicator={item.id}>
               <header>
                 <h3>{t(item.label)}</h3>
                 <StatusBadge tone={ratings[item.rating].tone}>
                   {t(ratings[item.rating].label)}
+                  {when && ` · ${when}`}
                 </StatusBadge>
               </header>
               {item.value && (

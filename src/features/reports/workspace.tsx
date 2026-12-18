@@ -33,6 +33,7 @@ import { ReportDetails } from "./details";
 import { ReportAssets } from "./assets";
 import { ReportHealth } from "./health";
 import { MetricCard } from "./metric-card";
+import { ReportConclusion, ReportEmpty, reportIsEmpty } from "./conclusion";
 import { sourceNames } from "./names";
 import "./reports.css";
 
@@ -44,6 +45,13 @@ const tabNames = {
   funds: "Quỹ an toàn",
   goals: "Mục tiêu",
 };
+/** Ten years back for history and next year for plans, plus the one in view. */
+function reportYears(selected: number) {
+  const now = Number(vietnamClock().today.slice(0, 4));
+  const first = Math.min(now - 10, selected),
+    last = Math.max(now + 1, selected);
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
 const validQuery = (value: unknown) => querySchema.safeParse(value).success;
 const encodeQuery = (query: ReportQuery) =>
   new URLSearchParams(
@@ -152,6 +160,15 @@ function AccountReports({ configured }: { configured: boolean }) {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  // Everything worth a second look about the figures, counted once.
+  const emptySources = report
+    ? Object.entries(report.sources).filter(
+        ([source, state]) =>
+          state.empty &&
+          !report.metrics.some((metric) => metric.source === source),
+      )
+    : [];
+  const notes = report ? report.warnings.length + emptySources.length : 0;
   const goalsNote = report
     ? `${t("Mục tiêu hiển thị tiến độ hiện tại, độc lập với kỳ báo cáo đang chọn.")} · ${formatTime(report.generatedAt, locale)}`
     : undefined;
@@ -254,16 +271,7 @@ function AccountReports({ configured }: { configured: boolean }) {
             value={query.year}
             onChange={(e) => change({ year: Number(e.target.value) })}
           >
-            {Array.from(
-              {
-                length:
-                  Math.max(
-                    Number(vietnamClock().today.slice(0, 4)),
-                    query.year,
-                  ) - 1999,
-              },
-              (_, i) => 2000 + i,
-            ).map((year) => (
+            {reportYears(query.year).map((year) => (
               <option key={year}>{year}</option>
             ))}
           </select>
@@ -307,7 +315,11 @@ function AccountReports({ configured }: { configured: boolean }) {
           />
         )}
       </section>
-      <ScrollTabs as="nav" className="reports-tabs" aria-label={t("Báo cáo")}>
+      <ScrollTabs
+        as="nav"
+        className="reports-tabs page-tabs"
+        aria-label={t("Báo cáo")}
+      >
         {tabs.map((tab) => (
           <button
             key={tab}
@@ -335,7 +347,10 @@ function AccountReports({ configured }: { configured: boolean }) {
           </button>
         </div>
       )}
-      <PageGuide pageId="reports" />
+      <PageGuide
+        pageId="reports"
+        hasData={report ? !reportIsEmpty(report) : undefined}
+      />
       {error && (
         <div className="expense-notice" role="alert">
           <p>{t(error)}</p>
@@ -387,16 +402,19 @@ function AccountReports({ configured }: { configured: boolean }) {
                 {t("Lỗi tải nguồn")}
               </p>
             ))}
-          {report.overview ? (
+          {query.tab === "summary" && reportIsEmpty(report) ? (
+            <ReportEmpty report={report} />
+          ) : report.overview ? (
             <>
-              <ReportAssets assets={report.overview.assets}>
-                {metricCards(report, report.metrics.filter(isBalance), "h3")}
-              </ReportAssets>
+              <ReportConclusion report={report} />
               <ReportHealth
                 key={key}
                 indicators={report.overview.indicators}
                 asOf={report.period.asOf}
               />
+              <ReportAssets assets={report.overview.assets}>
+                {metricCards(report, report.metrics.filter(isBalance), "h3")}
+              </ReportAssets>
               <section
                 className="panel reports-figures"
                 aria-labelledby="reports-figures-title"
@@ -414,55 +432,54 @@ function AccountReports({ configured }: { configured: boolean }) {
           ) : (
             metricCards(report, report.metrics, "h2")
           )}
-          <details className="reports-explanation">
-            <summary>
-              {t("Chi tiết kỳ và chất lượng số liệu")} ·{" "}
-              {report.warnings.length}
-            </summary>
-            <p>
-              {t("Kỳ trước đầy đủ")}:{" "}
-              {formatDate(report.previousPeriod.from, locale)} –{" "}
-              {formatDate(report.previousPeriod.to, locale)}
-            </p>
-            <p>
-              {t("Cập nhật lúc")} {formatTime(report.generatedAt, locale)}
-            </p>
-            {report.period.partial && (
-              <p>{t("So sánh kỳ chưa kết thúc với toàn bộ kỳ trước.")}</p>
-            )}
-            {report.warnings.map((warning) => (
-              <p key={warning}>{t(warning)}</p>
-            ))}
-            {Object.entries(report.sources)
-              .filter(
-                ([source, state]) =>
-                  state.empty &&
-                  !report.metrics.some((metric) => metric.source === source),
-              )
-              .map(([source]) => (
-                <p key={source}>
-                  {t(sourceNames[source as keyof typeof sourceNames])}:{" "}
-                  {t("Chưa có dữ liệu")}
+          {!(query.tab === "summary" && reportIsEmpty(report)) && (
+            <>
+              <details className="reports-explanation">
+                <summary>
+                  {notes
+                    ? t("{count} điều cần lưu ý về số liệu", { count: notes })
+                    : t("Chi tiết kỳ báo cáo")}
+                </summary>
+                <p>
+                  {t("Kỳ trước đầy đủ")}:{" "}
+                  {formatDate(report.previousPeriod.from, locale)} –{" "}
+                  {formatDate(report.previousPeriod.to, locale)}
                 </p>
-              ))}
-          </details>
-          <ReportChart
-            key={key}
-            report={report}
-            goalsNote={query.tab === "summary" ? goalsNote : undefined}
-          />
-          {query.tab === "summary" ? (
-            <AnimatedDetails
-              key={`tables:${key}`}
-              className="reports-all-tables"
-            >
-              <summary>
-                {t("Bảng chi tiết")} · {report.tables.length}
-              </summary>
-              {reportTables(report)}
-            </AnimatedDetails>
-          ) : (
-            reportTables(report)
+                <p>
+                  {t("Cập nhật lúc")} {formatTime(report.generatedAt, locale)}
+                </p>
+                {report.period.partial && (
+                  <p>{t("So sánh kỳ chưa kết thúc với toàn bộ kỳ trước.")}</p>
+                )}
+                {report.warnings.map((warning) => (
+                  <p key={warning}>{t(warning)}</p>
+                ))}
+                {emptySources.map(([source]) => (
+                  <p key={source}>
+                    {t(sourceNames[source as keyof typeof sourceNames])}:{" "}
+                    {t("Chưa có dữ liệu")}
+                  </p>
+                ))}
+              </details>
+              <ReportChart
+                key={key}
+                report={report}
+                goalsNote={query.tab === "summary" ? goalsNote : undefined}
+              />
+              {query.tab === "summary" ? (
+                <AnimatedDetails
+                  key={`tables:${key}`}
+                  className="reports-all-tables"
+                >
+                  <summary>
+                    {t("Bảng chi tiết")} · {report.tables.length}
+                  </summary>
+                  {reportTables(report)}
+                </AnimatedDetails>
+              ) : (
+                reportTables(report)
+              )}
+            </>
           )}
           {detail && (
             <ReportDetails

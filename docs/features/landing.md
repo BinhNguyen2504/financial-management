@@ -241,3 +241,7 @@ Mô tả cố định của preview Quỹ thêm ý có thể gắn tiền mặt 
 ## Preview theo Tổng quan mới — 18/12/2026
 
 Preview Tổng quan có sáu thẻ minh họa cố định theo thứ tự mới: Chi tiêu (Còn trong các hũ chi tháng này 4.650.000 ₫, Đã chi 7.350.000 ₫), Thu nhập, Mục tiêu (40/100 triệu), Tiết kiệm, Đầu tư, Quỹ an toàn. Mô tả preview Chi tiêu và Quỹ nói về Vừa chi và chọn số tháng; số liệu vẫn cố định, không đọc API.
+
+## Chữ minh họa tối thiểu 11px — 18/12/2026
+
+Giữ nhận diện landing; chỉ nâng các chữ trong hình minh họa đang nhỏ hơn 11px lên 11px. Dữ liệu preview vẫn cố định.

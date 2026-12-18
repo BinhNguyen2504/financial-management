@@ -521,3 +521,8 @@
     grid-column: 1/-1;
   }
 }
+/* The title takes focus on touch screens only so reading starts there; it is
+   not a control, so it shows no focus ring. */
+.expense-dialog-heading h2:focus {
+  outline: none;
+}

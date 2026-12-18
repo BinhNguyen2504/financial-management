@@ -195,7 +195,10 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
           <Garden variant="harvest" />
         </div>
       </div>
-      <PageGuide pageId="income" />
+      <PageGuide
+        pageId="income"
+        hasData={view ? categories.length > 0 : undefined}
+      />
       {!configured ? (
         <section className="panel">
           <h2>{tr("Thu nhập chưa sẵn sàng")}</h2>
@@ -235,6 +238,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
               <div className="expense-toolbar">
                 <MonthYearSelect
                   stepper
+                  min={categories.map((c) => c.start).sort()[0]}
                   value={`${year}-${String(month).padStart(2, "0")}`}
                   onChange={(period) => {
                     setYear(Number(period.slice(0, 4)));
@@ -296,7 +300,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
               />
               <ScrollTabs
                 as="nav"
-                className="expense-segment"
+                className="expense-segment page-tabs"
                 aria-label={tr("Khu vực thu nhập")}
               >
                 {[
@@ -492,7 +496,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                             </button>
                             {r.amount !== null && (
                               <button
-                                className="expense-secondary"
+                                className="expense-secondary action-delete"
                                 aria-label={tr("Xóa số thu {0}", { 0: r.name })}
                                 onClick={() => open({ type: "clear", row: r })}
                               >
@@ -601,7 +605,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                                 className={
                                   hasReceipts
                                     ? "expense-secondary expense-warning"
-                                    : "expense-secondary expense-danger"
+                                    : "expense-secondary action-delete"
                                 }
                                 onClick={() =>
                                   open({

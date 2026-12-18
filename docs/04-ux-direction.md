@@ -421,3 +421,19 @@ Form tạo mới chỉ hiện những ô cần để lưu được; phần còn 
 - **Menu "Thao tác khác" tự đóng sau khi chọn.** Chọn một mục (Tải lại, Thêm khoản tiết kiệm…) đóng menu để nó không che các tab và số liệu bên dưới trên điện thoại.
 - **Bộ chọn tháng một hàng giữ nguyên chữ.** Mỗi ô lấy chỗ theo giá trị dài nhất cần hiện ("Tháng 12", "2026") thay vì theo lựa chọn dài nhất, nên ở 320px vẫn đọc trọn; bản tiếng Anh dùng tên tháng ngắn (Jan, Sep) trong hàng này, còn form vẫn dùng tên đầy đủ.
 - **Từ ngữ.** Bảng đổi tên: bỏ hũ → bỏ tiền/bỏ vào hũ; Phương thức → Nơi để tiền; Thực chi → Đã chi; Thu phát sinh → Khoản thu khác; danh mục → nguồn thu / khoản tiết kiệm / khoản đầu tư; Số dư tiền mở đầu → Số tiền đang có; Nạp tiền từ ngoài → Góp thêm tiền; Living expense → Chi phí sinh hoạt. Áp dụng cho ứng dụng, Help, landing và bản tiếng Anh.
+
+## Đợt 3 cho người mới — 18/12/2026
+
+- **Biểu đồ vẽ theo bề rộng thật.** Không phóng to/thu nhỏ SVG cố định; chữ trục 12px, chỉ hiện đủ nhãn tháng để không chồng nhau (3–4 nhãn trên điện thoại), nhãn dạng T1, T2 và thêm năm khi sang năm mới. Chú thích "Chạm vào một tháng để xem số tiền".
+- **Ngày tháng dạng quen thuộc.** Không hiện "2026-01-05" hay "2026-12" trên giao diện; dùng định dạng chung theo ngôn ngữ. CSV vẫn giữ dạng máy đọc.
+- **Lãi/lỗ không chỉ bằng màu.** Luôn có chữ "Lãi"/"Lỗ", dấu +/−, mũi tên và phần trăm nếu có. Nút biểu tượng trong bảng Đầu tư có chữ đi kèm.
+- **Focus khi mở form.** Máy tính: ô nhập đầu tiên. Điện thoại: tiêu đề hộp thoại (bàn phím không che form). Hộp thoại xác nhận xóa giữ focus ở "Hủy".
+- **Thông báo.** Lỗi nhập liệu chỉ hiện cạnh ô và trong phần tóm tắt lỗi, không có thông báo nổi. Mở hoặc đóng hộp thoại tắt thông báo cũ của nó. Trên điện thoại, thông báo trang nằm phía dưới, trên thanh điều hướng. Thông báo nói đúng việc: "Đã thêm hũ Ăn uống." thay cho "Đã lưu thay đổi".
+- **Trang trống có một bước.** Hình minh họa, một câu và một nút chính; không đặt nút chính bị vô hiệu. Báo cáo trống nói cần gì và dẫn tới chỗ ghi.
+- **Hỏi số đang có ngay khi tạo.** "Hiện đang có bao nhiêu?" (không bắt buộc) trong form tạo khoản tiết kiệm tiền mặt và khoản đầu tư; khoản chưa có giao dịch nào mở form ghi ở loại "số đang có/mở đầu".
+- **Kết luận trước, chi tiết sau.** Báo cáo Tổng hợp mở bằng một câu thu–chi–còn lại, rồi Sức khỏe tài chính (mỗi thẻ ghi tháng được đánh giá), các lưu ý về số liệu gom vào một mục mở rộng.
+- **Hướng dẫn hai lớp.** Nút Hướng dẫn và dấu ? cạnh thuật ngữ luôn có; phần "Cách bắt đầu" tự mở khi trang trống và ẩn khi đã có số liệu.
+- **Một kiểu cho cùng một việc.** Tab đầu trang (Chi tiêu, Thu nhập, Tiết kiệm, Đầu tư, Báo cáo) cùng một kiểu; nút mở thao tác xóa cùng một kiểu đỏ nhạt; nút đóng form là "Hủy" ở mọi nơi. Danh sách năm chỉ từ năm bắt đầu của sổ (hoặc 10 năm trước) đến năm sau.
+- **Form Mục tiêu** đánh dấu `*` ô bắt buộc và "(không bắt buộc)" ô còn lại; có hạn thì gợi ý số cần góp mỗi tháng.
+- **Menu chỉ có phần dùng được.** Thu & chi, Tài khoản (dự kiến) không còn trong menu; Cài đặt có mục "Sắp có" dẫn tới hai trang này.
+- **Landing.** Giữ nhận diện; chữ trong hình minh họa tối thiểu 11px.

@@ -174,3 +174,8 @@ Tạo hoặc đổi tên danh mục loại đầu tư không được trùng tê
 - Danh sách “Giao dịch liên quan” (Đầu tư) và lịch sử trong chi tiết Tiết kiệm dùng cột thao tác rộng hơn để “Xem giao dịch” không rớt dòng; mobile giữ bố cục thẻ.
 
 Tooltip theo [quy ước chung](../04-ux-direction.md#tooltip-cho-nút-chỉ-có-icon--26112026). Bằng chứng và giới hạn ở [validation](../07-validation.md).
+
+## Giá trị hiện có khi tạo và lãi/lỗ có chữ — 18/12/2026
+
+- Form tạo khoản đầu tư có nhóm **Hiện đang có bao nhiêu?** (không bắt buộc): tiền vốn đã bỏ vào và giá trị hiện tại, lưu cùng lệnh tạo thành tài sản mở đầu tại ngày bắt đầu. Khoản chưa có giao dịch nào mở form ghi ở loại mở đầu.
+- Lãi/lỗ ở thẻ, tổng và bảng hiện "Lãi +… (x%)"/"Lỗ −…" có mũi tên; nút thao tác trong bảng có chữ. Ngày định giá theo định dạng chung; biểu đồ vẽ theo bề rộng thật với chữ 12px. Nút đóng form là "Hủy".

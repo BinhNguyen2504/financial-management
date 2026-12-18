@@ -78,8 +78,10 @@ test("new users get actionable empty states and guidance without financial write
     page.getByText("Chưa có nguồn thu trong tháng này", { exact: true }),
   ).toBeVisible();
   // Phones leave the page guide to the "Hướng dẫn" button beside the title.
+  // An empty page opens its guide on its own.
   if (await page.locator(".page-guide summary").isVisible()) {
-    await page.locator(".page-guide summary").click();
+    await expect(page.locator(".page-guide")).toHaveAttribute("open", "");
+    await expect(page.locator(".page-guide-copy")).toBeVisible();
     await expect(page.locator(".page-guide-copy")).toContainText(
       "sửa số thu tháng sẽ thay số cũ",
     );
@@ -151,14 +153,24 @@ test("every working page explains its figures in both languages and fits narrow 
         await page.screenshot({ path: `${directory}/${route}-${width}.png` });
         continue;
       }
-      await expect(page.locator(".page-guide summary")).toBeVisible();
+      await page.waitForLoadState("networkidle");
       await page.screenshot({
         path: `${directory}/${route}-${width}-default.png`,
       });
-      await page.locator(".page-guide summary").click();
-      await expect(page.locator(".page-guide-copy")).toContainText(
-        "Bắt đầu thế nào",
-      );
+      const guide = page.locator(".page-guide");
+      if (await guide.isVisible()) {
+        if ((await guide.getAttribute("open")) === null)
+          await guide.locator("summary").click();
+        await expect(page.locator(".page-guide-copy")).toContainText(
+          "Bắt đầu thế nào",
+        );
+      } else
+        // A page with figures leaves the guide to "Hướng dẫn".
+        await expect(
+          page.locator("main .help-page-title").getByRole("button", {
+            name: "Hướng dẫn",
+          }),
+        ).toBeVisible();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -176,13 +188,10 @@ test("every working page explains its figures in both languages and fits narrow 
   await expect(
     page.getByRole("heading", { name: "Emergency fund", exact: true }),
   ).toBeVisible();
-  await page.locator(".page-guide summary").click();
-  await expect(page.locator(".page-guide-copy")).toContainText(
-    "How to read the results",
-  );
-  expect(await page.locator(".page-guide-copy").innerText()).not.toMatch(
-    /[ĂăÂâĐđÊêÔôƠơƯư]/u,
-  );
+  await page.locator("main .help-page-title button").first().click();
+  const guideCopy = page.locator("dialog[open] .page-guide-copy");
+  await expect(guideCopy).toContainText("How to read the results");
+  expect(await guideCopy.innerText()).not.toMatch(/[ĂăÂâĐđÊêÔôƠơƯư]/u);
 });
 
 test("overview guidance preserves money privacy across themes and text zoom", async ({

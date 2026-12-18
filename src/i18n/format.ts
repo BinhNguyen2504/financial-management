@@ -36,6 +36,23 @@ export function formatMonth(value: string, locale: Locale = "vi") {
       }).format(new Date(Date.UTC(Number(year), month - 1, 1)));
 }
 
+/** Short month for chart axes: "T3" / "Mar", with the year when it starts
+ * a new one or is the first label ("T1/27" / "Jan 27"). */
+export function formatMonthTick(
+  value: string,
+  locale: Locale = "vi",
+  withYear = false,
+) {
+  const year = value.slice(2, 4),
+    month = Number(value.slice(5, 7));
+  if (locale === "vi") return withYear ? `T${month}/${year}` : `T${month}`;
+  const name = new Intl.DateTimeFormat("en-GB", {
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(2000, month - 1, 1)));
+  return withYear ? `${name} ${year}` : name;
+}
+
 export function formatTime(value: string, locale: Locale = "vi") {
   return new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone: "Asia/Ho_Chi_Minh",

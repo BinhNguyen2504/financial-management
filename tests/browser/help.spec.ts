@@ -56,9 +56,13 @@ test("all 12 pages provide the right help without finance requests, and contents
     await expect(help(page).getByRole("heading", { level: 2 })).toHaveText(
       `Hướng dẫn · ${item.title}`,
     );
-    await expect(help(page).locator(".dialog-description")).toHaveText(
-      item.status,
-    );
+    // Only pages that cannot be used yet say so; usable ones skip the line.
+    if (item.implemented)
+      await expect(help(page).locator(".dialog-description")).toHaveCount(0);
+    else
+      await expect(help(page).locator(".dialog-description")).toHaveText(
+        item.status,
+      );
     await expect(
       help(page).getByRole("navigation", { name: "Mục lục hướng dẫn" }),
     ).toBeVisible();

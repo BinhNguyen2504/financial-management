@@ -65,6 +65,8 @@ export function InvestmentEditorFields({
       "counterparty",
       "fee",
       "tax",
+      "openingCost",
+      "openingValue",
     ].includes(key);
     return (
       <label
@@ -193,9 +195,29 @@ export function InvestmentEditorFields({
               "date",
             )}
             {input("description", tr("Ghi chú khoản đầu tư"), "text", true)}
+            {mode.type === "create" && f.kind === "investment" && (
+              <fieldset className="investment-opening">
+                <legend>
+                  {tr("Hiện đang có bao nhiêu?")}{" "}
+                  <span className="expense-muted">
+                    {tr("(không bắt buộc)")}
+                  </span>
+                </legend>
+                {input("openingCost", tr("Tiền vốn đã bỏ vào (VND)"), "money")}
+                {input(
+                  "openingValue",
+                  tr("Giá trị hiện tại (VND)"),
+                  "money",
+                  false,
+                  tr(
+                    "Ghi là tài sản mở đầu tại ngày bắt đầu. Để trống nếu chưa mua gì.",
+                  ),
+                )}
+              </fieldset>
+            )}
             <p className="expense-muted">
               {tr(
-                "Khoản đầu tư mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.",
+                "Khoản đầu tư mới có một ví tiền chờ mặc định. Tiền đang chờ trong ví được ghi riêng tại ngày bắt đầu.",
               )}
             </p>
           </>,

@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { modules } from "@/features/catalog";
+import { useI18n } from "@/i18n/provider";
 import { ResetData } from "./reset-data";
 import { RestoreStatus } from "./restore-status";
 import { InstallGuide } from "./install-guide";
@@ -437,6 +439,7 @@ export function SettingsWorkspace() {
         </summary>
         <InstallGuide />
       </AnimatedDetails>
+      <ComingSoon />
       {user && (
         <ResetData
           key={user.id}
@@ -449,5 +452,28 @@ export function SettingsWorkspace() {
         />
       )}
     </div>
+  );
+}
+
+/**
+ * Planned modules are kept out of the menu so nobody opens a page that cannot
+ * be used yet; they are named here instead, and their pages stay reachable.
+ */
+function ComingSoon() {
+  const { t: tr, config: localize } = useI18n();
+  const planned = localize(modules).filter((m) => m.status === "planned");
+  if (!planned.length) return null;
+  return (
+    <section className="panel settings-coming" aria-labelledby="coming-heading">
+      <h2 id="coming-heading">{tr("Sắp có")}</h2>
+      <ul>
+        {planned.map((m) => (
+          <li key={m.slug}>
+            <Link href={`/${m.slug}`}>{m.title}</Link>
+            <span>{m.description}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

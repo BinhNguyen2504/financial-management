@@ -20,24 +20,25 @@ async function quoteId(page: Page) {
   return (await card.getAttribute("data-quote-id"))!;
 }
 async function navigate(page: Page, path: string) {
+  // Planned modules are not in the menu; Settings links to them.
+  const planned = path === "/transactions" || path === "/accounts";
+  if (planned) await navigate(page, "/settings");
   const menu = page.getByLabel("Menu chức năng", { exact: true });
-  if (await menu.isVisible()) await menu.click();
-  if (path === "/transactions" || path === "/accounts") {
-    const planned = page.locator(".navigation-planned:visible").first();
-    if ((await planned.getAttribute("open")) === null)
-      await planned.locator("summary").click();
-  }
-  await page
-    .locator(
-      `.navigation a[href="${path}"]:visible, .mobile-nav a[href="${path}"]:visible`,
-    )
-    .first()
-    .click();
+  if (!planned && (await menu.isVisible())) await menu.click();
+  if (planned) await page.locator(`.settings-coming a[href="${path}"]`).click();
+  else
+    await page
+      .locator(
+        `.navigation a[href="${path}"]:visible, .mobile-nav a[href="${path}"]:visible`,
+      )
+      .first()
+      .click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(page.locator("main h1")).toBeVisible();
-  await expect(
-    page.locator(`.navigation a[aria-current="page"]`).first(),
-  ).toHaveAttribute("href", path);
+  if (!planned)
+    await expect(
+      page.locator(`.navigation a[aria-current="page"]`).first(),
+    ).toHaveAttribute("href", path);
 }
 async function sequence(page: Page) {
   return page.evaluate(
@@ -86,7 +87,9 @@ test("every app route, SPA history and reload draw one fresh quote; public surfa
     const id = await quoteId(page);
     expect(seen.has(id)).toBe(false);
     seen.add(id);
-    expect((await sequence(page)).remaining).toHaveLength(--remaining);
+    // Planned pages are opened from Settings, which draws its own quote first.
+    remaining -= path === "/transactions" || path === "/accounts" ? 2 : 1;
+    expect((await sequence(page)).remaining).toHaveLength(remaining);
   }
   await page.goBack();
   await expect(page).toHaveURL(/\/reports$/);

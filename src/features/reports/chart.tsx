@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { useChartTooltip } from "@/components/chart-tooltip";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useI18n } from "@/i18n/provider";
+import { formatMonth, formatMonthTick } from "@/i18n/format";
+/** "2026-12" reads as "Tháng 12/2026"; other labels are names. */
+const isMonth = (label: string) => /^\d{4}-\d{2}$/.test(label);
 import type { Report } from "@/domain/reports/model";
 
 export function ReportChart({
@@ -13,7 +16,7 @@ export function ReportChart({
   /** Shown inside the card while a goals series is selected. */
   goalsNote?: string;
 }) {
-  const { t, numberLocale } = useI18n("reports"),
+  const { t, numberLocale, locale } = useI18n("reports"),
     money = useMoney(),
     hidden = useMoneyHidden(),
     tooltip = useChartTooltip();
@@ -169,7 +172,7 @@ export function ReportChart({
                       }
                       {...tooltip.trigger(
                         d.id,
-                        `${d.label}: ${money(d.value)}`,
+                        `${isMonth(d.label) ? formatMonth(d.label, locale) : d.label}: ${money(d.value)}`,
                       )}
                     />
                   )}
@@ -177,8 +180,12 @@ export function ReportChart({
                     i % Math.ceil(data.length / 6) === 0 ||
                     i === data.length - 1) && (
                     <text x={x(i)} y="255" textAnchor="middle">
-                      {width < 550 && /^\d{4}-\d{2}$/.test(d.label)
-                        ? d.label.slice(5)
+                      {isMonth(d.label)
+                        ? formatMonthTick(
+                            d.label,
+                            locale,
+                            i === 0 || d.label.endsWith("-01"),
+                          )
                         : d.label}
                     </text>
                   )}
@@ -188,7 +195,11 @@ export function ReportChart({
             {tooltip.tooltip(
               active && (
                 <>
-                  <strong>{active.label}</strong>
+                  <strong>
+                    {isMonth(active.label)
+                      ? formatMonth(active.label, locale)
+                      : active.label}
+                  </strong>
                   <span>
                     {active.value == null
                       ? t("Thiếu dữ liệu")

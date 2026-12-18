@@ -87,7 +87,7 @@ export function FundsWorkspace() {
           <ThemeText name="fundsLoading" />
         </LoadingStatus>
       )}
-      <PageGuide pageId="funds" />
+      <PageGuide pageId="funds" hasData={view ? !!view.book : undefined} />
       {error && (
         <div role="alert" className="expense-error expense-feedback">
           <p>{tr(error)}</p>

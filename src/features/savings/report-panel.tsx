@@ -1,9 +1,11 @@
 "use client";
 import { AnimatedDetails } from "@/components/animated-details";
+import { ProfitLoss } from "@/components/profit-loss";
 import { StatusBadge } from "@/components/status-badge";
 import { sliceOffsets } from "@/lib/chart-data";
 
-import { formatDate, formatMonth } from "@/i18n/format";
+import { formatDate, formatMonth, formatMonthTick } from "@/i18n/format";
+import { tickEvery, useMeasuredWidth } from "@/components/use-measured-width";
 import { useI18n } from "@/i18n/provider";
 
 import { ColumnTable } from "@/components/column-table";
@@ -58,7 +60,12 @@ export function SavingsReports({
       0n,
     )
     .toString();
-  const x = (i: number) => 48 + (i * 620) / Math.max(1, r.months.length - 1),
+  // Drawn at the real width so labels stay 12px on a phone.
+  const [plot, plotWidth] = useMeasuredWidth<HTMLDivElement>();
+  const width = Math.max(280, plotWidth),
+    every = tickEvery(r.months.length, width - 60);
+  const x = (i: number) =>
+      48 + (i * (width - 100)) / Math.max(1, r.months.length - 1),
     y = (v: string) => 210 - ratio(v, max) * 1.8;
   const marks = r.months.flatMap((m, i) =>
       (chart === "assets"
@@ -170,9 +177,13 @@ export function SavingsReports({
             </label>
           </div>
           <div {...timeline.container}>
-            <div className="savings-chart-scroll" onScroll={timeline.onScroll}>
+            <div
+              ref={plot}
+              className="savings-chart-scroll"
+              onScroll={timeline.onScroll}
+            >
               <svg
-                viewBox="0 0 720 265"
+                viewBox={`0 0 ${width} 265`}
                 role="group"
                 aria-label={
                   chart === "assets"
@@ -182,7 +193,7 @@ export function SavingsReports({
               >
                 <line
                   x1="25"
-                  x2="700"
+                  x2={width - 20}
                   y1="210"
                   y2="210"
                   className="savings-axis"
@@ -220,7 +231,7 @@ export function SavingsReports({
                       className="savings-chart-mark"
                       {...timeline.trigger(
                         m.key,
-                        `${m.month}: ${m.label}, ${m.amount}${m.provisional ? tr(", tạm tính") : ""}`,
+                        `${formatMonth(m.month, locale)}: ${m.label}, ${m.amount}${m.provisional ? tr(", tạm tính") : ""}`,
                       )}
                     >
                       {m.series === "value" ? (
@@ -296,19 +307,24 @@ export function SavingsReports({
                     </g>
                   );
                 })}
-                {r.months.map((m, i) => (
-                  <text key={m.month} x={x(i)} y="239" textAnchor="middle">
-                    {m.month.slice(2)}
-                  </text>
-                ))}
+                {r.months.map((m, i) =>
+                  (r.months.length - 1 - i) % every === 0 ? (
+                    <text key={m.month} x={x(i)} y="239" textAnchor="middle">
+                      {formatMonthTick(
+                        m.month,
+                        locale,
+                        i < every || m.month.endsWith("-01"),
+                      )}
+                    </text>
+                  ) : null,
+                )}
               </svg>
             </div>
             {timeline.tooltip(
               selectedMark && (
                 <>
                   <strong>
-                    {tr("Tháng")} {selectedMark.month.slice(5)}/
-                    {selectedMark.month.slice(0, 4)}
+                    {formatMonth(selectedMark.month, locale)}
                     {selectedMark.provisional ? tr(" · tạm tính") : ""}
                   </strong>
                   <span>{selectedMark.label}</span>
@@ -350,7 +366,7 @@ export function SavingsReports({
           <p className="expense-muted">
             {chart === "flow" ? tr("Cột trái: nạp · cột phải: rút. ") : ""}
             {tr(
-              "Không nối đường qua tháng thiếu giá hoặc tháng tương lai. Rê chuột, chạm hoặc dùng Tab để xem số liệu; Escape để đóng chú thích.",
+              "Chạm vào một tháng để xem số tiền. Không nối đường qua tháng thiếu giá hoặc tháng tương lai.",
             )}
           </p>
         </section>
@@ -507,10 +523,19 @@ export function SavingsReports({
                           : "—"}
                       </td>
                       <td>{money(c.cost)}</td>
-                      <td>{c.kind === "gold" ? display(c.unrealized) : "—"}</td>
+                      <td>
+                        {c.kind === "gold" ? (
+                          <ProfitLoss
+                            value={c.unrealized}
+                            missing={display(null)}
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </td>
                       <td>{display(c.result)}</td>
                       <td>
-                        {c.priceDate ?? "—"}
+                        {c.priceDate ? formatDate(c.priceDate, locale) : "—"}
                         {c.stale ? tr(" · giá cũ") : ""}
                       </td>
                       <td>{money(c.external)}</td>

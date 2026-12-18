@@ -6,11 +6,13 @@ export const helpPages = [
     id: module.slug as HelpPageId,
     title: module.title,
     status: moduleStatusLabels[module.status],
+    implemented: module.status === "implemented",
   })),
   {
     id: "profile" as const,
     title: "Thông tin cá nhân",
     status: "Có trong bản hiện tại",
+    implemented: true,
   },
 ];
 

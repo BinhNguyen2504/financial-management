@@ -152,6 +152,15 @@ export function buildSavingsAction({
         kind: f.kind,
         unit: f.kind === "gold" ? f.unit : null,
         ...metadata,
+        // Money already held is saved with the category, dated its first day.
+        ...(f.kind === "cash" && BigInt(normalizeInteger(f.opening) || "0") > 0n
+          ? {
+              opening: {
+                id: transactionId,
+                amount: normalizeInteger(f.opening),
+              },
+            }
+          : {}),
       });
     case "configure":
       return {

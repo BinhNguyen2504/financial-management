@@ -698,3 +698,27 @@
     padding: 0 1.125rem 1rem;
   }
 }
+/* Planned modules, named once instead of sitting in the menu. */
+.settings-coming h2 {
+  margin: 0 0 12px;
+  font-size: var(--font-size-18);
+}
+.settings-coming ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-coming li {
+  display: grid;
+  gap: 2px;
+}
+.settings-coming a {
+  width: fit-content;
+  font-weight: var(--weight-strong);
+}
+.settings-coming span {
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}

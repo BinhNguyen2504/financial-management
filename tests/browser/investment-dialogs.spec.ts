@@ -183,8 +183,11 @@ test("investment validation is readable, targets fields and preserves valid and 
     .getByRole("button", { name: "Xem trước thay đổi", exact: true })
     .click();
   await expect(dialog.locator("#investment-categoryId")).toBeFocused();
-  await expect(dialog.locator(".app-toast")).toContainText(
-    "Kiểm tra các trường được đánh dấu.",
+  // Input problems stay beside the fields and in the summary, never in a
+  // floating message.
+  await expect(dialog.locator(".app-toast")).toHaveCount(0);
+  await expect(dialog.locator(".form-error-summary")).toContainText(
+    "Kiểm tra thông tin được đánh dấu",
   );
   await expect(dialog).not.toContainText(
     /invalid_format|Invalid UUID|"pattern"|"origin"/,
@@ -231,9 +234,7 @@ test("investment validation is readable, targets fields and preserves valid and 
   await expect(
     dialog.getByRole("region", { name: "Xem trước thay đổi", exact: true }),
   ).toHaveCount(0);
-  await dialog
-    .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Tiếp tục nhập", exact: true }),
   ).toBeFocused();
@@ -241,9 +242,7 @@ test("investment validation is readable, targets fields and preserves valid and 
     .getByRole("button", { name: "Tiếp tục nhập", exact: true })
     .click();
   await expect(amount).toHaveValue("-1");
-  await dialog
-    .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
   await discard(page);
   await expect(dialog).toBeHidden();
   expect(nativeDialogs).toEqual([]);
@@ -265,9 +264,7 @@ test("application discard confirmation handles X, Escape, backdrop, focus, scrol
   // LocalizedInput holds this invalid raw draft while canonical amount stays empty.
   await dialog.locator("#investment-amount").fill("abc");
   await dialog.locator("#investment-note").fill("Giữ bản nháp");
-  await dialog
-    .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-    .focus();
+  await dialog.getByRole("button", { name: "Hủy", exact: true }).focus();
   const scroll = await dialog.locator(".dialog-body").evaluate((el) => {
     const body = el as HTMLElement;
     body.style.scrollBehavior = "auto";
@@ -287,7 +284,7 @@ test("application discard confirmation handles X, Escape, backdrop, focus, scrol
   await page.keyboard.press("Escape");
   await expect(dialog).toBeVisible();
   await expect(
-    dialog.getByRole("button", { name: "Đóng cửa sổ", exact: true }),
+    dialog.getByRole("button", { name: "Hủy", exact: true }),
   ).toBeFocused();
   expect(
     await dialog.locator(".dialog-body").evaluate((el) => el.scrollTop),
@@ -313,9 +310,7 @@ test("application discard confirmation handles X, Escape, backdrop, focus, scrol
     .getByRole("button", { name: "Tiếp tục nhập", exact: true })
     .click();
   await dialog.locator("#investment-amount").fill("");
-  await dialog
-    .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-    .click();
+  await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
   await expect(dialog).toBeHidden();
   expect(nativeDialogs).toEqual([]);
 });
@@ -487,9 +482,9 @@ test("investment dialog supports both languages, five themes, light/dark and enl
           el.clientHeight >= parseFloat(getComputedStyle(el).lineHeight) + 18,
       ),
   ).toBe(true);
-  await dialog.getByRole("button", { name: "Close form", exact: true }).focus();
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).focus();
   await expect(
-    dialog.getByRole("button", { name: "Close form", exact: true }),
+    dialog.getByRole("button", { name: "Cancel", exact: true }),
   ).toBeInViewport();
   await page.screenshot({
     path: `artifacts/investment-dialog-text-200-${info.project.name}.png`,
@@ -611,9 +606,7 @@ test("wallet actions stay compact, named and keyboard accessible across widths",
     await expect(
       editor.getByLabel("Loại giao dịch", { exact: true }),
     ).toHaveValue(kind);
-    await editor
-      .getByRole("button", { name: "Đóng cửa sổ", exact: true })
-      .click();
+    await editor.getByRole("button", { name: "Hủy", exact: true }).click();
   }
   await more.click();
   await wallet

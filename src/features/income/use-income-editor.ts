@@ -164,7 +164,12 @@ export function useIncomeEditor({
           command,
           generation,
         );
-        toast("success", tr("Đã lưu thay đổi."));
+        toast(
+          "success",
+          command.action.type === "createCategory"
+            ? tr("Đã thêm nguồn thu {0}.", { 0: command.action.name })
+            : tr("Đã lưu thay đổi."),
+        );
         await onSaved(result.view);
       }
     } catch (e) {
@@ -199,17 +204,23 @@ export function useIncomeEditor({
         ),
         errorRef.current,
       );
-      toast(
-        unknownWrite ? "warning" : "error",
-        unknownWrite
-          ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-          : e instanceof ZodError ||
-              (e instanceof IncomeAPIError && e.fieldErrors)
-            ? tr("Kiểm tra các trường được đánh dấu bên dưới.")
+      // Input problems are shown beside the fields and in the summary; a
+      // floating message would only cover them.
+      if (
+        unknownWrite ||
+        !(
+          e instanceof ZodError ||
+          (e instanceof IncomeAPIError && e.fieldErrors)
+        )
+      )
+        toast(
+          unknownWrite ? "warning" : "error",
+          unknownWrite
+            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
             : e instanceof Error
               ? e.message
               : tr("Chưa hoàn tất. Hãy thử lại."),
-      );
+        );
     } finally {
       setBusy(false);
     }

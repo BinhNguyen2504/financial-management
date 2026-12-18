@@ -240,7 +240,8 @@ test("working screens show key figures on a phone and keep settings and navigati
     savings: ".savings-metrics",
     investments: ".investment-metrics",
     funds: ".fund-health",
-    reports: ".reports-asset-total",
+    // The summary opens with its one-sentence answer (or what is missing).
+    reports: ".reports-conclusion, .reports-empty, .reports-asset-total",
   };
   for (const width of [390, 320, 768, 1440]) {
     lastActivity = Date.now();
@@ -291,15 +292,17 @@ test("working screens show key figures on a phone and keep settings and navigati
   await expect(page.locator(".mobile-menu .navigation-group-label")).toHaveText(
     ["Thu nhập & Chi tiêu", "Tích lũy"],
   );
-  const planned = page.locator(".mobile-menu .navigation-planned");
-  await expect(planned).not.toHaveAttribute("open");
-  await planned.locator("summary").click();
-  await planned.locator('a[href="/accounts"]').click();
-  await expect(page).toHaveURL(/\/accounts$/);
-  await page.waitForLoadState("networkidle");
-  await expect(page.locator(".mobile-menu")).not.toHaveAttribute("open");
+  // Planned modules are named under "Sắp có" in Settings, not in the menu.
+  await expect(
+    page.locator(
+      '.mobile-menu a[href="/accounts"], .mobile-menu a[href="/transactions"]',
+    ),
+  ).toHaveCount(0);
   await page.locator(".mobile-menu > summary").click();
-  await expect(planned).toHaveAttribute("open");
+  await expect(page.locator(".mobile-menu")).not.toHaveAttribute("open");
+  await page.locator('.settings-coming a[href="/accounts"]').click();
+  await expect(page).toHaveURL(/\/accounts$/);
+  await expect(page.locator("main h1")).toBeVisible();
   await quiet();
   expect(errors).toEqual([]);
 });

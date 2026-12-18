@@ -338,10 +338,14 @@ test("expense closed selections, nested classification, brand backup, columns an
     paymentBrands.map((brand) => brand.file),
   );
   expect(decoded.every(Boolean)).toBe(true);
+  // The year list ends next year.
+  const nextYear = String(new Date().getFullYear() + 1);
   await page
     .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption("2099");
-  await expect(page.locator("main")).toContainText("Năm 2099 chưa có dữ liệu");
+    .selectOption(nextYear);
+  await expect(page.locator("main")).toContainText(
+    `Năm ${nextYear} chưa có dữ liệu`,
+  );
   await expect(
     page.getByRole("button", { name: "Thêm hũ", exact: true }),
   ).toHaveCount(0);
@@ -397,7 +401,7 @@ test("unchanged drafts and field errors work consistently in savings and investm
     await expect(preview).toBeDisabled();
     await page
       .getByRole("button", {
-        name: feature === "investments" ? "Đóng cửa sổ" : "Hủy",
+        name: "Hủy",
         exact: true,
       })
       .click();
@@ -424,7 +428,7 @@ test("unchanged drafts and field errors work consistently in savings and investm
     ).toHaveAttribute("aria-invalid", "true");
     await page
       .getByRole("button", {
-        name: feature === "investments" ? "Đóng cửa sổ" : "Hủy",
+        name: "Hủy",
         exact: true,
       })
       .click();

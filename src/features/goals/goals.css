@@ -654,3 +654,15 @@
 .goal-empty .friendly-empty > .expense-actions {
   margin-top: 0;
 }
+/* Label text with its required "*" or "(không bắt buộc)" on one line. */
+.goal-label {
+  display: inline;
+}
+.goal-optional {
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-regular);
+}
+.goal-form .goal-hint {
+  color: var(--text);
+}

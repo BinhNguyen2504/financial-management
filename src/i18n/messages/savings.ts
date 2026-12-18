@@ -401,4 +401,13 @@ export const savings = {
   "Khôi phục khoản tiết kiệm": "Restore category",
   "Tài sản theo khoản tiết kiệm ·": "Assets by category ·",
   "Tài sản theo khoản tiết kiệm": "Assets by category",
+  "Số tiền đang có trong khoản này. Được ghi là số dư mở đầu vào ngày 1 của tháng bắt đầu; để trống nếu bắt đầu từ 0.":
+    "Money already in this category. It is saved as the opening balance on the 1st of the start month; leave empty to start from 0.",
+  "Chạm vào một tháng để xem số tiền. Không nối đường qua tháng thiếu giá hoặc tháng tương lai.":
+    "Tap a month to see the amounts. The line does not cross months without a price or future months.",
+  "Đã thêm khoản tiết kiệm {0}.": "Added the savings category {0}.",
+  "Bắt đầu bằng số tiền bạn đang có": "Start with the money you have",
+  "Thêm một khoản tiết kiệm như tiền mặt, sổ tiết kiệm hoặc vàng, kèm số tiền hiện có. Các con số và biểu đồ sẽ hiện khi đã có khoản đầu tiên.":
+    "Add a savings category such as cash, a term deposit or gold, with the amount you hold now. Figures and charts appear once the first one exists.",
+  "Thêm khoản tiết kiệm đầu tiên": "Add your first savings",
 } as const;

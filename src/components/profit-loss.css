@@ -1,0 +1,18 @@
+/* Gains and losses carry words, a sign and an arrow besides the colour. */
+.profit-loss {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  font-variant-numeric: tabular-nums;
+}
+.profit-loss.is-gain {
+  color: var(--badge-success-ink);
+}
+.profit-loss.is-loss {
+  color: var(--danger);
+}
+.profit-loss small {
+  color: inherit;
+  font-weight: inherit;
+}

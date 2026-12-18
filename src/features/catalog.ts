@@ -102,6 +102,7 @@ export const modules = [
     description:
       "Theo dõi tiền tiết kiệm, sổ tiền gửi và vàng, cùng giá trị và lịch sử của từng khoản.",
     scope: [
+      "Ghi số tiền đang có ngay khi tạo khoản tiết kiệm",
       "Ghi góp thêm, rút, nhận lãi và tái tục",
       "Ghi tổng giá vốn và giá vàng theo từng đơn vị để đọc lãi/lỗ",
       "Theo dõi sổ đến hạn và xem báo cáo",
@@ -166,6 +167,7 @@ export const modules = [
     description:
       "Nhìn lại thu chi và biến động từng sổ theo tháng, quý hoặc năm.",
     scope: [
+      "Một câu tóm tắt tiền thu, chi và còn lại của kỳ",
       "Tài sản đã ghi nhận và sức khỏe tài chính theo từng chỉ số",
       "So sánh với kỳ trước",
       "Bảng số liệu tách rõ từng nội dung",
@@ -186,6 +188,7 @@ export const modules = [
       "Chọn Tiếng Việt hoặc English và năm chủ đề",
       "Sao lưu và kiểm tra điều kiện khôi phục",
       "Cài lên màn hình chính trên thiết bị có hỗ trợ",
+      "Xem các phần sắp có (Thu & chi, Tài khoản)",
     ],
     questions: [],
   },

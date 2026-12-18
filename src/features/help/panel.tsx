@@ -60,7 +60,8 @@ export function HelpPanel({
   return (
     <ExpenseModal
       title={tr("Hướng dẫn · {0}", { 0: page.title })}
-      description={page.status}
+      // "Có trong bản hiện tại" says nothing to someone using the page.
+      description={page.implemented ? undefined : page.status}
       size="help"
       onClose={onClose}
     >

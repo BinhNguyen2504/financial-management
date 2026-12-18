@@ -307,8 +307,6 @@ export const investments = {
   "Chưa có khoản tiết kiệm.": "No categories yet.",
   "Thông tin khoản đầu tư": "Category details",
   "Ghi chú khoản đầu tư": "Category note",
-  "Khoản đầu tư mới có một ví tiền chờ mặc định. Số dư và tài sản mở đầu được ghi riêng tại ngày bắt đầu.":
-    "New portfolios include a default cash wallet. Record opening cash and holdings separately on the start date.",
   "Khôi phục khoản đầu tư để tiếp tục ghi giao dịch từ ngày hiệu lực.":
     "Restore this category to continue recording transactions from the effective date.",
   "Khoản đầu tư / ví": "Portfolio / wallet",
@@ -351,4 +349,11 @@ export const investments = {
     "Total value includes current holdings and the portfolio’s own available cash.",
   "Tài sản và tiền chờ của cùng khoản đầu tư":
     "Holdings and available cash in the same portfolio",
+  "Tiền vốn đã bỏ vào (VND)": "Money put in (VND)",
+  "Giá trị hiện tại (VND)": "Current value (VND)",
+  "Ghi là tài sản mở đầu tại ngày bắt đầu. Để trống nếu chưa mua gì.":
+    "Saved as the opening holding on the start date. Leave empty if nothing has been bought yet.",
+  "Khoản đầu tư mới có một ví tiền chờ mặc định. Tiền đang chờ trong ví được ghi riêng tại ngày bắt đầu.":
+    "A new portfolio comes with a default cash wallet. Cash waiting in the wallet is recorded separately on the start date.",
+  "Đã thêm khoản đầu tư {0}.": "Added the portfolio {0}.",
 } as const;

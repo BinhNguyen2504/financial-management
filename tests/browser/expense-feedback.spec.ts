@@ -226,9 +226,10 @@ test("expense schema validation keeps oversized amounts out of technical toasts"
     .click();
   await expect(amount).toHaveAttribute("aria-invalid", "true");
   await expect(amount).toBeFocused();
-  await expect(dialog.locator('[data-toast-kind="error"]')).toContainText(
-    "Kiểm tra các trường được đánh dấu.",
-  );
+  // Input problems stay beside the fields and in the summary, never in a
+  // floating message.
+  await expect(dialog.locator('[data-toast-kind="error"]')).toHaveCount(0);
+  await expect(dialog).toContainText("Kiểm tra các trường được đánh dấu.");
   await expect(dialog).not.toContainText(
     /invalid_format|"pattern"|"origin"|"path"/,
   );

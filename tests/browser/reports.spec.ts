@@ -237,10 +237,20 @@ test("private report APIs reject guests and invalid filters; empty and failed mo
     401,
   );
   await login(page);
+  // Nothing recorded yet: one message and the places to start, not empty cards.
   await expect(
-    page.getByText("Thu nhập: Chưa có dữ liệu", { exact: true }),
+    page.getByRole("heading", {
+      name: "Cần ít nhất một tháng số liệu",
+      exact: true,
+    }),
   ).toBeVisible();
-  await expect(page.locator(".reports-metric-value").first()).toHaveText("—");
+  await expect(
+    page.getByRole("link", { name: "Ghi thu nhập", exact: true }),
+  ).toHaveAttribute("href", "/income");
+  await expect(
+    page.getByRole("link", { name: "Ghi chi tiêu", exact: true }),
+  ).toHaveAttribute("href", "/budgets");
+  await expect(page.locator(".reports-metric-value")).toHaveCount(0);
   const invalid = await page.request.get("/api/v1/reports?month=13");
   expect(invalid.status()).toBe(422);
   expect(invalid.headers()["cache-control"]).toContain("no-store");

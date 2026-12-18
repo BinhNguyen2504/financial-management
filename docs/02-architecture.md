@@ -322,3 +322,11 @@ Hai lệnh hiện có nhận thêm trường tùy chọn, không thêm endpoint 
 - `overview/layout.ts` thêm widget `goals`; `summary.ts` có `left`, `watch` và `goalSummary`. `server/overview-data-repository.ts` đọc sổ Mục tiêu khi cần và dùng chung sổ Đầu tư/Quỹ trong một request. Bố cục đã lưu không bị viết lại.
 - Lưu ngay: editor Chi tiêu, Tiết kiệm, Đầu tư, Mục tiêu và Quỹ có cờ `direct` (thuần client, cùng endpoint lệnh). Tiết kiệm quay về xem trước khi server trả `FUND_IMPACT_CONFIRMATION_REQUIRED`.
 - `components/bottom-navigation.tsx` và `use-add-request.ts` (đọc `?add=spend|income|deposit` một lần rồi xóa khỏi URL); không chạm `pageAccess`.
+
+## Đợt 3 cho người mới — 18/12/2026
+
+- `createCategory.opening` (tùy chọn) ở Tiết kiệm (`{ id, amount }`, chỉ khoản tiền mặt, ghi `openingCash` ngày 1 của tháng bắt đầu) và Đầu tư (`{ id, cost, value }`, chỉ khoản đầu tư, ghi `openingInvestment` tại ngày bắt đầu). Cùng một lệnh, một version, một audit, idempotency như cũ; giao dịch mở đầu nằm trong `revisions` như giao dịch ghi riêng nên replay, báo cáo, cảnh báo Quỹ và sao lưu không đổi. Không thêm endpoint, bảng hay migration. Tiền lệ: `createCategory.amount` của Thu nhập, `createJar.newMethodId`.
+- Thành phần dùng chung mới trong `components/`: `profit-loss.tsx` (Lãi/Lỗ/Hòa vốn có dấu, mũi tên và màu) và `use-measured-width.ts` (đo bề rộng để vẽ SVG đúng kích thước, `tickEvery` chọn nhãn tháng). `i18n/format.ts` thêm `formatMonthTick`; bảng báo cáo chỉ đổi cách hiển thị ngày/tháng, CSV giữ nguyên.
+- `components/modal.tsx`: hộp thoại form tự đặt focus (ô nhập đầu tiên khi có chuột và màn hình > 700px, tiêu đề khi chạm); `initialFocusRef` vẫn được ưu tiên. `components/toast.tsx` gắn thông báo với hộp thoại đang mở: lỗi của form tắt khi form đóng, mở hộp thoại khác tắt thông báo cũ. Lỗi nhập liệu (zod hoặc `fieldErrors` từ server) không còn bật thông báo nổi.
+- Điều hướng không còn nhóm "Đang phát triển"; `settings/workspace.tsx` liệt kê module `planned` dưới "Sắp có". Trang `/transactions`, `/accounts` vẫn tồn tại và vẫn `await pageAccess`.
+- `features/help/page-guide.tsx` nhận `hasData`; `help/registry.ts` thêm `implemented` để bảng Hướng dẫn bỏ dòng trạng thái của trang đã có.

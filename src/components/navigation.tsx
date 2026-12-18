@@ -1,5 +1,4 @@
 "use client";
-import { Clock3 } from "lucide-react";
 import { useI18n } from "@/i18n/provider";
 
 import { navigationModules as navigationModulesSource } from "@/features/catalog";
@@ -30,8 +29,8 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
             });
         });
       }}
-      aria-label={`${item.title}${item.status === "planned" ? tr(" · Đang phát triển") : ""}`}
-      data-tooltip={`${item.title}${item.status === "planned" ? tr(" · Đang phát triển") : ""}`}
+      aria-label={item.title}
+      data-tooltip={item.title}
       data-tooltip-placement="right"
       aria-current={pathname === `/${item.slug}` ? "page" : undefined}
       onClick={(event) => {
@@ -64,22 +63,8 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
       {group(["budgets", "income"], "Thu nhập & Chi tiêu")}
       {group(["savings", "investments", "funds", "goals"], "Tích lũy")}
       {group(["reports", "settings"])}
-      <details
-        className="navigation-planned"
-        open={items.some(
-          (item) => item.status === "planned" && pathname === `/${item.slug}`,
-        )}
-      >
-        <summary
-          aria-label={tr("Đang phát triển")}
-          data-tooltip={tr("Đang phát triển")}
-          data-tooltip-placement="right"
-        >
-          <Clock3 size={18} aria-hidden="true" />
-          <span data-tooltip-label>{tr("Đang phát triển")}</span>
-        </summary>
-        {items.filter((item) => item.status === "planned").map(link)}
-      </details>
+      {/* Planned modules are not offered here: they cannot be used yet.
+          Settings lists them under "Sắp có"; their pages stay reachable. */}
     </nav>
   );
 }

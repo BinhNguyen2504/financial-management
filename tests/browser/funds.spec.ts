@@ -248,8 +248,9 @@ for (const locale of ["vi", "en"] as const) {
         new RegExp(message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
       );
       await expect(dialog.locator(".fund-field-error")).toHaveText(message);
-      const toast = dialog.locator('[data-toast-kind="error"]');
-      await expect(toast).toContainText(
+      // Beside the field and in the summary, not in a floating message.
+      await expect(dialog.locator('[data-toast-kind="error"]')).toHaveCount(0);
+      await expect(dialog).toContainText(
         english
           ? "Check the highlighted fields."
           : "Kiểm tra các trường được đánh dấu.",

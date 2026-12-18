@@ -492,4 +492,5 @@ export const expenses = {
   "{0} hũ chưa ghi khoản chi nào. Nếu để nguyên đến hết tháng, ứng dụng tính là đã chi hết và tháng sau hũ bắt đầu từ 0.":
     "{0} jars have no spending recorded. If left until the month ends, the app treats them as fully spent and they start next month from 0.",
   "Sửa kế hoạch tháng của {0}": "Edit monthly plan of {0}",
+  "Đã thêm hũ {0}.": "Added the {0} jar.",
 } as const;

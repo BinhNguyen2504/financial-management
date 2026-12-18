@@ -467,4 +467,8 @@ export const errors = {
     "This Savings category is already linked to a fund.",
   "Chọn khoản tiết kiệm tiền mặt hoặc tiền gửi đang hoạt động.":
     "Choose an active Savings cash or deposit category.",
+  "Chỉ khoản đầu tư nhận giá trị hiện có khi tạo.":
+    "Only an investment can start with current holdings.",
+  "Chỉ khoản tiền mặt nhận số tiền hiện có khi tạo.":
+    "Only a cash category can start with money already held.",
 } as const;

@@ -238,6 +238,18 @@ export function SavingsEditorFields({
           )}
         </>
       )}
+      {mode.type === "create" &&
+        f.kind === "cash" &&
+        input(
+          "opening",
+          `${tr("Hiện đang có bao nhiêu?")} ${tr("(không bắt buộc)")}`,
+          "text",
+          true,
+          false,
+          tr(
+            "Số tiền đang có trong khoản này. Được ghi là số dư mở đầu vào ngày 1 của tháng bắt đầu; để trống nếu bắt đầu từ 0.",
+          ),
+        )}
       {[
         "create",
         "configure",

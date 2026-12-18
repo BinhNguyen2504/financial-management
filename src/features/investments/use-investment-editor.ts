@@ -65,10 +65,24 @@ export function useInvestmentEditor({
   const originalId = useRef(old?.id ?? crypto.randomUUID()),
     entityId = useRef(crypto.randomUUID());
   const rule = category ? ruleAt(category, view.today) : null;
+  // A category with nothing recorded starts from what it already holds.
+  const fresh =
+    !!category &&
+    !initial.book?.revisions.some(
+      (r) => r.transaction?.categoryId === category.id,
+    );
+  const presetKind: InvestmentTransaction["kind"] | undefined =
+    old?.kind ??
+    ("kind" in mode ? mode.kind : undefined) ??
+    (mode.type === "transaction" && fresh
+      ? category.kind === "investment"
+        ? "openingInvestment"
+        : "openingCash"
+      : undefined);
   const [f, setF] = useState<Record<string, string>>({
     date:
       old?.date ??
-      ("kind" in mode && mode.kind?.startsWith("opening")
+      (!old && presetKind?.startsWith("opening")
         ? category?.start
         : view.today) ??
       view.today,
@@ -82,8 +96,7 @@ export function useInvestmentEditor({
       "cashCategoryId" in (old ?? {})
         ? ((old as { cashCategoryId: string | null }).cashCategoryId ?? "")
         : settlementWallet(initial.book, mode.categoryId, initial.today),
-    transactionKind:
-      old?.kind ?? ("kind" in mode ? mode.kind : undefined) ?? "buy",
+    transactionKind: presetKind ?? "buy",
     kind:
       category?.kind ??
       ("parentCategoryId" in mode && mode.parentCategoryId
@@ -100,6 +113,8 @@ export function useInvestmentEditor({
     tax: "0",
     cost: "",
     value: "",
+    openingCost: "",
+    openingValue: "",
     note: old?.note ?? "",
     counterparty: old?.counterparty ?? "",
     reason: "",
@@ -252,7 +267,12 @@ export function useInvestmentEditor({
           command,
           generation,
         );
-        toast("success", tr("Đã lưu thay đổi."));
+        toast(
+          "success",
+          command.action.type === "createCategory"
+            ? tr("Đã thêm khoản đầu tư {0}.", { 0: command.action.name })
+            : tr("Đã lưu thay đổi."),
+        );
         onSaved(result.view);
       }
     } catch (e) {
@@ -288,12 +308,15 @@ export function useInvestmentEditor({
         ),
         errorRef.current,
       );
-      toast(
-        unknownWrite ? "warning" : "error",
-        unknownWrite
-          ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-          : tr(message),
-      );
+      // Input problems are shown beside the fields and in the summary; a
+      // floating message would only cover them.
+      if (unknownWrite || !(fields && Object.keys(fields).length))
+        toast(
+          unknownWrite ? "warning" : "error",
+          unknownWrite
+            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
+            : tr(message),
+        );
     } finally {
       setBusy(false);
     }

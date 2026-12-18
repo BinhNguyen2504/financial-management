@@ -92,7 +92,7 @@ function Workspace({
           {tr("Tạo mục tiêu")}
         </button>
       </header>
-      <PageGuide pageId="goals" />
+      <PageGuide pageId="goals" hasData={view ? all.length > 0 : undefined} />
       {error && (
         <div role="alert" className="expense-error expense-feedback">
           <p>{tr(error)}</p>

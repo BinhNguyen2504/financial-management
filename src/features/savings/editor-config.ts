@@ -69,6 +69,11 @@ export const defaultTransactionKinds: Record<
   SavingsCategory["kind"],
   SavingsTransaction["kind"]
 > = { cash: "deposit", deposit: "openDeposit", gold: "buyGold" };
+/** The first entry of a category that has nothing yet is what it already holds. */
+export const openingTransactionKinds: Record<
+  SavingsCategory["kind"],
+  SavingsTransaction["kind"]
+> = { cash: "openingCash", deposit: "openingDeposit", gold: "openingGold" };
 export function assetOfTransaction(
   kind: SavingsTransaction["kind"],
 ): SavingsCategory["kind"] {

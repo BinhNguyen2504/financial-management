@@ -34,3 +34,50 @@
     white-space: nowrap;
   }
 }
+/* Page sections (Tổng quan, Giao dịch, Báo cáo…) look the same on every page:
+   a soft pill on a line. Doubled classes outrank each page's older strip. */
+.scroll-tabs.page-tabs {
+  gap: 6px;
+  margin: 0 0 24px;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.scroll-tabs.page-tabs > button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.scroll-tabs.page-tabs > button:hover {
+  color: var(--text);
+}
+.scroll-tabs.page-tabs
+  > :is([aria-selected="true"], [aria-pressed="true"], .active) {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: var(--weight-strong);
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  /* Keep the page's main number within the first screen. */
+  .scroll-tabs.page-tabs {
+    gap: 2px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+  }
+  .scroll-tabs.page-tabs > button {
+    padding: 10px 12px;
+  }
+}

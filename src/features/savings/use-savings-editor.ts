@@ -36,6 +36,7 @@ import { SavingsAPIError, savingsJSON } from "./api";
 import {
   assetOfTransaction,
   defaultTransactionKinds,
+  openingTransactionKinds,
   transactionHints,
   transactionKindsByAsset,
   transactionNames,
@@ -86,6 +87,16 @@ export function useSavingsEditor({
   const initialAsset =
     view.book?.categories.find((c) => c.id === initialCategoryId)?.kind ??
     "cash";
+  // Categories with any entry, voided ones included.
+  const recorded = new Set(
+    (view.book?.revisions ?? []).flatMap((r) =>
+      r.transaction ? [r.transaction.categoryId] : [],
+    ),
+  );
+  const kindFor = (categoryId: string, asset: SavingsCategory["kind"]) =>
+    recorded.has(categoryId)
+      ? defaultTransactionKinds[asset]
+      : openingTransactionKinds[asset];
   const [f, setF] = useState<Record<string, string>>(() => ({
     name: rule?.name ?? "",
     description: rule?.description ?? "",
@@ -96,12 +107,13 @@ export function useSavingsEditor({
     transactionKind:
       old?.kind ??
       (mode.type === "transaction" ? mode.kind : undefined) ??
-      defaultTransactionKinds[initialAsset],
+      kindFor(initialCategoryId, initialAsset),
     categoryId: initialCategoryId,
     date:
       old?.date ??
       (month === view.today.slice(0, 7) ? view.today : `${month}-01`),
     amount: "",
+    opening: "",
     quantity: "",
     unitPrice: "",
     fee: "0",
@@ -223,7 +235,9 @@ export function useSavingsEditor({
   function changeCategory(id: string) {
     set("categoryId", id);
     const asset = categories.find((c) => c.id === id)?.kind;
-    if (asset && asset !== assetOfTransaction(txKind))
+    if (asset && !recorded.has(id))
+      set("transactionKind", openingTransactionKinds[asset]);
+    else if (asset && asset !== assetOfTransaction(txKind))
       set("transactionKind", defaultTransactionKinds[asset]);
     resetTransactionLinks();
   }
@@ -325,7 +339,12 @@ export function useSavingsEditor({
           confirmed,
           generation,
         );
-        toast("success", tr("Đã lưu thay đổi."));
+        toast(
+          "success",
+          confirmed.action.type === "createCategory"
+            ? tr("Đã thêm khoản tiết kiệm {0}.", { 0: confirmed.action.name })
+            : tr("Đã lưu thay đổi."),
+        );
         await onSaved(result.view);
       }
     } catch (e) {
@@ -370,16 +389,17 @@ export function useSavingsEditor({
         ),
         errorRef.current,
       );
-      toast(
-        unknownWrite ? "warning" : "error",
-        unknownWrite
-          ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-          : e instanceof ZodError
-            ? tr("Kiểm tra các trường được đánh dấu.")
+      // Input problems are shown beside the fields and in the summary; a
+      // floating message would only cover them.
+      if (unknownWrite || !(e instanceof ZodError))
+        toast(
+          unknownWrite ? "warning" : "error",
+          unknownWrite
+            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
             : e instanceof Error
               ? e.message
               : tr("Chưa hoàn tất. Hãy thử lại."),
-      );
+        );
     } finally {
       setBusy(false);
     }

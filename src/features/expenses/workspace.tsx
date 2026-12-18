@@ -289,7 +289,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           </div>
         )}
       </div>
-      <PageGuide pageId="budgets" />
+      <PageGuide pageId="budgets" hasData={view ? !!view.book : undefined} />
       {!configured ? (
         <section className="panel expense-setup">
           <Garden variant="jar" />
@@ -371,6 +371,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                 <div className="expense-filters">
                   <MonthYearSelect
                     stepper
+                    min={view.book!.start}
                     monthDisabled={(period) => period < view.book!.start}
                     value={`${selectedYear}-${String(month ?? 1).padStart(2, "0")}`}
                     onChange={(period) => {
@@ -406,7 +407,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   </MonthYearSelect>
                 </div>
                 <ScrollTabs
-                  className="expense-segment"
+                  className="expense-segment page-tabs"
                   role="group"
                   aria-label={tr("Nội dung chi tiêu")}
                 >

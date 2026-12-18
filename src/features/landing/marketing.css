@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.8;
   letter-spacing: 1.9px;
@@ -174,7 +174,7 @@
   position: absolute;
   top: 3px;
   right: 25px;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.6px;
   color: var(--muted);
 }
@@ -194,13 +194,13 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.5px;
   color: #dfded5;
 }
 .marketing-card-top span:last-child {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0;
 }
 .marketing-plan-card > p {
@@ -241,7 +241,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 11px;
   color: #d6d4cb;
 }
@@ -268,7 +268,7 @@
   padding-top: 19px;
   margin-top: 20px;
   border-top: 1px solid #ffffff26;
-  font-size: 10px;
+  font-size: 11px;
   color: #d6d4cb;
 }
 .marketing-plan-bottom strong {
@@ -297,7 +297,7 @@
 }
 .marketing-income-card > div > span,
 .marketing-saving-card > div > span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .marketing-income-card strong {
@@ -343,7 +343,7 @@
   margin-block: 3px;
 }
 .marketing-saving-card small {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .marketing-saving-ring {
@@ -361,7 +361,7 @@
   position: absolute;
   bottom: -40px;
   right: 5px;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 1px;
   color: var(--muted);
 }
@@ -480,7 +480,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.2px;
 }
 .marketing-features {
@@ -505,7 +505,7 @@
   color: var(--primary);
 }
 .marketing-feature-top > span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -545,7 +545,7 @@
   flex-direction: column;
   align-items: center;
   gap: 11px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .marketing-jar-visual i {
@@ -722,7 +722,7 @@
   font-size: 11px;
 }
 .marketing-shell .public-footer > div:last-child > span {
-  font-size: 10px;
+  font-size: 11px;
 }
 @media (min-width: 1500px) {
   .marketing-hero {
@@ -764,7 +764,7 @@
   }
   .marketing-art-caption {
     bottom: -38px;
-    font-size: 6px;
+    font-size: 11px;
   }
   .marketing-orbit-one {
     width: 400px;
@@ -775,7 +775,7 @@
     height: 300px;
   }
   .marketing-hero .marketing-eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1.2px;
   }
   .marketing-actions {
@@ -887,7 +887,7 @@
     font-size: 14px;
   }
   .marketing-shell .public-brand-sub {
-    font-size: 10px;
+    font-size: 11px;
   }
   .marketing-shell .public-brand-mark {
     width: 34px;
@@ -913,7 +913,7 @@
     margin-top: 21px;
   }
   .marketing-hero .marketing-eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
   .marketing-lead {
@@ -952,7 +952,7 @@
     left: 35px;
   }
   .marketing-art-index {
-    font-size: 7px;
+    font-size: 11px;
     right: 10px;
     top: -5px;
   }
@@ -971,11 +971,11 @@
     margin-block: 20px;
   }
   .marketing-card-top {
-    font-size: 6px;
+    font-size: 11px;
     gap: 7px;
   }
   .marketing-card-top span:last-child {
-    font-size: 8px;
+    font-size: 11px;
   }
   .marketing-income-card {
     top: 23px;
@@ -1004,7 +1004,7 @@
     border-width: 6px;
   }
   .marketing-art-caption {
-    font-size: 6px;
+    font-size: 11px;
     bottom: -24px;
   }
   .marketing-benefits {
@@ -1022,7 +1022,7 @@
     letter-spacing: -1.2px;
   }
   .marketing-eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.5px;
   }
   .marketing-section-heading {

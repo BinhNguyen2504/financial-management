@@ -713,3 +713,24 @@
     justify-self: start;
   }
 }
+/* What is already held, asked once while creating. */
+.investment-opening {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.investment-opening > legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: var(--weight-strong);
+}
+@media (max-width: 700px) {
+  .investment-opening {
+    grid-template-columns: 1fr;
+  }
+}

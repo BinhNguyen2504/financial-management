@@ -211,4 +211,10 @@ export const catalog = {
     "Spending by group, account and purpose",
   "Nguồn thu và nhóm chi nào cần theo dõi?":
     "Which income sources and spending groups should be tracked?",
+  "Ghi số tiền đang có ngay khi tạo khoản tiết kiệm":
+    "Record the money you already hold when creating a savings category",
+  "Một câu tóm tắt tiền thu, chi và còn lại của kỳ":
+    "One sentence on what came in, went out and is left in the period",
+  "Xem các phần sắp có (Thu & chi, Tài khoản)":
+    "See what is coming soon (Transactions, Accounts)",
 } as const;

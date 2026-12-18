@@ -76,6 +76,32 @@ export function GoalFields({
   const moneyHint = (key: string, value: string) => (
     <MoneyHint id={`${fieldId(key)}-hint`} value={value} />
   );
+  // One line of label text with its mark, above the control.
+  const caption = (text: string, required: boolean) => (
+    <span className="goal-label">
+      {text}{" "}
+      {required ? (
+        <span className="required-mark" aria-hidden="true">
+          *
+        </span>
+      ) : (
+        <span className="goal-optional">{tr("(không bắt buộc)")}</span>
+      )}
+    </span>
+  );
+  // With a deadline, what a new goal needs each month to get there.
+  const perMonth = (() => {
+    if (!input?.deadline || existing || !/^\d+$/.test(input.target))
+      return null;
+    const index = (date: string) =>
+      Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
+    const months = index(input.deadline) - index(view.today) + 1;
+    if (months < 1 || BigInt(input.target) <= 0n) return null;
+    return (
+      (BigInt(input.target) + BigInt(months) - 1n) /
+      BigInt(months)
+    ).toString();
+  })();
   const fieldError = (key: string) =>
     fields[errorKey(key)] ? (
       <small
@@ -102,10 +128,11 @@ export function GoalFields({
           <fieldset>
             <legend>{tr("Điều muốn đạt")}</legend>
             <label>
-              {tr("Tên mục tiêu")}
+              {caption(tr("Tên mục tiêu"), true)}
               <input
                 required
                 maxLength={100}
+                aria-label={tr("Tên mục tiêu")}
                 {...fieldProps("goal.name")}
                 value={input.name}
                 onChange={(e) => updateGoal({ name: e.target.value })}
@@ -133,7 +160,7 @@ export function GoalFields({
               </select>
             </label>
             <label>
-              {tr("Số tiền đích (VND)")}
+              {caption(tr("Số tiền đích (VND)"), true)}
               <LocalizedInput
                 required
                 numberKind="integer"
@@ -146,7 +173,7 @@ export function GoalFields({
               {fieldError("goal.target")}
             </label>
             <label>
-              {tr("Hạn hoàn thành")}
+              {caption(tr("Hạn hoàn thành"), false)}
               <LocalizedInput
                 type="date"
                 aria-label={tr("Hạn hoàn thành")}
@@ -157,6 +184,13 @@ export function GoalFields({
                 }
               />
               {fieldError("goal.deadline")}
+              {perMonth && (
+                <small className="goal-hint" role="status">
+                  {tr("Cần góp khoảng {0} mỗi tháng để kịp hạn.", {
+                    0: money(perMonth),
+                  })}
+                </small>
+              )}
             </label>
           </fieldset>
           <fieldset>
@@ -179,9 +213,8 @@ export function GoalFields({
               </select>
             </label>
             <label>
-              {tr("Góp dự định / tháng (VND)")}
+              {caption(tr("Góp dự định / tháng (VND)"), false)}
               <LocalizedInput
-                required
                 numberKind="integer"
                 inputMode="numeric"
                 {...moneyProps("goal.monthly", tr("Góp dự định / tháng (VND)"))}
@@ -207,9 +240,10 @@ export function GoalFields({
               </label>
             )}
             <label>
-              {tr("Ghi chú")}
+              {caption(tr("Ghi chú"), false)}
               <textarea
                 maxLength={1000}
+                aria-label={tr("Ghi chú")}
                 value={input.note}
                 onChange={(e) => updateGoal({ note: e.target.value })}
               />

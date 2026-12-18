@@ -175,7 +175,7 @@ test("remote logout failure still exits financial screens when Auth clears the l
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveCount(0);
 });
 
-test("period selects align beside month arrows and support all years", async ({
+test("period selects align beside month arrows and offer a short year list", async ({
   page,
 }, info) => {
   await login(page);
@@ -212,13 +212,22 @@ test("period selects align beside month arrows and support all years", async ({
   await expect(year).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(month).toBeFocused();
-  await year.selectOption("2000");
+  // Ten years back for older records, up to next year; not a whole century.
+  const now = new Date().getFullYear();
+  const first = String(now - 10),
+    last = String(now + 1);
+  expect(
+    await year
+      .locator("option")
+      .evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value)),
+  ).toEqual(Array.from({ length: 12 }, (_, i) => String(now - 10 + i)));
+  await year.selectOption(first);
   await month.selectOption("1");
-  await expect(year).toHaveValue("2000");
+  await expect(year).toHaveValue(first);
   await expect(month).toHaveValue("1");
-  await year.selectOption("2099");
+  await year.selectOption(last);
   await month.selectOption("12");
-  await expect(year).toHaveValue("2099");
+  await expect(year).toHaveValue(last);
   await expect(month).toHaveValue("12");
   for (const [width, theme] of [
     [1440, "light"],

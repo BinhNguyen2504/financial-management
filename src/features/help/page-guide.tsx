@@ -19,10 +19,26 @@ export function GuideSummary({ pageId }: { pageId: HelpPageId }) {
     </dl>
   );
 }
-export function PageGuide({ pageId }: { pageId: HelpPageId }) {
+/**
+ * The short guide is open while a page has nothing in it and goes away once
+ * it does; the "Hướng dẫn" button and the "?" beside terms stay available.
+ * `hasData` is undefined while loading, which keeps it closed.
+ */
+export function PageGuide({
+  pageId,
+  hasData,
+}: {
+  pageId: HelpPageId;
+  hasData?: boolean;
+}) {
   const { t } = useI18n();
+  if (hasData) return null;
   return (
-    <details className="page-guide">
+    <details
+      key={String(hasData)}
+      className="page-guide"
+      open={hasData === false || undefined}
+    >
       <summary>{t("Cách bắt đầu và đọc số liệu")}</summary>
       <GuideSummary pageId={pageId} />
     </details>

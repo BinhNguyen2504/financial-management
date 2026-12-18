@@ -9,8 +9,8 @@ import "./month-year-select.css";
 export function MonthYearSelect({
   value,
   onChange,
-  min = "2000-01",
-  max = "2099-12",
+  min,
+  max,
   label,
   labelAccessory,
   id,
@@ -47,8 +47,16 @@ export function MonthYearSelect({
   const controlId = id ?? generated;
   const year = value.slice(0, 4);
   const month = value.slice(5, 7);
-  const firstYear = Number(min.slice(0, 4));
-  const lastYear = Number(max.slice(0, 4));
+  // Without bounds, a short list around today instead of a whole century:
+  // ten years back for older records, and next year for planning.
+  const thisYear = new Date().getFullYear();
+  min ??= `${thisYear - 10}-01`;
+  max ??= `${thisYear + 1}-12`;
+  const firstYear = Math.min(Number(min.slice(0, 4)), Number(year));
+  const lastYear = Math.max(
+    Math.min(Number(max.slice(0, 4)), thisYear + 1),
+    Number(year),
+  );
   const years = Array.from(
     { length: Math.max(0, lastYear - firstYear + 1) },
     (_, i) => firstYear + i,

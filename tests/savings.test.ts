@@ -532,3 +532,49 @@ describe("Savings history, valuation, reports", () => {
     ).toThrow(/tương lai/);
   });
 });
+describe("Savings opening balance on create", () => {
+  it("saves money already held with the category, dated the first day of its start", () => {
+    const id = randomUUID(),
+      opening = randomUUID();
+    const b = add(null, {
+      ...category(id, "cash", "Ví mới", "2027-02"),
+      opening: { id: opening, amount: "1500000" },
+    });
+    expect(b.version).toBe(1);
+    expect(activeTransactions(b).map((r) => r.transaction)).toEqual([
+      {
+        id: opening,
+        date: "2027-02-01",
+        categoryId: id,
+        note: "",
+        kind: "openingCash",
+        amount: "1500000",
+      },
+    ]);
+    // Opening capital is not a contribution of the month.
+    const state = replay(b, "2027-02-28");
+    expect(state.effects[0]).toMatchObject({
+      external: "0",
+      kind: "openingCash",
+    });
+    expect(state.total).toBe("1500000");
+  });
+  it("accepts an opening only for cash categories and never in the future", () => {
+    const opening = { id: randomUUID(), amount: "10" };
+    expect(() =>
+      add(null, { ...category(randomUUID(), "gold", "Vàng"), opening }),
+    ).toThrow(/Chỉ khoản tiền mặt/);
+    expect(() =>
+      add(null, {
+        ...category(randomUUID(), "cash", "Ví", "2027-04"),
+        opening,
+      }),
+    ).toThrow();
+    expect(() =>
+      actionSchema.parse({
+        ...category(randomUUID()),
+        opening: { id: randomUUID(), amount: "0" },
+      }),
+    ).toThrow();
+  });
+});

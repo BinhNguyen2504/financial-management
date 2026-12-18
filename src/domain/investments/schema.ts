@@ -85,6 +85,14 @@ export const actionSchema = z.discriminatedUnion("type", [
       parentCategoryId: id.nullable().optional(),
       walletId: id.optional(),
       ...metadata,
+      /**
+       * What is already held, saved in the same command as an opening position
+       * dated `start`. Investment categories only.
+       */
+      opening: z
+        .object({ id, cost: moneySchema, value: moneySchema })
+        .strict()
+        .optional(),
     })
     .strict(),
   z

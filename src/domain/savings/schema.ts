@@ -146,6 +146,11 @@ export const actionSchema = z.discriminatedUnion("type", [
       kind: kindSchema,
       unit: z.enum(["chỉ", "lượng/cây", "gram"]).nullable().default(null),
       ...metadata,
+      /**
+       * Money already held, saved in the same command as an opening balance on
+       * the first day of `start`. Cash categories only.
+       */
+      opening: z.object({ id, amount: positive }).strict().optional(),
     })
     .strict(),
   z

@@ -88,3 +88,7 @@ Thay cặp mũi tên trên từng thẻ bằng **Sắp xếp ưu tiên** cạnh 
 Chi tiết dùng tab chung với bàn phím và vị trí cuộn riêng. Tiến độ có số tiền/phần trăm/thanh; kế hoạch góp và số dư/mốc hoàn thành tách rõ. Giao dịch dùng biểu tượng sửa/hủy 44px cùng hàng, giữ lý do/xem trước/xác nhận và lịch sử. Lọc loại có lựa chọn Tất cả; dữ liệu và bộ lọc giữ khi chuyển tab hoặc mở form con. Ghi chú dài có thể mở đủ nội dung.
 
 Form nhóm trường, liên kết lỗi với ô nhập; xem trước chỉ hiện thay đổi và gọi đúng “Mục tiêu”. API, quy tắc tính tiền, schema, Auth/RLS và dữ liệu review giữ nguyên. Xem [đặc tả và bằng chứng](goals-layout-2026-11-05.md).
+
+## Form rõ ô bắt buộc — 18/12/2026
+
+Tên và số tiền đích có dấu `*`; hạn, số góp dự định mỗi tháng và ghi chú ghi "(không bắt buộc)" — để trống số góp nghĩa là 0. Khi tạo mục tiêu có hạn, form gợi ý "Cần góp khoảng … mỗi tháng để kịp hạn".

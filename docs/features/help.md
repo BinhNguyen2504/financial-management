@@ -102,3 +102,7 @@ Help Cài đặt vi/en hướng người dùng xem mục có dữ liệu/trống
 ## Đợt 2 cho người mới — 18/12/2026
 
 Help Chi tiêu thêm hai thao tác **Bỏ tiền vào hũ đầu tháng** và **Ghi khoản vừa chi**; Tổng quan, Tiết kiệm và Quỹ an toàn đổi theo cách lưu ngay, số tháng và thẻ Cần chú ý mới (vi/en). Trên điện thoại, phần "Cách bắt đầu và đọc số liệu" chỉ còn trong Hướng dẫn cạnh tiêu đề để đầu trang ngắn.
+
+## Hướng dẫn hai lớp — 18/12/2026
+
+Phần "Cách bắt đầu và đọc số liệu" tự mở khi trang chưa có số liệu và ẩn khi đã có; nút Hướng dẫn và dấu ? cạnh thuật ngữ vẫn luôn có. Bảng Hướng dẫn bỏ dòng "Có trong bản hiện tại" ở các trang đã dùng được; trang dự kiến vẫn ghi trạng thái.

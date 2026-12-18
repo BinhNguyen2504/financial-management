@@ -294,4 +294,6 @@ export const goals = {
   "Toàn bộ khoản đầu tư": "Whole portfolio",
   "Chọn toàn bộ khoản đầu tư, bao gồm tài sản và tiền chờ.":
     "Choose the whole portfolio, including assets and cash.",
+  "Cần góp khoảng {0} mỗi tháng để kịp hạn.":
+    "About {0} a month is needed to make the deadline.",
 } as const;

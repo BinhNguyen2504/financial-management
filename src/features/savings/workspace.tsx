@@ -1,5 +1,6 @@
 "use client";
 import { EmptyState } from "@/components/empty-state";
+import { ProfitLoss } from "@/components/profit-loss";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
 import { useUser } from "@/features/profile/user-provider";
@@ -111,7 +112,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 {tr("Giá vốn")} {money(p.cost)}
               </span>
               <span>
-                {tr("Lãi/lỗ")} {display(p.unrealized)}
+                <ProfitLoss value={p.unrealized} missing={display(null)} />
               </span>
               <span>
                 {tr("Giá")} {p.priceDate ?? tr("chưa có")}
@@ -160,7 +161,10 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
           <AssetScene kind="savings" />
         </div>
       </div>
-      <PageGuide pageId="savings" />
+      <PageGuide
+        pageId="savings"
+        hasData={view ? categories.length > 0 : undefined}
+      />
       {!configured ? (
         <section className="panel">
           <h2>{tr("Tiết kiệm chưa sẵn sàng")}</h2>
@@ -211,7 +215,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                     </StatusBadge>
                   }
                   value={month}
-                  min="2000-01"
+                  min={categories.map((c) => c.start).sort()[0]}
                   max={today.slice(0, 7)}
                   onChange={setMonth}
                 >
@@ -287,7 +291,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 }}
               />
               <ScrollTabs
-                className="savings-tabs"
+                className="savings-tabs page-tabs"
                 role="tablist"
                 aria-label={tr("Tiết kiệm")}
               >
@@ -341,7 +345,27 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 aria-labelledby={`savings-tab-${tab}`}
                 aria-busy={loading}
               >
-                {tab === "overview" && monthly && (
+                {tab === "overview" && monthly && !categories.length && (
+                  // Nothing to add up yet: one picture, one sentence, one step.
+                  <div className="expense-empty savings-first-step">
+                    <Garden variant="jar" />
+                    <EmptyState
+                      title={tr("Bắt đầu bằng số tiền bạn đang có")}
+                      description={tr(
+                        "Thêm một khoản tiết kiệm như tiền mặt, sổ tiết kiệm hoặc vàng, kèm số tiền hiện có. Các con số và biểu đồ sẽ hiện khi đã có khoản đầu tiên.",
+                      )}
+                    >
+                      <button
+                        className="expense-primary"
+                        onClick={() => setEditor({ type: "create" })}
+                      >
+                        <Plus size={17} aria-hidden="true" />
+                        {tr("Thêm khoản tiết kiệm đầu tiên")}
+                      </button>
+                    </EmptyState>
+                  </div>
+                )}
+                {tab === "overview" && monthly && categories.length > 0 && (
                   <>
                     <div className="savings-metrics">
                       <article className="metric">
@@ -426,24 +450,6 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                             </article>
                           ))}
                       </div>
-                      {!categories.length && (
-                        <div className="expense-empty">
-                          <Garden variant="jar" />
-                          <EmptyState
-                            title={tr("Bắt đầu bằng một khoản nhỏ")}
-                            description={tr(
-                              "Thêm khoản tiết kiệm, rồi ghi số dư mở đầu hoặc giao dịch đầu tiên.",
-                            )}
-                          >
-                            <button
-                              className="expense-secondary"
-                              onClick={() => setEditor({ type: "create" })}
-                            >
-                              {tr("Tạo khoản tiết kiệm đầu tiên")}
-                            </button>
-                          </EmptyState>
-                        </div>
-                      )}
                     </section>
                     <SavingsReports
                       report={overviewReport ?? monthly}

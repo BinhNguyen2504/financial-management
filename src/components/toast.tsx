@@ -20,6 +20,8 @@ type Toast = {
   kind: ToastKind;
   message: string;
   action?: ToastAction;
+  /** The form it was about, if any. */
+  dialog: HTMLDialogElement | null;
 };
 const ToastContext = createContext<{
   show: (kind: ToastKind, message: string, action?: ToastAction) => void;
@@ -43,9 +45,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       const next = document.querySelector<HTMLDialogElement>(
         "dialog[open]:not([inert])",
       );
-      // Starting something new: an earlier success must not cover the form.
-      if (next && !openDialog.current)
-        setToast((current) => (current?.kind === "success" ? null : current));
+      const opened = next && next !== openDialog.current;
+      setToast((current) => {
+        if (!current) return current;
+        // A problem in a form leaves with the form; the outcome of a save
+        // stays to be read on the page.
+        if (
+          current.dialog &&
+          !current.dialog.open &&
+          current.kind !== "success"
+        )
+          return null;
+        // Starting something new: earlier messages must not cover the form.
+        if (opened && current.dialog !== next && !next.contains(current.dialog))
+          return null;
+        return current;
+      });
       openDialog.current = next;
       setActiveDialog(next);
     };
@@ -72,7 +87,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     show: (kind: ToastKind, message: string, action?: ToastAction) => {
       setHovered(false);
       setFocused(false);
-      setToast({ id: ++nextId.current, kind, message, action });
+      setToast({
+        id: ++nextId.current,
+        kind,
+        message,
+        action,
+        dialog: openDialog.current,
+      });
     },
     activeDialog,
     toast,

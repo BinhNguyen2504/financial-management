@@ -301,4 +301,18 @@ export const reports = {
     "Fund money taken from Savings, already left out of the total",
   "Tháng được tính": "Month counted",
   "Khoản đầu tư": "Investment portfolios",
+  "Quý {quarter}/{year}": "Q{quarter} {year}",
+  "Năm {year}": "the year {year}",
+  "{period} bạn thu {income}, chi {spent}, chi nhiều hơn thu {left}.":
+    "In {period} you received {income} and spent {spent}, which is {left} more than came in.",
+  "{period} bạn thu {income}, chi {spent}, còn lại {left}.":
+    "In {period} you received {income}, spent {spent} and have {left} left.",
+  "Cần ít nhất một tháng số liệu": "At least one month of figures is needed",
+  "Báo cáo được tính từ những gì bạn đã ghi. Hãy ghi thu nhập hoặc chi tiêu của một tháng, rồi quay lại đây.":
+    "Reports are worked out from what you have recorded. Record a month of income or spending, then come back here.",
+  "Ghi chi tiêu": "Record spending",
+  "{count} tháng": "{count} months",
+  "{count} điều cần lưu ý về số liệu":
+    "{count} things to note about the figures",
+  "Chi tiết kỳ báo cáo": "Report period details",
 } as const;
