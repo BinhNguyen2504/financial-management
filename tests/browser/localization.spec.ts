@@ -343,6 +343,9 @@ test("cross-tab switches preserve a form, raw invalid money, filters and exact v
     .poll(() => JSON.stringify(command))
     .toContain('"amount":"1250000"');
   await expect(dialog).toHaveCount(0);
+  // Columns exist only where the jars are a table (640px and wider).
+  if (page.viewportSize()!.width < 640)
+    await page.setViewportSize({ width: 768, height: 1000 });
   await page.goto("/budgets");
   await page
     .getByRole("button", { name: "Visible columns", exact: true })

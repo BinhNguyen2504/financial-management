@@ -1417,3 +1417,9 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Lỗi thật tìm thấy và đã sửa trong lúc kiểm thử: bảng ngừng hũ trống với hũ chưa bỏ tiền; Tổng quan từ chối bố cục 11 thẻ (giới hạn cũ 10); nút "Bỏ tiền vào …" xuống hai dòng; tiêu đề Quỹ an toàn bị ép thành cột chữ trên điện thoại; tên hũ trên thẻ điện thoại không có tên truy cập; menu "Thao tác khác" không tự đóng và che tab; bộ chọn tháng một hàng cắt chữ "Tháng 12" ở 320px; chữ tiếng Anh "planned" bị dịch ngược làm ẩn các mục "Đang phát triển" khỏi menu.
 - Đã xem ảnh các màn chính ở 1440px, 390px và 320px, tiếng Việt, theme mặc định, sáng. Chưa xem bằng mắt đủ năm theme, giao diện tối và bản tiếng Anh ở đợt này; chưa thử Firefox/WebKit hay thiết bị thật; chưa kiểm tra trên Supabase cloud; không deploy thủ công.
 - Đã rà catalog, landing/preview, README, Help và bản dịch vi/en, kiến trúc, UX và các đặc tả Chi tiêu, Thu nhập, Tiết kiệm, Quỹ, Tổng quan, lời nhắn, landing.
+
+## Chạy lại toàn bộ browser sau đợt 2 — 18/12/2026
+
+- Môi trường như mục trên (Chromium desktop/mô phỏng iPhone, production build cô lập, Auth double), máy cắm điện, hai nhóm song song. Toàn bộ **594 ca: 586 đạt / 2 đỏ / 6 bỏ qua** (nhóm lâu nhất 19,9 phút).
+- Hai ca đỏ đều ở cấu hình điện thoại và đều do test còn theo cách cũ, không phải lỗi ứng dụng: `localization.spec.ts` "cross-tab switches…" tìm nút chọn cột (đã ẩn dưới 640px vì hũ hiện dạng thẻ) và `savings.spec.ts` "deposits, atomic rollover…" chờ "Mở lại tháng" khi menu "Thao tác khác" đã tự đóng. Đã sửa test; hai ca đạt trên cả hai cấu hình (4/4).
+- Giới hạn giữ nguyên như mục trên: chưa xem bằng mắt giao diện tối, đủ năm theme và bản tiếng Anh; chưa thử thiết bị thật hay Supabase cloud.

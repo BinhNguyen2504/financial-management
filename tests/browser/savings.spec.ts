@@ -1020,10 +1020,10 @@ test("deposits, atomic rollover, monthly locks, archive and historical reporting
   expect(locked.status()).toBe(409);
   await selectMonthYear(page, "Tháng đang xem", month);
   await (await workspaceAction(page, "Tải lại")).click();
-  await expect(
-    page.getByRole("button", { name: "Mở lại tháng", exact: true }),
-  ).toBeVisible();
-  await (await workspaceAction(page, "Mở lại tháng")).click();
+  // On phones the options menu closes after "Tải lại"; open it again.
+  const reopen = await workspaceAction(page, "Mở lại tháng");
+  await expect(reopen).toBeVisible();
+  await reopen.click();
   await page.getByLabel("Lý do thay đổi").fill("Đối soát lại");
   await save(page);
   await page.getByRole("tab", { name: "Khoản tiết kiệm", exact: true }).click();
