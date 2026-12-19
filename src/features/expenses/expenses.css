@@ -1022,6 +1022,25 @@ td > .expense-funded-state {
   padding: 4px 6px;
   font-size: var(--font-size-12);
 }
+/* On phones the jar name and status need the whole row. "Vừa chi" moves to a
+ * second line with icon and label side by side, like "Bỏ tiền vào" below. */
+@media (max-width: 479px) {
+  .expense-jar-card:has(> .expense-spend-button) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .expense-jar-card > .expense-spend-button {
+    flex-direction: row;
+    gap: 6px;
+    justify-self: start;
+    min-width: 0;
+    min-height: 44px;
+    margin: -4px 12px 12px 62px;
+    padding: 8px 14px;
+    font-size: var(--font-size-14);
+    white-space: nowrap;
+  }
+}
 .expense-jar-card.is-unfunded {
   background: var(--accent-soft);
 }

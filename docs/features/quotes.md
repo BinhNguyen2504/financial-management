@@ -31,3 +31,11 @@ Thêm/sửa nội dung phải giữ ID ổn định, cập nhật phiên bản c
 ## Vị trí lời nhắn — 18/12/2026
 
 Giữ nguyên câu "Một chút bình yên". Tổng quan vẫn đặt lời nhắn ở đầu trang (hoặc trong thẻ nếu bật); các trang khác đưa lời nhắn xuống cuối nội dung để số liệu chính lên đầu.
+
+## Ngày giờ dương/âm lịch trên Tổng quan — 19/12/2026
+
+Theo yêu cầu chủ dự án, lời nhắn ở Tổng quan (đầu trang hoặc trong thẻ `peace`) có thêm một dòng chữ nhỏ: "Thứ Bảy, 19/12/2026 · Âm lịch 11/11 năm Bính Ngọ · 20:44 giờ Việt Nam" (EN: "Saturday, 19/12/2026 · Lunar 11/11, Bính Ngọ year · 20:44 Vietnam time"). Tháng nhuận ghi "6 nhuận". Đây là ngoại lệ có chủ đích của quy định "không timer" ở trên: chỉ đổi theo phút, không hiện giây, không animation, không live region và dừng khi tab ẩn; câu nói không đổi theo thời gian.
+
+- Âm lịch tính tại chỗ bằng `src/domain/shared/lunar-calendar.ts` (thuật toán Hồ Ngọc Đức, múi giờ UTC+7), không gọi mạng, không thêm thư viện. Ngày và giờ đọc theo `Asia/Ho_Chi_Minh` dù máy đặt múi giờ khác. Kiểm bằng `tests/lunar-calendar.test.ts`: Tết 2023–2027, tháng 2 nhuận 2023, tháng 6 nhuận 2025, Trung thu 2024, ranh giới nửa đêm.
+- Dòng ngày dùng `useSyncExternalStore`: SSR và lần render đầu là khung chờ rỗng, có giờ sau khi hydrate, nên không lệch hydration. `<time datetime>` cho ngày và giờ.
+- Card hẹp (≤560px, theo container) đưa âm lịch xuống dòng riêng; ở 320–360px ngày, giờ và âm lịch mỗi phần một dòng. Dấu "·" có bề rộng cố định và bị cắt ở mép trái, nên không dòng nào mở đầu bằng dấu này ở mọi bề rộng và ngôn ngữ. Trang khác, landing preview và trang đăng nhập không có dòng ngày.

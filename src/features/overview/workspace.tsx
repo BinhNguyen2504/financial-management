@@ -58,7 +58,7 @@ function AccountOverview({
   return (
     <div className="zen-overview overview-workspace">
       {(!configured || vm.layout || !vm.loading) &&
-        !vm.layout?.widgets.includes("peace") && <DailyNote />}
+        !vm.layout?.widgets.includes("peace") && <DailyNote showDate />}
       <header className="overview-heading">
         <div>
           <HelpPageTitle>{t("Tổng quan")}</HelpPageTitle>

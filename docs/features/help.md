@@ -106,3 +106,15 @@ Help Chi tiêu thêm hai thao tác **Bỏ tiền vào hũ đầu tháng** và **
 ## Hướng dẫn hai lớp — 18/12/2026
 
 Phần "Cách bắt đầu và đọc số liệu" tự mở khi trang chưa có số liệu và ẩn khi đã có; nút Hướng dẫn và dấu ? cạnh thuật ngữ vẫn luôn có. Bảng Hướng dẫn bỏ dòng "Có trong bản hiện tại" ở các trang đã dùng được; trang dự kiến vẫn ghi trạng thái.
+
+## Tra cứu toàn bộ hướng dẫn — 19/12/2026
+
+Ô "Tìm trong tất cả hướng dẫn" nằm đầu bảng Hướng dẫn ở mọi trang; Ctrl+K (Windows) hoặc ⌘K (Mac) mở bảng và đưa con trỏ vào ô tìm (không mở khi đang có hộp thoại khác; đang trong Hướng dẫn thì chỉ đưa lại focus). Trên màn hình cảm ứng, dòng nhắc phím tắt được ẩn; ô tìm vẫn nằm đầu bảng, mục lục ngay sau phần tóm tắt.
+
+- Chỉ mục dựng từ nội dung Help đang tải theo ngôn ngữ (12 trang, mỗi mục giải thích và từng thuật ngữ/tác vụ); không đọc API, không tìm dữ liệu tài chính.
+- Gõ có dấu hoặc không dấu, mọi từ phải xuất hiện ở đầu một từ (ví dụ "gia vang" tìm được "giá vàng" nhưng không bắt "giao dịch"). Trùng tiêu đề đứng trước, rồi đến nội dung; tối đa 20 kết quả, nhóm theo trang, đoạn trích có tô từ khớp.
+- Bấm kết quả mở đúng mục (focus và cuộn tới tiêu đề). Kết quả thuộc trang khác mở hướng dẫn trang đó trong cùng bảng, kèm nút "Mở trang …" và "Về hướng dẫn trang này".
+- Số kết quả đọc qua `role="status"`; Enter mở kết quả đầu; Esc xóa từ khóa trước, Esc lần nữa đóng bảng. Bản nháp đang nhập vẫn giữ như các lần mở Help trước.
+- Code: `src/features/help/search.ts` (hàm thuần, test `tests/help-search.test.ts`), giao diện trong `panel.tsx`, phím tắt trong `provider.tsx`.
+
+Hướng dẫn Tiết kiệm và Đầu tư thêm bước xem **Lịch sử giá** / **Lịch sử giá trị** (vi/en).

@@ -26,6 +26,8 @@ import type {
   Position,
 } from "@/domain/investments/types";
 import { Modal as ExpenseModal } from "@/components/modal";
+import { ValueHistory } from "@/components/value-history";
+import { investmentValueHistory } from "@/domain/investments/value-history";
 import {
   Plus,
   Trash2 as DeleteCommandGlyph,
@@ -187,6 +189,33 @@ export function InvestmentDetails({
               />
             </article>
           ))}
+        </section>
+      )}
+      {p.kind === "investment" && view.book && (
+        <section className="dialog-secondary-section">
+          <h3>{tr("Lịch sử giá trị")}</h3>
+          <p className="expense-muted">
+            {tr(
+              "Mỗi lần định giá lại cho thấy tài sản tăng hay giảm. Lần mua thêm hoặc bán bớt đổi giá trị vì có tiền vào/ra, nên không tính là biến động.",
+            )}
+          </p>
+          <ValueHistory
+            rows={investmentValueHistory(view.book, p.id)}
+            label={tr("Lịch sử giá trị khoản đầu tư")}
+            valueLabel={tr("Giá trị")}
+            sourceLabel={(source) =>
+              source === "opening"
+                ? tr("Số dư đầu kỳ")
+                : source === "buy"
+                  ? tr("Mua thêm (tiền vào)")
+                  : source === "sell"
+                    ? tr("Bán bớt (tiền ra)")
+                    : tr("Định giá lại")
+            }
+            empty={tr(
+              "Chưa có lần định giá nào. Chọn “Định giá” để ghi giá trị hiện tại.",
+            )}
+          />
         </section>
       )}
       <DialogList

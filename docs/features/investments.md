@@ -179,3 +179,7 @@ Tooltip theo [quy ước chung](../04-ux-direction.md#tooltip-cho-nút-chỉ-có
 
 - Form tạo khoản đầu tư có nhóm **Hiện đang có bao nhiêu?** (không bắt buộc): tiền vốn đã bỏ vào và giá trị hiện tại, lưu cùng lệnh tạo thành tài sản mở đầu tại ngày bắt đầu. Khoản chưa có giao dịch nào mở form ghi ở loại mở đầu.
 - Lãi/lỗ ở thẻ, tổng và bảng hiện "Lãi +… (x%)"/"Lỗ −…" có mũi tên; nút thao tác trong bảng có chữ. Ngày định giá theo định dạng chung; biểu đồ vẽ theo bề rộng thật với chữ 12px. Nút đóng form là "Hủy".
+
+## Lịch sử giá trị — 19/12/2026
+
+Chi tiết khoản đầu tư có phần **Lịch sử giá trị**: số dư đầu kỳ, mua thêm, bán bớt và mỗi lần định giá, theo bản sửa mới nhất của từng giao dịch, mới nhất trước. Chỉ định giá (và số dư đầu) có mức Tăng/Giảm so với mốc trước; mua thêm/bán bớt ghi "tiền vào/ra" và không tính là biến động. Có đường xu hướng nhỏ (đoạn tới lần mua/bán vẽ nét đứt màu nhạt, kèm chú thích), 10 lần gần nhất và "Xem tất cả"; chế độ ẩn số giấu số tiền và phần trăm. Không migration, không đổi API; tính tại `src/domain/investments/value-history.ts` (BigInt).

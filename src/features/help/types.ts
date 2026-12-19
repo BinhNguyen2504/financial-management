@@ -21,4 +21,8 @@ export type HelpRequest = {
   pageId: HelpPageId;
   sectionId?: string;
   pathname: string;
+  /** Opened from the keyboard shortcut: start in the search box. */
+  focusSearch?: boolean;
+  /** Distinguishes repeated requests so the panel starts fresh each time. */
+  nonce: number;
 };

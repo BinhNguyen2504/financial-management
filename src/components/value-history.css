@@ -1,0 +1,136 @@
+/* Price or value over time: a quiet trend line, then dated rows, newest first.
+ * Changes carry an arrow, a word and a sign besides the colour. */
+.value-history {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.value-history-empty {
+  margin: 0;
+  color: var(--muted);
+}
+.value-history-chart {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--primary);
+}
+.value-history-chart svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+  overflow: visible;
+}
+.value-history-plot {
+  position: relative;
+  height: 72px;
+}
+.value-history-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.value-history-chart line.is-flow {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+}
+.value-history-dot.is-flow {
+  border-color: var(--muted);
+}
+.value-history-dot.is-latest {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+}
+.value-history-chart figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+}
+.value-history-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.value-history-chart figcaption strong {
+  font-weight: var(--weight-strong);
+}
+.value-history-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.value-history-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.value-history-list > li:last-child {
+  border-bottom: 0;
+}
+.value-history-when,
+.value-history-value {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.value-history-when time {
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.value-history-when span {
+  color: var(--muted);
+  font-size: var(--font-size-12);
+}
+.value-history-value {
+  justify-items: end;
+  text-align: right;
+  margin-left: auto;
+}
+.value-history-value strong {
+  font-variant-numeric: tabular-nums;
+}
+.value-history-change {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  font-size: var(--font-size-14);
+  font-variant-numeric: tabular-nums;
+}
+.value-history-change.is-up {
+  color: var(--badge-success-ink);
+}
+.value-history-change.is-down {
+  color: var(--danger);
+}
+.value-history-change.is-even {
+  color: var(--muted);
+}
+.value-history-change small {
+  color: inherit;
+  font-size: inherit;
+}
+.value-history-more {
+  justify-self: start;
+}

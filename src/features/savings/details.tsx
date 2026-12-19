@@ -19,6 +19,8 @@ import type {
   SavingsView,
 } from "@/domain/savings/types";
 import { Modal as ExpenseModal } from "@/components/modal";
+import { ValueHistory } from "@/components/value-history";
+import { goldPriceHistory } from "@/domain/savings/price-history";
 import {
   Trash2 as DeleteCommandGlyph,
   Pencil as EditCommandGlyph,
@@ -52,6 +54,8 @@ export function SavingsDetails({
       : tr("Bên ngoài");
   };
   const live = book ? activeTransactions(book) : [];
+  const priceRows =
+    book && p.kind === "gold" ? goldPriceHistory(book, p.id) : [];
   const cancelled = (book?.revisions ?? [])
     .filter(
       (r) => r.transaction && !live.some((l) => l.transaction.id === r.rootId),
@@ -492,6 +496,32 @@ export function SavingsDetails({
                       />
                     ),
                   },
+              ...(p.kind === "gold"
+                ? [
+                    {
+                      id: "prices",
+                      label: tr("Lịch sử giá"),
+                      count: priceRows.length,
+                      content: (
+                        <ValueHistory
+                          rows={priceRows}
+                          label={tr("Lịch sử giá vàng")}
+                          valueLabel={tr("Giá bán lại tham chiếu")}
+                          unit={`/ ${tr(p.unit ?? "")}`}
+                          showOverall
+                          sourceLabel={(source) =>
+                            source === "opening"
+                              ? tr("Giá lúc nhập số dư đầu")
+                              : tr("Cập nhật giá vàng")
+                          }
+                          empty={tr(
+                            "Chưa có giá nào. Chọn “Cập nhật giá vàng” để ghi giá đầu tiên.",
+                          )}
+                        />
+                      ),
+                    },
+                  ]
+                : []),
               {
                 id: "history",
                 label: tr("Giao dịch"),

@@ -3,6 +3,10 @@ import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import postgres from "postgres";
 import {
+  lunarYearName,
+  vietnamMoment,
+} from "../../src/domain/shared/lunar-calendar";
+import {
   buildFundReviewData,
   buildFundReviewSQL,
 } from "../../scripts/lib/fund-review-data";
@@ -175,6 +179,8 @@ test("English covers workspaces, Help and the public home while account names st
   await login(page, true);
   await chooseEnglish(page);
   const accountText = new Set<string>(["Bình Nguyễn", "Tiếng Việt"]);
+  // The Overview date line keeps the lunar year's proper name ("Bính Ngọ").
+  accountText.add(lunarYearName(vietnamMoment(new Date()).lunar.year));
   function names(value: unknown, key = "") {
     if (
       typeof value === "string" &&

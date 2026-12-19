@@ -824,6 +824,10 @@ export const help = {
     "Use Transactions on the portfolio and select Valuation (or open its details), with a date no later than today.",
   "**Xem trước** và lưu; đối chiếu ngày định giá hiển thị trên khoản đầu tư.":
     "**Preview** and save; check the valuation date on the portfolio.",
+  "Mở **Chi tiết** khoản vàng, tab **Lịch sử giá** để xem mọi lần cập nhật cùng mức tăng/giảm so với lần trước và từ lần đầu.":
+    "Open the gold item's **Details**, **Price history** tab, to see every update with its rise or fall from the previous one and since the first.",
+  "Mở **Chi tiết** khoản đầu tư, phần **Lịch sử giá trị** để xem các lần định giá và mức tăng/giảm; lần mua thêm/bán bớt chỉ ghi tiền vào/ra, không tính là biến động.":
+    "Open the investment's **Details**, **Value history** section, to see each valuation and its rise or fall; buying more or selling part only records money in or out and is not counted as a movement.",
   "Lưu trữ khoản đầu tư khi vốn, giá trị tài sản và toàn bộ tiền chờ đều bằng 0. Bán hết không tự lưu trữ khoản đầu tư. Có thể khôi phục.":
     "Archive a portfolio only when cost, holdings value and all cash balances are zero. Selling all does not archive it automatically. Archived portfolios can be restored.",
   "Lọc khoản đầu tư và loại giao dịch; xem vốn, giá trị tài sản, tiền chờ, tổng giá trị và lãi/lỗ phần đang giữ tại cuối kỳ.":

@@ -280,7 +280,7 @@ export function ThemedLanding() {
             <p>
               {tr(pageHelpSummary)}{" "}
               {tr(
-                "Mở nút Hướng dẫn cạnh tiêu đề trang hoặc phần giải thích cạnh thuật ngữ. Đóng hướng dẫn để tiếp tục với nội dung đang nhập.",
+                "Mở nút Hướng dẫn cạnh tiêu đề trang hoặc phần giải thích cạnh thuật ngữ. Ô tìm trong Hướng dẫn tra cứu mọi trang, gõ không dấu cũng được. Đóng hướng dẫn để tiếp tục với nội dung đang nhập.",
               )}
             </p>
             <p>{tr(workspaceComfortSummary)}</p>

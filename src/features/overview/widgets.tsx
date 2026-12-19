@@ -108,7 +108,7 @@ export function OverviewWidget({
     />
   );
   let content: ReactNode = null;
-  if (id === "peace") content = <DailyNote showLabel={false} />;
+  if (id === "peace") content = <DailyNote showLabel={false} showDate />;
   if (id === "income") {
     const v = data("income");
     if (v)

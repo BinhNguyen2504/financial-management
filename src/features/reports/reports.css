@@ -520,8 +520,9 @@
   .reports-heading .expense-actions {
     width: 100%;
   }
+  /* Share the row, but move down a line before a label breaks. */
   .reports-heading .expense-actions > button {
-    flex: 1;
+    flex: 1 0 auto;
   }
   .reports-composition > div {
     grid-template-columns: minmax(80px, 1fr) minmax(100px, 1fr);

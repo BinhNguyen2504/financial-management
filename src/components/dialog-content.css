@@ -390,8 +390,10 @@
   .dialog-footer {
     padding: 12px 16px max(12px, env(safe-area-inset-bottom));
   }
+  /* Grow to share the row, but never shrink below the label: a button that
+   * does not fit moves to its own row instead of breaking its text. */
   .dialog-footer-actions > :is(button, a) {
-    flex: 1 1 112px;
+    flex: 1 0 auto;
   }
   .dialog-footer-actions:has(> :nth-child(3)) > .expense-primary:last-child {
     flex-basis: 100%;

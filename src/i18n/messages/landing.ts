@@ -268,8 +268,8 @@ export const landing = {
   "Một vài điều bạn có thể muốn biết": "A few things you may want to know",
   "Tôi chưa quen các khái niệm tài chính, bắt đầu thế nào?":
     "I am new to financial concepts. Where do I start?",
-  "Mở nút Hướng dẫn cạnh tiêu đề trang hoặc phần giải thích cạnh thuật ngữ. Đóng hướng dẫn để tiếp tục với nội dung đang nhập.":
-    "Open Help beside the page title or the explanation beside a term. Close Help to continue with what you were entering.",
+  "Mở nút Hướng dẫn cạnh tiêu đề trang hoặc phần giải thích cạnh thuật ngữ. Ô tìm trong Hướng dẫn tra cứu mọi trang, gõ không dấu cũng được. Đóng hướng dẫn để tiếp tục với nội dung đang nhập.":
+    "Open Help beside the page title or the explanation beside a term. The search box in Help looks through every page, with or without accents. Close Help to continue with what you were entering.",
   "Tôi có cần đăng nhập để dùng ứng dụng?":
     "Do I need to sign in to use the app?",
   "Có. Bạn có thể khám phá trang giới thiệu và dữ liệu minh họa trước. Để mở không gian tài chính, hãy nhập mã 8 chữ số gửi qua email. Mã dùng một lần, có hiệu lực 30 phút.":

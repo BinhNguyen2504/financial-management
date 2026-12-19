@@ -3,6 +3,7 @@
 import { useI18n } from "@/i18n/provider";
 import { Noto_Serif } from "next/font/google";
 import type { Quote } from "./catalog";
+import { DateLine } from "./date-line";
 import "@/components/daily-note.css";
 
 const quoteFont = Noto_Serif({
@@ -17,9 +18,12 @@ const quoteFont = Noto_Serif({
 export function QuoteCard({
   quote,
   showLabel = true,
+  showDate = false,
 }: {
   quote: Quote | null;
   showLabel?: boolean;
+  /** Overview only: today in Vietnam (solar, lunar, minute). Previews stay fixed. */
+  showDate?: boolean;
 }) {
   const { locale, t } = useI18n();
   return (
@@ -51,6 +55,7 @@ export function QuoteCard({
           <span className="daily-note-placeholder" aria-hidden="true" />
         )}
       </blockquote>
+      {showDate && <DateLine locale={locale} />}
     </figure>
   );
 }

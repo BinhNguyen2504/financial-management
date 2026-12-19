@@ -64,7 +64,13 @@ export const common = {
     "Track maturing deposits and view reports",
   "Ghi mua, bán, nạp và rút tiền":
     "Record purchases, sales, deposits and withdrawals",
+  "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam trên lời nhắn":
+    "See the weekday, Gregorian and lunar date and Vietnam time on the daily note",
   "Cập nhật giá trị tài sản đang giữ": "Update the value of current holdings",
+  "Xem lịch sử giá vàng và mức tăng/giảm sau mỗi lần cập nhật":
+    "See the gold price history and the rise or fall after each update",
+  "Xem lịch sử định giá và mức tăng/giảm của từng khoản":
+    "See each investment's valuation history and its rise or fall",
   "Xem lãi/lỗ phần đang giữ và lịch sử giao dịch":
     "Review unrealized gains and losses and transaction history",
   "Chuẩn bị tiền cho biến cố lớn, chi phí bất ngờ và khoản chi đã dự kiến.":
@@ -482,6 +488,44 @@ export const common = {
   "Giải thích: {0}": "Explain: {0}",
   "Hướng dẫn": "Guide",
   "Hướng dẫn · {0}": "Guide · {0}",
+  "Tìm trong tất cả hướng dẫn": "Search all guides",
+  "Ví dụ: giá vàng, quỹ khẩn cấp, hũ chi":
+    "For example: gold price, emergency fund, spending jar",
+  "Xóa từ khóa": "Clear search",
+  "Gõ có dấu hoặc không dấu.": "Accents are optional.",
+  "Phím tắt: Ctrl+K (Windows) hoặc ⌘K (Mac).":
+    "Shortcut: Ctrl+K (Windows) or ⌘K (Mac).",
+  "Tìm thấy {0} mục phù hợp.": "Found {0} matching topics.",
+  "Chưa thấy mục nào cho “{0}”.": "Nothing found for “{0}” yet.",
+  "Thử từ ngắn hơn hoặc từ quen thuộc như “chi tiêu”, “tiết kiệm”, “sao lưu”.":
+    "Try a shorter or familiar word such as “spending”, “savings” or “backup”.",
+  "Bạn đang xem hướng dẫn của trang {0}.": "You are reading the guide for {0}.",
+  "Mở trang {0}": "Open {0}",
+  "Về hướng dẫn trang này": "Back to this page's guide",
+  Tăng: "Up",
+  Giảm: "Down",
+  "Không đổi": "Unchanged",
+  "Nét đứt: giá trị đổi vì tiền vào/ra (mua thêm, bán bớt), không phải tăng/giảm giá.":
+    "Dashed line: the value changed because money went in or out (buying more, selling part), not a price rise or fall.",
+  "Từ lần đầu": "Since the first",
+  "Xu hướng {0} lần ghi, từ {1} đến {2}":
+    "Trend of {0} entries, from {1} to {2}",
+  "Chỉ xem {0} lần gần nhất": "Show only the latest {0}",
+  "Xem tất cả {0} lần": "Show all {0} entries",
+  "Lịch sử giá": "Price history",
+  "Lịch sử giá vàng": "Gold price history",
+  "Giá lúc nhập số dư đầu": "Price with the opening balance",
+  "Chưa có giá nào. Chọn “Cập nhật giá vàng” để ghi giá đầu tiên.":
+    "No price yet. Choose “Update gold price” to record the first one.",
+  "Lịch sử giá trị": "Value history",
+  "Mỗi lần định giá lại cho thấy tài sản tăng hay giảm. Lần mua thêm hoặc bán bớt đổi giá trị vì có tiền vào/ra, nên không tính là biến động.":
+    "Each revaluation shows whether the asset went up or down. Buying more or selling part changes the value because money moved in or out, so it is not counted as a movement.",
+  "Lịch sử giá trị khoản đầu tư": "Investment value history",
+  "Mua thêm (tiền vào)": "Bought more (money in)",
+  "Bán bớt (tiền ra)": "Sold part (money out)",
+  "Định giá lại": "Revalued",
+  "Chưa có lần định giá nào. Chọn “Định giá” để ghi giá trị hiện tại.":
+    "No valuation yet. Choose “Valuation” to record the current value.",
   "Đang tải hướng dẫn…": "Loading guide…",
   "Chưa tải được hướng dẫn. Bạn có thể thử lại hoặc đóng để tiếp tục công việc.":
     "Could not load the guide. Try again or close it to continue your work.",

@@ -29,8 +29,14 @@ export function HelpProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [request, setRequest] = useState<HelpRequest | null>(null);
   const openHelp = useCallback(
-    (pageId: HelpPageId, sectionId?: string) => {
-      setRequest({ pageId, sectionId, pathname });
+    (pageId: HelpPageId, sectionId?: string, focusSearch?: boolean) => {
+      setRequest({
+        pageId,
+        sectionId,
+        pathname,
+        focusSearch,
+        nonce: Date.now(),
+      });
     },
     [pathname],
   );
@@ -38,11 +44,40 @@ export function HelpProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Close the current Help request when navigation changes its page context.
     setRequest(null);
   }, [pathname]);
+  // Ctrl+K / ⌘K: search every guide from any page. Ignored while another
+  // dialog is open so a draft is never covered; inside Help it refocuses search.
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (
+        event.key.toLowerCase() !== "k" ||
+        !(event.ctrlKey || event.metaKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.defaultPrevented
+      )
+        return;
+      const search = document.getElementById("help-search-input");
+      if (search) {
+        event.preventDefault();
+        search.focus();
+        return;
+      }
+      if (document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      openHelp(helpPageForPath(pathname)?.id ?? "overview", undefined, true);
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, [openHelp, pathname]);
   return (
     <HelpContext.Provider value={{ openHelp }}>
       {children}
       {request?.pathname === pathname && (
-        <HelpPanel request={request} onClose={() => setRequest(null)} />
+        <HelpPanel
+          key={request.nonce}
+          request={request}
+          onClose={() => setRequest(null)}
+        />
       )}
     </HelpContext.Provider>
   );
@@ -92,6 +127,7 @@ export function PageHelpButton() {
       type="button"
       className="help-trigger"
       aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
       onMouseDown={focusPointerControl}
       onClick={() => openHelp(page.id)}
     >

@@ -41,3 +41,10 @@
   display: inline-flex;
   align-items: center;
 }
+/* In wrapping action rows, a button moves to the next line before its label
+ * breaks. Only rows that always wrap are listed; table cells keep nowrap. */
+.expense-page-heading > .expense-actions > :is(button, a),
+.settings-actions > :is(button, a),
+.action-group > :is(button, a) {
+  flex-shrink: 0;
+}

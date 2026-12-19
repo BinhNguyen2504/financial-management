@@ -212,7 +212,16 @@ test("help remains available when finance fails, closes on back navigation and r
   await expect(page).toHaveURL(/\/profile/);
   await expect(help(page)).toHaveCount(0);
   await page.getByRole("button", { name: "Hướng dẫn", exact: true }).click();
-  await expect(help(page).getByRole("navigation")).toBeInViewport();
+  // Reopened Help starts at the top again: search first, then the contents.
+  await expect(
+    help(page).getByLabel("Tìm trong tất cả hướng dẫn", { exact: true }),
+  ).toBeInViewport();
+  expect(
+    await help(page)
+      .locator(".dialog-body")
+      .evaluate((element) => element.scrollTop),
+  ).toBe(0);
+  await expect(help(page).getByRole("navigation")).toBeAttached();
   await page.keyboard.press("Escape");
   await page.route("**/api/v1/income?**", (route) =>
     route.fulfill({

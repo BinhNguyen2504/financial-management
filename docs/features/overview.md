@@ -80,3 +80,7 @@ Thẻ Chi tiêu và thẻ hũ dùng cùng quy tắc [hũ chưa cập nhật số
 Thẻ đầu tiên của bố cục mặc định là Chi tiêu với số **Còn trong các hũ chi tháng này** (cùng quy tắc hũ chưa ghi khoản chi: tính là còn nguyên), dưới là Đã chi, Mức tháng và hũ chi nhiều nhất. Thứ tự mặc định mới: Chi tiêu, Cần chú ý, Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn (bảy thẻ, 11 loại). **Cần chú ý** gọi tên từng hũ ("{hũ} vượt {số tiền}", "{hũ} chỉ còn {số tiền}") và mục tiêu quá hạn, mỗi dòng có Xem dẫn đến trang tương ứng. Thẻ **Mục tiêu** mới hiện tổng đã chuẩn bị, phần còn thiếu và số mục tiêu; server đọc thêm sổ Mục tiêu chỉ khi thẻ hoặc Cần chú ý bật.
 
 Bố cục mà tài khoản đã lưu giữ nguyên; người dùng cũ chỉ thấy thứ tự mới khi chọn Khôi phục mặc định rồi Lưu. Lời nhắn Một chút bình yên vẫn ở đầu Tổng quan; các trang khác đưa lời nhắn xuống cuối trang. Không có migration.
+
+## Ngày giờ trên lời nhắn — 19/12/2026
+
+Lời nhắn ở Tổng quan hiện thêm thứ, ngày dương lịch, ngày âm lịch kèm năm Can Chi và giờ:phút theo giờ Việt Nam, đổi mỗi phút. Không đọc API, không đổi bố cục/widget đã lưu. Chi tiết tại [lời nhắn](quotes.md#ngày-giờ-dươngâm-lịch-trên-tổng-quan--19122026).

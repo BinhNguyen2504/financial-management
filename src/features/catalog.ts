@@ -19,6 +19,7 @@ export const modules = [
       "Chọn các thẻ thông tin bạn muốn theo dõi",
       "Gọi tên hũ vượt mức, sắp hết và khoản cần kiểm tra lại",
       "Mở từng sổ để cập nhật và xem chi tiết",
+      "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam trên lời nhắn",
     ],
     questions: [],
   },
@@ -105,6 +106,7 @@ export const modules = [
       "Ghi số tiền đang có ngay khi tạo khoản tiết kiệm",
       "Ghi góp thêm, rút, nhận lãi và tái tục",
       "Ghi tổng giá vốn và giá vàng theo từng đơn vị để đọc lãi/lỗ",
+      "Xem lịch sử giá vàng và mức tăng/giảm sau mỗi lần cập nhật",
       "Theo dõi sổ đến hạn và xem báo cáo",
       "Cảnh báo và hỏi xác nhận khi giao dịch làm giảm Quỹ an toàn",
       "Đối chiếu lịch sử thay đổi theo dòng thời gian",
@@ -122,6 +124,7 @@ export const modules = [
     scope: [
       "Ghi mua, bán, nạp và rút tiền",
       "Cập nhật giá trị tài sản đang giữ",
+      "Xem lịch sử định giá và mức tăng/giảm của từng khoản",
       "Xem lãi/lỗ phần đang giữ và lịch sử giao dịch",
     ],
     questions: [],

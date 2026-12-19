@@ -172,3 +172,9 @@ Tạo khoản tiết kiệm, ghi **Số tiền đang có** và **Góp thêm ti�
 - Form tạo khoản tiền mặt có ô **Hiện đang có bao nhiêu?** (không bắt buộc). Số này được lưu cùng lệnh tạo thành giao dịch "Số tiền đang có" (`openingCash`) ngày 1 của tháng bắt đầu, nên không tính là tiền góp thêm của tháng. Sổ tiền gửi và vàng vẫn ghi số mở đầu trong form giao dịch; khi khoản chưa có giao dịch nào, form chọn sẵn loại mở đầu.
 - Trang chưa có khoản nào chỉ hiện hình, một câu và nút **Thêm khoản tiết kiệm đầu tiên**; các thẻ số và biểu đồ hiện khi đã có khoản đầu tiên.
 - Biểu đồ vẽ theo bề rộng thật, chữ trục 12px, nhãn tháng T1/T2 (thêm năm khi sang năm), ngày giá vàng theo định dạng chung. Lãi/lỗ vàng hiện "Lãi +…"/"Lỗ −…" có mũi tên. Thông báo sau khi tạo: "Đã thêm khoản tiết kiệm …".
+
+## Lịch sử giá vàng — 19/12/2026
+
+Chi tiết khoản vàng có tab **Lịch sử giá**: mọi lần "Cập nhật giá vàng" cùng giá lúc nhập số dư đầu, mới nhất trước. Mỗi dòng có ngày, nguồn, giá bán lại tham chiếu theo đơn vị và mức Tăng/Giảm so với lần trước (số tiền và phần trăm, làm tròn nửa lên ở 0,01%); trên cùng là đường xu hướng nhỏ và mức thay đổi từ lần đầu. Hiện 10 lần gần nhất, nút "Xem tất cả". Chế độ ẩn số giấu số tiền và phần trăm.
+
+Dữ liệu đã có sẵn trong sổ (`book.prices`, chỉ thêm dòng) và đúng nguồn mà định giá đang dùng; không cần migration, không đổi API. Giá mua/bán trong giao dịch là giá giao dịch, không đưa vào lịch sử giá. Tính tại `src/domain/savings/price-history.ts` qua `src/domain/shared/value-history.ts` (BigInt, test `tests/value-history.test.ts`).
