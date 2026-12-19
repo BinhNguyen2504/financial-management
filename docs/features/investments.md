@@ -152,7 +152,7 @@ Trạng thái chưa có danh mục căn giữa cả lưới `EmptyState` và hà
 
 ## Bố cục Ví tiền chờ — 05/11/2026
 
-Trong chi tiết danh mục, “Thêm ví tiền chờ” nằm cùng nhóm tiêu đề, trước mô tả và danh sách ví. Giữ nhãn chữ và biểu tượng cộng để dễ tìm. Mỗi ví hiện ba icon Nạp tiền, Rút tiền, Chuyển ví và nút “Thêm thao tác”; tooltip hiện khi hover/focus, Escape đóng tooltip. Nút có tên truy cập và vùng bấm tối thiểu 44×44px, cách nhau 8px.
+Trong chi tiết danh mục, “Thêm ví tiền chờ” nằm cùng nhóm tiêu đề, trước mô tả và danh sách ví. Giữ nhãn chữ và biểu tượng cộng để dễ tìm. Mỗi ví hiện ba nút Nạp tiền, Rút tiền, Chuyển ví và nút “Thêm thao tác”; từ 19/12/2026 các nút có nhãn chữ cạnh biểu tượng thay cho tooltip. Nút có tên truy cập và vùng bấm tối thiểu 44×44px, cách nhau 8px.
 
 “Thêm thao tác” mở phần cùng hàng ví với các nút có nhãn Số dư ví mở đầu, Sửa, Xóa/lưu trữ hoặc Khôi phục. Escape thu gọn phần này và trả focus về nút mở; không thay quy tắc hoạt động/lưu trữ hoặc luồng xem trước/xác nhận. Trên điện thoại, thao tác nằm dưới tên và số dư, tiêu đề/nút thêm tự xuống hàng theo chỗ trống.
 
@@ -183,3 +183,7 @@ Tooltip theo [quy ước chung](../04-ux-direction.md#tooltip-cho-nút-chỉ-có
 ## Lịch sử giá trị — 19/12/2026
 
 Chi tiết khoản đầu tư có phần **Lịch sử giá trị**: số dư đầu kỳ, mua thêm, bán bớt và mỗi lần định giá, theo bản sửa mới nhất của từng giao dịch, mới nhất trước. Chỉ định giá (và số dư đầu) có mức Tăng/Giảm so với mốc trước; mua thêm/bán bớt ghi "tiền vào/ra" và không tính là biến động. Có đường xu hướng nhỏ (đoạn tới lần mua/bán vẽ nét đứt màu nhạt, kèm chú thích), 10 lần gần nhất và "Xem tất cả"; chế độ ẩn số giấu số tiền và phần trăm. Không migration, không đổi API; tính tại `src/domain/investments/value-history.ts` (BigInt).
+
+## Nút ví có chữ — 19/12/2026
+
+Nạp tiền, Rút tiền, Chuyển ví và Thêm thao tác ở từng ví hiện nhãn chữ cạnh biểu tượng, không còn phụ thuộc tooltip (điện thoại không hover được). Hàng nút tự xuống dòng khi hẹp, mỗi nút giữ nhãn trên một dòng và vùng bấm tối thiểu 44×44px. Tên truy cập, thứ tự Tab và phần "Thêm thao tác" không đổi.

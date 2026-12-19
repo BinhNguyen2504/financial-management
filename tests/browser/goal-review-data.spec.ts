@@ -48,7 +48,9 @@ test("Goal review sample renders statuses, transaction pages and retained comple
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/goals$/);
   await expect(
-    page.getByRole("button", { name: "Tạo mục tiêu đầu tiên" }),
+    page
+      .locator(".goal-empty")
+      .getByRole("button", { name: "Tạo mục tiêu", exact: true }),
   ).toBeVisible();
   // Both URLs belong to the isolated runner; never use .env.local/cloud in this test.
   const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 }),

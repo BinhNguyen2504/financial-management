@@ -324,7 +324,7 @@ test("the main number comes first and the quote closes the page", async ({
 }, info) => {
   await seeded(page);
   const metric = page.locator(".expense-metrics .metric").first();
-  await expect(metric).toContainText("Còn trong các hũ");
+  await expect(metric).toContainText("Còn trong mọi hũ");
   const heading = (await page.locator("h1").boundingBox())!;
   const number = (await metric.boundingBox())!;
   const note = (await page.locator("main > .daily-note").boundingBox())!;
@@ -367,4 +367,47 @@ test("creating savings and adding money save at once, taking money out still com
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.locator("main")).toContainText("2.000.000");
+});
+
+test("Budgets names its total for every jar and its spending part matches Overview", async ({
+  page,
+}, info) => {
+  await seeded(page);
+  await page.getByRole("button", { name: /^Bỏ tiền vào tất cả/ }).click();
+  await expect(page.locator(".expense-fund-all")).toHaveCount(0);
+  const metric = page.locator(".expense-metrics .metric").first();
+  await expect(metric.locator("h2")).toHaveText("Còn trong mọi hũ");
+  await expect(metric).toContainText("5.300.000");
+  const note = metric.locator(".metric-note");
+  await expect(note).toHaveText(
+    "Hũ chi tháng này 4.800.000 ₫ · Hũ tích lũy 500.000 ₫",
+  );
+  await page.goto("/overview");
+  const first = page.locator(
+    '[data-widget="expenses"] .overview-value-main dd',
+  );
+  await expect(first).toContainText("4.800.000");
+  // Phones customise after the cards; wide screens keep it in the heading.
+  const customize = page.getByRole("button", {
+    name: "Tùy chỉnh Tổng quan",
+    exact: true,
+  });
+  await expect(customize).toHaveCount(1);
+  const inHeading = await customize.evaluate(
+    (button) => !!button.closest(".overview-heading"),
+  );
+  expect(inHeading).toBe(info.project.name !== "mobile");
+  await customize.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(customize).toBeFocused();
+  // A strip with tabs out of view fades the edge they hide behind.
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/savings");
+  const strip = page.locator(".scroll-tabs").first();
+  await expect(strip).toHaveAttribute("data-more-end", "");
+  await expect(strip).not.toHaveAttribute("data-more-start", "");
+  await strip.evaluate((element) => (element.scrollLeft = element.scrollWidth));
+  await expect(strip).toHaveAttribute("data-more-start", "");
+  await expect(strip).not.toHaveAttribute("data-more-end", "");
 });

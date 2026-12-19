@@ -606,8 +606,10 @@
   max-width: 100%;
 }
 .investment-wallet-quick-actions {
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+  max-width: 420px;
 }
 .investment-wallet-more:not([hidden]) {
   display: flex;

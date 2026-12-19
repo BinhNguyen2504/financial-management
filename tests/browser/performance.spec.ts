@@ -12,7 +12,9 @@ async function login(page: Page, path = "/goals") {
   const auth = new URL((await verification).url()).origin;
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(
-    page.getByRole("button", { name: "Tạo mục tiêu đầu tiên", exact: true }),
+    page
+      .locator(".goal-empty")
+      .getByRole("button", { name: "Tạo mục tiêu", exact: true }),
   ).toBeVisible();
   return { email, auth };
 }

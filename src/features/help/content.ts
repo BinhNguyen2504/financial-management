@@ -199,7 +199,7 @@ export const articles: HelpArticles = {
           "Muốn làm một lượt, chọn Bỏ tiền vào tất cả ở đầu danh sách.",
           "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.",
         ],
-        "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong các hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.",
+        "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong mọi hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.",
       ),
       task(
         "quick-spend",

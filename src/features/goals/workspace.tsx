@@ -83,14 +83,17 @@ function Workspace({
           <HelpPageTitle>{tr("Mục tiêu")}</HelpPageTitle>
           <p>{tr("Biết bạn đã chuẩn bị được bao nhiêu cho điều muốn đạt.")}</p>
         </div>
-        <button
-          className="expense-primary"
-          disabled={!view}
-          onClick={() => setEditor(newGoal())}
-        >
-          <Plus size={18} aria-hidden="true" />
-          {tr("Tạo mục tiêu")}
-        </button>
+        {/* An empty page offers one way to start: the button in its card. */}
+        {!(view && !all.length) && (
+          <button
+            className="expense-primary"
+            disabled={!view}
+            onClick={() => setEditor(newGoal())}
+          >
+            <Plus size={18} aria-hidden="true" />
+            {tr("Tạo mục tiêu")}
+          </button>
+        )}
       </header>
       <PageGuide pageId="goals" hasData={view ? all.length > 0 : undefined} />
       {error && (
@@ -121,7 +124,8 @@ function Workspace({
                   className="expense-primary"
                   onClick={() => setEditor(newGoal())}
                 >
-                  {tr("Tạo mục tiêu đầu tiên")}
+                  <Plus size={18} aria-hidden="true" />
+                  {tr("Tạo mục tiêu")}
                 </button>
               </EmptyState>
             </section>

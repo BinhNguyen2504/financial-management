@@ -15,7 +15,9 @@ async function login(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await expect(page).toHaveURL(/\/goals$/);
   await expect(
-    page.getByRole("button", { name: "Tạo mục tiêu đầu tiên" }),
+    page
+      .locator(".goal-empty")
+      .getByRole("button", { name: "Tạo mục tiêu", exact: true }),
   ).toBeVisible();
 }
 async function view(page: Page): Promise<GoalView> {

@@ -1,6 +1,7 @@
 "use client";
 import { EmptyState } from "@/components/empty-state";
 import { ProfitLoss } from "@/components/profit-loss";
+import { ValueChange } from "@/components/value-history";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
 import { useUser } from "@/features/profile/user-provider";
@@ -384,15 +385,18 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         <h3>{tr("Biến động tháng")}</h3>
                         <strong>
                           {monthly.before.total === null ||
-                          monthly.after.total === null
-                            ? tr("Thiếu dữ liệu")
-                            : money(
-                                (
-                                  BigInt(monthly.after.total) -
-                                  BigInt(monthly.before.total)
-                                ).toString(),
-                              )}
+                          monthly.after.total === null ? (
+                            tr("Thiếu dữ liệu")
+                          ) : (
+                            <ValueChange
+                              value={(
+                                BigInt(monthly.after.total) -
+                                BigInt(monthly.before.total)
+                              ).toString()}
+                            />
+                          )}
                         </strong>
+                        <p>{tr("Gồm cả tiền góp thêm và rút ra")}</p>
                       </article>
                       <article className="metric">
                         <h3>{tr("Đã góp thêm tháng này")}</h3>
@@ -401,7 +405,12 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                       </article>
                       <article className="metric">
                         <h3>{tr("Tiền lãi/lỗ tháng này")}</h3>
-                        <strong>{display(monthly.result)}</strong>
+                        <strong>
+                          <ProfitLoss
+                            value={monthly.result}
+                            missing={display(null)}
+                          />
+                        </strong>
                         <p>{tr("Đã loại vốn mở đầu và nạp/rút")}</p>
                       </article>
                     </div>

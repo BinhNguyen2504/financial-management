@@ -84,3 +84,7 @@ Bố cục mà tài khoản đã lưu giữ nguyên; người dùng cũ chỉ th
 ## Ngày giờ trên lời nhắn — 19/12/2026
 
 Lời nhắn ở Tổng quan hiện thêm thứ, ngày dương lịch, ngày âm lịch kèm năm Can Chi và giờ:phút theo giờ Việt Nam, đổi mỗi phút. Không đọc API, không đổi bố cục/widget đã lưu. Chi tiết tại [lời nhắn](quotes.md#ngày-giờ-dươngâm-lịch-trên-tổng-quan--19122026).
+
+## Số chính cao hơn trên điện thoại — 19/12/2026
+
+Ở màn hình ≤700px, nút **Tùy chỉnh Tổng quan** nằm sau các thẻ (trên chú thích cuối trang) thay vì dưới tiêu đề, để số của thẻ đầu tiên lên cao hơn. Desktop giữ nút ở đầu trang. Chỉ một nút hiện ở mỗi bề rộng; đóng hộp thoại Tùy chỉnh trả focus về đúng nút đang hiện.

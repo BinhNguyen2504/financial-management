@@ -269,7 +269,10 @@ test("goal dialog reads every money field back in VND", async ({
 }, info) => {
   await login(page);
   await page.goto("/goals");
-  await page.getByRole("button", { name: "Tạo mục tiêu đầu tiên" }).click();
+  await page
+    .locator(".goal-empty")
+    .getByRole("button", { name: "Tạo mục tiêu", exact: true })
+    .click();
   const dialog = page.getByRole("dialog");
   const target = dialog.getByLabel("Số tiền đích (VND)", { exact: true });
   await target.fill("100000000");

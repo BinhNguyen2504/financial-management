@@ -7,6 +7,9 @@
   gap: 20px;
   margin-bottom: 24px;
 }
+.overview-workspace > .overview-customize-end {
+  display: none;
+}
 .overview-heading > div {
   flex: 1;
   min-width: 0;
@@ -286,6 +289,15 @@
   .overview-heading > button {
     flex-basis: 100%;
   }
+  /* Phones: customise after the cards, so the first number sits higher. */
+  .overview-heading > .overview-customize-top {
+    display: none;
+  }
+  .overview-workspace > .overview-customize-end {
+    display: inline-flex;
+    margin-top: 16px;
+  }
+
   .overview-widget {
     padding: 18px;
   }

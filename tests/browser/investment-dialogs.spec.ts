@@ -514,22 +514,22 @@ test("wallet actions stay compact, named and keyboard accessible across widths",
     await page.mouse.move(0, 0);
     await expect(wallet.getByRole("button")).toHaveCount(4);
     for (const name of quick) {
+      // Wallet actions say what they do in text, so phones need no hover.
       const action = wallet.getByRole("button", { name, exact: true });
-      // Tooltips follow keyboard focus, not programmatic focus on its own.
-      await page.keyboard.press("Tab");
-      await action.focus();
-      const hint = detail.getByRole("tooltip");
-      await expect(hint).toHaveText(name);
-      await expect(action).toHaveAttribute("aria-describedby", /.+/);
+      await expect(action).toHaveText(name);
+      await expect(action).not.toHaveAttribute("data-tooltip");
       const box = await action.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(44);
       expect(box!.height).toBeGreaterThanOrEqual(44);
-      const tooltip = await hint.boundingBox();
-      expect(tooltip!.x).toBeGreaterThanOrEqual(0);
-      expect(tooltip!.x + tooltip!.width).toBeLessThanOrEqual(width);
-      await action.press("Escape");
-      await expect(hint).toHaveCount(0);
-      await expect(detail).toBeVisible();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      expect(
+        await action.evaluate((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const tops = [...range.getClientRects()].map((r) => r.top);
+          return Math.max(...tops) - Math.min(...tops);
+        }),
+      ).toBeLessThanOrEqual(4);
     }
     const layout = await detail.evaluate((element) => {
       const add = element

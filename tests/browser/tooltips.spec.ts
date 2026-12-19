@@ -70,12 +70,10 @@ test("icon commands explain themselves on hover and keyboard focus", async ({
   await expect(tooltip).toHaveCount(0);
 
   await details.click();
+  // Wallet actions are labelled in text, so keyboard focus shows no tooltip.
   const deposit = await tabTo(page, "Nạp tiền");
-  await expect(dialog.getByRole("tooltip")).toHaveText("Nạp tiền");
-  await expect(deposit).toHaveAttribute("aria-describedby", /.+/);
-  await page.keyboard.press("Escape");
+  await expect(deposit).toHaveText("Nạp tiền");
   await expect(tooltip).toHaveCount(0);
-  await expect(deposit).not.toHaveAttribute("aria-describedby", /.+/);
   await expect(dialog).toBeVisible();
   // A close button's tooltip never delays closing.
   const close = dialog.getByRole("button", { name: "Đóng", exact: true });

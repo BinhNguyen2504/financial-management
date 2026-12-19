@@ -870,8 +870,8 @@ export const help = {
     "To do them all at once, choose Fund them all at the top of the list.",
   "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.":
     "If you tapped by mistake, choose Undo in the message or next to Funded.",
-  "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong các hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.":
-    "Result: the jar changes to Funded and Left in jars goes up. The app only records it; no real money moves.",
+  "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong mọi hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.":
+    "Result: the jar changes to Funded and Left in all jars goes up. The app only records it; no real money moves.",
   "Ghi khoản vừa chi": "Record what you just spent",
   "Khi vừa trả tiền cho một việc đã có hũ.":
     "When you have just paid for something that has a jar.",

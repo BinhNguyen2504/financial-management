@@ -178,3 +178,7 @@ Tạo khoản tiết kiệm, ghi **Số tiền đang có** và **Góp thêm ti�
 Chi tiết khoản vàng có tab **Lịch sử giá**: mọi lần "Cập nhật giá vàng" cùng giá lúc nhập số dư đầu, mới nhất trước. Mỗi dòng có ngày, nguồn, giá bán lại tham chiếu theo đơn vị và mức Tăng/Giảm so với lần trước (số tiền và phần trăm, làm tròn nửa lên ở 0,01%); trên cùng là đường xu hướng nhỏ và mức thay đổi từ lần đầu. Hiện 10 lần gần nhất, nút "Xem tất cả". Chế độ ẩn số giấu số tiền và phần trăm.
 
 Dữ liệu đã có sẵn trong sổ (`book.prices`, chỉ thêm dòng) và đúng nguồn mà định giá đang dùng; không cần migration, không đổi API. Giá mua/bán trong giao dịch là giá giao dịch, không đưa vào lịch sử giá. Tính tại `src/domain/savings/price-history.ts` qua `src/domain/shared/value-history.ts` (BigInt, test `tests/value-history.test.ts`).
+
+## Biến động và lãi/lỗ tháng có chữ — 19/12/2026
+
+Thẻ **Biến động tháng** ghi Tăng/Giảm/Không đổi, dấu +/− và mũi tên, kèm chú thích "Gồm cả tiền góp thêm và rút ra" để phân biệt với lãi/lỗ. Thẻ **Tiền lãi/lỗ tháng này** dùng cùng cách ghi Lãi/Lỗ/Hòa vốn như các thẻ lãi/lỗ khác; thiếu định giá vẫn ghi "Thiếu định giá". Chế độ ẩn số giữ chữ, giấu số. Công thức và dữ liệu không đổi.

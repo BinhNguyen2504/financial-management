@@ -25,9 +25,13 @@ import { FundLedger } from "./ledger";
 import { fundDisplay } from "./linked";
 import { ProgressScene } from "./progress-scene";
 import { useFundsWorkspace } from "./use-funds-workspace";
+import { formatDecimal } from "@/i18n/format";
+import { useI18n } from "@/i18n/provider";
 
 export function FundsWorkspace() {
   const controller = useFundsWorkspace();
+  // "4,50 tháng" reads as "4,5 tháng": drop trailing zeros, keep the data.
+  const { locale } = useI18n();
   const {
     tr,
     view,
@@ -167,7 +171,8 @@ export function FundsWorkspace() {
             <div>
               <span>{tr("Quỹ khẩn cấp đủ trang trải")}</span>
               <strong>
-                {view.state.emergencyMonths.replace(".", ",")} {tr("tháng")}
+                {formatDecimal(view.state.emergencyMonths, locale)}{" "}
+                {tr("tháng")}
               </strong>
             </div>
           </section>

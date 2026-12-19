@@ -43,6 +43,9 @@ async function login(page: Page, seed = false) {
   await expect(
     page.getByRole("heading", { name: "Cài đặt", exact: true }),
   ).toBeVisible();
+  // The server-rendered page shows before React runs; wait until it can act,
+  // or a key pressed during hydration is lost (seen when the suite runs busy).
+  await expect(page.locator(".privacy-toggle")).toBeEnabled();
   if (seed) {
     const db = postgres(process.env.TEST_DATABASE_ADMIN_URL!, {
       max: 1,

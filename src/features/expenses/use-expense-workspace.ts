@@ -283,6 +283,18 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     required: sum(rows.map((r) => r.required)),
     spent: sum(rows.map((r) => (balancePending(r) ? "0" : r.spent))),
     left: sum(rows.map((r) => moneyLeft(r, balancePending(r)))),
+    /** The same total split by jar kind; Overview shows only the monthly part. */
+    monthlyLeft: sum(
+      rows
+        .filter((r) => r.kind === "monthly")
+        .map((r) => moneyLeft(r, balancePending(r))),
+    ),
+    accumulationLeft: sum(
+      rows
+        .filter((r) => r.kind !== "monthly")
+        .map((r) => moneyLeft(r, balancePending(r))),
+    ),
+    kinds: new Set(rows.map((r) => r.kind)).size,
   };
   const currentMonth = !!view && selectedMonth === view.today.slice(0, 7);
   const future = view ? selectedMonth > view.today.slice(0, 7) : false;

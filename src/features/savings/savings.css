@@ -92,6 +92,11 @@
   overflow-wrap: anywhere;
   margin-top: 12px;
 }
+/* A rise or a gain reads at the same size as the numbers beside it. */
+.savings-metrics strong .value-history-change {
+  font-size: inherit;
+  font-weight: inherit;
+}
 .savings-metrics p {
   margin-top: 8px;
   line-height: 1.6;

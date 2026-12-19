@@ -199,7 +199,6 @@ export const goals = {
   "Tính tiến độ theo": "Measure progress by",
   "Tạm dừng": "Pause",
   "Tạo mục tiêu": "Create goal",
-  "Tạo mục tiêu đầu tiên": "Create your first goal",
   "Tải dữ liệu mới": "Load latest data",
   "Tải lại": "Reload",
   "Tất cả": "All",

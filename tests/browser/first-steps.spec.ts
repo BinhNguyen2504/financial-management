@@ -151,7 +151,7 @@ test("a jar shows its money until the remaining amount is typed, then measures s
   await expect(jar).toContainText("3.000.000 ₫");
   await expect(jar).not.toContainText("Đã dùng 100%");
   await expect(page.locator(".expense-metrics")).toContainText(
-    "Còn trong các hũ3.000.000 ₫",
+    "Còn trong mọi hũ3.000.000 ₫",
   );
   await expect(page.locator("main")).toContainText(
     "1 hũ chưa ghi khoản chi nào.",

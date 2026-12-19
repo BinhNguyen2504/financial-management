@@ -154,3 +154,7 @@ Liên kết nằm trong dữ liệu nơi giữ: `savings { categoryId, fundId }`
 Hộp **Thiết lập Vườn an toàn** còn hai bước: (1) chọn các hũ chi tháng vẫn phải chi khi mất thu nhập; (2) **Muốn đủ sống mấy tháng?** với 3 / 6 / 9 / Khác, số tiền cần có hiện ngay dưới lựa chọn. Quỹ phát sinh và Quỹ chi dự kiến là tùy chọn (đánh dấu rồi nhập số tháng); khi dùng từ hai quỹ, có bước 3 xếp ưu tiên. Lần thiết lập đầu lưu ngay; thay đổi sau vẫn có xem trước.
 
 Hệ số `"0"` của `rainy_day`/`sinking` nghĩa là chưa dùng quỹ đó (mục tiêu 0, thẻ hiện **Chưa đặt mục tiêu / Đặt mục tiêu**); Quỹ khẩn cấp vẫn phải lớn hơn 0. Không đổi cách tính mục tiêu hay dữ liệu cũ. Khi chưa có hũ nào, hộp thoại hướng đến **Tạo hũ trước** thay vì cho nhập ước tính chi phí sinh hoạt (ước tính cần một dạng dữ liệu mới, chưa làm). Cách gọi "Living expense" đổi thành **Chi phí sinh hoạt**.
+
+## Số tháng không có số 0 thừa — 19/12/2026
+
+"Quỹ khẩn cấp đủ trang trải" ghi số tháng bỏ số 0 ở cuối phần thập phân ("4,5 tháng", "3 tháng") theo ngôn ngữ đang chọn. Giá trị lưu và API vẫn là chuỗi thập phân hai chữ số như cũ.

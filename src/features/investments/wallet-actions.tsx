@@ -61,26 +61,24 @@ export function WalletActions({
             <button
               type="button"
               key={kind}
-              className="expense-icon-button"
-              aria-label={tr(label)}
-              data-tooltip={tr(label)}
+              className="expense-secondary"
               onClick={() =>
                 edit({ type: "transaction", kind, categoryId: id })
               }
             >
-              <Icon size={18} aria-hidden="true" />
+              <Icon size={17} aria-hidden="true" />
+              {tr(label)}
             </button>
           ))}
         <button
           type="button"
-          className="expense-icon-button"
-          aria-label={tr("Thêm thao tác")}
-          data-tooltip={tr("Thêm thao tác")}
+          className="expense-secondary"
           aria-expanded={expanded}
           aria-controls={moreId}
           onClick={() => setExpanded(!expanded)}
         >
-          <Ellipsis size={18} aria-hidden="true" />
+          <Ellipsis size={17} aria-hidden="true" />
+          {tr("Thêm thao tác")}
         </button>
       </div>
       <div id={moreId} hidden={!expanded} className="investment-wallet-more">

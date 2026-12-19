@@ -22,6 +22,49 @@ export function basisPointsLabel(value: string, locale: Locale) {
   return `${whole}${locale === "vi" ? "," : "."}${fraction}%`;
 }
 
+/**
+ * A rise or a fall said in words, with an arrow and a sign besides the colour:
+ * "Tăng +600.000 ₫ (3,33%)". Privacy Mode keeps the word, hides the rest.
+ */
+export function ValueChange({
+  value,
+  basisPoints,
+}: {
+  value: string;
+  basisPoints?: string;
+}) {
+  const { t: tr, locale } = useI18n();
+  const money = useMoney(),
+    hidden = useMoneyHidden();
+  const n = BigInt(value);
+  const tone = n > 0n ? "up" : n < 0n ? "down" : "even";
+  const Icon = n > 0n ? ArrowUpRight : n < 0n ? ArrowDownRight : Minus;
+  const amount = money((n < 0n ? -n : n).toString());
+  return (
+    <span className={`value-history-change is-${tone}`}>
+      <Icon size={15} aria-hidden="true" />
+      <span>
+        {tone === "up"
+          ? tr("Tăng")
+          : tone === "down"
+            ? tr("Giảm")
+            : tr("Không đổi")}
+      </span>
+      {tone !== "even" && (
+        <>
+          {" "}
+          <span>
+            {hidden ? amount : `${tone === "up" ? "+" : "−"}${amount}`}
+          </span>
+          {basisPoints !== undefined && !hidden && (
+            <small> ({basisPointsLabel(basisPoints, locale)})</small>
+          )}
+        </>
+      )}
+    </span>
+  );
+}
+
 /** Evenly spaced by date, scaled to the series' own range. */
 function sparkPoints(rows: ValueHistoryRow[], width: number, height: number) {
   const times = rows.map((r) => Date.parse(`${r.date}T00:00:00Z`));
@@ -93,31 +136,11 @@ export function ValueHistory<Source extends string>({
 
   function change(row: ValueHistoryRow<Source>) {
     if (row.change === null) return null;
-    const n = BigInt(row.change);
-    const tone = n > 0n ? "up" : n < 0n ? "down" : "even";
-    const Icon = n > 0n ? ArrowUpRight : n < 0n ? ArrowDownRight : Minus;
-    const amount = money((n < 0n ? -n : n).toString());
     return (
-      <span className={`value-history-change is-${tone}`}>
-        <Icon size={15} aria-hidden="true" />
-        {tone === "up"
-          ? tr("Tăng")
-          : tone === "down"
-            ? tr("Giảm")
-            : tr("Không đổi")}
-        {tone !== "even" && (
-          <>
-            {" "}
-            {hidden ? amount : `${tone === "up" ? "+" : "−"}${amount}`}
-            {row.changeBasisPoints !== null && !hidden && (
-              <small>
-                {" "}
-                ({basisPointsLabel(row.changeBasisPoints, locale)})
-              </small>
-            )}
-          </>
-        )}
-      </span>
+      <ValueChange
+        value={row.change}
+        basisPoints={row.changeBasisPoints ?? undefined}
+      />
     );
   }
 

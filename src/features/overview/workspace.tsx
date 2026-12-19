@@ -43,16 +43,23 @@ function AccountOverview({
   );
   const start =
     vm.draft || startHidden ? null : startState(vm.layout, vm.sources);
-  const customizeTrigger = useRef<HTMLButtonElement>(null);
+  // Wide screens keep "Tùy chỉnh" in the heading; phones show it after the
+  // cards so the first card's number sits higher. Only one is ever shown.
+  const customizeTop = useRef<HTMLButtonElement>(null);
+  const customizeEnd = useRef<HTMLButtonElement>(null);
+  const customizeTrigger = () =>
+    [customizeTop.current, customizeEnd.current].find(
+      (button) => button?.offsetParent,
+    ) ?? customizeTop.current;
   function openCustomizer() {
-    customizeTrigger.current?.focus({ preventScroll: true });
+    customizeTrigger()?.focus({ preventScroll: true });
     vm.open();
   }
   function closeCustomizer() {
     vm.edit(null);
     vm.setCustomizing(false);
     requestAnimationFrame(() =>
-      customizeTrigger.current?.focus({ preventScroll: true }),
+      customizeTrigger()?.focus({ preventScroll: true }),
     );
   }
   return (
@@ -68,8 +75,8 @@ function AccountOverview({
         </div>
         <Garden variant="jar" />
         <button
-          ref={customizeTrigger}
-          className="expense-secondary"
+          ref={customizeTop}
+          className="expense-secondary overview-customize-top"
           disabled={!configured || !vm.layoutReady}
           onClick={openCustomizer}
         >
@@ -195,6 +202,15 @@ function AccountOverview({
             />
           ))}
       </div>
+      <button
+        ref={customizeEnd}
+        className="expense-secondary overview-customize-end"
+        disabled={!configured || !vm.layoutReady}
+        onClick={openCustomizer}
+      >
+        <SlidersHorizontal size={17} aria-hidden="true" />
+        {t("Tùy chỉnh Tổng quan")}
+      </button>
       <p className="overview-footnote">
         {t(
           "Các sổ có thể theo dõi cùng một khoản tiền. Vì vậy, các số ở đây được trình bày riêng, không cộng thành tổng tài sản.",

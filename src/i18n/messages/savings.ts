@@ -124,6 +124,7 @@ export const savings = {
   "Không gồm chuyển nội bộ / mở đầu":
     "Excludes internal transfers / opening balances",
   "Tiền lãi/lỗ tháng này": "Gain/loss this month",
+  "Gồm cả tiền góp thêm và rút ra": "Includes money added and taken out",
   "Đã loại vốn mở đầu và nạp/rút":
     "Excludes opening capital and deposits/withdrawals",
   "Sổ đã đến hạn / sắp đến hạn trong 7 ngày":

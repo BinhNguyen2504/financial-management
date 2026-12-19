@@ -111,7 +111,8 @@ test("empty state and two-button footer have real spacing at every viewport", as
     await page.setViewportSize(viewport);
     await contentGap(page.locator(".goal-empty"));
     await page
-      .getByRole("button", { name: "Tạo mục tiêu đầu tiên", exact: true })
+      .locator(".goal-empty")
+      .getByRole("button", { name: "Tạo mục tiêu", exact: true })
       .click();
     await separated(page.locator(".dialog-footer-actions"), 12);
     if (viewport.width === 1440 || viewport.width === 390) {
@@ -122,7 +123,9 @@ test("empty state and two-button footer have real spacing at every viewport", as
     await page.getByRole("button", { name: "Hủy", exact: true }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Tạo mục tiêu đầu tiên", exact: true }),
+      page
+        .locator(".goal-empty")
+        .getByRole("button", { name: "Tạo mục tiêu", exact: true }),
     ).toBeFocused();
     expect(
       await page.evaluate(

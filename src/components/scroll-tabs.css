@@ -15,6 +15,27 @@
 .scroll-tabs > button:focus-visible {
   outline-offset: -2px;
 }
+/* More tabs past an edge: fade that edge so a cut label reads as "scroll
+   for more". A mask has no colour, so every theme and mode keeps working. */
+.scroll-tabs[data-more-end] {
+  --scroll-fade: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.scroll-tabs[data-more-start] {
+  --scroll-fade: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+.scroll-tabs[data-more-start][data-more-end] {
+  --scroll-fade: linear-gradient(
+    to right,
+    transparent,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent
+  );
+}
+.scroll-tabs:is([data-more-start], [data-more-end]) {
+  -webkit-mask-image: var(--scroll-fade);
+  mask-image: var(--scroll-fade);
+}
 @media (max-width: 800px) {
   .preview-tabs.scroll-tabs,
   .marketing-shell .preview-tabs.scroll-tabs {
@@ -59,6 +80,12 @@
   font-size: var(--font-size-14);
   font-weight: var(--weight-medium);
   cursor: pointer;
+}
+/* The strip alone sets the gap to its panel. A first child's own margin would
+   collapse through the panel, so its top moved when the tab changed and the
+   browser's scroll anchoring scrolled the page with it. */
+.scroll-tabs.page-tabs + [role="tabpanel"] > :first-child {
+  margin-top: 0;
 }
 .scroll-tabs.page-tabs > button:hover {
   color: var(--text);

@@ -531,8 +531,18 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     {
                       name: future
                         ? tr("Số dư dự kiến")
-                        : tr("Còn trong các hũ"),
+                        : tr("Còn trong mọi hũ"),
                       value: totals.left,
+                      // Overview counts only this month's spending jars; say
+                      // how this total splits so the two never look different.
+                      // A filtered list covers only some jars, so no split then.
+                      note:
+                        !future && !filtered && totals.kinds > 1
+                          ? tr("Hũ chi tháng này {0} · Hũ tích lũy {1}", {
+                              0: money(totals.monthlyLeft),
+                              1: money(totals.accumulationLeft),
+                            })
+                          : undefined,
                     },
                     {
                       name: future
@@ -551,12 +561,21 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       name: tr("Cần bỏ thêm tháng này"),
                       value: future ? totals.required : dueTotal,
                     },
-                  ].map((metric) => (
-                    <article className="metric" key={metric.name}>
-                      <h2>{metric.name}</h2>
-                      <p>{money(metric.value)}</p>
-                    </article>
-                  ))}
+                  ].map(
+                    (metric: {
+                      name: string;
+                      value: string;
+                      note?: string;
+                    }) => (
+                      <article className="metric" key={metric.name}>
+                        <h2>{metric.name}</h2>
+                        <p>{money(metric.value)}</p>
+                        {metric.note && (
+                          <small className="metric-note">{metric.note}</small>
+                        )}
+                      </article>
+                    ),
+                  )}
                 </section>
               )}
               <FilterOptions

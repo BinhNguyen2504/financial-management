@@ -92,3 +92,7 @@ Form nhóm trường, liên kết lỗi với ô nhập; xem trước chỉ hi�
 ## Form rõ ô bắt buộc — 18/12/2026
 
 Tên và số tiền đích có dấu `*`; hạn, số góp dự định mỗi tháng và ghi chú ghi "(không bắt buộc)" — để trống số góp nghĩa là 0. Khi tạo mục tiêu có hạn, form gợi ý "Cần góp khoảng … mỗi tháng để kịp hạn".
+
+## Một lối bắt đầu khi trống — 19/12/2026
+
+Khi chưa có mục tiêu nào, đầu trang không hiện nút "Tạo mục tiêu" nữa; chỉ thẻ trống có nút **Tạo mục tiêu**. Có mục tiêu đầu tiên thì nút ở đầu trang xuất hiện lại.

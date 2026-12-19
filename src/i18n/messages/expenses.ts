@@ -482,7 +482,9 @@ export const expenses = {
   "Hoàn tác bỏ tiền vào {0}": "Undo funding {0}",
   "Vừa chi từ {0}": "Just spent from {0}",
   "Đã bỏ vào hũ:": "Put into jars:",
-  "Còn trong các hũ": "Left in jars",
+  "Còn trong mọi hũ": "Left in all jars",
+  "Hũ chi tháng này {0} · Hũ tích lũy {1}":
+    "This month's spending jars {0} · Saving jars {1}",
   "Chưa chi": "Nothing spent yet",
   "Đã chi (chưa chốt)": "Spent (not final)",
   "Cần bỏ thêm tháng này": "Still to put in this month",

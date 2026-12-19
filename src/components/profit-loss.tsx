@@ -30,14 +30,19 @@ export function ProfitLoss({
   return (
     <span className={`profit-loss is-${tone}`}>
       {Icon && <Icon size={16} aria-hidden="true" />}
-      {tone === "gain"
-        ? tr("Lãi")
-        : tone === "loss"
-          ? tr("Lỗ")
-          : tr("Hòa vốn")}{" "}
-      {hidden
-        ? amount
-        : `${tone === "gain" ? "+" : tone === "loss" ? "−" : ""}${amount}`}
+      {/* Word and amount wrap as wholes, so a narrow card never splits "₫". */}
+      <span>
+        {tone === "gain"
+          ? tr("Lãi")
+          : tone === "loss"
+            ? tr("Lỗ")
+            : tr("Hòa vốn")}
+      </span>{" "}
+      <span>
+        {hidden
+          ? amount
+          : `${tone === "gain" ? "+" : tone === "loss" ? "−" : ""}${amount}`}
+      </span>
       {percent && !hidden && tone !== "even" && <small> ({percent})</small>}
     </span>
   );
