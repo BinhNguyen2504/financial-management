@@ -10,7 +10,8 @@ export default defineConfig({
   timeout: 60000,
   fullyParallel: false,
   outputDir: "artifacts/browser",
-  reporter: "list",
+  // On GitHub, failures are also marked on the run so they can be read without logs.
+  reporter: process.env.GITHUB_ACTIONS ? [["list"], ["github"]] : "list",
   use: {
     baseURL: process.env.TEST_BASE_URL,
     actionTimeout: 15000,

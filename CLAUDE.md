@@ -15,7 +15,7 @@ Node must be 22.12+. The Bash tool starts a fresh shell per call and the machine
 | `npm run check`                            | CI gate: lint → check:architecture → format:check → test → typecheck → build                  |
 | `npm test` / `npx vitest run tests/<file>` | Unit tests (excludes `*-postgres.test.ts`)                                                    |
 | `npm run test:db`                          | Isolated local PostgreSQL integration (needs `pg_config`/`PG_BIN`; never uses `DATABASE_URL`) |
-| `npm run test:e2e`                         | Browser tests on isolated production build + Auth double                                      |
+| `npm run test:e2e`                         | Browser tests on isolated production build + Auth double; the full suite also runs in CI job `browser` (since 2026-12-20) — locally run only the specs you touched |
 | `npm run dev`                              | http://127.0.0.1:3000 (works without `.env`: landing + login-setup state)                     |
 | `npm run data:preview`                     | Local review dataset (`review@example.test` / `12345678`)                                     |
 

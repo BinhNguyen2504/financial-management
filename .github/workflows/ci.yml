@@ -18,3 +18,36 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql
           npm run test:db
+  # The full browser suite (production build, Auth double, isolated
+  # PostgreSQL), run here so it no longer has to run on a laptop.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # The app and its tests assume Vietnam time, like the owner's machine.
+      TZ: Asia/Ho_Chi_Minh
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: PostgreSQL and Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          google-chrome --version
+      - name: Browser tests
+        run: npm run test:e2e
+      - name: Keep traces and screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failures
+          path: |
+            artifacts/browser/
+            artifacts/browser-next.log
+          retention-days: 7
+          if-no-files-found: ignore

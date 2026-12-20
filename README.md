@@ -172,7 +172,7 @@ npm run format:check
 npm run check
 ```
 
-`npm run check` kiểm lint, ranh giới kiến trúc, định dạng, unit, TypeScript và production build. CI dùng cùng lệnh và chạy thêm PostgreSQL integration; chưa xác nhận lượt chạy GitHub cho đợt refactor này. Xem [hướng dẫn bảo trì và thêm module](docs/11-source-maintenance.md).
+`npm run check` kiểm lint, ranh giới kiến trúc, định dạng, unit, TypeScript và production build. CI dùng cùng lệnh và chạy thêm PostgreSQL integration; từ 20/12/2026 CI còn có job **browser** chạy toàn bộ `npm run test:e2e` (Chromium desktop + iPhone 13 giả lập, PostgreSQL tạm, Auth double, giờ Việt Nam) song song, lưu trace/ảnh lỗi 7 ngày khi có ca đỏ. Trên máy vẫn chạy được từng spec khi cần. Xem [hướng dẫn bảo trì và thêm module](docs/11-source-maintenance.md).
 
 DB/e2e cần PostgreSQL binaries (`initdb`, `pg_ctl`, `pg_config`); nếu không có trong PATH, đặt PG_BIN. Runner tự tạo cluster local riêng, không dùng credentials cloud. E2e cần Google Chrome trên máy và sử dụng Auth double local, không gửi email thật. Bật Firefox/WebKit bằng `TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e`; các browser tương ứng phải được cài trên máy. Kết quả được ghi trong artifacts, đã loại khỏi Git; chưa thay thế smoke test cloud.
 
