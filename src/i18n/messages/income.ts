@@ -89,6 +89,10 @@ export const income = {
   "Nguồn thu đều đặn": "Regular categories",
   "Tóm tắt thu nhập tháng": "Monthly income summary",
   "Tổng đã ghi nhận ·": "Recorded total ·",
+  "Cả {0}: {1}": "All of {0}: {1}",
+  "{0}: {1}": "{0}: {1}",
+  "{0}: {1} · tháng này nhiều hơn {2}%": "{0}: {1} · this month {2}% more",
+  "{0}: {1} · tháng này ít hơn {2}%": "{0}: {1} · this month {2}% less",
   "Chỉ để ghi nhận: không tự cộng vào tài khoản hay hũ.":
     "For your records only: it does not add to an account or a jar.",
   "Chưa nhập nghĩa là chưa ghi nhận thu nhập. Nhập 0 ₫ để xác nhận tháng này không có thu nhập từ danh mục này.":

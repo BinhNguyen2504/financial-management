@@ -1,4 +1,5 @@
 "use client";
+import { previousMonth as monthBefore } from "@/domain/shared/month-compare";
 import { useViewState } from "@/components/use-view-state";
 
 import { useI18n } from "@/i18n/provider";
@@ -163,6 +164,14 @@ export function useIncomeWorkspace({
   const total = rows.some((r) => r.amount !== null)
     ? rows.reduce((n, r) => n + BigInt(r.amount ?? 0), 0n).toString()
     : null;
+  // Last month's received total as a reference line (same year's book only:
+  // January has no December row here, so no line then).
+  const previousMonth = monthBefore(selectedMonth);
+  const previousRows =
+    view?.rows.filter((r) => r.month === previousMonth) ?? [];
+  const previousTotal = previousRows.some((r) => r.amount !== null)
+    ? previousRows.reduce((n, r) => n + BigInt(r.amount ?? 0), 0n).toString()
+    : null;
   const missing = future
     ? 0
     : fixedRows.filter((r) => r.amount === null && isIncomeDue(r, today))
@@ -250,6 +259,8 @@ export function useIncomeWorkspace({
     selectedMonth,
     displayMoney,
     total,
+    previousMonth,
+    previousTotal,
     missing,
     upcoming,
     fixedRows,

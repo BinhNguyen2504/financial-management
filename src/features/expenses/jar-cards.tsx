@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useMoney } from "@/components/privacy";
 import { moneyLeft, needsAttention } from "@/domain/expenses/balance";
@@ -8,6 +8,9 @@ import type { ExpenseRow } from "@/domain/expenses/types";
 import { useI18n } from "@/i18n/provider";
 import { JarProgress } from "./jar-progress";
 import { canMarkFunded, isFunded } from "./use-funded-toggle";
+
+/** More jars than this with nothing to do today fold under "Các hũ khác (n)". */
+const FOLD_AFTER = 6;
 
 /**
  * Phone list: one short row per jar. Tapping it opens the jar with every figure
@@ -79,16 +82,29 @@ export function JarCards({
       </li>
     );
   };
+  // A long list folds the jars that need nothing today, so the ones that do
+  // fill the screen; a short list stays open (nothing to look for).
+  const folded = attention.length > 0 && rest.length > FOLD_AFTER;
   return (
     <div className="expense-mobile-cards">
       {attention.length > 0 && (
         <>
           <h3>{tr("Cần để ý")}</h3>
           <ul>{attention.map(card)}</ul>
-          {rest.length > 0 && <h3>{tr("Các hũ khác")}</h3>}
+          {rest.length > 0 && !folded && <h3>{tr("Các hũ khác")}</h3>}
         </>
       )}
-      {rest.length > 0 && <ul>{rest.map(card)}</ul>}
+      {folded ? (
+        <details className="expense-jar-rest">
+          <summary>
+            <span>{tr("Các hũ khác ({0})", { 0: rest.length })}</span>
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
+          <ul>{rest.map(card)}</ul>
+        </details>
+      ) : (
+        rest.length > 0 && <ul>{rest.map(card)}</ul>
+      )}
     </div>
   );
 }

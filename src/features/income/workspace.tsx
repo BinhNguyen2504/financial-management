@@ -1,4 +1,5 @@
 "use client";
+import { monthChange } from "@/domain/shared/month-compare";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { useUser } from "@/features/profile/user-provider";
@@ -74,6 +75,8 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
     selectedMonth,
     displayMoney,
     total,
+    previousMonth,
+    previousTotal,
     missing,
     upcoming,
     fixedRows,
@@ -176,6 +179,28 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
       </EmptyState>
     );
   }
+
+  // Last month as a reference under the total, like "spent" on Budgets: a
+  // running month shows only last month's figure (salary may not be in yet),
+  // a finished month also says how much more or less came in.
+  const previousLine = () => {
+    if (future || previousTotal === null) return undefined;
+    const before = monthName(previousMonth, locale);
+    if (selectedMonth === today.slice(0, 7))
+      return tr("Cả {0}: {1}", {
+        0: locale === "vi" ? before.toLowerCase() : before,
+        1: displayMoney(previousTotal),
+      });
+    const change = total === null ? null : monthChange(total, previousTotal);
+    if (!change)
+      return tr("{0}: {1}", { 0: before, 1: displayMoney(previousTotal) });
+    return tr(
+      change.direction === "more"
+        ? "{0}: {1} · tháng này nhiều hơn {2}%"
+        : "{0}: {1} · tháng này ít hơn {2}%",
+      { 0: before, 1: displayMoney(previousTotal), 2: change.percent },
+    );
+  };
   return (
     <div
       className="income-workspace expenses-workspace"
@@ -329,6 +354,11 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                         {monthName(selectedMonth, locale)}
                       </h2>
                       <strong>{displayMoney(total)}</strong>
+                      {previousLine() && (
+                        <small className="income-previous">
+                          {previousLine()}
+                        </small>
+                      )}
                       <p>
                         {!fixedRows.some((r) => r.active)
                           ? categories.length

@@ -146,3 +146,7 @@ Mỗi nguồn thu đều đặn có **ngày nhận trong tháng** (`receiveDay`,
 ## Cách gọi và lối tắt Ghi — 18/12/2026
 
 "Danh mục" → **nguồn thu**, "Thu phát sinh" → **Khoản thu khác**. Nút Ghi → **Vừa nhận tiền** ở thanh dưới mở `/income?add=income`: thiếu đúng một nguồn thu tháng này thì mở form nhập của nguồn đó, thiếu nhiều nguồn thì đưa về danh sách, chưa có nguồn thì mở form khoản thu khác. Không đổi dữ liệu hay API.
+
+## So với tháng trước — 20/12/2026
+
+Dưới "Tổng đã ghi nhận" có dòng tham chiếu tháng trước: tháng đang chạy ghi "Cả tháng …: số tiền"; tháng đã qua ghi thêm "tháng này nhiều hơn/ít hơn x%" (BigInt, làm tròn nửa lên; tháng trước bằng 0 hoặc bằng nhau thì chỉ ghi số). Ẩn với tháng tương lai, khi tháng trước chưa có số đã nhận, và ở tháng 1 (sổ theo năm không có tháng 12 năm trước). Chế độ ẩn số giữ chữ, giấu số.

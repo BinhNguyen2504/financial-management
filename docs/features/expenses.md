@@ -231,3 +231,7 @@ Thẻ đầu đổi tên thành **Còn trong mọi hũ** vì nó cộng mọi h�
 ## So với tháng trước và tên dễ hiểu — 20/12/2026
 
 "Đã chi (chưa chốt)" đổi thành **Đã chi tới hôm nay**, "Cần bỏ thêm tháng này" thành **Cần bỏ thêm vào hũ**. Dưới Đã chi có một dòng tham chiếu tháng trước, cùng quy tắc hũ chưa cập nhật số còn lại: tháng đang chạy ghi "Cả tháng …: số tiền" (không tính phần trăm vì tháng chưa xong); tháng đã qua ghi thêm "nhiều hơn/ít hơn x%" (BigInt, làm tròn nửa lên; tháng trước bằng 0 thì chỉ ghi số). Dòng này ẩn khi có bộ lọc, khi xem tháng tương lai hoặc khi tháng trước không có hũ trong dữ liệu đã tải. Trên điện thoại thẻ Còn trong mọi hũ chiếm cả hàng và giữ cỡ số lớn, bốn thẻ còn lại xếp 2×2.
+
+## Gom hũ trên điện thoại — 20/12/2026
+
+Danh sách thẻ hũ trên điện thoại (thứ tự mặc định) vẫn đặt nhóm **Cần để ý** lên đầu. Khi nhóm này có hũ và còn hơn 6 hũ khác, các hũ khác gom vào dòng **Các hũ khác (n)** có mũi tên, chạm để mở (`details`, mặc định đóng). Danh sách ngắn, thứ tự do người dùng chọn và desktop không đổi. Dòng so với tháng trước dưới Đã chi đổi câu thành "tháng này nhiều hơn/ít hơn x%" cho khớp Thu nhập.

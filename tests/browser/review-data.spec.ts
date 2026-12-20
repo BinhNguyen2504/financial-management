@@ -44,6 +44,9 @@ test("imported review data renders across budgets, income, savings, overview and
     await admin.end();
   }
   await page.goto("/budgets");
+  // Phones fold the jars that need nothing today under "Các hũ khác (n)".
+  if (info.project.name === "mobile")
+    await page.locator(".expense-jar-rest > summary").click();
   await expect(
     page.getByRole("button", { name: "Thúy đại học", exact: true }),
   ).toBeVisible();

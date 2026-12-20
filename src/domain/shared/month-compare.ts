@@ -5,11 +5,11 @@ export function previousMonth(month: string) {
 }
 
 /**
- * How this month's spending compares with last month's, both decimal strings
- * of whole đồng. The percent is whole, rounded half up, computed in BigInt;
+ * How a month's total (spending or income) compares with the month before,
+ * both decimal strings of whole đồng. The percent is whole, rounded half up, computed in BigInt;
  * none when last month was zero or the two are equal.
  */
-export function spendingChange(
+export function monthChange(
   now: string,
   then: string,
 ): { direction: "more" | "less"; percent: string } | null {

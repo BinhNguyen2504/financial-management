@@ -471,3 +471,10 @@ Các mục còn mở trong bản đánh giá UX sau đợt 5 (phương án A cù
 - **Chữ dễ đọc.** Mọi nhãn nhỏ (eyebrow) trong ứng dụng viết thường, không giãn chữ: "Không gian của bạn", "Không gian cá nhân", "Nội dung hướng dẫn", "Mỗi khoản tiền, một mục đích", "Tích lũy có lịch sử", "Thực nhận theo tháng", "Bước tiếp theo của bạn", "Năm 2026" và nhãn Quỹ theo 5 chủ đề (ví dụ "Vườn an toàn"). Thanh bên của bản minh họa trên landing ghi "Không gian cá nhân" giống ứng dụng; phần còn lại của landing giữ phong cách riêng. Bản minh họa Tổng quan trên landing vẫn đặt lời nhắn ở đầu (minh họa khung desktop).
 - **Một thang cỡ số.** Thêm token `--text-metric-compact` cho số phụ trong lưới thẻ hẹp; số chính đầu trang (Còn trong mọi hũ, Tài sản trong Đầu tư) giữ `--text-metric` và chiếm cả hàng trên điện thoại.
 - **Tài liệu.** README và đặc tả Tổng quan ghi 11 loại thẻ.
+
+## Đợt 7 — 20/12/2026
+
+Hai mục còn làm một phần trong bản đánh giá UX sau đợt 6. Không thêm tính năng, không đổi dữ liệu.
+
+- **So với tháng trước ở Thu nhập (mục 15).** Dưới "Tổng đã ghi nhận" có dòng nhỏ: tháng đang chạy ghi "Cả tháng 11/2026: …" (lương có thể chưa về, nên không so phần trăm); tháng đã qua ghi thêm "tháng này nhiều hơn/ít hơn x%". Dùng chung hàm thuần `domain/shared/month-compare.ts` với Chi tiêu (chuyển từ `domain/expenses`), BigInt, làm tròn nửa lên. Không hiện cho tháng tương lai hoặc khi tháng trước không có số đã nhận trong sổ năm đang xem (tháng 1 không có dòng). Chi tiêu dùng cùng câu "tháng này nhiều hơn/ít hơn".
+- **Danh sách hũ trên điện thoại (mục 10).** Khi có hũ cần để ý và hơn 6 hũ còn lại, các hũ còn lại gom vào một dòng "Các hũ khác (n)" có mũi tên, chạm để mở; danh sách ngắn giữ nguyên. Thứ tự do người dùng chọn vẫn hiện đủ như trước. Desktop không đổi.

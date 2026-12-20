@@ -25,6 +25,13 @@
   font-size: var(--font-size-14);
   color: var(--muted);
 }
+.income-summary .income-previous {
+  display: block;
+  margin: -4px 0 8px;
+  color: var(--muted);
+  font-size: var(--font-size-12);
+  line-height: 1.4;
+}
 .income-summary strong {
   display: block;
   margin-block: 8px;

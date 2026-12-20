@@ -1,5 +1,5 @@
 "use client";
-import { previousMonth as monthBefore } from "@/domain/expenses/month-compare";
+import { previousMonth as monthBefore } from "@/domain/shared/month-compare";
 import { validStringList } from "@/components/multi-select-filter";
 import {
   defaultExpenseSort,

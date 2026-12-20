@@ -1,5 +1,5 @@
 "use client";
-import { spendingChange } from "@/domain/expenses/month-compare";
+import { monthChange } from "@/domain/shared/month-compare";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { useUser } from "@/features/profile/user-provider";
@@ -273,12 +273,12 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         0: locale === "vi" ? before.toLowerCase() : before,
         1: money(previousSpent),
       });
-    const change = spendingChange(totals.spent, previousSpent);
+    const change = monthChange(totals.spent, previousSpent);
     if (!change) return tr("{0}: {1}", { 0: before, 1: money(previousSpent) });
     return tr(
       change.direction === "more"
-        ? "{0}: {1} · nhiều hơn {2}%"
-        : "{0}: {1} · ít hơn {2}%",
+        ? "{0}: {1} · tháng này nhiều hơn {2}%"
+        : "{0}: {1} · tháng này ít hơn {2}%",
       { 0: before, 1: money(previousSpent), 2: change.percent },
     );
   };
