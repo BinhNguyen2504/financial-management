@@ -157,6 +157,7 @@ export const landing = {
   "Kế hoạch tháng": "Monthly plan",
   "Chi hàng tháng · Đã dùng 65%": "Monthly spending · 65% used",
   "Chi hàng tháng · Đã dùng 56%": "Monthly spending · 56% used",
+  "THỰC NHẬN THEO THÁNG": "MONTHLY RECEIPTS",
   "ĐÃ CHI THEO THÁNG": "SPENT BY MONTH",
   "Nhìn rõ những khoản đang đầu tư.": "See your investments clearly.",
   "Theo dõi tài sản và tiền chờ, kèm ngày cập nhật giá trị.":

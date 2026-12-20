@@ -736,10 +736,15 @@
 .settings-toc ul {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   gap: 4px 6px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.settings-toc li {
+  max-width: 100%;
 }
 .settings-toc a {
   display: inline-flex;
@@ -747,10 +752,13 @@
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 22px;
   color: var(--text);
   text-decoration: none;
-  white-space: nowrap;
+  /* Wraps inside the pill on narrow screens or with enlarged text. */
+  max-width: 100%;
+  padding-block: 6px;
+  overflow-wrap: anywhere;
 }
 .settings-toc a:hover {
   border-color: var(--primary);

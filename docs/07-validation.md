@@ -1452,3 +1452,12 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Rà soát bất biến (agent `invariant-reviewer`): không vi phạm BigInt, ranh giới lớp, landing cố định hay i18n; đã sửa các điểm nêu ra (dòng tách ẩn khi lọc và docs nói rõ cách tính so với Tổng quan, tab đang chọn không nằm dưới mép mờ, bỏ thay đổi padding lời nhắn, xóa file thăm dò tạm, thêm test).
 - Đã rà catalog và landing/preview (không cần đổi), README, Help vi/en (câu "Còn trong mọi hũ"), UX và các đặc tả trên.
 
+## Trải nghiệm cho người mới, đợt 6 và test browser trên CI — 20/12/2026
+
+- Thay đổi: các mục còn mở trong bản đánh giá UX sau đợt 5 ([UX](04-ux-direction.md#đợt-6--20122026)). Không đổi công thức tiền, dữ liệu, API, sao lưu hay CSV; không có migration; không sửa `domain` ngoài hàm thuần mới `domain/expenses/month-compare.ts`.
+- Trên máy (Node 22.12.0, macOS): `npm run check` qua (368 source files / 0 violations, **531/531** unit gồm 4 ca mới cho tháng trước và làm tròn, typecheck, build). Không chạy `npm run test:db` trên máy vì không đổi server/repository/migration; CI chạy lượt này.
+- Lượt browser đầy đủ trên máy bị dừng chủ động ở 241 ca (0 lỗi) để chuyển sang CI. Xem bằng Playwright trên dữ liệu review local ở 360/390/1440px: Đầu tư ba thẻ và mục mở rộng, Tổng quan điện thoại (lời nhắn sau thẻ), Chi tiêu (số chính 28px, số phụ 18px, dòng "Cả tháng 11/2026", không cuộn ngang ở 360px), Báo cáo (bộ chọn tháng một hàng ở 360px sau khi sửa lưới), Cài đặt (mục lục).
+- CI GitHub, job `browser` mới (ubuntu-latest, Google Chrome hệ thống, Chromium desktop + mô phỏng iPhone 13, PostgreSQL tạm, Auth double, `TZ=Asia/Ho_Chi_Minh`), lượt đầu trên nhánh `ux-round-6`: **600 qua, 5 lỗi, 7 bỏ qua** (46,8 phút). 5 lỗi do đợt này: nhãn biểu đồ landing mượn khóa dịch "THỰC NHẬN THEO THÁNG" đã đổi (4 ca `landing-language`) và mục lục Cài đặt tràn ngang ở 320px/200% cỡ chữ (1 ca `settings-restore-layout`). Đã sửa; chạy lại hai spec trên máy: **18/18**. Kết quả CI sau bản sửa ghi ở commit/push kế tiếp.
+- Rà soát độc lập (invariant-reviewer): không vi phạm bất biến (BigInt, lớp, pageAccess, landing cố định); đã sửa các điểm nêu ra (eyebrow viết hoa còn sót, kiểm thử so tháng trước, focus sau "Về kỳ hiện tại", lưới ba thẻ Đầu tư trên tablet, tài liệu).
+- Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
+
