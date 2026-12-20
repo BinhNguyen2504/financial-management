@@ -183,7 +183,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
     >
       <div className="expense-page-heading illustrated-heading">
         <div className="heading-copy">
-          <p className="eyebrow">{tr("THỰC NHẬN THEO THÁNG")}</p>
+          <p className="eyebrow">{tr("Thực nhận theo tháng")}</p>
           <HelpPageTitle>{tr("Thu nhập")}</HelpPageTitle>
           <p className="lead">
             {tr(

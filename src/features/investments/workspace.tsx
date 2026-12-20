@@ -1,4 +1,5 @@
 "use client";
+import { useRef } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
@@ -51,6 +52,9 @@ function AccountInvestment(
   props: Parameters<typeof useInvestmentWorkspace>[0],
 ) {
   const controller = useInvestmentWorkspace(props);
+  // Back to today closes the date line; focus returns to its summary instead
+  // of falling to the page when the reset button goes away.
+  const dateSummary = useRef<HTMLElement>(null);
   const {
     setDetails,
     tr,
@@ -291,7 +295,7 @@ function AccountInvestment(
               className="investment-date"
               open={date !== initialToday ? true : undefined}
             >
-              <summary>
+              <summary ref={dateSummary}>
                 {date === initialToday
                   ? tr("Xem tài sản tại ngày khác")
                   : tr("Đang xem tài sản ngày {0}", {
@@ -311,7 +315,12 @@ function AccountInvestment(
                   />
                 </label>
                 {date !== initialToday && (
-                  <CurrentPeriodButton onClick={() => setDate(initialToday)} />
+                  <CurrentPeriodButton
+                    onClick={() => {
+                      setDate(initialToday);
+                      requestAnimationFrame(() => dateSummary.current?.focus());
+                    }}
+                  />
                 )}
               </div>
             </details>

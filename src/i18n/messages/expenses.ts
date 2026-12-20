@@ -76,7 +76,7 @@ export const expenses = {
   "Tìm biểu tượng": "Find an icon",
   "Ăn uống, xe, học tập…": "Food, transport, study…",
   Đóng: "Close",
-  NĂM: "YEAR",
+  "Năm {0}": "Year {0}",
   "Báo cáo chi tiêu": "Expense report",
   "Cách trình bày báo cáo": "Report presentation",
   Bảng: "Table",
@@ -126,7 +126,7 @@ export const expenses = {
     "Changes saved. Could not refresh data; try refreshing.",
   "Đã lưu thay đổi nhưng chưa tải lại được dữ liệu.":
     "Changes saved but data could not be refreshed.",
-  "MỖI KHOẢN TIỀN, MỘT MỤC ĐÍCH": "EVERY AMOUNT, A PURPOSE",
+  "Mỗi khoản tiền, một mục đích": "Every amount, a purpose",
   "Chi tiêu": "Expenses",
   "Chuẩn bị cho tháng này. Dành sẵn cho những đợt chi sắp tới.":
     "Prepare for this month. Set money aside for expenses ahead.",
@@ -205,7 +205,7 @@ export const expenses = {
     "A little care each day, so money can support what matters to you.",
   "Chăm sóc các hũ": "Tend your jars",
   "Đọc các chỉ số tháng": "Read the monthly figures",
-  "TỪNG BƯỚC NHỎ, MỖI THÁNG": "SMALL STEPS, EVERY MONTH",
+  "Từng bước nhỏ, mỗi tháng": "Small steps, every month",
   "Các hũ của bạn · {0}": "Your jars · {0}",
   "Bức tranh tháng này": "This month's picture",
   "hũ ·": "jars ·",

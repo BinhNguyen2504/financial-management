@@ -368,7 +368,7 @@ export function ProductPreview({
           <span className="preview-logo">
             <AppLogo size={24} /> Financial Manager
           </span>
-          <p>{tr("KHÔNG GIAN CÁ NHÂN")}</p>
+          <p>{tr("Không gian cá nhân")}</p>
           <ScrollTabs
             className="preview-tabs"
             role="tablist"

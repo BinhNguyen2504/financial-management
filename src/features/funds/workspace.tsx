@@ -238,7 +238,7 @@ export function FundsWorkspace() {
               <ThemeIcon size={24} />
             </span>
             <div>
-              <p className="eyebrow">{tr("BƯỚC TIẾP THEO CỦA BẠN")}</p>
+              <p className="eyebrow">{tr("Bước tiếp theo của bạn")}</p>
               {next ? (
                 <>
                   <h2>

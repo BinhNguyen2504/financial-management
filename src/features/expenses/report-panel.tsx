@@ -64,9 +64,7 @@ export function ExpenseReports({
     >
       <div className="expense-section-heading">
         <div>
-          <p className="eyebrow">
-            {tr("NĂM")} {view.currentYear}
-          </p>
+          <p className="eyebrow">{tr("Năm {0}", { 0: view.currentYear })}</p>
           <h2 id="expense-report-title">{tr("Báo cáo chi tiêu")}</h2>
         </div>
         <ScrollTabs

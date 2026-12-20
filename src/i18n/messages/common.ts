@@ -345,7 +345,7 @@ export const common = {
   "Xanh lục": "Green",
   "Tán lá, mầm xanh và những điều lớn lên từng ngày.":
     "Leaves, seedlings and a little growth each day.",
-  "VƯỜN AN TOÀN": "SAFETY GARDEN",
+  "Vườn an toàn": "Safety garden",
   "Đang mở Vườn an toàn…": "Opening your safety garden…",
   "Gốc rễ vững vàng": "Strong roots",
   "Một khoảng trời được che chở": "A sheltered space",
@@ -364,7 +364,7 @@ export const common = {
   "Dòng nước": "Water",
   "Dòng suối dịu, giọt nhỏ và khoảng nước bình yên.":
     "A gentle stream, small drops and calm waters.",
-  "NGUỒN NƯỚC AN TÂM": "A RESERVE OF CALM",
+  "Nguồn nước an tâm": "A reserve of calm",
   "Đang mở nguồn dự phòng…": "Opening your reserves…",
   "Nguồn dự trữ vững vàng": "A steady reserve",
   "Một mái che qua ngày mưa": "Shelter for a rainy day",
@@ -386,7 +386,7 @@ export const common = {
   Vàng: "Gold",
   "Đồng xu, ánh kim và những khoản tích lũy bền bỉ.":
     "Coins, a soft glow and steady savings.",
-  "KHO TÍCH LŨY AN TÂM": "A STORE OF CALM",
+  "Kho tích lũy an tâm": "A store of calm",
   "Đang mở kho dự phòng…": "Opening your reserve store…",
   "Kho dự trữ vững vàng": "A reliable store",
   "Một khoản dành sẵn cho ngày cần": "Something set aside for when you need it",
@@ -408,7 +408,7 @@ export const common = {
   Đỏ: "Red",
   "Đốm lửa, đèn lồng và hơi ấm từ từng khoản để dành.":
     "Sparks, lanterns and the warmth of each amount saved.",
-  "GIỮ LỬA AN TÂM": "KEEPING CALM ALIGHT",
+  "Giữ lửa an tâm": "Keeping calm alight",
   "Đang mở khoảng ấm dự phòng…": "Opening your warm reserves…",
   "Giữ một nguồn ấm vững vàng": "A steady source of warmth",
   "Một ngọn đèn qua ngày trở gió": "A lantern for stormy days",
@@ -431,7 +431,7 @@ export const common = {
   Nâu: "Brown",
   "Tầng đất, đồi núi và những bước tích lũy vững vàng.":
     "Layers of earth, hills and steady steps in saving.",
-  "NỀN TẢNG AN TÂM": "A FOUNDATION OF CALM",
+  "Nền tảng an tâm": "A foundation of calm",
   "Đang mở nền tảng dự phòng…": "Opening your reserve foundation…",
   "Nền móng vững vàng": "A strong foundation",
   "Một mái trú qua ngày trở gió": "Shelter for unsettled days",
@@ -468,7 +468,6 @@ export const common = {
   "Mảnh ghép này đang được xây dựng. Trong lúc chờ, bạn có thể chăm sóc các hũ và theo dõi tháng của mình trong Chi tiêu.":
     "This feature is being built. Meanwhile, you can manage your jars and follow your month in Expenses.",
   "Chi tiêu": "Expenses",
-  "KHÔNG GIAN CÁ NHÂN": "PERSONAL WORKSPACE",
   "Không gian cá nhân": "Personal workspace",
   "Một chút mỗi ngày, theo nhịp của bạn.":
     "A little each day, at your own pace.",

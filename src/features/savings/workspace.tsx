@@ -152,7 +152,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
     <div className="savings-workspace" onMouseDownCapture={focusPointerControl}>
       <div className="expense-page-heading illustrated-heading">
         <div className="heading-copy">
-          <p className="eyebrow">{tr("TÍCH LŨY CÓ LỊCH SỬ")}</p>
+          <p className="eyebrow">{tr("Tích lũy có lịch sử")}</p>
           <HelpPageTitle>{tr("Tiết kiệm")}</HelpPageTitle>
           <p className="lead">
             {tr("Tiền, sổ tiết kiệm và vàng — từng bước vun đắp theo tháng.")}

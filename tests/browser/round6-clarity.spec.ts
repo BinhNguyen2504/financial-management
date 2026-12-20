@@ -41,6 +41,7 @@ test("Investments opens with three numbers; cost, value and past dates wait one 
     .getByRole("button", { name: "Về kỳ hiện tại", exact: true })
     .click();
   await expect(date.locator("summary")).toHaveText("Xem tài sản tại ngày khác");
+  await expect(date.locator("summary")).toBeFocused();
 });
 
 test("Overview puts the first card before the quote on phones only", async ({

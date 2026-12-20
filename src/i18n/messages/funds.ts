@@ -75,7 +75,7 @@ export const funds = {
   "Mục tiêu đã xác nhận đang được giữ.":
     "Your confirmed targets are preserved.",
   "Xem lại mức sinh hoạt": "Review living costs",
-  "BƯỚC TIẾP THEO CỦA BẠN": "YOUR NEXT STEP",
+  "Bước tiếp theo của bạn": "Your next step",
   Còn: "Remaining",
   "theo mục tiêu bạn chọn. Bắt đầu bằng một khoản vừa sức.":
     "to meet your chosen target. Start with an affordable amount.",

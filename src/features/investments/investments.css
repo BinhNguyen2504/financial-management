@@ -25,7 +25,8 @@
 .investment-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  /* Top-aligned: opening the date line must not push the actions down. */
+  align-items: flex-start;
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -164,6 +165,19 @@
 .investment-metrics .metric {
   min-width: 0;
   padding: 22px;
+}
+/* Three summary numbers: one row when they fit, otherwise the total on its
+   own row and the other two side by side, never two plus a lone card. */
+.investment-metrics.investment-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .investment-metrics.investment-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .investment-metrics.investment-summary > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 .investment-metrics strong {
   display: block;

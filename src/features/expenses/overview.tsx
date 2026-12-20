@@ -123,7 +123,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
       <section aria-labelledby="month-overview-title">
         <div className="section-title overview-month-heading">
           <div>
-            <p className="eyebrow">{tr("TỪNG BƯỚC NHỎ, MỖI THÁNG")}</p>
+            <p className="eyebrow">{tr("Từng bước nhỏ, mỗi tháng")}</p>
             <h2 id="month-overview-title">
               {current
                 ? tr("Các hũ của bạn · {0}", { 0: monthName(current, locale) })

@@ -1,6 +1,6 @@
 # Tổng quan cá nhân hóa — cập nhật 29/10/2026
 
-Tổng quan giữ số liệu quan trọng của năm module. Mặc định có năm thẻ theo thứ tự Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn. Có 11 loại widget để tùy chỉnh (10 loại ban đầu, thêm thẻ Mục tiêu ngày 18/12/2026), mỗi loại tối đa một widget; có thể ẩn toàn bộ. Bố cục đã lưu được giữ nguyên, kể cả cấu hình sáu widget trước đây. Bộ mặc định mới chỉ dùng khi tài khoản chưa lưu cấu hình hoặc chọn Khôi phục mặc định rồi Lưu.
+Tổng quan giữ số liệu quan trọng của năm module. Mặc định ban đầu có năm thẻ theo thứ tự Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn; bố cục mặc định hiện tại có bảy thẻ (Chi tiêu, Cần chú ý, Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn — xem mục bên dưới). Có 11 loại widget để tùy chỉnh (10 loại ban đầu, thêm thẻ Mục tiêu ngày 18/12/2026), mỗi loại tối đa một widget; có thể ẩn toàn bộ. Bố cục đã lưu được giữ nguyên, kể cả cấu hình sáu widget trước đây. Bộ mặc định mới chỉ dùng khi tài khoản chưa lưu cấu hình hoặc chọn Khôi phục mặc định rồi Lưu.
 
 | Thẻ | Số liệu |
 | --- | --- |
@@ -79,7 +79,7 @@ Thẻ Chi tiêu và thẻ hũ dùng cùng quy tắc [hũ chưa cập nhật số
 
 Thẻ đầu tiên của bố cục mặc định là Chi tiêu với số **Còn trong các hũ chi tháng này** (cùng quy tắc hũ chưa ghi khoản chi: tính là còn nguyên), dưới là Đã chi, Mức tháng và hũ chi nhiều nhất. Thứ tự mặc định mới: Chi tiêu, Cần chú ý, Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn (bảy thẻ, 11 loại). **Cần chú ý** gọi tên từng hũ ("{hũ} vượt {số tiền}", "{hũ} chỉ còn {số tiền}") và mục tiêu quá hạn, mỗi dòng có Xem dẫn đến trang tương ứng. Thẻ **Mục tiêu** mới hiện tổng đã chuẩn bị, phần còn thiếu và số mục tiêu; server đọc thêm sổ Mục tiêu chỉ khi thẻ hoặc Cần chú ý bật.
 
-Bố cục mà tài khoản đã lưu giữ nguyên; người dùng cũ chỉ thấy thứ tự mới khi chọn Khôi phục mặc định rồi Lưu. Lời nhắn Một chút bình yên vẫn ở đầu Tổng quan; các trang khác đưa lời nhắn xuống cuối trang. Không có migration.
+Bố cục mà tài khoản đã lưu giữ nguyên; người dùng cũ chỉ thấy thứ tự mới khi chọn Khôi phục mặc định rồi Lưu. Lời nhắn Một chút bình yên vẫn ở đầu Tổng quan (từ 20/12/2026, trên điện thoại ≤700px lời nhắn hiển thị sau các thẻ); các trang khác đưa lời nhắn xuống cuối trang. Không có migration.
 
 ## Ngày giờ trên lời nhắn — 19/12/2026
 

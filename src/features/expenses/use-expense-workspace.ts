@@ -1,4 +1,5 @@
 "use client";
+import { previousMonth as monthBefore } from "@/domain/expenses/month-compare";
 import { validStringList } from "@/components/multi-select-filter";
 import {
   defaultExpenseSort,
@@ -298,13 +299,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   };
   // Last month's spending as a reference line, for the whole list only (a
   // filtered list covers some jars, so it would not compare like with like).
-  const previousMonth = (() => {
-    const index =
-      Number(selectedMonth.slice(0, 4)) * 12 +
-      Number(selectedMonth.slice(5, 7)) -
-      2;
-    return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
-  })();
+  const previousMonth = monthBefore(selectedMonth);
   const previousRows = filtered
     ? []
     : (view?.rows.filter((r) => r.month === previousMonth && r.active) ?? []);

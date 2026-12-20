@@ -69,7 +69,7 @@ export const income = {
   "Xóa {0}": "Delete {0}",
   Xóa: "Delete",
   "Chưa có khoản thu khác trong kỳ này.": "No one-off income in this period.",
-  "THỰC NHẬN THEO THÁNG": "MONTHLY RECEIPTS",
+  "Thực nhận theo tháng": "Monthly receipts",
   "Thu nhập": "Income",
   "Ghi nguồn thu đều đặn và khoản phát sinh, theo dõi từng tháng trong năm.":
     "Record regular sources and one-off income, and follow each month of the year.",

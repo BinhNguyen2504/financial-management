@@ -23,7 +23,7 @@ export const visualThemes = {
     description: "Tán lá, mầm xanh và những điều lớn lên từng ngày.",
     browserColors: { light: "#F7F3EB", dark: "#1F2520" },
     copy: {
-      fundsEyebrow: "VƯỜN AN TOÀN",
+      fundsEyebrow: "Vườn an toàn",
       fundsLoading: "Đang mở Vườn an toàn…",
       emergency: "Gốc rễ vững vàng",
       rainy_day: "Một khoảng trời được che chở",
@@ -47,7 +47,7 @@ export const visualThemes = {
     description: "Dòng suối dịu, giọt nhỏ và khoảng nước bình yên.",
     browserColors: { light: "#F2F7FA", dark: "#101D27" },
     copy: {
-      fundsEyebrow: "NGUỒN NƯỚC AN TÂM",
+      fundsEyebrow: "Nguồn nước an tâm",
       fundsLoading: "Đang mở nguồn dự phòng…",
       emergency: "Nguồn dự trữ vững vàng",
       rainy_day: "Một mái che qua ngày mưa",
@@ -71,7 +71,7 @@ export const visualThemes = {
     description: "Đồng xu, ánh kim và những khoản tích lũy bền bỉ.",
     browserColors: { light: "#FAF6EA", dark: "#241E13" },
     copy: {
-      fundsEyebrow: "KHO TÍCH LŨY AN TÂM",
+      fundsEyebrow: "Kho tích lũy an tâm",
       fundsLoading: "Đang mở kho dự phòng…",
       emergency: "Kho dự trữ vững vàng",
       rainy_day: "Một khoản dành sẵn cho ngày cần",
@@ -95,7 +95,7 @@ export const visualThemes = {
     description: "Đốm lửa, đèn lồng và hơi ấm từ từng khoản để dành.",
     browserColors: { light: "#FBF4F0", dark: "#291B1A" },
     copy: {
-      fundsEyebrow: "GIỮ LỬA AN TÂM",
+      fundsEyebrow: "Giữ lửa an tâm",
       fundsLoading: "Đang mở khoảng ấm dự phòng…",
       emergency: "Giữ một nguồn ấm vững vàng",
       rainy_day: "Một ngọn đèn qua ngày trở gió",
@@ -119,7 +119,7 @@ export const visualThemes = {
     description: "Tầng đất, đồi núi và những bước tích lũy vững vàng.",
     browserColors: { light: "#F8F4ED", dark: "#241F1A" },
     copy: {
-      fundsEyebrow: "NỀN TẢNG AN TÂM",
+      fundsEyebrow: "Nền tảng an tâm",
       fundsLoading: "Đang mở nền tảng dự phòng…",
       emergency: "Nền móng vững vàng",
       rainy_day: "Một mái trú qua ngày trở gió",

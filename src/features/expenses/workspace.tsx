@@ -1,4 +1,5 @@
 "use client";
+import { spendingChange } from "@/domain/expenses/month-compare";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { useUser } from "@/features/profile/user-provider";
@@ -272,20 +273,13 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         0: locale === "vi" ? before.toLowerCase() : before,
         1: money(previousSpent),
       });
-    const now = BigInt(totals.spent),
-      then = BigInt(previousSpent);
-    if (then === 0n || now === then)
-      return tr("{0}: {1}", { 0: before, 1: money(previousSpent) });
-    const change = now > then ? now - then : then - now;
-    // Whole percent, rounded half up, in BigInt like every other money figure.
-    const percent = ((change * 100n + then / 2n) / then).toString();
+    const change = spendingChange(totals.spent, previousSpent);
+    if (!change) return tr("{0}: {1}", { 0: before, 1: money(previousSpent) });
     return tr(
-      now > then ? "{0}: {1} · nhiều hơn {2}%" : "{0}: {1} · ít hơn {2}%",
-      {
-        0: before,
-        1: money(previousSpent),
-        2: percent,
-      },
+      change.direction === "more"
+        ? "{0}: {1} · nhiều hơn {2}%"
+        : "{0}: {1} · ít hơn {2}%",
+      { 0: before, 1: money(previousSpent), 2: change.percent },
     );
   };
   return (
@@ -295,7 +289,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     >
       <div className="expense-page-heading illustrated-heading">
         <div className="heading-copy">
-          <p className="eyebrow">{tr("MỖI KHOẢN TIỀN, MỘT MỤC ĐÍCH")}</p>
+          <p className="eyebrow">{tr("Mỗi khoản tiền, một mục đích")}</p>
           <HelpPageTitle>{tr("Chi tiêu")}</HelpPageTitle>
           <p className="lead">
             {tr("Chuẩn bị cho tháng này. Dành sẵn cho những đợt chi sắp tới.")}

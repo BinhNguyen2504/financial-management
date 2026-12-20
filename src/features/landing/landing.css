@@ -240,7 +240,7 @@
 .preview-sidebar > p {
   font-size: var(--font-size-12);
   font-weight: var(--weight-strong);
-  letter-spacing: 1.1px;
+  letter-spacing: 0;
   color: var(--muted);
   margin: 36px 12px 12px;
 }
@@ -1539,7 +1539,6 @@
 }
 .preview-sidebar > p {
   margin: 24px 10px 12px;
-  letter-spacing: 0.6px;
 }
 .preview-sidebar-note {
   padding: 24px 10px 0;

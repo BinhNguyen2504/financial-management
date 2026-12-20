@@ -93,7 +93,7 @@ export const savings = {
   Sửa: "Edit",
   "Hủy giao dịch {0}": "Void transaction {0}",
   "Hủy giao dịch": "Void transaction",
-  "TÍCH LŨY CÓ LỊCH SỬ": "SAVINGS WITH A HISTORY",
+  "Tích lũy có lịch sử": "Savings with a history",
   "Chăm chút": "Caring for",
   "ngày mai.": "tomorrow.",
   "Tiền, sổ tiết kiệm và vàng — từng bước vun đắp theo tháng.":
