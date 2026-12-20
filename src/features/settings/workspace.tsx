@@ -72,18 +72,48 @@ export function SettingsWorkspace() {
   return (
     <div className="settings-workspace">
       <header className="settings-heading">
-        <p className="eyebrow">{tr("KHÔNG GIAN CỦA BẠN")}</p>
+        <p className="eyebrow">{tr("Không gian của bạn")}</p>
         <HelpPageTitle>{tr("Cài đặt")}</HelpPageTitle>
         <p className="lead">
           {tr("Quản lý dữ liệu của bạn và cách sử dụng ứng dụng.")}
         </p>
       </header>
       <PageGuide pageId="settings" />
-      <section className="panel settings-appearance">
+      {/* A long page: name its parts up front, the one that erases data last. */}
+      <nav className="settings-toc" aria-label={tr("Trên trang này")}>
+        <span>{tr("Trên trang này")}</span>
+        <ul>
+          <li>
+            <a href="#settings-appearance">{tr("Ngôn ngữ và giao diện")}</a>
+          </li>
+          <li>
+            <a href="#settings-data">{tr("Sao lưu và khôi phục")}</a>
+          </li>
+          <li>
+            <a href="#settings-install">{tr("Cài lên màn hình chính")}</a>
+          </li>
+          {user && (
+            <li>
+              <a href="#reset-data" className="settings-toc-danger">
+                {tr("Làm trống dữ liệu tài chính")}
+              </a>
+            </li>
+          )}
+        </ul>
+      </nav>
+      <section
+        className="panel settings-appearance"
+        id="settings-appearance"
+        aria-label={tr("Ngôn ngữ và giao diện")}
+      >
         <LanguagePicker />
         <ThemePicker />
       </section>
-      <section className="settings-data" aria-labelledby="data-heading">
+      <section
+        className="settings-data"
+        id="settings-data"
+        aria-labelledby="data-heading"
+      >
         <div className="settings-section-heading">
           <div className="settings-section-title">
             <h2 id="data-heading">{tr("Sao lưu và khôi phục")}</h2>
@@ -427,7 +457,7 @@ export function SettingsWorkspace() {
           </section>
         </div>
       </section>
-      <AnimatedDetails className="panel settings-install">
+      <AnimatedDetails className="panel settings-install" id="settings-install">
         <summary>
           <Smartphone size={22} aria-hidden="true" />
           <span>

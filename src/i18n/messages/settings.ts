@@ -238,7 +238,9 @@ export const settings = {
     "We could not confirm whether your backup was restored. Restore again to check.",
   "Đã lưu hồ sơ cá nhân từ bản sao lưu.":
     "Personal profile restored from backup.",
-  "KHÔNG GIAN CỦA BẠN": "YOUR WORKSPACE",
+  "Không gian của bạn": "Your workspace",
+  "Trên trang này": "On this page",
+  "Ngôn ngữ và giao diện": "Language and appearance",
   "Cài đặt": "Settings",
   "Quản lý dữ liệu của bạn và cách sử dụng ứng dụng.":
     "Manage your data and how you use the app.",

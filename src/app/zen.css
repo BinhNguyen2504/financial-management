@@ -24,7 +24,7 @@ h1 span {
 }
 .nav-label {
   font-size: var(--font-size-12);
-  letter-spacing: 1.2px;
+  letter-spacing: 0;
 }
 .navigation a {
   border-radius: 13px;
@@ -48,6 +48,11 @@ h1 span {
   font-size: var(--font-size-12);
   margin-bottom: 12px;
   letter-spacing: 1.3px;
+}
+/* In the app, small labels read as words, not spaced capitals. */
+.app-shell .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
 }
 .panel,
 .metric,

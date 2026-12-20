@@ -296,6 +296,21 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     ),
     kinds: new Set(rows.map((r) => r.kind)).size,
   };
+  // Last month's spending as a reference line, for the whole list only (a
+  // filtered list covers some jars, so it would not compare like with like).
+  const previousMonth = (() => {
+    const index =
+      Number(selectedMonth.slice(0, 4)) * 12 +
+      Number(selectedMonth.slice(5, 7)) -
+      2;
+    return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
+  })();
+  const previousRows = filtered
+    ? []
+    : (view?.rows.filter((r) => r.month === previousMonth && r.active) ?? []);
+  const previousSpent = previousRows.length
+    ? sum(previousRows.map((r) => (balancePending(r) ? "0" : r.spent)))
+    : null;
   const currentMonth = !!view && selectedMonth === view.today.slice(0, 7);
   const future = view ? selectedMonth > view.today.slice(0, 7) : false;
   const funding = sum(
@@ -335,6 +350,8 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     month,
     tab,
     archivedTotals,
+    previousMonth,
+    previousSpent,
     money,
     archivedMonths,
     kind,

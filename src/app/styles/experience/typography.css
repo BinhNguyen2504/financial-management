@@ -19,6 +19,9 @@
   --text-dialog-title: var(--font-size-20);
   --text-group-title: var(--font-size-18);
   --text-metric: clamp(1.5rem, 2.5vw, 2rem);
+  /* Secondary numbers in a compact card grid; the page's lead number keeps
+     --text-metric at every width. */
+  --text-metric-compact: var(--font-size-18);
   --weight-regular: 400;
   --weight-medium: 600;
   --weight-strong: 700;

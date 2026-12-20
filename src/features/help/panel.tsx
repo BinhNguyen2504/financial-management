@@ -277,7 +277,7 @@ export function HelpPanel({
             </div>
             <GuideSummary pageId={shown.pageId} />
             <nav aria-label={tr("Mục lục hướng dẫn")} className="help-toc">
-              <p className="help-eyebrow">{tr("NỘI DUNG HƯỚNG DẪN")}</p>
+              <p className="help-eyebrow">{tr("Nội dung hướng dẫn")}</p>
               <ol>
                 {article.sections.map((section, index) => (
                   <li key={section.id}>

@@ -28,7 +28,7 @@ export const help = {
     "Could not load the guide. Try again or close it to continue your work.",
   "Thử lại hướng dẫn": "Retry guide",
   "Mục lục hướng dẫn": "Guide contents",
-  "NỘI DUNG HƯỚNG DẪN": "GUIDE CONTENTS",
+  "Nội dung hướng dẫn": "Guide contents",
   "Nguyên tắc cốt lõi": "Core principle",
   "Cần nhớ": "Remember",
   "**Kết quả:**": "**Result:**",

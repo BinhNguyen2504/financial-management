@@ -46,7 +46,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       </span>
                     </Link>
                   </div>
-                  <p className="nav-label">{tr("KHÔNG GIAN CÁ NHÂN")}</p>
+                  <p className="nav-label">{tr("Không gian cá nhân")}</p>
                   <Navigation />
                   <div className="sidebar-note">
                     <span className="status-dot" />

@@ -227,3 +227,7 @@ Dành cho người mới dùng: tạo được hũ đầu tiên mà không phả
 ## Còn trong mọi hũ — 19/12/2026
 
 Thẻ đầu đổi tên thành **Còn trong mọi hũ** vì nó cộng mọi hũ đang hiện, gồm cả hũ tích lũy; Tổng quan chỉ cộng hũ chi tháng này ("Còn trong các hũ chi tháng này"). Khi danh sách có cả hai loại hũ và không bật bộ lọc nào, dưới số có dòng nhỏ "Hũ chi tháng này … · Hũ tích lũy …"; phần hũ chi tháng này dùng cùng cách tính với số ở Tổng quan (Tổng quan cộng cả hũ đã ngừng nếu tháng này còn tiền). Đang lọc thì tổng chỉ gồm các hũ đang hiện nên không có dòng tách. Tháng tương lai vẫn là "Số dư dự kiến", không có dòng tách. Cùng quy tắc tính (hũ chưa ghi khoản chi tính là còn nguyên); không đổi dữ liệu, API hay CSV.
+
+## So với tháng trước và tên dễ hiểu — 20/12/2026
+
+"Đã chi (chưa chốt)" đổi thành **Đã chi tới hôm nay**, "Cần bỏ thêm tháng này" thành **Cần bỏ thêm vào hũ**. Dưới Đã chi có một dòng tham chiếu tháng trước, cùng quy tắc hũ chưa cập nhật số còn lại: tháng đang chạy ghi "Cả tháng …: số tiền" (không tính phần trăm vì tháng chưa xong); tháng đã qua ghi thêm "nhiều hơn/ít hơn x%" (BigInt, làm tròn nửa lên; tháng trước bằng 0 thì chỉ ghi số). Dòng này ẩn khi có bộ lọc hoặc tháng trước không có hũ trong dữ liệu đã tải. Trên điện thoại thẻ Còn trong mọi hũ chiếm cả hàng và giữ cỡ số lớn, bốn thẻ còn lại xếp 2×2.

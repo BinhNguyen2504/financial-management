@@ -12,6 +12,8 @@ Mỗi danh mục sở hữu một hoặc nhiều ví tiền chờ; một ví ch�
 - **Tổng giá trị hiện tại:** giá trị tài sản đã mua + tiền chờ.
 - **Lãi/lỗ phần đang giữ:** giá trị tài sản đã mua − vốn đang đầu tư. Tỷ lệ chia cho vốn; vốn 0 hiển thị `—`.
 
+Từ 20/12/2026, đầu tab Khoản đầu tư chỉ hiện ba thẻ: Tài sản trong Đầu tư (tổng giá trị hiện tại), Lãi/lỗ phần đang giữ, Tiền chờ, mỗi thẻ một câu giải thích. Vốn đang đầu tư và Giá trị tài sản đã mua nằm trong mục mở rộng "Xem vốn và giá trị phần đang giữ". Ô chọn ngày xem tài sản thu thành dòng "Xem tài sản tại ngày khác" (mở sẵn và ghi "Đang xem tài sản ngày …" khi không phải hôm nay). Công thức không đổi.
+
 Nạp 10 triệu, mua 7 triệu thì ví còn 3 triệu. Định giá phần đã mua thành 8 triệu: tổng danh mục 11 triệu, lãi 1 triệu. Tiền chờ không tham gia phép tính lãi/lỗ. Bán hết về ví 12 triệu rồi rút 4 triệu: tổng còn 8 triệu, vốn/giá trị tài sản/lãi lỗ bằng 0. Mua lại chỉ tính phần đang giữ mới.
 
 ## Luồng và giao diện

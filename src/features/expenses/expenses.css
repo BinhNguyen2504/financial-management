@@ -764,7 +764,7 @@ td > .expense-funded-state {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .expense-metrics p {
-    font-size: var(--font-size-18);
+    font-size: var(--text-metric-compact);
   }
 }
 @media (max-width: 639px) {
@@ -1245,7 +1245,7 @@ td > .expense-funded-state {
   }
   .app-shell .expense-metrics .metric:not(:first-child) > p {
     padding-top: 4px;
-    font-size: var(--font-size-16);
+    font-size: var(--text-metric-compact);
   }
 }
 

@@ -135,6 +135,8 @@ export const investments = {
     "Could not load investments. Try again; your draft is preserved.",
   "Tài sản trong Đầu tư": "Assets in Investments",
   "Vốn còn giữ": "Capital retained",
+  "Xem tài sản tại ngày khác": "See assets on another date",
+  "Đang xem tài sản ngày {0}": "Showing assets on {0}",
   "Tài sản đã mua và tiền chờ": "Assets bought and investment cash",
   "So với số vốn đã bỏ ra để mua": "Compared with the money you paid to buy",
   "Tiền trong ví, chưa dùng để mua": "Cash in wallets, not used to buy yet",

@@ -1,6 +1,7 @@
 "use client";
 import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
+import { MonthYearSelect } from "@/components/month-year-select";
 import { CurrentPeriodButton } from "@/components/view-controls";
 import { ActionOptions } from "@/components/action-options";
 import Link from "next/link";
@@ -265,43 +266,45 @@ function AccountReports({ configured }: { configured: boolean }) {
             <option value="year">{t("Năm")}</option>
           </select>
         </label>
-        <label>
-          {t("Năm")}
-          <select
-            value={query.year}
-            onChange={(e) => change({ year: Number(e.target.value) })}
-          >
-            {reportYears(query.year).map((year) => (
-              <option key={year}>{year}</option>
-            ))}
-          </select>
-        </label>
-        {query.period !== "year" && (
+        {query.period === "month" ? (
+          // Same one-line "◂ month year ▸" as Budgets and Income.
+          <MonthYearSelect
+            stepper
+            value={`${query.year}-${String(query.month).padStart(2, "0")}`}
+            onChange={(period) =>
+              change({
+                year: Number(period.slice(0, 4)),
+                month: Number(period.slice(5, 7)),
+              })
+            }
+          />
+        ) : (
           <label>
-            {t(query.period === "quarter" ? "Quý" : "Tháng")}
+            {t("Năm")}
             <select
-              value={
-                query.period === "quarter"
-                  ? Math.ceil(query.month / 3)
-                  : query.month
-              }
+              value={query.year}
+              onChange={(e) => change({ year: Number(e.target.value) })}
+            >
+              {reportYears(query.year).map((year) => (
+                <option key={year}>{year}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {query.period === "quarter" && (
+          <label>
+            {t("Quý")}
+            <select
+              value={Math.ceil(query.month / 3)}
               onChange={(e) =>
-                change({
-                  month:
-                    query.period === "quarter"
-                      ? (Number(e.target.value) - 1) * 3 + 1
-                      : Number(e.target.value),
-                })
+                change({ month: (Number(e.target.value) - 1) * 3 + 1 })
               }
             >
-              {Array.from(
-                { length: query.period === "quarter" ? 4 : 12 },
-                (_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {i + 1}
-                  </option>
-                ),
-              )}
+              {Array.from({ length: 4 }, (_, i) => (
+                <option key={i + 1} value={i + 1}>
+                  {i + 1}
+                </option>
+              ))}
             </select>
           </label>
         )}

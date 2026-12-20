@@ -745,7 +745,7 @@
     padding: 16px;
   }
   .savings-metrics strong {
-    font-size: var(--font-size-18);
+    font-size: var(--text-metric-compact);
   }
   .savings-tabs {
     gap: 0;

@@ -378,7 +378,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                         </p>
                         <p className="expense-muted">
                           {tr(
-                            "Số thu không tự tăng số dư tài khoản hoặc cấp tiền vào hũ.",
+                            "Chỉ để ghi nhận: không tự cộng vào tài khoản hay hũ.",
                           )}
                         </p>
                       </article>

@@ -32,6 +32,28 @@
 .investment-toolbar > .expense-actions {
   margin-left: auto;
 }
+.investment-date {
+  min-width: 0;
+  font-size: var(--font-size-14);
+}
+.investment-date > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  width: fit-content;
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+.investment-date[open] > summary {
+  color: var(--primary);
+}
+.investment-date-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding-bottom: 4px;
+}
 .investment-workspace label:not(.column-picker-row),
 .investment-form label:not(.column-picker-row) {
   display: grid;
@@ -183,7 +205,7 @@
 .investment-metrics-more dd {
   margin: 6px 0 0;
   color: var(--text);
-  font-size: var(--font-size-18);
+  font-size: var(--text-metric-compact);
   font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -486,7 +508,8 @@
   .investment-toolbar > .expense-actions {
     margin-left: 0;
   }
-  .investment-toolbar label {
+  .investment-toolbar label,
+  .investment-date {
     width: 100%;
   }
   .investment-metrics {
@@ -501,7 +524,10 @@
     grid-column: 1 / -1;
   }
   .investment-metrics strong {
-    font-size: var(--font-size-18);
+    font-size: var(--text-metric-compact);
+  }
+  .investment-metrics.investment-summary > :first-child strong {
+    font-size: var(--text-metric);
   }
   .investment-tabs {
     gap: 2px;

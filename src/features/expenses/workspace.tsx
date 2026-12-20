@@ -86,6 +86,8 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     month,
     tab,
     archivedTotals,
+    previousMonth,
+    previousSpent,
     money,
     archivedMonths,
     kind,
@@ -259,6 +261,33 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
       )}
     </>
   );
+  // Last month as a reference under "spent". While this month is still
+  // running only last month's figure is shown: a part month against a whole
+  // one would make every early week look like a big saving.
+  const spentComparison = () => {
+    if (future || previousSpent === null) return undefined;
+    const before = monthName(previousMonth, locale);
+    if (currentMonth)
+      return tr("Cả {0}: {1}", {
+        0: locale === "vi" ? before.toLowerCase() : before,
+        1: money(previousSpent),
+      });
+    const now = BigInt(totals.spent),
+      then = BigInt(previousSpent);
+    if (then === 0n || now === then)
+      return tr("{0}: {1}", { 0: before, 1: money(previousSpent) });
+    const change = now > then ? now - then : then - now;
+    // Whole percent, rounded half up, in BigInt like every other money figure.
+    const percent = ((change * 100n + then / 2n) / then).toString();
+    return tr(
+      now > then ? "{0}: {1} · nhiều hơn {2}%" : "{0}: {1} · ít hơn {2}%",
+      {
+        0: before,
+        1: money(previousSpent),
+        2: percent,
+      },
+    );
+  };
   return (
     <div
       className="expenses-workspace"
@@ -551,6 +580,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                           ? tr("Đã chi tới hôm nay")
                           : tr("Đã chi"),
                       value: totals.spent,
+                      note: spentComparison(),
                     },
                     { name: tr("Mức tháng"), value: totals.target },
                     {

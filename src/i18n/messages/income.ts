@@ -89,8 +89,8 @@ export const income = {
   "Nguồn thu đều đặn": "Regular categories",
   "Tóm tắt thu nhập tháng": "Monthly income summary",
   "Tổng đã ghi nhận ·": "Recorded total ·",
-  "Số thu không tự tăng số dư tài khoản hoặc cấp tiền vào hũ.":
-    "Income entries do not automatically increase account balances or fund jars.",
+  "Chỉ để ghi nhận: không tự cộng vào tài khoản hay hũ.":
+    "For your records only: it does not add to an account or a jar.",
   "Chưa nhập nghĩa là chưa ghi nhận thu nhập. Nhập 0 ₫ để xác nhận tháng này không có thu nhập từ danh mục này.":
     "Not entered means no receipt has been recorded. Enter 0 ₫ to confirm no income from this category this month.",
   "Nguồn thu đều đặn ·": "Regular categories ·",

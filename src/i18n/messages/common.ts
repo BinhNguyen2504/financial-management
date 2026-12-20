@@ -469,6 +469,7 @@ export const common = {
     "This feature is being built. Meanwhile, you can manage your jars and follow your month in Expenses.",
   "Chi tiêu": "Expenses",
   "KHÔNG GIAN CÁ NHÂN": "PERSONAL WORKSPACE",
+  "Không gian cá nhân": "Personal workspace",
   "Một chút mỗi ngày, theo nhịp của bạn.":
     "A little each day, at your own pace.",
   "Tài chính cá nhân": "Personal finances",
@@ -531,7 +532,7 @@ export const common = {
     "Could not load the guide. Try again or close it to continue your work.",
   "Thử lại hướng dẫn": "Retry guide",
   "Mục lục hướng dẫn": "Guide contents",
-  "NỘI DUNG HƯỚNG DẪN": "GUIDE CONTENTS",
+  "Nội dung hướng dẫn": "Guide contents",
   "Nguyên tắc cốt lõi": "Core principle",
   "Cần nhớ": "Remember",
   "**Kết quả:**": "**Result:**",

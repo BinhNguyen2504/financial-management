@@ -1,5 +1,5 @@
 export const profile = {
-  "KHÔNG GIAN CỦA BẠN": "YOUR WORKSPACE",
+  "Không gian của bạn": "Your workspace",
   "Thông tin cá nhân": "Personal details",
   "Một vài thông tin cơ bản để làm quen và giữ liên lạc.":
     "A few basic details to get acquainted and stay in touch.",

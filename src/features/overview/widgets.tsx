@@ -143,19 +143,20 @@ export function OverviewWidget({
                 {t("{0} hũ vượt mức tháng", { 0: number(v.over) })}
               </p>
             )}
+            {/* One short line: where the number comes from, and whether
+                it is still an estimate. */}
             <p className="expense-muted">
-              {t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")}
-            </p>
-            {v.total.provisional && (
-              <p className="expense-muted">
-                {v.pending > 0
+              {!v.total.provisional
+                ? t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")
+                : v.pending > 0
                   ? t(
-                      "Gồm {0} hũ chưa cập nhật số còn lại, đang tạm tính là đã chi hết.",
+                      "Tạm tính: {0} hũ chưa cập nhật số còn lại, đang coi như đã chi hết.",
                       { 0: number(v.pending) },
                     )
-                  : t("Tạm tính · đối chiếu số dư hũ để chính xác hơn.")}
-              </p>
-            )}
+                  : t(
+                      "Tạm tính từ các hũ bạn đã ghi, không phải số dư tài khoản.",
+                    )}
+            </p>
           </>
         );
   }

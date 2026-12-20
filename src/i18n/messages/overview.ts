@@ -352,8 +352,10 @@ export const overview = {
   "Ghi tiền tiết kiệm": "Record savings",
   "Đã xong": "Done",
   "Khi bạn sẵn sàng:": "When you are ready:",
-  "Gồm {0} hũ chưa cập nhật số còn lại, đang tạm tính là đã chi hết.":
-    "Includes {0} jars with no remaining amount yet, assumed fully spent.",
+  "Tạm tính: {0} hũ chưa cập nhật số còn lại, đang coi như đã chi hết.":
+    "Estimate: {0} jars have no updated balance and count as fully spent.",
+  "Tạm tính từ các hũ bạn đã ghi, không phải số dư tài khoản.":
+    "Estimated from the jars you recorded, not an account balance.",
   "Chưa cập nhật số còn lại": "Remaining amount not updated",
   "Tiền còn trong các hũ chi, số đã chi và mức tháng.":
     "Money left in spending jars, amount spent and monthly plan.",

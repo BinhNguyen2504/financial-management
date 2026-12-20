@@ -287,6 +287,15 @@
     width: 100%;
     min-width: 0;
   }
+  /* The month stepper needs its own row: arrows, month and year in one line.
+     The period kind then has half the row, so "Tháng" is never cut. */
+  .app-shell .reports-filters:has(> .month-year-field) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell .reports-filters > .month-year-field {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
   .app-shell .fund-workspace {
     gap: 16px;
   }

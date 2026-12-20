@@ -102,7 +102,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
     <div className="zen-overview">
       <section className="welcome-garden" aria-labelledby="welcome-title">
         <div>
-          <p className="eyebrow">{tr("KHÔNG GIAN TÀI CHÍNH CỦA BẠN")}</p>
+          <p className="eyebrow">{tr("Không gian tài chính của bạn")}</p>
           <HelpPageTitle id="welcome-title">
             {tr("Bình tâm hôm nay.")}
             <br />

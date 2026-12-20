@@ -191,7 +191,7 @@ svg {
 }
 .nav-label {
   font-size: var(--font-size-12);
-  letter-spacing: 1.4px;
+  letter-spacing: 0;
   font-weight: var(--weight-strong);
   padding: 10px 13px 12px;
   color: var(--muted);

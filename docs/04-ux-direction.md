@@ -455,3 +455,19 @@ Nhóm "Làm ngay" trong bản đánh giá UX đợt 4: sửa chỗ dễ đọc n
 - **Dải tab báo còn tab bị khuất.** Khi dải tab cuộn ngang còn tab ở mép trái/phải, mép đó mờ dần (mask, không phụ thuộc màu chủ đề) để chữ bị cắt đọc thành "còn nữa". Khoảng cách từ dải tab tới nội dung chỉ do dải tab quyết định (24px desktop, 12px điện thoại): phần tử đầu của panel không thêm margin-top. Khi bấm hoặc dùng phím trên dải tab, scroll anchoring của trang tạm tắt 600ms cho tới khi panel mới vẽ xong (biểu đồ đo bề rộng sau vài frame), nên đổi tab giữ nguyên vị trí trang thay vì nhảy theo phần tử còn lại sau khi đổi panel. Khi tự cuộn tới tab đang chọn, dải tab chừa lề tối đa 40px để tab đó không nằm dưới mép mờ.
 - **Số chính lên cao hơn trên điện thoại.** Ở Tổng quan ≤700px, nút "Tùy chỉnh Tổng quan" chuyển xuống sau các thẻ; desktop giữ nút ở đầu trang.
 - **Một lối bắt đầu.** Mục tiêu trống chỉ còn nút "Tạo mục tiêu" trong thẻ trống (đầu trang ẩn nút trùng cho đến khi có mục tiêu). Quỹ an toàn ghi "4,5 tháng" thay vì "4,50 tháng" (bỏ số 0 cuối, dữ liệu không đổi).
+
+## Đợt 6 — 20/12/2026
+
+Các mục còn mở trong bản đánh giá UX sau đợt 5 (phương án A cùng các mục nhỏ còn lại). Không thêm tính năng, không đổi công thức hay dữ liệu.
+
+- **Đầu tư ba số.** Đầu trang Đầu tư còn ba thẻ: **Tài sản trong Đầu tư** (tài sản đã mua và tiền chờ), **Lãi/lỗ phần đang giữ** (so với số vốn đã bỏ ra), **Tiền chờ** (tiền trong ví, chưa dùng để mua); mỗi thẻ một câu giải thích. Vốn đang đầu tư và Giá trị tài sản đã mua nằm trong mục mở rộng "Xem vốn và giá trị phần đang giữ" kèm công thức lãi/lỗ. Trên điện thoại thẻ tổng chiếm cả hàng.
+- **Việc nâng cao lùi lại.** Ô xem tài sản tại ngày khác thu thành một dòng "Xem tài sản tại ngày khác"; khi đang xem ngày cũ dòng đó ghi "Đang xem tài sản ngày …" và mở sẵn, kèm nút về hôm nay.
+- **Tổng quan trên điện thoại.** ≤700px: thẻ đầu tiên đứng đầu trang, lời nhắn (kèm ngày giờ) chuyển xuống cuối như các trang khác, rồi nút Tùy chỉnh và chú thích. Chỉ đổi thứ tự hiển thị; lời nhắn không có nút nên thứ tự bàn phím không đổi. Desktop giữ nguyên.
+- **Từ đời thường.** "Đã chi (chưa chốt)" → **Đã chi tới hôm nay**; "Cần bỏ thêm tháng này" → **Cần bỏ thêm vào hũ**; "Còn thiếu từng quỹ cộng lại" → **Các quỹ còn thiếu, cộng lại**; câu "Sổ riêng độc lập…" ở Mục tiêu nói rõ một khoản tiền có thể tính cho nhiều mục tiêu và khoản góp riêng không đổi Chi tiêu, Tiết kiệm hay Quỹ.
+- **Một câu dưới số.** Thẻ Chi tiêu ở Tổng quan còn một câu (nguồn số và có đang tạm tính hay không); ghi chú dưới thu nhập phát sinh rút thành "Chỉ để ghi nhận: không tự cộng vào tài khoản hay hũ."
+- **So với tháng trước.** Dưới "Đã chi" ở Chi tiêu: tháng đang chạy ghi "Cả tháng 11/2026: …" (không so phần trăm giữa nửa tháng và cả tháng); tháng đã qua ghi thêm "nhiều hơn/ít hơn x%" (BigInt, làm tròn nửa lên). Chỉ hiện khi không lọc và tháng trước có hũ.
+- **Báo cáo gọn hơn.** Kỳ "Tháng" dùng một hàng "◂ Tháng · Năm ▸" như Chi tiêu và Thu nhập; Quý/Năm giữ ô chọn.
+- **Cài đặt có mục lục.** Đầu trang có "Trên trang này": Ngôn ngữ và giao diện · Sao lưu và khôi phục · Cài lên màn hình chính · Làm trống dữ liệu tài chính (màu cảnh báo, vẫn ở cuối trang).
+- **Chữ dễ đọc.** Nhãn nhỏ trong ứng dụng ("Không gian của bạn", "Không gian cá nhân", "Nội dung hướng dẫn") viết thường, không giãn chữ. Landing giữ phong cách riêng.
+- **Một thang cỡ số.** Thêm token `--text-metric-compact` cho số phụ trong lưới thẻ hẹp; số chính đầu trang (Còn trong mọi hũ, Tài sản trong Đầu tư) giữ `--text-metric` và chiếm cả hàng trên điện thoại.
+- **Tài liệu.** README và đặc tả Tổng quan ghi 11 loại thẻ.

@@ -285,20 +285,36 @@ function AccountInvestment(
       ) : (
         <>
           <div className="investment-toolbar">
-            <label>
-              {tr("Xem tài sản tại ngày")}
-              <input
-                type="date"
-                value={date}
-                max={initialToday}
-                onChange={(e) => {
-                  if (e.target.value) setDate(e.target.value);
-                }}
-              />
-            </label>
-            {date !== initialToday && (
-              <CurrentPeriodButton onClick={() => setDate(initialToday)} />
-            )}
+            {/* Looking back is an advanced view: one quiet line until used,
+                and it says so plainly while a past date is shown. */}
+            <details
+              className="investment-date"
+              open={date !== initialToday ? true : undefined}
+            >
+              <summary>
+                {date === initialToday
+                  ? tr("Xem tài sản tại ngày khác")
+                  : tr("Đang xem tài sản ngày {0}", {
+                      0: formatDate(date, locale),
+                    })}
+              </summary>
+              <div className="investment-date-body">
+                <label>
+                  {tr("Xem tài sản tại ngày")}
+                  <input
+                    type="date"
+                    value={date}
+                    max={initialToday}
+                    onChange={(e) => {
+                      if (e.target.value) setDate(e.target.value);
+                    }}
+                  />
+                </label>
+                {date !== initialToday && (
+                  <CurrentPeriodButton onClick={() => setDate(initialToday)} />
+                )}
+              </div>
+            </details>
             <div className="expense-actions">
               <button
                 className="expense-primary"

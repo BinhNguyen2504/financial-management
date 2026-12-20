@@ -21,7 +21,7 @@ export function ProfileWorkspace() {
     <div className="profile-workspace">
       <div className="expense-page-heading">
         <div>
-          <p className="eyebrow">{tr("KHÔNG GIAN CỦA BẠN")}</p>
+          <p className="eyebrow">{tr("Không gian của bạn")}</p>
           <HelpPageTitle>{tr("Thông tin cá nhân")}</HelpPageTitle>
           <p className="lead">
             {tr("Một vài thông tin cơ bản để làm quen và giữ liên lạc.")}
