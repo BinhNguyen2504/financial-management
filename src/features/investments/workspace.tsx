@@ -37,6 +37,7 @@ import { InvestmentEditor } from "./editor";
 import { transactionNames } from "./editor-config";
 import { formatROI } from "./format";
 import { ProfitLoss } from "@/components/profit-loss";
+import { AnimatedDetails } from "@/components/animated-details";
 import { InvestmentReports } from "./report-panel";
 import { useInvestmentWorkspace } from "./use-investment-workspace";
 
@@ -421,42 +422,60 @@ function AccountInvestment(
               >
                 {tab === "portfolio" && (
                   <>
-                    <div className="investment-metrics">
-                      {[
-                        [tr("Tài sản trong Đầu tư"), state!.total],
-                        [
-                          tr("Vốn đang đầu tư"),
-                          sum(investments.map((p) => p.cost)),
-                        ],
-                        [tr("Tiền chờ"), sum(wallets.map((p) => p.cash))],
-                        [
-                          tr("Giá trị tài sản đã mua"),
-                          investments.some((p) => p.value === null)
-                            ? null
-                            : sum(investments.map((p) => p.value)),
-                        ],
-                        [tr("Lãi/lỗ phần đang giữ"), unrealized],
-                      ].map(([label, v]) => (
-                        <article className="panel metric" key={label}>
-                          <span>{label}</span>
-                          <strong>
-                            {label === tr("Lãi/lỗ phần đang giữ") ? (
-                              <ProfitLoss
-                                value={v}
-                                missing={tr("Thiếu định giá")}
-                              />
-                            ) : (
-                              display(v)
-                            )}
-                          </strong>
-                        </article>
-                      ))}
+                    {/* Three answers first: how much, gain or loss, cash not
+                        yet invested. Cost and bought value open on request. */}
+                    <div className="investment-metrics investment-summary">
+                      <article className="panel metric">
+                        <span>{tr("Tài sản trong Đầu tư")}</span>
+                        <strong>{display(state!.total)}</strong>
+                        <p>{tr("Tài sản đã mua và tiền chờ")}</p>
+                      </article>
+                      <article className="panel metric">
+                        <span>{tr("Lãi/lỗ phần đang giữ")}</span>
+                        <strong>
+                          <ProfitLoss
+                            value={unrealized}
+                            missing={tr("Thiếu định giá")}
+                          />
+                        </strong>
+                        <p>{tr("So với số vốn đã bỏ ra để mua")}</p>
+                      </article>
+                      <article className="panel metric">
+                        <span>{tr("Tiền chờ")}</span>
+                        <strong>
+                          {display(sum(wallets.map((p) => p.cash)))}
+                        </strong>
+                        <p>{tr("Tiền trong ví, chưa dùng để mua")}</p>
+                      </article>
                     </div>
-                    <p className="expense-muted">
-                      {tr(
-                        "Tổng giá trị gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần tài sản đang giữ.",
-                      )}
-                    </p>
+                    <AnimatedDetails className="investment-metrics-more">
+                      <summary>
+                        {tr("Xem vốn và giá trị phần đang giữ")}
+                      </summary>
+                      <dl>
+                        <div>
+                          <dt>{tr("Vốn đang đầu tư")}</dt>
+                          <dd>
+                            {display(sum(investments.map((p) => p.cost)))}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{tr("Giá trị tài sản đã mua")}</dt>
+                          <dd>
+                            {display(
+                              investments.some((p) => p.value === null)
+                                ? null
+                                : sum(investments.map((p) => p.value)),
+                            )}
+                          </dd>
+                        </div>
+                      </dl>
+                      <p className="expense-muted">
+                        {tr(
+                          "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tính vào lãi/lỗ.",
+                        )}
+                      </p>
+                    </AnimatedDetails>
                     {!categories.length ? (
                       <section className="panel investment-empty">
                         <Garden variant="sprout" />

@@ -71,8 +71,8 @@ export const goals = {
     "Choose a receiving goal for the transfer.",
   "Chọn nguồn cho mục tiêu liên kết; sổ riêng không dùng nguồn liên kết.":
     "Select sources for a linked goal; separate ledgers do not use linked sources.",
-  "Các cột mốc có thể trùng nguồn; không cộng tiến độ thành tổng tài sản. Sổ riêng độc lập với các chức năng khác.":
-    "Milestones may share sources; progress must not be added into total assets. Separate ledgers are independent of other sections.",
+  "Một khoản tiền có thể được tính cho nhiều mục tiêu, nên tiến độ các mục tiêu không cộng lại thành tổng tài sản. Khoản góp ghi riêng cho mục tiêu không làm thay đổi Chi tiêu, Tiết kiệm hay Quỹ.":
+    "The same money can count toward several goals, so goal progress is not added up into total assets. Contributions recorded only for a goal do not change Budgets, Savings or Funds.",
   "Cách chuẩn bị tiền": "Preparing the money",
   "Cách ghi nhận": "Tracking method",
   "Còn thiếu": "Remaining",

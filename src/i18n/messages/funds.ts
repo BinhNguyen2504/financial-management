@@ -48,7 +48,7 @@ export const funds = {
   "Sức đệm tài chính": "Financial cushion",
   "Tổng dự phòng": "Total reserves",
   "Tổng mục tiêu": "Total target",
-  "Còn thiếu từng quỹ cộng lại": "Sum of individual fund shortfalls",
+  "Các quỹ còn thiếu, cộng lại": "Still missing across funds",
   "Quỹ khẩn cấp đủ trang trải": "Emergency coverage",
   tháng: "months",
   "Nền tảng sinh hoạt": "Living cost foundation",

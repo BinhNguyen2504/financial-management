@@ -1,6 +1,6 @@
 # Tổng quan cá nhân hóa — cập nhật 29/10/2026
 
-Tổng quan giữ số liệu quan trọng của năm module. Mặc định có năm thẻ theo thứ tự Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn. Có 10 loại widget để tùy chỉnh, mỗi loại tối đa một widget; có thể ẩn toàn bộ. Bố cục đã lưu được giữ nguyên, kể cả cấu hình sáu widget trước đây. Bộ mặc định mới chỉ dùng khi tài khoản chưa lưu cấu hình hoặc chọn Khôi phục mặc định rồi Lưu.
+Tổng quan giữ số liệu quan trọng của năm module. Mặc định có năm thẻ theo thứ tự Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn. Có 11 loại widget để tùy chỉnh (10 loại ban đầu, thêm thẻ Mục tiêu ngày 18/12/2026), mỗi loại tối đa một widget; có thể ẩn toàn bộ. Bố cục đã lưu được giữ nguyên, kể cả cấu hình sáu widget trước đây. Bộ mặc định mới chỉ dùng khi tài khoản chưa lưu cấu hình hoặc chọn Khôi phục mặc định rồi Lưu.
 
 | Thẻ | Số liệu |
 | --- | --- |

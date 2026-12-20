@@ -548,7 +548,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       name: future
                         ? tr("Chưa chi")
                         : currentMonth
-                          ? tr("Đã chi (chưa chốt)")
+                          ? tr("Đã chi tới hôm nay")
                           : tr("Đã chi"),
                       value: totals.spent,
                     },
@@ -558,7 +558,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       value: funding,
                     },
                     {
-                      name: tr("Cần bỏ thêm tháng này"),
+                      name: tr("Cần bỏ thêm vào hũ"),
                       value: future ? totals.required : dueTotal,
                     },
                   ].map(

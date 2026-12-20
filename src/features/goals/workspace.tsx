@@ -323,7 +323,7 @@ function Workspace({
           )}
           <p className="goal-note">
             {tr(
-              "Các cột mốc có thể trùng nguồn; không cộng tiến độ thành tổng tài sản. Sổ riêng độc lập với các chức năng khác.",
+              "Một khoản tiền có thể được tính cho nhiều mục tiêu, nên tiến độ các mục tiêu không cộng lại thành tổng tài sản. Khoản góp ghi riêng cho mục tiêu không làm thay đổi Chi tiêu, Tiết kiệm hay Quỹ.",
             )}
           </p>
         </>

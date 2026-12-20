@@ -1045,7 +1045,7 @@ export const articles: HelpArticles = {
     [
       "Sổ riêng giữ số dư sau hoàn thành; rút hoặc chuyển hết trước khi lưu trữ.",
       "Ước tính tính cả tháng này, không giả định lợi nhuận và không tự ghi tiền góp.",
-      "Các cột mốc có thể trùng nguồn; không cộng tiến độ thành tổng tài sản. Sổ riêng độc lập với các chức năng khác.",
+      "Một khoản tiền có thể được tính cho nhiều mục tiêu, nên tiến độ các mục tiêu không cộng lại thành tổng tài sản. Khoản góp ghi riêng cho mục tiêu không làm thay đổi Chi tiêu, Tiết kiệm hay Quỹ.",
     ],
   ),
   reports: article(

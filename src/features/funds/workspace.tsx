@@ -165,7 +165,7 @@ export function FundsWorkspace() {
               <strong>{money(view.state.target)}</strong>
             </div>
             <div>
-              <span>{tr("Còn thiếu từng quỹ cộng lại")}</span>
+              <span>{tr("Các quỹ còn thiếu, cộng lại")}</span>
               <strong>{money(view.state.missing)}</strong>
             </div>
             <div>

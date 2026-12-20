@@ -16,8 +16,6 @@ export const investments = {
   Bitcoin: "Bitcoin",
   "Chọn ví tiền chờ": "Choose a cash wallet",
   "Thêm ví tiền chờ": "Add cash wallet",
-  "Tổng giá trị gồm tài sản đã mua và tiền chờ. Lãi/lỗ chỉ tính trên phần tài sản đang giữ.":
-    "Total value includes current holdings and available cash. Gain/loss covers current holdings only.",
   "Lọc loại giao dịch chỉ áp dụng dòng tiền và giao dịch; số dư và lãi/lỗ phần đang giữ luôn dùng đầy đủ lịch sử.":
     "Transaction type filters apply to cash flows and transactions; balances and current holdings gain/loss always use complete history.",
   "Biểu đồ lãi/lỗ phần đang giữ theo tháng, đơn vị VND":
@@ -137,6 +135,12 @@ export const investments = {
     "Could not load investments. Try again; your draft is preserved.",
   "Tài sản trong Đầu tư": "Assets in Investments",
   "Vốn còn giữ": "Capital retained",
+  "Tài sản đã mua và tiền chờ": "Assets bought and investment cash",
+  "So với số vốn đã bỏ ra để mua": "Compared with the money you paid to buy",
+  "Tiền trong ví, chưa dùng để mua": "Cash in wallets, not used to buy yet",
+  "Xem vốn và giá trị phần đang giữ": "See cost and value of what you hold",
+  "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tính vào lãi/lỗ.":
+    "Gain/loss = value of assets bought − cost invested. Investment cash is not part of gain/loss.",
   "Tiền chờ": "Investment cash",
   "Lãi/lỗ đã chốt": "Realised profit/loss",
   "Lãi/lỗ chưa chốt": "Unrealised profit/loss",

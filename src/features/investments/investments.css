@@ -155,6 +155,39 @@
   margin-top: 8px;
   line-height: 1.6;
 }
+/* Cost and bought value stay one tap away under the three main numbers. */
+.investment-metrics-more {
+  margin: -4px 0 20px;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.investment-metrics-more > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  width: fit-content;
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+.investment-metrics-more dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+.investment-metrics-more dl > div {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.investment-metrics-more dd {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: var(--font-size-18);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
 .investment-workspace [role="tabpanel"] > .panel,
 .investment-workspace [role="tabpanel"] > .investment-card-grid {
   margin: 24px 0;
@@ -462,6 +495,10 @@
   }
   .investment-metrics .metric {
     padding: 16px;
+  }
+  /* Total on its own row, gain/loss and cash side by side: no lone card. */
+  .investment-metrics.investment-summary > :first-child {
+    grid-column: 1 / -1;
   }
   .investment-metrics strong {
     font-size: var(--font-size-18);

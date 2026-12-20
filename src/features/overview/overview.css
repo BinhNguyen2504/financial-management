@@ -293,9 +293,26 @@
   .overview-heading > .overview-customize-top {
     display: none;
   }
+  /* Phones: the first card's number opens the page and the quote closes
+     it, as on the other working pages. Order is visual only; the quote has
+     no controls, so keyboard order is unchanged. */
+  .overview-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Outranks the shared working-page quote spacing in workspace-comfort.css. */
+  .zen-overview.overview-workspace > .daily-note {
+    order: 1;
+    margin: 24px 0 0;
+  }
   .overview-workspace > .overview-customize-end {
     display: inline-flex;
+    align-self: flex-start;
     margin-top: 16px;
+    order: 2;
+  }
+  .overview-workspace > .overview-footnote {
+    order: 3;
   }
 
   .overview-widget {
