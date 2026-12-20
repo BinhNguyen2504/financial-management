@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import { showAllJars } from "./helpers/jar-list";
 import { randomUUID } from "node:crypto";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { selectMonthYear } from "./helpers/month-year";
@@ -273,6 +274,7 @@ test("populated modules, nested dialogs and 200 percent text remain usable acros
     /createCategory|postTransaction|configureCategory|T\d{2}:\d{2}:\d{2}/,
   );
   await page.goto("/budgets");
+  await showAllJars(page);
   await page.getByRole("button", { name: "Du lịch", exact: true }).click();
   await boundedDialog(page);
   await page

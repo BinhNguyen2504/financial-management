@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import { showAllJars } from "./helpers/jar-list";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import {
@@ -379,6 +380,7 @@ test("income details retain their list after save and expenses keep tab context"
   await expect(page.getByRole("dialog")).toContainText("Đã sửa trong chi tiết");
   await page.keyboard.press("Escape");
   await page.goto("/budgets");
+  await showAllJars(page);
   await page.getByRole("button", { name: "Du lịch", exact: true }).click();
   const parent = page.getByRole("dialog");
   await parent.getByRole("tab", { name: /Các lần sử dụng/ }).click();

@@ -192,6 +192,8 @@ test("theme cards support keyboard, shared display mode, reload and cross-tab sy
   await expect(earth).toBeChecked();
   const other = await context.newPage();
   await other.goto("/settings");
+  // Wait for React, or the choice can be lost while the page hydrates.
+  await expect(other.locator(".privacy-toggle")).toBeEnabled();
   await other
     .getByRole("radio", { name: "Khu vườn — Xanh lục", exact: true })
     .check();

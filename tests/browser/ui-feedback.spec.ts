@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { showAllJars } from "./helpers/jar-list";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import {
@@ -38,6 +39,7 @@ async function review(page: Page) {
     await admin.end();
   }
   await page.goto("/budgets");
+  await showAllJars(page);
   await expect(
     page.getByRole("button", { name: "Du lịch", exact: true }),
   ).toBeVisible();
@@ -201,6 +203,7 @@ test("financial layouts align values and actions across themes and viewport size
       ]) {
         await page.goto(`/${route}`);
         await expect(page.locator("main h1")).toBeVisible();
+        if (route === "budgets") await showAllJars(page);
         if (route === "budgets")
           await expect(
             page.getByRole("button", { name: "Du lịch", exact: true }),
