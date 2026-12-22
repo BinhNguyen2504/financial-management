@@ -821,7 +821,7 @@ test("locations archive only at zero; canceled entries remain in history and lis
     page.getByRole("dialog").locator(".expense-error"),
   ).toContainText("bằng 0");
 });
-test("foreground refresh keeps drafts on network failure and clears data on auth expiry", async ({
+test("foreground refresh keeps drafts on network failure and hides, then clears data on auth expiry", async ({
   page,
 }) => {
   const s = await setup(page);
@@ -864,6 +864,16 @@ test("foreground refresh keeps drafts on network failure and clears data on auth
   await page.context().clearCookies();
   await page.clock.setFixedTime(Date.now() + 80000);
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  // The open form waits for signing in again, with every figure hidden.
+  await expect(
+    page.getByRole("dialog", { name: "Đăng nhập lại để lưu tiếp" }),
+  ).toBeVisible();
+  await expect(page.locator(".fund-health")).toBeHidden();
+  await expect(page.getByLabel("Số tiền (VND)", { exact: true })).toBeHidden();
+  await page
+    .getByRole("button", { name: "Bỏ nội dung đang nhập", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Bỏ thay đổi", exact: true }).click();
   await expect(page).toHaveURL(/\/login\?next=%2Ffunds$/);
   await expect(page.locator(".fund-health")).toHaveCount(0);
 });

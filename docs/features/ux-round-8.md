@@ -56,5 +56,6 @@ Trên máy (Node 22.12.0, macOS), ngày 22/12/2026:
 - Bản gộp thử với nhánh `faster-saves` (commit `2138100`): không xung đột, **538/538 unit**; `keep-draft`, `expense-funded`, `overview` **56 qua / 2 bỏ qua**.
 - Xem ảnh trên dữ liệu review ở 1440px, 390px và 360px: Tổng quan, Chi tiêu, Đầu tư, Thu nhập, Tiết kiệm và hộp thoại Vừa chi. axe không báo lỗi ở tám trang có dữ liệu, chủ đề sáng, 1440px và 390px.
 - Rà soát độc lập (invariant-reviewer) tìm hai lỗi nặng trong bản đầu: nội dung có thể gửi bằng tài khoản khác vừa đăng nhập ở thẻ bên cạnh, và Back có thể nhảy qua một trang. Cả hai đã sửa và có ca kiểm thử riêng.
+- CI GitHub, lượt đầu (`752e53d`, trước khi gộp `faster-saves`): job `check` qua (gồm `test:db`), job `browser` **622 qua / 2 lỗi / 8 bỏ qua**. Hai lỗi là một ca `funds` trên hai cỡ màn hình, còn đòi chuyển ngay sang trang đăng nhập khi hết phiên giữa lúc đang nhập. Ca này nay kiểm tra số tiền bị ẩn, rồi bị xóa khi chọn bỏ nội dung; chạy lại trên máy **2/2**.
 
 Giới hạn: chưa chạy `npm run test:db` trên máy (không đổi server hay migration; CI chạy lượt này). Chưa có so ảnh tự động; ảnh được xem bằng mắt. Chưa kiểm trên điện thoại thật, Safari, Firefox, trình đọc màn hình hay Supabase cloud. Chưa deploy.
