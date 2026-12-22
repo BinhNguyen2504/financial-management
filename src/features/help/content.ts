@@ -211,7 +211,7 @@ export const articles: HelpArticles = {
           "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.",
           "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.",
         ],
-        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng giữ số tổng của tháng, không giữ danh sách từng khoản.",
+        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng tính theo số tổng của tháng; từng lần ghi nằm trong Lịch sử thay đổi của hũ.",
       ),
       task(
         "labels",

@@ -457,8 +457,11 @@ export const expenses = {
     "You spent more than the jar holds. The missing {0} is recorded as extra funding, so the jar ends at 0.",
   "Tôi nhớ số vừa chi": "I know what I spent",
   "Tôi chỉ biết số còn lại": "I only know what is left",
-  "Ứng dụng chỉ giữ số còn lại của hũ, không giữ danh sách từng lần chi.":
-    "The app keeps only what is left in the jar, not a list of each purchase.",
+  "Muốn xem lại từng lần ghi, mở hũ và chọn Lịch sử thay đổi.":
+    "To look back at each entry, open the jar and choose Change history.",
+  "Vẫn ghi, vượt {0}": "Record anyway, {0} over",
+  "Còn lại {0}": "{0} left",
+  "Bỏ đánh dấu đã bỏ tiền": "Unmark as funded",
   "Đã bỏ tiền vào {0}.": "{0} is funded.",
   "Đã hoàn tác bỏ tiền vào {0}.": "Funding of {0} was undone.",
   "Đã bỏ tiền vào {0} hũ.": "{0} jars are funded.",

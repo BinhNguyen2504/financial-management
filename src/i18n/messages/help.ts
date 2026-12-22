@@ -883,6 +883,6 @@ export const help = {
     "If you do not remember each spend, choose I only know what is left and enter the money still in the jar.",
   "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.":
     "Choose Save; use Undo in the message if you made a mistake.",
-  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng giữ số tổng của tháng, không giữ danh sách từng khoản.":
-    "Result: the jar's spent and remaining amounts change at once. For monthly jars the app keeps the month's total, not a list of individual spends.",
+  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng tính theo số tổng của tháng; từng lần ghi nằm trong Lịch sử thay đổi của hũ.":
+    "Result: the jar's spent and remaining amounts change at once. Monthly jars are calculated from the month's total; each entry is in the jar's Change history.",
 } as const;

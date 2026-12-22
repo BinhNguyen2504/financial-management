@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import type { EditorMode } from "./editor-config";
+import { historyAction, historyAmount } from "./history";
 import { monthName } from "./format";
 import { LabelName } from "./label-visual";
 import { Modal as ExpenseModal } from "@/components/modal";
@@ -33,6 +34,7 @@ const actionNames: Record<string, string> = {
   configureJar: "Đổi cấu hình",
   editMonth: "Sửa kế hoạch tháng",
   setJarFunded: "Đánh dấu đã bỏ tiền",
+  unsetJarFunded: "Bỏ đánh dấu đã bỏ tiền",
   stopJar: "Ngừng cấp tiền",
   deleteJar: "Xóa hũ",
   quickSpend: "Ghi khoản vừa chi",
@@ -63,6 +65,15 @@ export function ExpenseDetails({
   const localizedActionNames = localize(actionNames);
 
   const money = useMoney();
+  const actionName = (a: ExpenseBook["audit"][number]) =>
+    localizedActionNames[historyAction(a)] ?? a.action;
+  const actionAmount = (a: ExpenseBook["audit"][number]) => {
+    const figure = historyAmount(a);
+    if (!figure) return null;
+    return figure.kind === "spent"
+      ? money(figure.amount)
+      : tr("Còn lại {0}", { 0: money(figure.amount) });
+  };
   const pending = (r: ExpenseRow) => isBalancePending(r, book.inputs);
   const spent = (r: ExpenseRow) =>
     pending(r) ? tr("Chưa ghi") : money(r.spent);
@@ -313,7 +324,7 @@ export function ExpenseDetails({
                 items={audit}
                 rowKey={(a) => String(a.version)}
                 label={tr("Lịch sử thay đổi")}
-                searchText={(a) => localizedActionNames[a.action] ?? a.action}
+                searchText={(a) => `${actionName(a)} ${actionAmount(a) ?? ""}`}
                 columns={[
                   {
                     label: tr("Thời điểm"),
@@ -325,9 +336,10 @@ export function ExpenseDetails({
                   {
                     label: tr("Thay đổi"),
                     render: (a) => (
-                      <strong>
-                        {localizedActionNames[a.action] ?? a.action}
-                      </strong>
+                      <span className="expense-history-entry">
+                        <strong>{actionName(a)}</strong>
+                        {actionAmount(a) && <span>{actionAmount(a)}</span>}
+                      </span>
                     ),
                   },
                   { label: tr("Lần ghi"), render: (a) => `#${a.version}` },

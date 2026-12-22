@@ -145,7 +145,9 @@ test("all jars are funded at once, then one amount records spending and can be u
     .click();
   await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill("1400000");
   await expect(dialog).toContainText("Phần thiếu 400.000");
-  await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
+  await dialog
+    .getByRole("button", { name: "Vẫn ghi, vượt 400.000 ₫", exact: true })
+    .click();
   await expect(dialog).toHaveCount(0);
   expect(await rowOf(page, "Mua sắm")).toMatchObject({
     over: "400000",

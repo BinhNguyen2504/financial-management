@@ -1,5 +1,5 @@
 "use client";
-import { Save } from "lucide-react";
+import { Save, TriangleAlert } from "lucide-react";
 import { LoadingSpinner } from "@/components/loading";
 import { Modal } from "@/components/modal";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
@@ -52,6 +52,7 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
   const name = (item: ExpenseRow) =>
     `${jarEmoji(item.name, item.kind, item.emoji)} ${item.name}`;
   const balance = mode === "balance";
+  const over = !balance && !!shortfall;
   const options = (kind: ExpenseRow["kind"]) =>
     jars
       .filter((item) => item.kind === kind)
@@ -66,6 +67,7 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
         title={balance ? tr("Cập nhật số còn lại") : tr("Vừa chi")}
         description={fixed && row ? name(row) : undefined}
         size="confirm"
+        startInField
         busy={busy || uncertain}
         onClose={close}
         footer={
@@ -93,7 +95,9 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                 ? tr("Đang lưu…")
                 : uncertain
                   ? tr("Xác nhận lưu")
-                  : tr("Lưu")}
+                  : over
+                    ? tr("Vẫn ghi, vượt {0}", { 0: money(shortfall) })
+                    : tr("Lưu")}
             </button>
           </>
         }
@@ -149,6 +153,19 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                 onChange={setValue}
               />
             </ExpenseErrors.Provider>
+            <div aria-live="polite">
+              {over && (
+                <p className="expense-notice is-caution">
+                  <TriangleAlert size={18} aria-hidden="true" />
+                  <span>
+                    {tr(
+                      "Bạn chi nhiều hơn số đang có. Phần thiếu {0} được ghi là tiền bỏ thêm vào hũ, nên hũ về 0.",
+                      { 0: money(shortfall) },
+                    )}
+                  </span>
+                </p>
+              )}
+            </div>
             {!balance && !hidden && (
               <div
                 className="quick-spend-steps"
@@ -188,14 +205,6 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                 )}
               </p>
             )}
-            {!balance && shortfall && (
-              <p className="expense-notice">
-                {tr(
-                  "Bạn chi nhiều hơn số đang có. Phần thiếu {0} được ghi là tiền bỏ thêm vào hũ, nên hũ về 0.",
-                  { 0: money(shortfall) },
-                )}
-              </p>
-            )}
             {canTypeBalance && (
               <button
                 type="button"
@@ -210,7 +219,7 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
             {row?.kind === "monthly" && !balance && (
               <p className="expense-muted">
                 {tr(
-                  "Ứng dụng chỉ giữ số còn lại của hũ, không giữ danh sách từng lần chi.",
+                  "Muốn xem lại từng lần ghi, mở hũ và chọn Lịch sử thay đổi.",
                 )}
               </p>
             )}
