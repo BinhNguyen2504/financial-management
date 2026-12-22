@@ -457,18 +457,18 @@ td > .expense-funded-state {
 .expense-fund-all > .expense-primary {
   margin-top: 0;
 }
-.expense-fund-button[aria-busy="true"]:disabled {
+:is(.expense-fund-button, .expense-spend-button)[aria-busy="true"]:disabled {
   opacity: 1;
   cursor: progress;
 }
-.expense-fund-button .loading-spinner {
+:is(.expense-fund-button, .expense-spend-button) .loading-spinner {
   width: 16px;
   height: 16px;
 }
-/* A row waiting for the server keeps its layout but its figures look provisional. */
+/* The row already shows the result; a light fade says it is still being saved. */
 .expense-desktop-table tr.is-updating > td:not(:last-child),
 .expense-jar-card.is-updating > .expense-jar-open {
-  opacity: 0.55;
+  opacity: 0.85;
   transition: opacity 150ms ease;
 }
 .expense-saving {

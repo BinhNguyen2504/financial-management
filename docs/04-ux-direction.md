@@ -349,7 +349,7 @@ Giữ năm theme và quote đầy đủ, đưa minh họa nhỏ cạnh tên ch�
 
 ## Chờ dữ liệu và sau lưu — 04/11/2026
 
-Sau commit, màn hình dùng view đã xác nhận từ server và giữ kỳ/tab/bộ lọc; response tải cũ không ghi đè kết quả mới. Lỗi ghi chưa rõ kết quả giữ command/nháp để retry. Cài đặt gộp sự kiện trở lại trang; báo cáo chỉ tính khi phần tương ứng cần. Các con số preview cố định, không mô phỏng lưu vào tài khoản. Xem [hành vi và giới hạn](features/performance-2026-11-04.md).
+Sau commit, màn hình dùng view đã xác nhận từ server và giữ kỳ/tab/bộ lọc; response tải cũ không ghi đè kết quả mới. Lỗi ghi chưa rõ kết quả giữ command/nháp để retry. Cài đặt gộp sự kiện trở lại trang; báo cáo chỉ tính khi phần tương ứng cần. Các con số preview cố định, không mô phỏng lưu vào tài khoản. Xem [hành vi và giới hạn](features/performance-2026-11-04.md). Ngoại lệ từ 22/12/2026: dấu **đã bỏ tiền** của hũ hiện ngay khi chạm (tính bằng cùng engine), có trạng thái đang lưu và tự trở về dữ liệu đã lưu nếu lỗi ([chi tiết](features/performance-2026-12-22.md)).
 
 
 ## Nội dung và hướng dẫn tại chỗ — 04/11/2026
