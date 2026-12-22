@@ -129,7 +129,7 @@ export function ColumnTable({
                   ? "actions"
                   : tableId === "income-months" ||
                       (column &&
-                        /mức|chuyển sang|cần thêm|cần bỏ|còn dư|bỏ vào|dự kiến bỏ|đã chi|còn lại|số tiền|đầu kỳ|cuối kỳ|vốn|kết quả|nạp ngoài|rút ngoài|đã chốt|chưa chốt|vượt mức|tổng|tài sản|giá trị/i.test(
+                        /mức|chuyển sang|cần thêm|cần bỏ|còn dư|bỏ vào|dự kiến bỏ|đã chi|còn lại|số tiền|đầu kỳ|cuối kỳ|vốn|kết quả|nạp ngoài|rút ngoài|đã chốt|chưa chốt|vượt mức|tổng|tài sản|giá trị|tiền chờ/i.test(
                           column.id,
                         ))
                     ? "money"

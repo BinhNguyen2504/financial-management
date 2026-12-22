@@ -64,6 +64,12 @@
 .income-item:has(.income-receipt) {
   grid-template-columns: minmax(0, 1fr) minmax(140px, 0.65fr) auto;
 }
+/* Red waits for the confirmation; in every row it would drown real warnings. */
+.app-shell .income-item button.action-delete:not(:hover, :focus-visible) {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+}
 .income-item > .expense-actions {
   justify-content: flex-end;
   min-width: 196px;

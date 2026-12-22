@@ -489,13 +489,7 @@ td > .expense-funded-state {
   }
 }
 /* Desktop table: the row itself shows whether the money is in the jar yet.
-   Waiting rows are warm and loud with a thick edge bar; funded rows are cool and quiet. */
-.expense-desktop-table tr.is-funded > * {
-  background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface));
-}
-.expense-desktop-table tr.is-funded > :first-child {
-  box-shadow: inset 3px 0 0 var(--primary);
-}
+   Only waiting rows are coloured; funded rows stay plain so the others stand out. */
 .expense-desktop-table tr.is-unfunded > * {
   background: var(--accent-soft);
 }

@@ -447,6 +447,8 @@ export function SavingsReports({
                         s.key,
                         `${s.label}: ${money(s.value)}, ${s.percent.toLocaleString(numberLocale)}%`,
                       )}
+                      // The chart slice is the image; this stays a list item.
+                      role={undefined}
                     >
                       <span
                         className="savings-legend"

@@ -74,6 +74,21 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+/* Five figures in one row share the label, figure and note lines. */
+@media (min-width: 1200px) {
+  .app-shell .expense-metrics {
+    row-gap: 0;
+  }
+  .app-shell .expense-metrics .metric {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .app-shell .expense-metrics .metric > p {
+    margin: 0;
+  }
+}
 
 @media (max-width: 639px) {
   .app-shell {

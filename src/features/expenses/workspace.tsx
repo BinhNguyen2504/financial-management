@@ -14,6 +14,7 @@ import { ScrollTabs } from "@/components/scroll-tabs";
 import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
+import { MoneyFigure } from "@/components/privacy";
 import { focusPointerControl } from "@/components/pointer-focus";
 
 import { useAddRequest } from "@/components/use-add-request";
@@ -593,7 +594,9 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     }) => (
                       <article className="metric" key={metric.name}>
                         <h2>{metric.name}</h2>
-                        <p>{money(metric.value)}</p>
+                        <p>
+                          <MoneyFigure value={metric.value} />
+                        </p>
                         {metric.note && (
                           <small className="metric-note">{metric.note}</small>
                         )}

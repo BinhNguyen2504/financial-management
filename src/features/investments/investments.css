@@ -267,6 +267,18 @@
 .investment-table .expense-actions {
   flex-wrap: nowrap;
 }
+/* Short names stay on one line; long ones still wrap. */
+.investment-table :is(th, td) {
+  padding-inline: 8px;
+}
+.investment-table :is(th, td):first-child {
+  min-width: 9rem;
+}
+.investment-table .expense-actions > button {
+  flex: none;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
 .investment-wallet,
 .investment-activity {
   display: flex;
