@@ -17,7 +17,8 @@ async function start(page: Page) {
   });
   await page.goto("/login?next=/budgets");
   await completeTestEmailLogin(page, email);
-  await expect(page).toHaveURL(/\/budgets$/);
+  // The sign-in address also ends in the page it returns to.
+  await expect(page).toHaveURL((url) => url.pathname === "/budgets");
   let version = 0;
   const jarId = randomUUID();
   for (const action of [
@@ -214,7 +215,7 @@ test("someone else signing in from another tab never receives the open form", as
   const other = await context.newPage();
   await other.goto("/login?next=/budgets");
   await completeTestEmailLogin(other, `${randomUUID()}@example.test`);
-  await expect(other).toHaveURL(/\/budgets$/);
+  await expect(other).toHaveURL((url) => url.pathname === "/budgets");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText(jar, { exact: true })).toHaveCount(0);
   expect(commands).toBe(1);

@@ -25,7 +25,8 @@ test("every page is free of accessibility violations, sideways scrolling, small 
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/login?next=/overview");
   await completeTestEmailLogin(page, `${randomUUID()}@example.test`);
-  await expect(page).toHaveURL(/\/overview$/);
+  // The sign-in address also ends in the page it returns to.
+  await expect(page).toHaveURL((url) => url.pathname === "/overview");
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     for (const path of pages) {

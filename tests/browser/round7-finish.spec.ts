@@ -23,7 +23,8 @@ async function reviewAccount(page: Page) {
     await route.fulfill({ response });
   });
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/budgets$/);
+  // The sign-in address also ends in the page it returns to.
+  await expect(page).toHaveURL((url) => url.pathname === "/budgets");
   const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 });
   try {
     await admin.unsafe(buildReviewSQL(buildReviewData({ ownerId })).seed);
