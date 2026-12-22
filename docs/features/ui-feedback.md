@@ -210,3 +210,7 @@ Không chỉ kiểm mô tả → nút hoặc footer: kiểm cả nút → mô t�
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
 Đã rà soát cách gọi, hướng dẫn bắt đầu/đọc số liệu và khả năng tìm thao tác theo [bảng đối chiếu nội dung và tác vụ](friendly-content-2026-11-04.md). Giữ nguyên nghiệp vụ và dữ liệu; kết quả kiểm chứng mới ghi riêng trong nhật ký validation.
+
+## Back trong hộp thoại — 22/12/2026
+
+Nút Back của trình duyệt đi qua cùng đường đóng với X và Escape của `Modal`, nên vẫn hỏi trước khi bỏ nội dung. Xem [đợt 8](ux-round-8.md#nút-back-và-hộp-thoại).

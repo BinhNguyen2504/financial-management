@@ -1,5 +1,7 @@
 # Financial Manager
 
+Đợt 8 22/12/2026: thẻ Chi tiêu ở Tổng quan tính mọi số trên hũ chi tháng nên cộng khớp nhau; Vừa chi cảnh báo rõ khi vượt số trong hũ; lịch sử hũ có số tiền; nút Back chỉ đóng hộp thoại và hỏi trước khi bỏ nội dung; hết phiên khi đang nhập thì đăng nhập lại tại chỗ rồi lưu tiếp. Xem [đợt 8](docs/features/ux-round-8.md). Không đổi dữ liệu; không có migration.
+
 Đợt 7 cho người mới 20/12/2026: Thu nhập ghi số đã nhận tháng trước dưới tổng (cùng cách ghi với Chi tiêu), danh sách hũ trên điện thoại gom các hũ không cần làm gì hôm nay vào dòng "Các hũ khác (n)" khi có hũ cần để ý và hơn 6 hũ còn lại. Xem [UX](docs/04-ux-direction.md#đợt-7--20122026). Không đổi dữ liệu; không có migration.
 
 Đợt 6 cho người mới 20/12/2026: Đầu tư mở bằng ba số (Tài sản trong Đầu tư, Lãi/lỗ phần đang giữ, Tiền chờ), vốn và giá trị phần đang giữ chuyển vào mục mở rộng; ô xem tài sản tại ngày khác thu thành một dòng. Tổng quan trên điện thoại hiện thẻ trước, lời nhắn ở cuối. Nhãn đời thường hơn ("Đã chi tới hôm nay", "Cần bỏ thêm vào hũ", "Các quỹ còn thiếu, cộng lại"), Chi tiêu ghi số đã chi tháng trước dưới số đã chi, Báo cáo theo tháng dùng một hàng "◂ tháng ▸", Cài đặt có mục lục, chữ nhãn nhỏ thôi viết hoa giãn cách, số chính của trang giữ cỡ lớn trên điện thoại. Xem [UX](docs/04-ux-direction.md#đợt-6--20122026). Không đổi công thức tiền, dữ liệu, sao lưu hay CSV; không có migration.

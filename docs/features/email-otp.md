@@ -35,3 +35,7 @@ Auth double local mô phỏng hạn 1.800 giây, giới hạn gửi 60 giây và
 ## Hướng dẫn cho người chưa có tài khoản — 17/12/2026
 
 Trang đăng nhập có tiêu đề **Đăng nhập hoặc tạo tài khoản** và nói rõ: không cần mật khẩu, mã 8 số gửi qua email, tài khoản được tạo khi nhập đúng mã. Luồng xác thực không đổi. Nếu project Supabase tắt đăng ký (`signup_disabled` hoặc `otp_disabled`), trang báo email chưa thể tạo tài khoản thay vì lỗi chung. Việc đăng ký có đang bật trên project thật hay không cần chủ website kiểm tra.
+
+## Đăng nhập lại khi đang nhập — 22/12/2026
+
+Form mã email (`features/auth/login-form.tsx`) dùng chung cho trang đăng nhập và hộp thoại **Đăng nhập lại để lưu tiếp**. Ở hộp thoại, email cố định theo người đang dùng. Xem [đợt 8](ux-round-8.md#hết-phiên-khi-đang-nhập).

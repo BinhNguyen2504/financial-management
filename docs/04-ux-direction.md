@@ -478,3 +478,13 @@ Hai mục còn làm một phần trong bản đánh giá UX sau đợt 6. Không
 
 - **So với tháng trước ở Thu nhập (mục 15).** Dưới "Tổng đã ghi nhận" có dòng nhỏ: tháng đang chạy ghi "Cả tháng 11/2026: …" (lương có thể chưa về, nên không so phần trăm); tháng đã qua ghi thêm "tháng này nhiều hơn/ít hơn x%". Dùng chung hàm thuần `domain/shared/month-compare.ts` với Chi tiêu (chuyển từ `domain/expenses`), BigInt, làm tròn nửa lên. Không hiện cho tháng tương lai hoặc khi tháng trước không có số đã nhận trong sổ năm đang xem (tháng 1 không có dòng). Chi tiêu dùng cùng câu "tháng này nhiều hơn/ít hơn".
 - **Danh sách hũ trên điện thoại (mục 10).** Khi có hũ cần để ý và hơn 6 hũ còn lại, các hũ còn lại gom vào một dòng "Các hũ khác (n)" có mũi tên, chạm để mở; danh sách ngắn giữ nguyên. Thứ tự do người dùng chọn vẫn hiện đủ như trước. Desktop không đổi.
+
+## Đợt 8 — 22/12/2026
+
+Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 8](features/ux-round-8.md).
+
+- **Số trong một thẻ phải cùng phạm vi** và cộng khớp nhau; phần ngoài phạm vi ghi thành dòng riêng.
+- **Back đóng hộp thoại trước, rời trang sau.** Hộp thoại mới dùng `Modal` chung là có sẵn hành vi này.
+- **Không làm mất nội dung đang nhập** khi hết phiên: đăng nhập lại tại chỗ rồi gửi lại đúng yêu cầu.
+- **Màu chỉ dùng khi cần để ý.** Trạng thái bình thường để nền thường; nút xóa trong danh sách chỉ đỏ khi trỏ tới và ở bước xác nhận.
+- **Nút nói hậu quả** khi thao tác có điều bất thường, ví dụ "Vẫn ghi, vượt {số tiền}".

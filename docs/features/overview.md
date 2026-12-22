@@ -88,3 +88,7 @@ Lời nhắn ở Tổng quan hiện thêm thứ, ngày dương lịch, ngày âm
 ## Số chính cao hơn trên điện thoại — 19/12/2026
 
 Ở màn hình ≤700px, nút **Tùy chỉnh Tổng quan** nằm sau các thẻ (trên chú thích cuối trang) thay vì dưới tiêu đề, để số của thẻ đầu tiên lên cao hơn. Desktop giữ nút ở đầu trang. Chỉ một nút hiện ở mỗi bề rộng; đóng hộp thoại Tùy chỉnh trả focus về đúng nút đang hiện.
+
+## Các số trên thẻ Chi tiêu cộng khớp — 22/12/2026
+
+Thẻ Chi tiêu tính Tiền đã có trong hũ, Đã chi và Mức tháng trên cùng các hũ chi tháng với số Còn. Tiền dùng từ hũ tích lũy có dòng riêng. Chi tiết tại [đợt 8](ux-round-8.md#thẻ-chi-tiêu-ở-tổng-quan).

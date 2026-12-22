@@ -1462,6 +1462,10 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
 
+## Đợt 8: số đúng, không mất nội dung đang nhập — 22/12/2026
+
+Bằng chứng và giới hạn nằm trong [tài liệu đợt 8](features/ux-round-8.md#kiểm-chứng).
+
 ## Trải nghiệm cho người mới, đợt 7 — 20/12/2026
 
 - Thay đổi: hai mục còn làm một phần trong bản đánh giá UX ([UX](04-ux-direction.md#đợt-7--20122026)). Thu nhập ghi số đã nhận tháng trước dưới tổng tháng ("Cả tháng 11/2026: …"; tháng đã qua thêm "tháng này nhiều hơn/ít hơn x%"), dùng chung hàm thuần BigInt `domain/shared/month-compare.ts` với Chi tiêu (chuyển từ `domain/expenses`). Danh sách hũ trên điện thoại gom các hũ không cần làm gì vào dòng "Các hũ khác (n)" khi có hũ cần để ý và hơn 6 hũ còn lại. Không đổi dữ liệu, API, sao lưu hay CSV; không có migration.
