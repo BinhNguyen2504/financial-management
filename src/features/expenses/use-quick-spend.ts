@@ -57,6 +57,7 @@ export function useQuickSpend({
   view: initialView,
   jarId: initialJar,
   entry: initialEntry = "spend",
+  settling,
   onClose,
   onSaved,
   onView,
@@ -65,6 +66,8 @@ export function useQuickSpend({
   view: ExpenseView;
   jarId?: string;
   entry?: QuickEntry;
+  /** "Đã bỏ tiền" marks are still being saved, so the version is about to change. */
+  settling: boolean;
   onClose: () => void;
   onSaved: (view?: ExpenseView) => Promise<void>;
   onView: (view: ExpenseView) => void;
@@ -89,6 +92,14 @@ export function useQuickSpend({
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const command = useRef<{ next: ExpenseCommand; undo: ExpenseAction[] }>(null);
+  // Opened while this screen's own marks are being saved: take their result,
+  // with the fields locked so no typed number can change meaning. From then on
+  // the view is fixed, and a change made elsewhere is a version conflict.
+  const [waiting, setWaiting] = useState(settling);
+  if (waiting) {
+    if (view !== initialView) setView(initialView);
+    if (!settling) setWaiting(false);
+  }
 
   const row = jars.find((r) => r.jarId === jarId);
   const input = view.book?.inputs.find(
@@ -169,7 +180,7 @@ export function useQuickSpend({
   }
   async function submit(event?: FormEvent) {
     event?.preventDefault();
-    if (hidden || busy) return;
+    if (hidden || busy || waiting || settling) return;
     if (!uncertain) {
       const errors = validate();
       setFieldErrors(errors);
@@ -318,6 +329,7 @@ export function useQuickSpend({
     shortfall: result && BigInt(result.shortfall) > 0n ? result.shortfall : "",
     funds: result?.funds ? (input?.funding ?? row!.required) : "",
     busy,
+    waiting: waiting || settling,
     uncertain,
     conflict,
     error,

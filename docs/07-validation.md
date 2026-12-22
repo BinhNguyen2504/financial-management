@@ -1473,3 +1473,12 @@ Bằng chứng và giới hạn nằm trong [tài liệu đợt 8](features/ux-r
 - CI GitHub nhánh `ux-round-7`, lượt đầu (`d962c33`): **9 lỗi** — 8 do spec cũ bấm thẳng hũ "Du lịch" nay nằm trong dòng thu gọn (điện thoại, cửa sổ hẹp, chữ 200%), sửa bằng helper `tests/browser/helpers/jar-list.ts`; 1 lỗi `visual-themes` tab Cài đặt thứ hai chọn chủ đề trước khi React chạy (đua thời gian của test, cùng kiểu đã sửa ở `localization` đợt 5), nay chờ trang sẵn sàng. Lượt hai (`9f1d26a`, run 50608735971): job `check` qua (gồm `test:db`), job `browser` **608 qua / 0 lỗi / 8 bỏ qua** (55,5 phút).
 - Đã xem ảnh do spec chụp ở 390px trên dữ liệu review: dòng tháng trước ở Thu nhập; dòng "Các hũ khác (17)" có khung và mũi tên (bản đầu trông như tiêu đề, đã sửa).
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Tháng 1 không có dòng tháng trước ở Thu nhập vì sổ theo năm không có tháng 12 năm trước.
+
+## Giảm thời gian chờ khi lưu — 22/12/2026
+
+- Thay đổi: `vercel.json` đặt function ở `sin1` cùng vùng với Supabase; dấu "đã bỏ tiền" hiện ngay trong lúc lưu và tự trở về nếu lỗi. Không đổi server, SQL, API, dữ liệu, sao lưu hay CSV; không có migration. Nguyên nhân, số đo và giới hạn: [performance-2026-12-22](features/performance-2026-12-22.md).
+- Đo: header `x-vercel-id` công khai của bản online cho thấy `iad1`; số lượt đi–về đo bằng repository thật trên PostgreSQL cục bộ cô lập qua proxy TCP thêm độ trễ 100 ms và 2 ms. Không gồm HTTP/Auth, không kết nối Supabase cloud.
+- Trên máy (Node 22.12.0, macOS): lint, architecture **369 source files / 0 violations**, format, typecheck, **534/534 unit** (3 ca mới so kết quả hiển thị ngay với kết quả engine), `npm run test:db` **133/133**.
+- Browser Chromium desktop + mô phỏng iPhone, production build cô lập, Auth double: `expense-funded`, `daily-use` **32 qua / 2 bỏ qua có chủ đích**. `first-steps`, `expense-sort-filter-delete` qua ở lượt trước đó, trước khi sửa hộp thoại Vừa chi lần cuối.
+- Rà soát độc lập (invariant-reviewer) tìm ra hai lỗi của bản đầu trong hộp thoại Vừa chi: số đã gõ có thể đổi nghĩa giữa "đã chi" và "còn lại", và thay đổi từ thiết bị khác không còn báo xung đột. Đã sửa và thêm test cho cả hai.
+- Giới hạn: `sin1` chỉ có hiệu lực sau khi deploy, chưa đo lại trên bản online; chưa kiểm Firefox/WebKit hay thiết bị thật.

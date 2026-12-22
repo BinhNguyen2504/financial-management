@@ -40,6 +40,7 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
     shortfall,
     funds,
     busy,
+    waiting,
     uncertain,
     conflict,
     error,
@@ -83,10 +84,10 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
             <button
               form={formId}
               className="expense-primary"
-              aria-busy={busy}
-              disabled={busy || conflict || hidden}
+              aria-busy={busy || waiting}
+              disabled={busy || waiting || conflict || hidden}
             >
-              {busy ? (
+              {busy || waiting ? (
                 <LoadingSpinner />
               ) : (
                 <Save size={17} aria-hidden="true" />
@@ -111,7 +112,7 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
           <PrivacyReveal />
           <fieldset
             className="quick-spend-fields"
-            disabled={busy || uncertain}
+            disabled={busy || uncertain || waiting}
             aria-label={tr("Thông tin cần nhập")}
           >
             {!fixed && (

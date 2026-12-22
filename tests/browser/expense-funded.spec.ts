@@ -84,6 +84,9 @@ const fundedRow = (page: Page, name: string) =>
   page.locator(".is-funded:visible", { hasText: name }).first();
 const unfundedRow = (page: Page, name: string) =>
   page.locator(".is-unfunded:visible", { hasText: name }).first();
+/** The screen changes at once, so stored data is only checked after the save. */
+const allSaved = (page: Page) =>
+  expect(page.locator(".is-updating")).toHaveCount(0);
 async function openFilters(page: Page) {
   const trigger = page.locator(".filter-options-trigger");
   if (
@@ -131,6 +134,7 @@ test("filters jars that still wait for money and resets", async ({ page }) => {
   await seed(page);
   await fund(page, "Beta").click();
   await expect(fundedRow(page, "Beta")).toBeVisible();
+  await allSaved(page);
   await openFilters(page);
   const group = await openMultiFilter(page, "Đã bỏ tiền chưa?");
   await group.getByRole("checkbox", { name: /^Chưa bỏ tiền/ }).check();
@@ -254,6 +258,9 @@ test("shows progress while saving, queues quick taps and keeps every action on o
   const saving = page.locator('[aria-busy="true"]:visible');
   await expect(saving.first()).toBeDisabled();
   await expect(page.locator(".is-updating:visible").first()).toBeVisible();
+  // The result is on screen before the server has stored it.
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  expect(await rowOf(page, "Alpha")).toMatchObject({ funded: false });
   // Another jar can be tapped while the first is still saving; both end up marked.
   await beta.click();
   await expect(fundedRow(page, "Alpha")).toBeVisible();
@@ -262,4 +269,131 @@ test("shows progress while saving, queues quick taps and keeps every action on o
   expect(await rowOf(page, "Alpha")).toMatchObject({ funded: true });
   expect(await rowOf(page, "Beta")).toMatchObject({ funded: true });
   expect(await rowOf(page, "Gamma")).toMatchObject({ funded: false });
+});
+
+test("a mark that cannot be saved goes back to the stored state", async ({
+  page,
+}) => {
+  await seed(page);
+  await page.route("**/api/v1/expenses/commands*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await route.fulfill({
+      status: 409,
+      json: { error: "Dữ liệu đã thay đổi.", code: "VERSION_CONFLICT" },
+    });
+  });
+  await fund(page, "Alpha").click();
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  await expect(page.locator(".app-toast").last()).toContainText(
+    "Dữ liệu đã thay đổi ở nơi khác",
+  );
+  await expect(unfundedRow(page, "Alpha")).toBeVisible();
+  await expect(fund(page, "Alpha")).toBeEnabled();
+  expect(await rowOf(page, "Alpha")).toMatchObject({ funded: false });
+});
+
+test("spending right after funding every jar waits for the marks and then saves", async ({
+  page,
+}) => {
+  await seed(page);
+  await page.route("**/api/v1/expenses/commands*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.getByRole("button", { name: /^Bỏ tiền vào tất cả/ }).click();
+  await expect(page.locator(".is-unfunded:visible")).toHaveCount(0);
+  // Open the general form while the marks are still on their way.
+  // Phones reach it through the bottom bar.
+  const dialog = page.getByRole("dialog");
+  if ((page.viewportSize()?.width ?? 0) >= 900)
+    await page
+      .getByRole("button", { name: "Vừa chi", exact: true })
+      .filter({ visible: true })
+      .first()
+      .click();
+  else {
+    await page
+      .locator(".bottom-nav")
+      .getByRole("button", { name: "Ghi" })
+      .click();
+    await dialog.getByRole("link", { name: /Vừa chi/ }).click();
+  }
+  const amount = dialog.locator("#expense-field-amount");
+  const save = dialog.getByRole("button", { name: "Lưu", exact: true });
+  // Nothing can be typed until the stored figures are final.
+  await expect(amount).toBeDisabled();
+  await expect(save).toBeDisabled();
+  await expect(amount).toBeEnabled();
+  await dialog
+    .getByLabel("Chi từ hũ nào?")
+    .selectOption({ label: await optionOf(page, "Alpha") });
+  await amount.fill("45000");
+  await save.click();
+  await expect(dialog).toHaveCount(0);
+  expect(await rowOf(page, "Alpha")).toMatchObject({
+    funded: true,
+    funding: "3000000",
+    spent: "45000",
+  });
+});
+const optionOf = async (page: Page, name: string) =>
+  (
+    await page.locator("#quick-jar option", { hasText: name }).innerText()
+  ).trim();
+
+test("updating the balance waits for the jar's own mark", async ({ page }) => {
+  await seed(page);
+  await page.route("**/api/v1/expenses/commands*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await fund(page, "Alpha").click();
+  await page
+    .locator(".expense-jar-open:visible, .expense-name-button:visible", {
+      hasText: "Alpha",
+    })
+    .first()
+    .click();
+  const update = page.getByRole("button", { name: "Cập nhật số còn lại" });
+  await expect(update).toBeDisabled();
+  await expect(update).toBeEnabled();
+  await update.click();
+  await expect(page.getByLabel("Hiện còn bao nhiêu trong hũ?")).toBeEnabled();
+});
+
+test("a change made elsewhere while the spend form is open is still a conflict", async ({
+  page,
+}) => {
+  await seed(page);
+  await fund(page, "Alpha").click();
+  await expect(fundedRow(page, "Alpha")).toBeVisible();
+  await allSaved(page);
+  await page
+    .getByRole("button", { name: "Vừa chi từ Alpha", exact: true })
+    .filter({ visible: true })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("#expense-field-amount").fill("45000");
+  const alpha = await rowOf(page, "Alpha");
+  await command(page, {
+    type: "quickSpend",
+    jarId: alpha.jarId,
+    month: current,
+    amount: "20000",
+  });
+  // The page reloads its data by itself when the connection comes back.
+  await page.waitForTimeout(5100);
+  const reloaded = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/api/v1/expenses") && r.request().method() === "GET",
+  );
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await reloaded;
+  await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
+  await expect(
+    dialog.getByRole("button", {
+      name: "Tải dữ liệu mới, giữ nội dung đang nhập",
+    }),
+  ).toBeVisible();
+  expect((await rowOf(page, "Alpha")).spent).toBe("20000");
 });

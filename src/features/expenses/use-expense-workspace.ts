@@ -33,7 +33,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   const { t: tr, locale } = useI18n("expenses");
   const toast = useToast();
   const money = useMoney();
-  const [view, setView] = useState<ExpenseView | null>(null);
+  const [savedView, setView] = useState<ExpenseView | null>(null);
   const [year, setYear] = useViewState<number | null>(
     "expenses",
     "year",
@@ -164,15 +164,15 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     };
   }, [configured, reload]);
   useEffect(() => {
-    if (!configured || !view) return;
+    if (!configured || !savedView) return;
     const nextMidnight =
-      new Date(`${view.today}T00:00:00+07:00`).getTime() + 86400000;
+      new Date(`${savedView.today}T00:00:00+07:00`).getTime() + 86400000;
     const timer = window.setTimeout(
       () => void reload().catch(() => {}),
       Math.min(86400000, Math.max(1000, nextMidnight - Date.now() + 1000)),
     );
     return () => window.clearTimeout(timer);
-  }, [configured, view, reload]);
+  }, [configured, savedView, reload]);
   function openEditor(next: EditorMode) {
     setEditor(next);
     setEditorKey((k) => k + 1);
@@ -196,7 +196,13 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     setNeedsLogin(false);
     setLoading(false);
   }
-  const fundedToggle = useFundedToggle({ view, acceptView, reload });
+  const fundedToggle = useFundedToggle({
+    view: savedView,
+    acceptView,
+    reload,
+  });
+  // Marks still being saved are already visible; dialogs start from savedView.
+  const view = fundedToggle.shown;
   async function saved(next?: ExpenseView) {
     if (editor?.mode === "deleteJar") setDetail(null);
     setEditor(null);
@@ -324,6 +330,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     acceptView,
     tr,
     view,
+    savedView,
     setLabelsOpen,
     readonly,
     openEditor,

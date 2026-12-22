@@ -67,6 +67,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     pendingCount,
     tr,
     view,
+    savedView,
     setLabelsOpen,
     readonly,
     openEditor,
@@ -175,8 +176,8 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   const dueTotal = waiting
     .reduce((sum, row) => sum + BigInt(due(row)), 0n)
     .toString();
-  // The button says what it does. While its command is saving the icon becomes
-  // a spinner and the button stays in place, so the row does not jump.
+  // The button says what it does. A tap shows the result at once; the spinner
+  // on whichever control the row now has says that it is still being saved.
   const fundButton = (row: ExpenseRow) => {
     const saving = fundedToggle.isPending(row);
     const text =
@@ -218,15 +219,22 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
       </span>
     );
   };
+  // Spending waits until the jar's own mark is saved.
   const spendButton = (row: ExpenseRow) =>
     currentMonth && row.active ? (
       <button
         type="button"
         className="expense-spend-button"
+        aria-busy={fundedToggle.isPending(row)}
         aria-label={tr("Vừa chi từ {0}", { 0: row.name })}
+        disabled={fundedToggle.isPending(row)}
         onClick={() => setQuick({ jarId: row.jarId })}
       >
-        <Receipt size={17} aria-hidden="true" />
+        {fundedToggle.isPending(row) ? (
+          <LoadingSpinner />
+        ) : (
+          <Receipt size={17} aria-hidden="true" />
+        )}
         {tr("Vừa chi")}
       </button>
     ) : null;
@@ -962,11 +970,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           )}
         </>
       )}
-      {editor && view && (
+      {editor && savedView && (
         <ExpenseEditor
           key={editorKey}
           editor={editor}
-          view={view}
+          view={savedView}
           month={selectedMonth}
           onClose={() => setEditor(null)}
           onSaved={saved}
@@ -974,10 +982,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           onReload={reload}
         />
       )}
-      {quick && view && (
+      {quick && savedView && (
         <QuickSpendDialog
           {...quick}
-          view={view}
+          view={savedView}
+          settling={fundedToggle.saving}
           onClose={() => setQuick(null)}
           onSaved={saved}
           onView={acceptView}
@@ -1003,6 +1012,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   <button
                     type="button"
                     className="expense-secondary"
+                    disabled={fundedToggle.isPending(detail)}
                     onClick={() =>
                       setQuick({ jarId: detail.jarId, entry: "balance" })
                     }
