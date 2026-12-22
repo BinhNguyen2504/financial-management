@@ -676,6 +676,11 @@ test("expired authentication during layout save clears figures and keeps a visib
     .getByRole("dialog")
     .getByRole("button", { name: "Lưu", exact: true })
     .click();
+  // The draft is kept until the person gives it up.
+  await page
+    .getByRole("button", { name: "Bỏ nội dung đang nhập", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Bỏ thay đổi", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator("[data-widget]")).toHaveCount(0);
   await expect(page.locator("main").getByRole("alert")).toContainText(

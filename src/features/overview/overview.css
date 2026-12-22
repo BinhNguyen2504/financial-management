@@ -110,7 +110,7 @@
   margin: 18px 0 0;
 }
 .overview-warning {
-  color: var(--accent);
+  color: var(--warning);
 }
 .overview-source-error {
   padding: 12px;

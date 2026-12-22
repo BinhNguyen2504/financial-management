@@ -32,11 +32,25 @@ export function expenseSummary(
   );
   const total = summarize(rows, () => "month")[0];
   const monthly = rows.filter((r) => r.kind === "monthly");
+  const left = sum(monthly.map((r) => moneyLeft(r, pending.has(r.jarId))));
+  const held = sum(monthly.map((r) => r.available));
   return {
     empty: !rows.length,
     /** Money still in this month's spending jars, never an account balance. */
-    left: monthly.length
-      ? sum(monthly.map((r) => moneyLeft(r, pending.has(r.jarId))))
+    left: monthly.length ? left : null,
+    /**
+     * The same spending jars, so the card adds up: held − spent = left.
+     * Savings jars are counted apart; their money covers more than a month.
+     */
+    month: monthly.length
+      ? {
+          held,
+          spent: (BigInt(held) - BigInt(left)).toString(),
+          target: sum(monthly.map((r) => r.target)),
+          savingsSpent: sum(
+            rows.filter((r) => r.kind === "accumulation").map((r) => r.spent),
+          ),
+        }
       : null,
     /** Jars over their limit first, then those running low. */
     watch: rows
@@ -94,7 +108,11 @@ export function expenseSummary(
       : {}),
     ...(widgets.includes("allocation")
       ? {
-          groups: summarize(rows, (r) => r.group || "Chưa phân nhóm")
+          // Nothing recorded yet counts as untouched, as on the spending card.
+          groups: summarize(
+            rows.map((r) => (pending.has(r.jarId) ? { ...r, spent: "0" } : r)),
+            (r) => r.group || "Chưa phân nhóm",
+          )
             .map((r) => ({
               name: r.key,
               value: r.spent,

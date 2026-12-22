@@ -108,6 +108,16 @@ export function MoneyText({ value }: { value: string }) {
   return <span className="money-text">{format(value)}</span>;
 }
 
+/** A large figure whose "₫" steps back, so the digits are read first. */
+export function MoneyFigure({ value }: { value: string }) {
+  return (
+    <>
+      {useMoney()(value).replace("₫", "")}
+      <span className="money-unit">₫</span>
+    </>
+  );
+}
+
 export function PrivacyScope({ children }: { children: ReactNode }) {
   const { hidden, ready, revision } = useContext(PrivacyContext);
   const [reveal, setReveal] = useState<number | null>(null);

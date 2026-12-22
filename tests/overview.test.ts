@@ -342,6 +342,15 @@ describe("first steps and untyped jar balances", () => {
     const summary = expenseSummary(view, ["expenses", "jars"]);
     expect(summary).toMatchObject({ pending: 1, over: 0 });
     expect(summary.total?.spent).toBe("150");
+    // Nothing recorded yet: the card counts the jar as untouched, and adds up.
+    expect(summary.month).toEqual({
+      held: "150",
+      spent: "0",
+      target: row.target,
+      savingsSpent: "0",
+    });
+    // The purpose card says the same as the spending card.
+    expect(expenseSummary(view, ["allocation"]).groups?.[0].value).toBe("0");
     expect(summary.jars?.[0]).toMatchObject({
       available: "150",
       pending: true,
@@ -350,5 +359,58 @@ describe("first steps and untyped jar balances", () => {
       pending: 0,
       over: 1,
     });
+  });
+
+  it("keeps savings jars out of the monthly spending card", () => {
+    const monthly = {
+      jarId: "m",
+      month: clock.today.slice(0, 7),
+      kind: "monthly",
+      active: true,
+      status: "open",
+      target: "1000",
+      required: "1000",
+      available: "900",
+      spent: "300",
+      opening: "0",
+      funding: "900",
+      extra: "0",
+      closing: "600",
+      over: "0",
+    } as unknown as ExpenseRow;
+    const savings = {
+      ...monthly,
+      jarId: "s",
+      kind: "accumulation",
+      target: "5000",
+      available: "5000",
+      spent: "4000",
+      closing: "1000",
+    } as ExpenseRow;
+    const view = {
+      book: null,
+      rows: [monthly, savings],
+      today: clock.today,
+      currentYear: 2026,
+    };
+    const entered = ["m", "s"].map((jarId) => ({
+      jarId,
+      month: monthly.month,
+      target: null,
+      funding: null,
+      extra: "0",
+      closing: "600",
+    }));
+    const card = expenseSummary(view, ["expenses"], entered);
+    expect(card.left).toBe("600");
+    expect(card.month).toEqual({
+      held: "900",
+      spent: "300",
+      target: "1000",
+      savingsSpent: "4000",
+    });
+    expect(
+      expenseSummary({ ...view, rows: [savings] }, ["expenses"], entered).month,
+    ).toBeNull();
   });
 });

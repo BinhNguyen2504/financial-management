@@ -114,6 +114,10 @@ button:disabled {
   flex-wrap: wrap;
   font-size: var(--font-size-14);
 }
+.money-unit {
+  font-size: 0.72em;
+  font-weight: var(--weight-medium);
+}
 .money-text {
   font-variant-numeric: tabular-nums;
 }

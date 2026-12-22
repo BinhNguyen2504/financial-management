@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/provider";
 import { formatDate, formatDecimal, formatMonth } from "@/i18n/format";
-import { useMoney } from "@/components/privacy";
+import { MoneyFigure, useMoney } from "@/components/privacy";
 import { EmptyState } from "@/components/empty-state";
 import { DailyNote } from "@/components/daily-note";
 import { LoadingStatus, LoadingSpinner } from "@/components/loading";
@@ -63,7 +63,7 @@ export function OverviewWidget({
   const metric = (label: string, v: string | null, main = false) => (
     <div className={main ? "overview-value-main" : "overview-value"}>
       <dt>{t(label)}</dt>
-      <dd>{amount(v)}</dd>
+      <dd>{main && v !== null ? <MoneyFigure value={v} /> : amount(v)}</dd>
     </div>
   );
   const nextSteps: Partial<
@@ -135,9 +135,17 @@ export function OverviewWidget({
           <>
             <dl>
               {metric("Còn trong các hũ chi tháng này", v.left, true)}
-              {metric("Đã chi", v.total.spent)}
-              {metric("Mức tháng", v.total.target)}
+              {v.month && metric("Tiền đã có trong hũ", v.month.held)}
+              {metric("Đã chi", v.month?.spent ?? v.total.spent)}
+              {metric("Mức tháng", v.month?.target ?? v.total.target)}
             </dl>
+            {v.month && BigInt(v.month.savingsSpent) > 0n && (
+              <p className="expense-muted">
+                {t("Chưa gồm {0} đã dùng từ hũ tích lũy.", {
+                  0: money(v.month.savingsSpent),
+                })}
+              </p>
+            )}
             {v.over > 0 && (
               <p className="overview-warning">
                 {t("{0} hũ vượt mức tháng", { 0: number(v.over) })}
@@ -150,7 +158,7 @@ export function OverviewWidget({
                 ? t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")
                 : v.pending > 0
                   ? t(
-                      "Tạm tính: {0} hũ chưa cập nhật số còn lại, đang coi như đã chi hết.",
+                      "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
                       { 0: number(v.pending) },
                     )
                   : t(
