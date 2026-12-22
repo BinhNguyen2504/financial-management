@@ -2,17 +2,20 @@
 import { useI18n } from "@/i18n/provider";
 
 import "@/components/dialog-content.css";
+import { holdBack, setTopDialog } from "@/components/dialog-history";
 import { focusInvalidNumber } from "@/components/localized-input";
 import { focusPointerControl } from "@/components/pointer-focus";
 import { ToastViewport } from "@/components/toast";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-const openDialogs = new Set<HTMLDialogElement>();
+// Each open dialog with how to ask it to close, in the order they were opened.
+const openDialogs = new Map<HTMLDialogElement, { current: () => void }>();
 let previousOverflow = "";
+setTopDialog(() => [...openDialogs.values()].at(-1)?.current);
 
 function updateDialogStack() {
-  const stack = [...openDialogs];
+  const stack = [...openDialogs.keys()];
   stack.forEach((element, index) => {
     const covered = index < stack.length - 1;
     element.inert = covered;
@@ -32,6 +35,7 @@ export function Modal({
   footer,
   stableTabs = false,
   initialFocusRef,
+  startInField = size === "form",
 }: {
   title: string;
   children: ReactNode;
@@ -42,13 +46,15 @@ export function Modal({
   footer?: ReactNode;
   stableTabs?: boolean;
   initialFocusRef?: { readonly current: HTMLElement | null };
+  /** Start in the first field on a computer, or at the title on touch. */
+  startInField?: boolean;
 }) {
   const { t: tr } = useI18n("expenses");
 
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   // Where focus starts depends on what the dialog was opened as.
-  const openedAs = useRef(size);
+  const openedInField = useRef(startInField);
   const outsidePointer = useRef(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -82,6 +88,10 @@ export function Modal({
     // The fallback also releases it if animations are disabled or interrupted.
     closeTimer.current = setTimeout(finishClose, 300);
   }
+  const askToClose = useRef(requestClose);
+  useEffect(() => {
+    askToClose.current = requestClose;
+  });
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
@@ -93,12 +103,13 @@ export function Modal({
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
     }
-    openDialogs.add(element);
+    openDialogs.set(element, askToClose);
     element.showModal();
+    holdBack();
     updateDialogStack();
     if (initialFocusRef?.current)
       initialFocusRef.current.focus({ preventScroll: true });
-    else if (openedAs.current === "form") {
+    else if (openedInField.current) {
       // Opening a form should not land on "×". With a mouse and keyboard the
       // first field is ready to type in; on touch the title is read first so
       // the keyboard does not cover the form.
@@ -141,6 +152,7 @@ export function Modal({
       updateDialogStack();
       if (openDialogs.size === 0)
         document.body.style.overflow = previousOverflow;
+      else holdBack();
       // React may remove the dialog before its passive cleanup; restore focus explicitly.
       const returnTarget = trigger?.isConnected
         ? trigger.getClientRects().length
@@ -156,7 +168,7 @@ export function Modal({
       )
         returnTarget.focus({ preventScroll: true });
       else {
-        const parent = [...openDialogs].at(-1);
+        const parent = [...openDialogs.keys()].at(-1);
         if (parent)
           parent
             .querySelector<HTMLElement>("button:not([disabled])")

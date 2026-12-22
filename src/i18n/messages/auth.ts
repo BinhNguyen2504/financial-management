@@ -34,6 +34,10 @@ export const auth = {
     "Track income, tend spending jars and review your savings journey at your own pace.",
   "← Về trang giới thiệu": "← Back to introduction",
   "CHÀO MỪNG BẠN": "WELCOME",
+  "Đăng nhập lại để lưu tiếp": "Sign in again to continue",
+  "Phiên đăng nhập đã hết hạn. Nội dung bạn đang nhập vẫn còn nguyên. Nhận mã qua {email}, nhập mã xong là quay lại đúng chỗ đang làm.":
+    "Your session has expired. What you were typing is still here. Get a code at {email}; after you enter it you return to where you were.",
+  "Bỏ nội dung đang nhập": "Discard what I typed",
   "Đăng nhập": "Sign in",
   "Dữ liệu tài chính của bạn được lưu riêng và đồng bộ giữa các thiết bị.":
     "Your financial data is stored privately and synced between devices.",

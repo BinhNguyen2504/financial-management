@@ -6,6 +6,7 @@ import { LoadingSpinner } from "@/components/loading";
 import { focusPointerControl } from "@/components/pointer-focus";
 import { initials, profileFields } from "@/features/profile/fields";
 import { useUser } from "@/features/profile/user-provider";
+import { announceSignOut } from "@/lib/session-recovery";
 import { browserAuth } from "@/lib/supabase/browser";
 import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
@@ -58,6 +59,7 @@ export function UserMenu({
         const { data } = await client.auth.getSession();
         if (data.session) throw error;
       }
+      announceSignOut();
       window.location.replace("/");
     } catch {
       setSigningOut(false);

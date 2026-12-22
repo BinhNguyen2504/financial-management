@@ -1,0 +1,12 @@
+/* Until the owner signs in again, nothing behind the sign-in dialog is shown. */
+html[data-session-ended]
+  .app-shell
+  :not(.session-recovery, .session-recovery *) {
+  visibility: hidden !important;
+}
+.session-recovery {
+  visibility: visible;
+}
+.session-recovery form {
+  margin-top: 16px;
+}

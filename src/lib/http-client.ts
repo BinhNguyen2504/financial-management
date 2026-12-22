@@ -1,5 +1,6 @@
 import { responseFieldErrors, responseMessage } from "@/i18n/error-messages";
 import { userFacingError } from "@/i18n/user-facing-errors";
+import { recoverSession } from "./session-recovery";
 
 interface RequestFailure {
   network: string;
@@ -22,9 +23,16 @@ export async function requestJSON<T>(
   failure: RequestFailure,
 ): Promise<T> {
   let response: Response;
+  const send = () =>
+    fetch(url, {
+      ...(typeof init === "function" ? init() : init),
+      cache: "no-store",
+    });
   try {
-    const options = typeof init === "function" ? init() : init;
-    response = await fetch(url, { ...options, cache: "no-store" });
+    response = await send();
+    // Refused before any write: with an open form, sign in and send it again.
+    if (response.status === 401 && (await recoverSession()))
+      response = await send();
   } catch {
     throw failure.error(failure.network, "NETWORK_ERROR", undefined);
   }

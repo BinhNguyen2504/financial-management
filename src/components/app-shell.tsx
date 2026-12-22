@@ -11,6 +11,7 @@ import { ToastProvider } from "@/components/toast";
 import { SidebarToggle } from "@/components/ui-preferences";
 import { UserMenu } from "@/components/user-menu";
 import { SessionBoundary } from "@/features/auth/session-boundary";
+import { SessionRecovery } from "@/features/auth/session-recovery";
 import { HelpProvider } from "@/features/help/provider";
 import Link from "next/link";
 import { PageQuote } from "@/components/daily-note";
@@ -42,7 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <AppLogo size={27} />
                       </span>
                       <span data-tooltip-label>
-                        Financial<span className="brand-sub">Manager</span>
+                        Financial <span className="brand-sub">Manager</span>
                       </span>
                     </Link>
                   </div>
@@ -86,6 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </footer>
                 </div>
                 <BottomNavigation />
+                <SessionRecovery />
               </HelpProvider>
             </ToastProvider>
           </QuoteProvider>

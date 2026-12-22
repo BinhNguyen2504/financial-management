@@ -208,9 +208,12 @@ test("help remains available when finance fails, closes on back navigation and r
     .getByRole("button", { name: "Giải thích: Nguồn thu đều đặn là gì?" })
     .click();
   await expect(help(page).locator('[data-help-id="fixed"]')).toBeFocused();
+  // Back closes Help first, then leaves the page.
+  await page.goBack();
+  await expect(help(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/income$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/profile/);
-  await expect(help(page)).toHaveCount(0);
   await page.getByRole("button", { name: "Hướng dẫn", exact: true }).click();
   // Reopened Help starts at the top again: search first, then the contents.
   await expect(

@@ -2,12 +2,14 @@
 import { useI18n } from "@/i18n/provider";
 
 import { browserAuth } from "@/lib/supabase/browser";
+import { onSignOutElsewhere, recoverSession } from "@/lib/session-recovery";
 import type { User } from "@supabase/supabase-js";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -49,6 +51,16 @@ export function UserProvider({
   const [loading, setLoading] = useState(configured && !initialUser);
   const [error, setError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
+  const leaving = useRef(false);
+  useEffect(() => {
+    leaving.current = signingOut;
+  }, [signingOut]);
+  const current = useRef(user);
+  useEffect(() => {
+    current.current = user;
+  }, [user]);
+  // Signing out in another tab always ends this one; its form is not kept.
+  useEffect(() => onSignOutElsewhere(() => setUser(null)), []);
   const reload = useCallback(async () => {
     if (!configured) return;
     setLoading(true);
@@ -81,8 +93,18 @@ export function UserProvider({
     const {
       data: { subscription },
     } = browserAuth().auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT") setUser(null);
-      else if (event !== "INITIAL_SESSION" && session) setUser(session.user);
+      if (event === "SIGNED_OUT") {
+        if (leaving.current) setUser(null);
+        // An expired session keeps an open form until the person decides.
+        else {
+          const ended = current.current?.id;
+          void recoverSession().then((recovered) => {
+            // Someone else may have signed in from another tab meanwhile.
+            if (!recovered)
+              setUser((now) => (now && now.id !== ended ? now : null));
+          });
+        }
+      } else if (event !== "INITIAL_SESSION" && session) setUser(session.user);
     });
     // The server already verified this user for the initial HTML. Repeating the
     // same lookup here would replace the account menu with a loading spinner.
