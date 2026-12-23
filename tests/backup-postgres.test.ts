@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import { postgresDataRepository } from "../src/server/data-repository";
 import { backupTables } from "../src/domain/backup/format";
+import { listPurchases } from "../src/domain/expenses/purchases";
+import type { ExpenseAction } from "../src/domain/expenses/schema";
 import { backupBooks } from "../src/domain/backup/validate";
 import {
   buildReviewData,
@@ -443,6 +445,48 @@ describe("full-account transfer via runtime RLS", () => {
     await repo.import(target, randomUUID(), exported);
     expect((await repo.backup(target, profile)).tables).toEqual(
       exported.tables,
+    );
+  });
+  it("round-trips fixed jars and purchase notes through export and restore", async () => {
+    const { id } = await fixture(),
+      er = postgresExpenseRepository(sql);
+    const view = await readExpenseView(er, id, clock);
+    const row = view.rows.find(
+      (r) =>
+        r.kind === "monthly" && r.active && r.month === clock.today.slice(0, 7),
+    )!;
+    const run = (expectedVersion: number, action: ExpenseAction) =>
+      runExpenseCommand(
+        er,
+        id,
+        { id: randomUUID(), expectedVersion, action },
+        clock,
+      );
+    await run(view.book!.version, {
+      type: "quickSpend",
+      jarId: row.jarId,
+      month: row.month,
+      amount: "1000",
+      note: "Gửi xe",
+    });
+    await run(view.book!.version + 1, {
+      type: "setFixedJars",
+      jarIds: [row.jarId],
+    });
+    const exported = await repo.backup(id, profile);
+    const target = await owner();
+    await repo.import(target, randomUUID(), exported);
+    expect((await repo.backup(target, profile)).tables).toEqual(
+      exported.tables,
+    );
+    const restored = await readExpenseView(er, target, clock);
+    expect(
+      restored.book!.jars.find((j) => j.id === row.jarId)!.rules[0].fixed,
+    ).toBe(true);
+    expect(
+      listPurchases(restored.book!, restored.today, restored.rows),
+    ).toContainEqual(
+      expect.objectContaining({ amount: "1000", note: "Gửi xe" }),
     );
   });
   it("blocks a target with data in only one module and preserves unrelated owners", async () => {

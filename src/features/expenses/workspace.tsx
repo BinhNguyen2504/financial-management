@@ -17,6 +17,8 @@ import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { MoneyFigure } from "@/components/privacy";
 import { focusPointerControl } from "@/components/pointer-focus";
 
+import { Modal } from "@/components/modal";
+import { RecordChoices } from "@/components/record-choices";
 import { useAddRequest } from "@/components/use-add-request";
 import { fundingDue, moneyLeft } from "@/domain/expenses/balance";
 import { jarEmoji } from "@/domain/expenses/emoji";
@@ -41,7 +43,9 @@ import { ExpenseEditor } from "./editor";
 import { JarCards } from "./jar-cards";
 import { spendableJars } from "./use-quick-spend";
 import { JarProgress } from "./jar-progress";
+import { PurchaseList, type PurchaseActions } from "./purchase-list";
 import { QuickSpendDialog } from "./quick-spend-dialog";
+import { FixedJarsDialog, RemovePurchaseDialog } from "./small-dialogs";
 import { monthName } from "./format";
 import { JarClassification } from "./label-visual";
 import { ExpenseReports } from "./report-panel";
@@ -58,6 +62,12 @@ const defaultHiddenColumns = ["Còn dư từ tháng trước", "Cần bỏ thêm
 function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   const controller = useExpenseWorkspace(props);
   const {
+    allPurchases,
+    purchases,
+    monthJars,
+    listedSpent,
+    asking,
+    setAsking,
     quick,
     setQuick,
     currentMonth,
@@ -129,7 +139,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     clear: tr("Bỏ chọn tất cả"),
   };
   const sortNames: Record<ExpenseSortKey, string> = {
-    name: tr("Khoản chi"),
+    name: tr("Hũ"),
     target: tr("Mức tháng"),
     opening: tr("Còn dư từ tháng trước"),
     required: tr("Cần bỏ thêm"),
@@ -171,6 +181,30 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     else if (spendableJars(view).length) setQuick({});
     else openEditor({ mode: "create" });
   });
+  // "Ghi" on the phone bar. Someone without a jar may still have income or
+  // savings to record, so they choose first.
+  useAddRequest("record", !!view, () => {
+    if (view && spendableJars(view).length) setQuick({ switchable: true });
+    else setAsking({ kind: "record" });
+  });
+  useAddRequest("fixed", !!view, () => {
+    if (view?.book) setAsking({ kind: "fixed" });
+  });
+  const purchaseActions: PurchaseActions = {
+    onEdit: (purchase) => {
+      const spend = view?.book?.spends.find((s) => s.id === purchase.spendId);
+      const row = view?.rows.find(
+        (r) =>
+          r.jarId === purchase.jarId && r.month === purchase.date.slice(0, 7),
+      );
+      if (spend && row) openEditor({ mode: "spend", row, spend });
+    },
+    onRemove: (purchase) => {
+      const spend = view?.book?.spends.find((s) => s.id === purchase.spendId);
+      if (spend) openEditor({ mode: "deleteSpend", spend });
+      else setAsking({ kind: "remove", purchase });
+    },
+  };
   const waiting = rows.filter((row) => canMarkFunded(row) && !isFunded(row));
   const due = (row: ExpenseRow) => fundingDue(row, inputOf(row));
   const dueTotal = waiting
@@ -450,6 +484,12 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     {tr("Theo tháng")}
                   </button>
                   <button
+                    aria-pressed={tab === "purchases"}
+                    onClick={() => setTab("purchases")}
+                  >
+                    {tr("Khoản chi")}
+                  </button>
+                  <button
                     aria-pressed={tab === "reports"}
                     disabled={selectedYear !== currentYear}
                     onClick={() => setTab("reports")}
@@ -685,6 +725,18 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               </FilterOptions>
               {tab === "reports" ? (
                 <ExpenseReports view={view} filters={{ kind, method, group }} />
+              ) : tab === "purchases" ? (
+                <PurchaseList
+                  key={selectedMonth}
+                  purchases={purchases}
+                  rows={monthJars}
+                  today={view.today}
+                  spent={listedSpent}
+                  readonly={readonly}
+                  filtered={filtered}
+                  onAdd={canSpend ? () => setQuick({}) : undefined}
+                  {...purchaseActions}
+                />
               ) : (
                 <>
                   <div className="expense-section-heading">
@@ -749,7 +801,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                           tableId="expenses-workspace-2"
                           defaultHidden={defaultHiddenColumns}
                           columns={[
-                            { id: tr("Khoản chi"), fixed: true },
+                            { id: tr("Hũ"), fixed: true },
                             ...[
                               tr("Mức tháng"),
                               tr("Còn dư từ tháng trước"),
@@ -993,6 +1045,36 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           onReload={reload}
         />
       )}
+      {asking?.kind === "record" && (
+        <Modal
+          title={tr("Bạn muốn ghi gì?")}
+          size="confirm"
+          onClose={() => setAsking(null)}
+        >
+          <RecordChoices onChoose={() => setAsking(null)} />
+        </Modal>
+      )}
+      {asking?.kind === "fixed" && savedView && (
+        <FixedJarsDialog
+          view={savedView}
+          onClose={() => setAsking(null)}
+          onSaved={saved}
+          onReload={reload}
+        />
+      )}
+      {asking?.kind === "remove" && savedView && (
+        <RemovePurchaseDialog
+          view={savedView}
+          purchase={asking.purchase}
+          name={
+            savedView.rows.find((r) => r.jarId === asking.purchase.jarId)
+              ?.name ?? ""
+          }
+          onClose={() => setAsking(null)}
+          onSaved={saved}
+          onReload={reload}
+        />
+      )}
       {detail && view?.book && (
         <ExpenseDetails
           key={detail.jarId}
@@ -1001,6 +1083,10 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           book={view.book}
           year={selectedYear}
           readonly={readonly}
+          purchases={allPurchases}
+          onFixedJars={() => setAsking({ kind: "fixed" })}
+          onEditPurchase={purchaseActions.onEdit}
+          onRemovePurchase={purchaseActions.onRemove}
           actions={
             <>
               {mainAction(detail)}

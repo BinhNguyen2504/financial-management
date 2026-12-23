@@ -651,20 +651,6 @@
 .investment-form .investment-field > .field-error {
   font-size: var(--font-size-14);
 }
-.investment-form-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.investment-form-tools .help-context {
-  width: auto;
-  max-width: 100%;
-}
-.investment-form-tools .required-fields-note {
-  margin-left: auto;
-}
 .investment-fields > p {
   margin: 0;
   line-height: 1.6;
@@ -823,5 +809,19 @@
 @media (max-width: 700px) {
   .investment-opening {
     grid-template-columns: 1fr;
+  }
+}
+/* On a phone the two group names would push the amount below the fold. */
+@media (max-width: 700px) {
+  .investment-form
+    .investment-fields:not(.investment-fees, .investment-opening)
+    > legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

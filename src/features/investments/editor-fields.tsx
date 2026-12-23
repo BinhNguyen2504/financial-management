@@ -153,6 +153,15 @@ export function InvestmentEditorFields({
       : kind === "sell"
         ? tr("Nơi nhận tiền")
         : tr("Ví nhận");
+  const hasAmount = [
+    "openingCash",
+    "deposit",
+    "withdraw",
+    "transfer",
+    "buy",
+    "sell",
+  ].includes(kind);
+  const date = input("date", tr("Ngày giao dịch"), "date");
   const hasSettlement = ["buy", "sell", "transfer"].includes(kind);
   return (
     <div className="investment-editor-fields">
@@ -263,7 +272,6 @@ export function InvestmentEditorFields({
                   ),
                 )
               )}
-              {input("date", tr("Ngày giao dịch"), "date")}
               {select(
                 "categoryId",
                 tr("Khoản đầu tư / ví"),
@@ -304,14 +312,7 @@ export function InvestmentEditorFields({
           {group(
             tr("Số tiền và định giá"),
             <>
-              {[
-                "openingCash",
-                "deposit",
-                "withdraw",
-                "transfer",
-                "buy",
-                "sell",
-              ].includes(kind) &&
+              {hasAmount &&
                 input(
                   "amount",
                   kind === "sell"
@@ -322,6 +323,8 @@ export function InvestmentEditorFields({
                   "money",
                   kind !== "sell",
                 )}
+              {/* The day right after the first figure, whichever that is. */}
+              {hasAmount && date}
               {(kind === "openingInvestment" || kind === "sell") &&
                 input(
                   "cost",
@@ -361,6 +364,7 @@ export function InvestmentEditorFields({
                     "Tổng giá trị của riêng khoản đầu tư, không gồm tiền chờ. Có thể nhập 0; không lấy giá vốn thay cho giá thị trường.",
                   ),
                 )}
+              {!hasAmount && date}
             </>,
           )}
           {group(

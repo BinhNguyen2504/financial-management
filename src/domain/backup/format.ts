@@ -56,6 +56,8 @@ const expenseRule = z.strictObject({
   method: name,
   group: z.string().max(100),
   amount: money,
+  // Backups written before fixed jars could be marked have no flag.
+  fixed: z.boolean().optional(),
 });
 const expenseRow = z.strictObject({
   emoji: jarEmojiSchema.nullable().optional(),

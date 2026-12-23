@@ -382,4 +382,13 @@ export const overview = {
   "{0} khoản chưa định giá": "{0} categories without a valuation",
   "{0} khoản có định giá cũ hoặc thiếu giá":
     "{0} categories with an old or missing valuation",
+  "Còn được tiêu mỗi ngày": "Can still spend per day",
+  "Chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định.":
+    "Shared evenly over the {0} days left, today included, without {1} regular bill jars.",
+  "Chia đều cho {0} ngày còn lại, tính cả hôm nay.":
+    "Shared evenly over the {0} days left, today included.",
+  "Chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.":
+    "Shared evenly over the {0} days left. Rent, power and other bills are still counted, so it may be too high.",
+  "Chọn hũ cố định": "Choose regular bill jars",
+  "Đổi hũ cố định": "Change regular bill jars",
 } as const;

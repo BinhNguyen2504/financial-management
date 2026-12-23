@@ -1,7 +1,9 @@
 "use client";
 import { Save, TriangleAlert } from "lucide-react";
+import { useEffect } from "react";
 import { LoadingSpinner } from "@/components/loading";
 import { Modal } from "@/components/modal";
+import { records } from "@/components/record-choices";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
 import { jarEmoji } from "@/domain/expenses/emoji";
 import type { ExpenseRow } from "@/domain/expenses/types";
@@ -10,20 +12,26 @@ import { useQuickSpend } from "./use-quick-spend";
 
 const steps = ["20000", "50000", "100000"];
 
-export function QuickSpendDialog(props: Parameters<typeof useQuickSpend>[0]) {
+type Props = Parameters<typeof useQuickSpend>[0] & {
+  /** Opened as "record something": the other kinds are one tap away. */
+  switchable?: boolean;
+};
+
+export function QuickSpendDialog(props: Props) {
   return (
     <PrivacyScope>
       <QuickSpendForm {...props} />
     </PrivacyScope>
   );
 }
-function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
+function QuickSpendForm({ switchable, ...props }: Props) {
   const {
     tr,
     money,
     hidden,
     formId,
-    jars,
+    choices,
+    others,
     row,
     fixed,
     jarId,
@@ -34,6 +42,11 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
     value,
     setValue,
     add,
+    thousands,
+    canAddThousands,
+    note,
+    setNote,
+    entered,
     amount,
     before,
     after,
@@ -48,20 +61,33 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
     submit,
     refresh,
     close,
+    leave,
     discardConfirmation,
   } = useQuickSpend(props);
   const name = (item: ExpenseRow) =>
     `${jarEmoji(item.name, item.kind, item.emoji)} ${item.name}`;
   const balance = mode === "balance";
   const over = !balance && !!shortfall;
-  const options = (kind: ExpenseRow["kind"]) =>
-    jars
-      .filter((item) => item.kind === kind)
-      .map((item) => (
-        <option key={item.jarId} value={item.jarId}>
-          {name(item)}
-        </option>
-      ));
+  const options = (kind: ExpenseRow["kind"], label: string) => {
+    const items = others.filter((item) => item.kind === kind);
+    return (
+      items.length > 0 && (
+        <optgroup label={label}>
+          {items.map((item) => (
+            <option key={item.jarId} value={item.jarId}>
+              {name(item)}
+            </option>
+          ))}
+        </optgroup>
+      )
+    );
+  };
+  // The next purchase starts where the last one did. Touch keeps the keyboard
+  // closed, as when the form opens.
+  useEffect(() => {
+    if (entered && window.matchMedia("(pointer: fine)").matches)
+      document.getElementById("expense-field-amount")?.focus();
+  }, [entered]);
   return (
     <>
       <Modal
@@ -79,8 +105,18 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
               disabled={busy || uncertain}
               onClick={close}
             >
-              {tr("Hủy")}
+              {entered ? tr("Xong") : tr("Hủy")}
             </button>
+            {!fixed && !balance && !over && !uncertain && (
+              <button
+                type="button"
+                className="expense-secondary quick-again"
+                disabled={busy || waiting || conflict || hidden}
+                onClick={() => void submit(undefined, true)}
+              >
+                {tr("Lưu và ghi tiếp")}
+              </button>
+            )}
             <button
               form={formId}
               className="expense-primary"
@@ -109,39 +145,32 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
           noValidate
           onSubmit={submit}
         >
+          {switchable && (
+            <nav className="record-kinds" aria-label={tr("Bạn muốn ghi gì?")}>
+              {records.map((item, index) =>
+                index === 0 ? (
+                  <span key={item.href} aria-current="true">
+                    {tr(item.title)}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    key={item.href}
+                    disabled={busy || uncertain}
+                    onClick={() => leave(item.href)}
+                  >
+                    {tr(item.title)}
+                  </button>
+                ),
+              )}
+            </nav>
+          )}
           <PrivacyReveal />
           <fieldset
             className="quick-spend-fields"
             disabled={busy || uncertain || waiting}
             aria-label={tr("Thông tin cần nhập")}
           >
-            {!fixed && (
-              <label htmlFor="quick-jar">
-                {tr("Chi từ hũ nào?")}
-                <select
-                  id="quick-jar"
-                  value={jarId}
-                  aria-invalid={!!fieldErrors.jar}
-                  aria-describedby={
-                    fieldErrors.jar ? "quick-jar-error" : undefined
-                  }
-                  onChange={(event) => setJarId(event.target.value)}
-                >
-                  <option value="">{tr("Chọn hũ")}</option>
-                  <optgroup label={tr("Chi trong tháng")}>
-                    {options("monthly")}
-                  </optgroup>
-                  <optgroup label={tr("Tích lũy")}>
-                    {options("accumulation")}
-                  </optgroup>
-                </select>
-                {fieldErrors.jar && (
-                  <small id="quick-jar-error" className="field-error">
-                    {fieldErrors.jar}
-                  </small>
-                )}
-              </label>
-            )}
             <ExpenseErrors.Provider value={fieldErrors}>
               <Amount
                 key={mode}
@@ -173,12 +202,75 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                 role="group"
                 aria-label={tr("Cộng nhanh")}
               >
+                <button
+                  type="button"
+                  aria-label={tr("Thêm 000 vào số đang nhập")}
+                  disabled={!canAddThousands}
+                  onClick={thousands}
+                >
+                  000
+                </button>
                 {steps.map((step) => (
-                  <button type="button" key={step} onClick={() => add(step)}>
-                    +{money(step)}
+                  <button
+                    type="button"
+                    key={step}
+                    aria-label={`+${money(step)}`}
+                    onClick={() => add(step)}
+                  >
+                    +{money(step).replace(/\s*₫\s*/, "")}
                   </button>
                 ))}
               </div>
+            )}
+            {!fixed && (
+              <fieldset
+                className="quick-jars"
+                aria-describedby={
+                  fieldErrors.jar ? "quick-jar-error" : undefined
+                }
+              >
+                <legend>{tr("Chi từ hũ nào?")}</legend>
+                <div className="quick-jar-choices">
+                  {choices.map((item, index) => (
+                    <label key={item.jarId}>
+                      <input
+                        type="radio"
+                        name="quick-jar"
+                        id={index === 0 ? "quick-jar" : undefined}
+                        checked={item.jarId === jarId}
+                        onChange={() => setJarId(item.jarId)}
+                      />
+                      <span>{name(item)}</span>
+                    </label>
+                  ))}
+                </div>
+                {others.length > 0 && (
+                  <select
+                    id="quick-jar-other"
+                    aria-label={tr("Hũ khác")}
+                    data-chosen={
+                      others.some((item) => item.jarId === jarId) || undefined
+                    }
+                    value={
+                      others.some((item) => item.jarId === jarId) ? jarId : ""
+                    }
+                    onChange={(event) =>
+                      event.target.value && setJarId(event.target.value)
+                    }
+                  >
+                    <option value="">
+                      {tr("Hũ khác ({0})", { 0: others.length })}
+                    </option>
+                    {options("monthly", tr("Chi trong tháng"))}
+                    {options("accumulation", tr("Tích lũy"))}
+                  </select>
+                )}
+                {fieldErrors.jar && (
+                  <small id="quick-jar-error" className="field-error">
+                    {fieldErrors.jar}
+                  </small>
+                )}
+              </fieldset>
             )}
             {row && before !== null && (
               <dl className="quick-spend-result">
@@ -206,6 +298,20 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                 )}
               </p>
             )}
+            {!balance && (
+              <label className="quick-note">
+                <span>
+                  {tr("Ghi chú")} <small>{tr("(không bắt buộc)")}</small>
+                </span>
+                <input
+                  value={note}
+                  maxLength={200}
+                  autoComplete="off"
+                  placeholder={tr("Ví dụ: cơm trưa")}
+                  onChange={(event) => setNote(event.target.value)}
+                />
+              </label>
+            )}
             {canTypeBalance && (
               <button
                 type="button"
@@ -216,13 +322,6 @@ function QuickSpendForm(props: Parameters<typeof useQuickSpend>[0]) {
                   ? tr("Tôi nhớ số vừa chi")
                   : tr("Tôi chỉ biết số còn lại")}
               </button>
-            )}
-            {row?.kind === "monthly" && !balance && (
-              <p className="expense-muted">
-                {tr(
-                  "Muốn xem lại từng lần ghi, mở hũ và chọn Lịch sử thay đổi.",
-                )}
-              </p>
             )}
           </fieldset>
           {error && (

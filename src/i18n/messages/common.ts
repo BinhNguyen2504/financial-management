@@ -545,8 +545,6 @@ export const common = {
   Nam: "Male",
   "Thu & chi": "Income & expenses",
   "Xanh lam": "Blue",
-  "Ngày nhập theo định dạng ngày/tháng/năm; giờ Việt Nam.":
-    "Enter dates as day/month/year; Vietnam time.",
   "Định dạng số chưa hợp lệ.": "The number format is invalid.",
   "Nhập số nguyên VND, ví dụ {0}.":
     "Enter a whole VND amount, for example {0}.",

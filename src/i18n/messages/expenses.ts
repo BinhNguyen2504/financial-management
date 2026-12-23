@@ -87,7 +87,7 @@ export const expenses = {
   "Khoảng đang chọn": "Selected range",
   "Từ tháng": "From month",
   "Đến tháng": "To month",
-  "Khoản chi": "Expense",
+  "Khoản chi": "Purchases",
   "Tất cả hũ": "All jars",
   "Góc nhìn": "View",
   "Tổng chi từng tháng": "Monthly spending totals",
@@ -457,8 +457,6 @@ export const expenses = {
     "You spent more than the jar holds. The missing {0} is recorded as extra funding, so the jar ends at 0.",
   "Tôi nhớ số vừa chi": "I know what I spent",
   "Tôi chỉ biết số còn lại": "I only know what is left",
-  "Muốn xem lại từng lần ghi, mở hũ và chọn Lịch sử thay đổi.":
-    "To look back at each entry, open the jar and choose Change history.",
   "Vẫn ghi, vượt {0}": "Record anyway, {0} over",
   "Còn lại {0}": "{0} left",
   "Bỏ đánh dấu đã bỏ tiền": "Unmark as funded",
@@ -503,4 +501,58 @@ export const expenses = {
     "{0} jars have no spending recorded. If left until the month ends, the app treats them as fully spent and they start next month from 0.",
   "Sửa kế hoạch tháng của {0}": "Edit monthly plan of {0}",
   "Đã thêm hũ {0}.": "Added the {0} jar.",
+  "{0} khoản · {1}": "{0} purchases · {1}",
+  "Tìm khoản chi": "Search purchases",
+  "Tìm ghi chú, hũ, số tiền": "Search notes, jars, amounts",
+  "Trong tháng còn {0} đã chi không có từng khoản. Số này tính từ số còn lại của hũ.":
+    "Another {0} spent in the month has no separate purchases. It comes from the jars' remaining amounts.",
+  "Không tìm thấy khoản chi nào khớp.": "No purchase matches.",
+  "Hôm nay": "Today",
+  "Hôm qua": "Yesterday",
+  "Hũ đã ngừng": "Stopped jar",
+  "Xem thêm {0} khoản": "Show {0} more",
+  "Khoản không có nút xóa chỉ để xem lại, ví dụ khoản đã nằm trong số còn lại bạn nhập sau đó. Muốn sửa, hãy cập nhật số còn lại của hũ.":
+    "Purchases without a delete button are for reference, such as those already inside a remaining amount you typed later. To correct one, update the jar's remaining amount.",
+  "Không có khoản chi phù hợp bộ lọc": "No purchases match the filters",
+  "Chưa ghi khoản chi nào trong tháng này": "No purchases recorded this month",
+  "Chưa ghi khoản chi nào trong năm này.": "No purchases recorded this year.",
+  "Số đã chi của tháng tính từ số còn lại của hũ, nên không có từng khoản.":
+    "The month's spending comes from the jars' remaining amounts, so there are no separate purchases.",
+  "Mỗi lần bấm Vừa chi, khoản đó hiện ở đây kèm ngày và ghi chú.":
+    "Every Just spent entry appears here with its date and note.",
+  "Sửa khoản {0} từ {1}": "Edit {0} from {1}",
+  "Xóa khoản {0} từ {1}": "Delete {0} from {1}",
+  "Xóa khoản chi này?": "Delete this purchase?",
+  "Giữ lại": "Keep it",
+  "Xóa khoản chi": "Delete purchase",
+  "Xác nhận lại": "Confirm again",
+  "Số còn lại của hũ được tính lại như chưa có khoản này.":
+    "The jar's remaining amount is worked out again as if this purchase never happened.",
+  "Đã xóa khoản chi khỏi hũ {0}.": "Purchase deleted from {0}.",
+  "Xóa khoản vừa chi": "Deleted a purchase",
+  "Dữ liệu vừa thay đổi ở nơi khác. Hãy kiểm tra rồi thử lại.":
+    "The data just changed elsewhere. Check it and try again.",
+  "Hũ nào là khoản cố định?": "Which jars are regular bills?",
+  "Chọn các hũ như tiền nhà, điện, internet. Tiền trong đó đã có chỗ dùng nên không tính vào số còn được tiêu mỗi ngày.":
+    "Choose jars such as rent, power or internet. That money is already spoken for, so it is left out of what you can spend each day.",
+  "Các hũ chi trong tháng": "Monthly spending jars",
+  "Chưa có hũ chi trong tháng nào.": "There are no monthly spending jars yet.",
+  "Đã lưu các hũ cố định.": "Regular bill jars saved.",
+  "Chọn hũ cố định": "Choose regular bill jars",
+  "Hũ cố định: không tính vào số còn được tiêu mỗi ngày.":
+    "Regular bill: left out of what you can spend each day.",
+  "Lưu và ghi tiếp": "Save and add another",
+  Xong: "Done",
+  "Thêm 000 vào số đang nhập": "Add 000 to the amount",
+  "Hũ khác": "Other jars",
+  "Hũ khác ({0})": "Other jars ({0})",
+  "Ví dụ: cơm trưa": "For example: lunch",
+  "Khoản chi này không xóa được nữa. Hãy cập nhật lại số còn lại của hũ.":
+    "This purchase can no longer be deleted. Update the jar's remaining amount instead.",
+  "Chỉ hũ chi trong tháng có thể là hũ cố định.":
+    "Only monthly spending jars can be regular bills.",
+  "Khoản của hũ chi tháng trong tháng đã qua chỉ để xem lại.":
+    "Monthly jar purchases from past months are for reference only.",
+  "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy xóa khoản này ở thẻ Khoản chi.":
+    "This cannot be undone because the data changed afterwards. Delete the purchase in the Purchases tab.",
 } as const;

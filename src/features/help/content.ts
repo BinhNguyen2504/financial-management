@@ -206,12 +206,33 @@ export const articles: HelpArticles = {
         "Ghi khoản vừa chi",
         "Khi vừa trả tiền cho một việc đã có hũ.",
         [
-          "Chọn Vừa chi trên hũ, ở đầu trang, hoặc nút Ghi ở thanh dưới trên điện thoại.",
-          "Nhập số tiền, hoặc bấm các nút cộng thêm 20.000, 50.000, 100.000. Ô bên dưới cho biết hũ còn bao nhiêu sau khi lưu.",
+          "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở thẳng form này; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.",
+          "Nhập số tiền. Có thể gõ tắt 45k hay 1tr2, bấm 000 để thêm ba số 0, hoặc bấm các nút cộng thêm. Các hũ hay dùng hiện sẵn, hũ gần nhất được chọn trước; hãy nhìn lại hũ trước khi lưu.",
           "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.",
-          "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.",
+          "Thêm ghi chú nếu muốn, rồi chọn Lưu; Lưu và ghi tiếp giữ form mở cho khoản sau. Nhập nhầm thì chọn Hoàn tác trong thông báo, hoặc xóa khoản đó ở thẻ Khoản chi.",
         ],
-        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng tính theo số tổng của tháng; từng lần ghi nằm trong Lịch sử thay đổi của hũ.",
+        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.",
+      ),
+      task(
+        "purchases",
+        "Xem tiền đã đi đâu",
+        "Khi muốn xem lại từng khoản hoặc tìm một khoản ghi nhầm.",
+        [
+          "Mở Chi tiêu, chọn thẻ Khoản chi. Các khoản xếp theo ngày, kèm tổng của từng ngày.",
+          "Gõ vào ô tìm kiếm để lọc theo ghi chú, tên hũ hoặc số tiền; đổi tháng ở đầu trang để xem tháng khác.",
+          "Bấm biểu tượng thùng rác để xóa một khoản ghi nhầm; số còn lại của hũ được tính lại.",
+        ],
+        "Kết quả: biết tiền tháng này đã đi đâu. Những lần bạn chỉ nhập số còn lại của hũ không tách được thành từng khoản.",
+      ),
+      task(
+        "daily-allowance",
+        "Biết mỗi ngày còn được tiêu bao nhiêu",
+        "Khi muốn tiêu vừa đủ đến cuối tháng.",
+        [
+          "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.",
+          "Đọc số Còn được tiêu mỗi ngày: tiền còn trong các hũ chi tháng còn lại, chia đều cho số ngày đến hết tháng.",
+        ],
+        "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.",
       ),
       task(
         "labels",

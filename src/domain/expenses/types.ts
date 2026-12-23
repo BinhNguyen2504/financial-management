@@ -11,6 +11,8 @@ export interface JarRule {
   group: string;
   amount: Money;
   active: boolean;
+  /** Regular bill, left out of the daily allowance. Absent until chosen. */
+  fixed?: boolean;
 }
 export interface Jar {
   id: string;

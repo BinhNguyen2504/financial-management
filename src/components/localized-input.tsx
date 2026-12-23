@@ -3,8 +3,10 @@
 import {
   formatDate,
   formatMoney,
+  isUnfinishedAmount,
   parseDecimal,
   parseInteger,
+  parseShortAmount,
 } from "@/i18n/format";
 import type { Locale } from "@/i18n/locale";
 import { useI18n } from "@/i18n/provider";
@@ -48,6 +50,7 @@ export function LocalizedInput({
     value,
     locale,
     invalid: false,
+    typing: false,
   });
   const stale =
     !draft.invalid && (draft.value !== value || draft.locale !== locale);
@@ -56,6 +59,12 @@ export function LocalizedInput({
   const invalid = Boolean(
     numberKind && draft.invalid && !props.disabled && !props.readOnly,
   );
+  // Half a unit is not a mistake yet; it only cannot be saved like this.
+  const unfinished =
+    invalid &&
+    draft.typing &&
+    numberKind === "integer" &&
+    isUnfinishedAmount(raw);
   const error = t(
     numberKind === "integer"
       ? "Nhập số nguyên VND, ví dụ {0}."
@@ -79,12 +88,14 @@ export function LocalizedInput({
         ref={input}
         value={numberKind ? raw : value}
         data-number-invalid={invalid ? "true" : undefined}
-        aria-invalid={invalid || props["aria-invalid"] || undefined}
+        aria-invalid={
+          (invalid && !unfinished) || props["aria-invalid"] || undefined
+        }
         aria-describedby={
           [
             props["aria-describedby"],
-            invalid ? errorId : "",
-            props.type === "date" ? `${errorId}-date` : "",
+            invalid && !unfinished ? errorId : "",
+            props.type === "date" && value ? `${errorId}-date` : "",
           ]
             .filter(Boolean)
             .join(" ") || undefined
@@ -97,7 +108,8 @@ export function LocalizedInput({
           }
           const parsed =
             numberKind === "integer"
-              ? parseInteger(entered, inputLocale)
+              ? (parseInteger(entered, inputLocale) ??
+                parseShortAmount(entered, inputLocale))
               : parseDecimal(entered, inputLocale, precision);
           const bad =
             parsed === null ||
@@ -107,6 +119,7 @@ export function LocalizedInput({
             value: bad ? value : parsed!,
             locale: inputLocale,
             invalid: bad,
+            typing: true,
           });
           // Keep DOM validity in sync before another control can submit in the same event turn.
           event.currentTarget.setCustomValidity(bad ? error : "");
@@ -123,17 +136,18 @@ export function LocalizedInput({
               value,
               locale,
               invalid: false,
+              typing: false,
             });
-          }
+          } else if (draft.typing) setDraft({ ...draft, typing: false });
         }}
       />
-      {props.type === "date" && (
+      {/* The browser may show the date in another order; say which day it is. */}
+      {props.type === "date" && value && (
         <small id={`${errorId}-date`} className="expense-muted">
-          {t("Ngày nhập theo định dạng ngày/tháng/năm; giờ Việt Nam.")}
-          {value ? ` ${formatDate(value, locale)}` : ""}
+          {formatDate(value, locale)}
         </small>
       )}
-      {invalid && (
+      {invalid && !unfinished && (
         <small id={errorId} className="field-error" role="alert">
           {error}
           {inputLocale !== locale
@@ -150,6 +164,8 @@ export function focusInvalidNumber(scope: ParentNode | null) {
     'input[data-number-invalid="true"]:not(:disabled):not([readonly])',
   );
   if (!invalid) return false;
+  // Leaving the field is what turns a half-typed unit into a shown error.
+  if (document.activeElement === invalid) invalid.blur();
   invalid.focus({ preventScroll: true });
   invalid.scrollIntoView({ block: "center" });
   return true;

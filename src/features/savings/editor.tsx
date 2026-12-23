@@ -52,6 +52,25 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
     reloadAfterConflict,
   } = controller;
 
+  const tools = (
+    <div className="form-tools">
+      <HelpButton
+        pageId="savings"
+        sectionId={
+          mode.type === "price"
+            ? "valuation"
+            : mode.type === "close" || mode.type === "reopen"
+              ? "close-month"
+              : mode.type === "transaction"
+                ? "tasks"
+                : "assets"
+        }
+        label={tr("Hiểu tài sản và giao dịch")}
+      />
+      <RequiredFieldsNote />
+    </div>
+  );
+
   return (
     <>
       <ExpenseModal
@@ -110,7 +129,7 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
           noValidate
           onSubmit={submit}
         >
-          <RequiredFieldsNote />
+          {tools}
           {uncertain && (
             <p role="status" className="expense-notice">
               {tr(
@@ -119,19 +138,6 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
             </p>
           )}
           <PrivacyReveal />
-          <HelpButton
-            pageId="savings"
-            sectionId={
-              mode.type === "price"
-                ? "valuation"
-                : mode.type === "close" || mode.type === "reopen"
-                  ? "close-month"
-                  : mode.type === "transaction"
-                    ? "tasks"
-                    : "assets"
-            }
-            label={tr("Hiểu tài sản và giao dịch")}
-          />
           <FormErrorSummary errors={fieldErrors} prefix="savings-field-" />
           {error && (
             <div

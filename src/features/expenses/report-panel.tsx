@@ -143,7 +143,7 @@ export function ExpenseReports({
           </select>
         </label>
         <label>
-          {tr("Khoản chi")}
+          {tr("Hũ")}
           <select value={jarId} onChange={(e) => setJarId(e.target.value)}>
             <option value="">{tr("Tất cả hũ")}</option>
             {options.map(([id, name]) => (

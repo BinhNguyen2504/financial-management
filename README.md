@@ -1,5 +1,7 @@
 # Financial Manager
 
+Đợt 9 phần A 23/12/2026: nút Ghi mở thẳng form Vừa chi với hũ hay dùng bấm sẵn, gõ tắt số tiền (45k, 1tr2), ghi chú và Lưu và ghi tiếp; danh sách Khoản chi theo ngày có tìm kiếm và xóa; Tổng quan có số còn được tiêu mỗi ngày; ô số tiền lên trước trong form giao dịch. Xem [đợt 9](docs/features/ux-round-9.md). Không có migration.
+
 Đợt 8 22/12/2026: thẻ Chi tiêu ở Tổng quan tính mọi số trên hũ chi tháng nên cộng khớp nhau; Vừa chi cảnh báo rõ khi vượt số trong hũ; lịch sử hũ có số tiền; nút Back chỉ đóng hộp thoại và hỏi trước khi bỏ nội dung; hết phiên khi đang nhập thì đăng nhập lại tại chỗ rồi lưu tiếp. Xem [đợt 8](docs/features/ux-round-8.md). Không đổi dữ liệu; không có migration.
 
 Đợt 7 cho người mới 20/12/2026: Thu nhập ghi số đã nhận tháng trước dưới tổng (cùng cách ghi với Chi tiêu), danh sách hũ trên điện thoại gom các hũ không cần làm gì hôm nay vào dòng "Các hũ khác (n)" khi có hũ cần để ý và hơn 6 hũ còn lại. Xem [UX](docs/04-ux-direction.md#đợt-7--20122026). Không đổi dữ liệu; không có migration.

@@ -12,7 +12,7 @@ export function historyAmount(
   entry: Entry,
 ): { kind: "spent" | "left"; amount: string } | null {
   const detail = (entry.detail ?? {}) as Record<string, unknown>;
-  if (entry.action === "quickSpend" || entry.action === "upsertSpend") {
+  if (["quickSpend", "undoQuickSpend", "upsertSpend"].includes(entry.action)) {
     const amount = money(detail.amount);
     return amount === null ? null : { kind: "spent", amount };
   }

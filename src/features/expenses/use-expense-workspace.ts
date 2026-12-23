@@ -18,10 +18,11 @@ import { useForegroundRefresh } from "@/components/use-foreground-refresh";
 
 import { isBalancePending, moneyLeft } from "@/domain/expenses/balance";
 import { vietnamClock } from "@/domain/expenses/engine";
+import { listPurchases, type Purchase } from "@/domain/expenses/purchases";
 import { summarize } from "@/domain/expenses/reports";
 import type { ExpenseRow, ExpenseView } from "@/domain/expenses/types";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiJSON } from "./api";
 
 import { type EditorMode } from "./editor-config";
@@ -87,14 +88,20 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     "expenses",
     "tab",
     "month",
-    (v) => typeof v === "string" && ["month", "reports"].includes(v),
+    (v) =>
+      typeof v === "string" && ["month", "purchases", "reports"].includes(v),
   );
   const [editor, setEditor] = useState<EditorMode | null>(null);
   const [editorKey, setEditorKey] = useState(0);
   const [quick, setQuick] = useState<{
     jarId?: string;
     entry?: QuickEntry;
+    switchable?: boolean;
   } | null>(null);
+  /** Small dialogs of this page that are not editors. */
+  const [asking, setAsking] = useState<
+    { kind: "record" | "fixed" } | { kind: "remove"; purchase: Purchase } | null
+  >(null);
   const [detailSelection, setDetail] = useState<ExpenseRow | null>(null);
   const [labelsOpen, setLabelsOpen] = useState(false);
   const [error, setError] = useState("");
@@ -139,6 +146,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
             setView(null);
             setEditor(null);
             setQuick(null);
+            setAsking(null);
             setDetail(null);
           }
           setError(
@@ -207,6 +215,7 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     if (editor?.mode === "deleteJar") setDetail(null);
     setEditor(null);
     setQuick(null);
+    setAsking(null);
     setNotice("");
     if (next) {
       acceptView(next);
@@ -272,6 +281,20 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     group.length > 0 ||
     funded.length > 0 ||
     inactive;
+  // Removing one needs the stored history, not marks still being saved.
+  const allPurchases = useMemo(
+    () =>
+      savedView?.book
+        ? listPurchases(savedView.book, savedView.today, savedView.rows)
+        : [],
+    [savedView],
+  );
+  const shownJars = new Set(rows.map((r) => r.jarId));
+  const monthJars = view?.rows.filter((r) => r.month === selectedMonth) ?? [];
+  const purchases = allPurchases.filter(
+    (p) =>
+      p.date.startsWith(selectedMonth) && (!filtered || shownJars.has(p.jarId)),
+  );
   const detail = detailSelection
     ? (view?.rows.find(
         (r) =>
@@ -318,6 +341,17 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     rows.map((r) => (BigInt(r.funding) + BigInt(r.extra)).toString()),
   );
   return {
+    allPurchases,
+    purchases,
+    monthJars,
+    /** Spent by exactly the jars whose purchases are listed. */
+    listedSpent: sum(
+      (filtered ? rows : monthJars).map((r) =>
+        balancePending(r) ? "0" : r.spent,
+      ),
+    ),
+    asking,
+    setAsking,
     quick,
     setQuick,
     currentMonth,

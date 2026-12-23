@@ -138,6 +138,7 @@ export function postgresOverviewDataRepository(sql: postgres.Sql) {
             },
             widgets,
             book?.inputs ?? [],
+            book?.jars ?? [],
           );
         },
         income: async () => {

@@ -1462,6 +1462,10 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
 
+## Đợt 9, phần A: ghi nhanh và xem lại từng khoản chi — 23/12/2026
+
+Bằng chứng và giới hạn nằm trong [tài liệu đợt 9](features/ux-round-9.md#kiểm-chứng).
+
 ## Đợt 8: số đúng, không mất nội dung đang nhập — 22/12/2026
 
 Bằng chứng và giới hạn nằm trong [tài liệu đợt 8](features/ux-round-8.md#kiểm-chứng).

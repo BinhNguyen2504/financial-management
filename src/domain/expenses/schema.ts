@@ -88,6 +88,21 @@ export const expenseActionSchema = z.discriminatedUnion("type", [
         (v) => BigInt(v) > 0n,
         "Số tiền phải lớn hơn 0.",
       ),
+      note: z.string().trim().max(200).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      /** Takes back one "just spent" entry, named by its history version. */
+      type: z.literal("undoQuickSpend"),
+      entry: z.number().int().min(1),
+    })
+    .strict(),
+  z
+    .object({
+      /** The monthly jars that hold regular bills; every other one is not. */
+      type: z.literal("setFixedJars"),
+      jarIds: z.array(id).max(1000),
     })
     .strict(),
   z

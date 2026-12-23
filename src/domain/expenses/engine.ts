@@ -11,6 +11,7 @@ import type {
 import { expenseActionSchema, type ExpenseAction } from "./schema";
 import { nameKey, nameTaken } from "../shared/names";
 import { quickSpend } from "./quick-spend";
+import { withoutPurchase } from "./purchases";
 
 export class ExpenseError extends Error {
   constructor(
@@ -22,6 +23,12 @@ export class ExpenseError extends Error {
     super(message);
   }
 }
+const purchaseLocked = () =>
+  new ExpenseError(
+    "Khoản chi này không xóa được nữa. Hãy cập nhật lại số còn lại của hũ.",
+    409,
+    "PURCHASE_LOCKED",
+  );
 export { vietnamClock } from "../shared/clock";
 
 export function monthRange(start: Month, end: Month): Month[] {
@@ -323,6 +330,8 @@ export function applyAction(
       }
     }
   }
+  /** What the history keeps about the action, beyond what was sent. */
+  let recorded: object = {};
   switch (action.type) {
     case "createJar": {
       editable(book, action.start, clock);
@@ -405,6 +414,7 @@ export function applyAction(
               group: action.group,
               amount: action.amount,
               active: true,
+              ...(rule.fixed === undefined ? {} : { fixed: rule.fixed }),
             };
       jar.rules = [
         ...jar.rules.filter((r) => r.month !== action.month),
@@ -499,10 +509,49 @@ export function applyAction(
         extra: "0",
         closing: null,
       };
+      recorded = {
+        ...(result.funds ? { funds: true } : {}),
+        before: {
+          closing: input.closing,
+          extra: input.extra,
+          left: result.before,
+        },
+      };
       input.closing = result.after;
       input.extra = (BigInt(input.extra) + BigInt(result.shortfall)).toString();
       if (result.funds) input.funded = true;
       if (!existing) book.inputs.push(input);
+      break;
+    }
+    case "undoQuickSpend": {
+      const undone = withoutPurchase(book, action.entry);
+      if (!undone || undone.month !== clock.today.slice(0, 7))
+        throw purchaseLocked();
+      findJar(undone.jarId);
+      editable(book, undone.month, clock);
+      book.inputs = book.inputs.map((i) =>
+        i.jarId === undone.jarId && i.month === undone.month ? undone.input : i,
+      );
+      recorded = {
+        jarId: undone.jarId,
+        month: undone.month,
+        amount: undone.amount,
+      };
+      break;
+    }
+    case "setFixedJars": {
+      editable(book, clock.today.slice(0, 7), clock);
+      for (const jarId of action.jarIds)
+        if (findJar(jarId).kind !== "monthly")
+          throw new ExpenseError(
+            "Chỉ hũ chi trong tháng có thể là hũ cố định.",
+          );
+      for (const jar of book.jars)
+        if (jar.kind === "monthly" && !jar.deleted)
+          jar.rules = jar.rules.map((rule) => ({
+            ...rule,
+            fixed: action.jarIds.includes(jar.id),
+          }));
       break;
     }
     case "upsertSpend": {
@@ -587,13 +636,20 @@ export function applyAction(
     }
   }
   // Validate every downstream month, including the next year's opening balances.
-  materialize(book, clock);
+  try {
+    materialize(book, clock);
+  } catch (e) {
+    // The plan changed so much since that the money no longer fits.
+    if (action.type === "undoQuickSpend" && e instanceof ExpenseError)
+      throw purchaseLocked();
+    throw e;
+  }
   book.version++;
   book.audit.push({
     version: book.version,
     at: clock.now,
     action: action.type,
-    detail: action,
+    detail: { ...action, ...recorded },
   });
   return book;
 }

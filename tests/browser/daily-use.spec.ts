@@ -180,12 +180,10 @@ test("an accumulation jar records a dated use through the same form", async ({
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("Vừa chi");
   await expect(page).toHaveURL(/\/budgets$/);
+  await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill("1000");
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(dialog).toContainText("Chọn hũ đã chi.");
-  const jar = await dialog
-    .locator("#quick-jar option", { hasText: "Du lịch" })
-    .getAttribute("value");
-  await dialog.locator("#quick-jar").selectOption(jar!);
+  await dialog.getByRole("radio", { name: /Du lịch/ }).check();
   await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill("600000");
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(dialog).toContainText("Hũ tích lũy chỉ còn 500.000");
@@ -288,12 +286,15 @@ test("phones get a bottom bar, with the menu in its last place", async ({
   const top = (await page.locator(".bottom-nav").boundingBox())!.y;
   expect(last.y + last.height).toBeLessThanOrEqual(top + 1);
 
-  await bar.getByRole("button", { name: "Ghi" }).click();
+  // One tap opens the spending form; the other kinds are at its top.
+  const record = bar.getByRole("link", { name: "Ghi" });
+  await record.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("link")).toHaveCount(3);
+  await expect(
+    dialog.getByRole("group", { name: "Chi từ hũ nào?" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/budgets$/);
   await capture(page, info, "10-record");
-  await dialog.getByRole("link", { name: /Vừa chi/ }).click();
-  await expect(dialog.getByLabel("Chi từ hũ nào?")).toBeVisible();
   // The keyboard needs the room the bar takes.
   await dialog.getByLabel("Bạn vừa chi bao nhiêu?").focus();
   await expect(page.locator(".bottom-nav")).toBeHidden();
@@ -310,13 +311,13 @@ test("phones get a bottom bar, with the menu in its last place", async ({
   await expect(page).toHaveURL(/\/funds$/);
   await expect(dialog).toHaveCount(0);
 
-  await bar.getByRole("button", { name: "Ghi" }).click();
-  await dialog.getByRole("link", { name: /Vừa nhận tiền/ }).click();
+  await record.click();
+  await dialog.getByRole("button", { name: "Vừa nhận tiền" }).click();
   await expect(page).toHaveURL(/\/income$/);
   await expect(dialog).toContainText("khoản thu");
   await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
-  await bar.getByRole("button", { name: "Ghi" }).click();
-  await dialog.getByRole("link", { name: /Để dành/ }).click();
+  await record.click();
+  await dialog.getByRole("button", { name: "Để dành" }).click();
   await expect(page).toHaveURL(/\/savings$/);
   await expect(dialog).toBeVisible();
 });

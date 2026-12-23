@@ -11,6 +11,7 @@ import {
   readExpenseView,
   runExpenseCommand,
 } from "../src/application/expenses";
+import { listPurchases } from "../src/domain/expenses/purchases";
 import type { ExpenseAction } from "../src/domain/expenses/schema";
 
 const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 2 });
@@ -97,6 +98,35 @@ describe("PostgreSQL transactions, retry, concurrency and owner isolation", () =
     await expect(execute(user, 2, action)).rejects.toMatchObject({
       code: "VERSION_CONFLICT",
     });
+  });
+  it("takes one purchase back, keeps the later one and remembers fixed jars", async () => {
+    const user = await initialized();
+    const jarId = await jar(user);
+    const spend = (version: number, amount: string, note: string) =>
+      execute(user, version, {
+        type: "quickSpend",
+        jarId,
+        month: "2027-01",
+        amount,
+        note,
+      });
+    const first = await spend(2, "45000", "Cơm trưa");
+    await spend(3, "20000", "Gửi xe");
+    await execute(user, 4, { type: "undoQuickSpend", entry: first.version });
+    await execute(user, 5, { type: "setFixedJars", jarIds: [jarId] });
+    const view = await readExpenseView(repository, user, clock);
+    expect(
+      view.rows.find((r) => r.jarId === jarId && r.month === "2027-01"),
+    ).toMatchObject({ funded: true, spent: "20000", closing: "1980000" });
+    expect(listPurchases(view.book!, view.today, view.rows)).toMatchObject([
+      { amount: "20000", note: "Gửi xe", removable: true },
+    ]);
+    expect(view.book!.jars.find((j) => j.id === jarId)!.rules).toSatisfy(
+      (rules: { fixed?: boolean }[]) => rules.every((r) => r.fixed === true),
+    );
+    await expect(
+      execute(user, 6, { type: "undoQuickSpend", entry: first.version }),
+    ).rejects.toMatchObject({ code: "PURCHASE_LOCKED" });
   });
   it("writes only the changed jar and new audit entry as history grows", async () => {
     const user = await initialized();

@@ -488,3 +488,13 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 8](features
 - **Không làm mất nội dung đang nhập** khi hết phiên: đăng nhập lại tại chỗ rồi gửi lại đúng yêu cầu.
 - **Màu chỉ dùng khi cần để ý.** Trạng thái bình thường để nền thường; nút xóa trong danh sách chỉ đỏ khi trỏ tới và ở bước xác nhận.
 - **Nút nói hậu quả** khi thao tác có điều bất thường, ví dụ "Vẫn ghi, vượt {số tiền}".
+
+## Đợt 9, phần A — 23/12/2026
+
+Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 9](features/ux-round-9.md).
+
+- **Việc làm nhiều nhất mở thẳng**, không qua bước chọn; các việc cùng loại nằm ở đầu form.
+- **Số tiền đứng trước ngày và các ô phụ**, thấy được khi vừa mở form trên điện thoại.
+- **Chọn sẵn phải nhìn thấy được:** hũ được chọn sẵn nổi rõ và nằm cạnh nút Lưu.
+- **Đơn vị đang gõ dở không phải lỗi;** chỉ báo khi rời ô.
+- **Số ước tính nói rõ nó gồm gì** và có lối sửa ngay cạnh.

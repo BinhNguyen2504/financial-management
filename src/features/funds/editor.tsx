@@ -111,19 +111,21 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
         }
       >
         <div id={controller.id} className="dialog-content-stack">
-          <RequiredFieldsNote />
+          <div className="form-tools">
+            <HelpButton
+              pageId="funds"
+              sectionId={
+                mode.type === "configure"
+                  ? "living"
+                  : mode.type === "location"
+                    ? "locations"
+                    : "transactions"
+              }
+              label={tr("Hiểu mục tiêu và số dư quỹ")}
+            />
+            <RequiredFieldsNote />
+          </div>
           <PrivacyReveal />
-          <HelpButton
-            pageId="funds"
-            sectionId={
-              mode.type === "configure"
-                ? "living"
-                : mode.type === "location"
-                  ? "locations"
-                  : "transactions"
-            }
-            label={tr("Hiểu mục tiêu và số dư quỹ")}
-          />
           {error && (
             <div
               className="expense-error"

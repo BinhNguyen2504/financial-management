@@ -16,6 +16,7 @@ import { isBalancePending } from "@/domain/expenses/balance";
 import type { ExpenseBook, ExpenseRow } from "@/domain/expenses/types";
 import {
   Archive,
+  CalendarCheck,
   Trash2 as DeleteActionIcon,
   Pencil as EditActionIcon,
   Palette,
@@ -24,6 +25,9 @@ import {
 import type { ReactNode } from "react";
 import type { EditorMode } from "./editor-config";
 import { historyAction, historyAmount } from "./history";
+import { isFixedJar } from "@/domain/expenses/daily";
+import type { Purchase } from "@/domain/expenses/purchases";
+import { PurchaseButtons, type PurchaseActions } from "./purchase-list";
 import { monthName } from "./format";
 import { LabelName } from "./label-visual";
 import { Modal as ExpenseModal } from "@/components/modal";
@@ -38,6 +42,7 @@ const actionNames: Record<string, string> = {
   stopJar: "Ngừng cấp tiền",
   deleteJar: "Xóa hũ",
   quickSpend: "Ghi khoản vừa chi",
+  undoQuickSpend: "Xóa khoản vừa chi",
   upsertSpend: "Ghi / sửa lần sử dụng",
   deleteSpend: "Xóa lần sử dụng",
 };
@@ -48,8 +53,12 @@ export function ExpenseDetails({
   year,
   readonly,
   actions,
+  purchases,
+  onFixedJars,
   onClose,
   onEdit,
+  onEditPurchase,
+  onRemovePurchase,
 }: {
   row: ExpenseRow;
   yearRows: ExpenseRow[];
@@ -60,6 +69,11 @@ export function ExpenseDetails({
   actions?: ReactNode;
   onClose(): void;
   onEdit(mode: EditorMode): void;
+  /** Every purchase of the book; this jar's are picked here. */
+  purchases: Purchase[];
+  onFixedJars(): void;
+  onEditPurchase: PurchaseActions["onEdit"];
+  onRemovePurchase: PurchaseActions["onRemove"];
 }) {
   const { t: tr, locale, numberLocale, config: localize } = useI18n("expenses");
   const localizedActionNames = localize(actionNames);
@@ -81,6 +95,10 @@ export function ExpenseDetails({
     .filter((r) => r.jarId === row.jarId)
     .slice()
     .sort((a, b) => b.month.localeCompare(a.month));
+  const jarPurchases = purchases.filter(
+    (p) => p.jarId === row.jarId && p.date.startsWith(String(year)),
+  );
+  const fixed = book.jars.some((j) => j.id === row.jarId && isFixedJar(j));
   const spends = book.spends
     .filter((s) => s.jarId === row.jarId && s.date.startsWith(String(year)))
     .slice()
@@ -314,7 +332,52 @@ export function ExpenseDetails({
                   ),
                 },
               ]
-            : []),
+            : [
+                {
+                  id: "purchases",
+                  label: tr("Khoản chi"),
+                  count: jarPurchases.length,
+                  content: (
+                    <DialogList
+                      items={jarPurchases}
+                      rowKey={(p) => p.key}
+                      label={tr("Khoản chi")}
+                      empty="Chưa ghi khoản chi nào trong năm này."
+                      searchText={(p) => `${p.note} ${p.amount}`}
+                      columns={[
+                        {
+                          label: tr("Ngày"),
+                          render: (p) => dateLabel(p.date, locale),
+                        },
+                        {
+                          label: tr("Ghi chú"),
+                          render: (p) => p.note || "—",
+                        },
+                        {
+                          label: tr("Số tiền"),
+                          numeric: true,
+                          render: (p) => <strong>{money(p.amount)}</strong>,
+                        },
+                        {
+                          label: tr("Thao tác"),
+                          render: (p) =>
+                            readonly || !p.removable ? (
+                              "—"
+                            ) : (
+                              <PurchaseButtons
+                                purchase={p}
+                                name={row.name}
+                                readonly={readonly}
+                                onEdit={onEditPurchase}
+                                onRemove={onRemovePurchase}
+                              />
+                            ),
+                        },
+                      ]}
+                    />
+                  ),
+                },
+              ]),
           {
             id: "audit",
             label: tr("Lịch sử thay đổi"),
@@ -361,8 +424,23 @@ export function ExpenseDetails({
             </>
           )}
         </p>
+        {fixed && (
+          <p className="expense-muted">
+            {tr("Hũ cố định: không tính vào số còn được tiêu mỗi ngày.")}
+          </p>
+        )}
         {!readonly && (
           <div className="expense-actions">
+            {row.kind === "monthly" && row.active && (
+              <button
+                type="button"
+                className="expense-secondary"
+                onClick={onFixedJars}
+              >
+                <CalendarCheck size={18} aria-hidden="true" />
+                {tr("Chọn hũ cố định")}
+              </button>
+            )}
             <button
               type="button"
               className="expense-secondary"

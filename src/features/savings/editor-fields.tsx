@@ -187,7 +187,9 @@ export function SavingsEditorFields({
   }
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
-      <legend>{tr("Thông tin cần nhập")}</legend>
+      <legend className={mode.type === "transaction" ? "sr-only" : undefined}>
+        {tr("Thông tin cần nhập")}
+      </legend>
       {["create", "configure"].includes(mode.type) && (
         <>
           {input("name", tr("Tên khoản tiết kiệm"))}
@@ -340,7 +342,6 @@ export function SavingsEditorFields({
             changeTransactionKind,
             localizedTransactionHints[txKind],
           )}
-          {input("date", tr("Ngày giao dịch"), "date")}
           {hasAmount &&
             input(
               "amount",
@@ -388,6 +389,7 @@ export function SavingsEditorFields({
                   )
                 : undefined,
             )}
+          {input("date", tr("Ngày giao dịch"), "date")}
           {hasContract &&
             select(
               "contractId",

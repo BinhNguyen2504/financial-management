@@ -875,14 +875,35 @@ export const help = {
   "Ghi khoản vừa chi": "Record what you just spent",
   "Khi vừa trả tiền cho một việc đã có hũ.":
     "When you have just paid for something that has a jar.",
-  "Chọn Vừa chi trên hũ, ở đầu trang, hoặc nút Ghi ở thanh dưới trên điện thoại.":
-    "Choose Just spent on the jar, at the top of the page, or from the Record button in the bottom bar on a phone.",
-  "Nhập số tiền, hoặc bấm các nút cộng thêm 20.000, 50.000, 100.000. Ô bên dưới cho biết hũ còn bao nhiêu sau khi lưu.":
-    "Enter the amount, or tap the buttons that add 20,000, 50,000 or 100,000. The box below shows what will be left in the jar.",
+  "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở thẳng form này; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.":
+    "Choose Just spent on the jar or at the top of the page. On a phone, the Record button in the bottom bar opens this form at once; for income or savings, choose them at the top of the form.",
+  "Nhập số tiền. Có thể gõ tắt 45k hay 1tr2, bấm 000 để thêm ba số 0, hoặc bấm các nút cộng thêm. Các hũ hay dùng hiện sẵn, hũ gần nhất được chọn trước; hãy nhìn lại hũ trước khi lưu.":
+    "Enter the amount. You can type 45k or 1.2m, tap 000 to add three zeros, or use the add buttons. The jars you use most are shown, with the latest one already chosen; check the jar before saving.",
   "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.":
     "If you do not remember each spend, choose I only know what is left and enter the money still in the jar.",
-  "Chọn Lưu; dùng Hoàn tác trong thông báo nếu nhập nhầm.":
-    "Choose Save; use Undo in the message if you made a mistake.",
-  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Với hũ chi tháng, ứng dụng tính theo số tổng của tháng; từng lần ghi nằm trong Lịch sử thay đổi của hũ.":
-    "Result: the jar's spent and remaining amounts change at once. Monthly jars are calculated from the month's total; each entry is in the jar's Change history.",
+  "Thêm ghi chú nếu muốn, rồi chọn Lưu; Lưu và ghi tiếp giữ form mở cho khoản sau. Nhập nhầm thì chọn Hoàn tác trong thông báo, hoặc xóa khoản đó ở thẻ Khoản chi.":
+    "Add a note if you like, then choose Save; Save and add another keeps the form open. If you made a mistake, choose Undo in the message or delete the entry in the Purchases tab.",
+  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.":
+    "Result: the jar's spent and remaining amounts change at once. Each entry is in this page's Purchases tab. Entries made before you typed a remaining amount cannot be deleted, because that amount already includes them.",
+  "Xem tiền đã đi đâu": "See where the money went",
+  "Khi muốn xem lại từng khoản hoặc tìm một khoản ghi nhầm.":
+    "When you want to look back at each purchase or find a wrong one.",
+  "Mở Chi tiêu, chọn thẻ Khoản chi. Các khoản xếp theo ngày, kèm tổng của từng ngày.":
+    "Open Spending and choose the Purchases tab. Purchases are grouped by day, with each day's total.",
+  "Gõ vào ô tìm kiếm để lọc theo ghi chú, tên hũ hoặc số tiền; đổi tháng ở đầu trang để xem tháng khác.":
+    "Type in the search box to filter by note, jar or amount; change the month at the top of the page to see another month.",
+  "Bấm biểu tượng thùng rác để xóa một khoản ghi nhầm; số còn lại của hũ được tính lại.":
+    "Tap the bin icon to delete a wrong entry; the jar's remaining amount is worked out again.",
+  "Kết quả: biết tiền tháng này đã đi đâu. Những lần bạn chỉ nhập số còn lại của hũ không tách được thành từng khoản.":
+    "Result: you know where this month's money went. Times when you only typed a remaining amount cannot be split into purchases.",
+  "Biết mỗi ngày còn được tiêu bao nhiêu":
+    "Know how much you can still spend each day",
+  "Khi muốn tiêu vừa đủ đến cuối tháng.":
+    "When you want the money to last until the month ends.",
+  "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.":
+    "On the Spending card of the Overview, choose Choose regular bill jars and tick jars such as rent, power or internet.",
+  "Đọc số Còn được tiêu mỗi ngày: tiền còn trong các hũ chi tháng còn lại, chia đều cho số ngày đến hết tháng.":
+    "Read Can still spend per day: the money left in your other monthly jars, shared evenly over the days until the month ends.",
+  "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.":
+    "Result: you have a guide for today. It changes with every entry and is not a hard limit.",
 } as const;

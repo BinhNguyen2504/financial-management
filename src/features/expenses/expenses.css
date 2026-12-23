@@ -1337,3 +1337,243 @@ td > .expense-funded-state {
     display: none;
   }
 }
+.record-kinds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+}
+.record-kinds > :is(span, button) {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--primary);
+  font-size: var(--font-size-14);
+  text-align: center;
+}
+.record-kinds > [aria-current] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+.quick-spend .expense-amount input {
+  min-height: 56px;
+  font-size: var(--font-size-24);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.quick-spend-steps > button {
+  flex-basis: 72px;
+  padding-inline: 6px;
+}
+.quick-spend-steps > button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.quick-jars {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.quick-jar-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.expense-form .quick-jar-choices > label {
+  position: relative;
+  display: block;
+  max-width: 100%;
+}
+.expense-form .quick-jar-choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.quick-jar-choices span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.quick-jar-choices input:hover + span {
+  background: var(--primary-soft);
+}
+.quick-jar-choices input:checked + span,
+.expense-form .quick-jars select[data-chosen] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  font-weight: var(--weight-strong);
+}
+.quick-jar-choices input:focus-visible + span {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.fixed-jars {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.expense-form .fixed-jars label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.expense-form .fixed-jars input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--primary);
+}
+.fixed-jars label > span:last-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-regular);
+}
+.purchases {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.purchases-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.purchases-heading :is(h2, p),
+.purchases-rest {
+  margin: 0;
+}
+.purchases-search {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: min(100%, 220px);
+}
+.purchases-search > svg {
+  position: absolute;
+  inset-block: 0;
+  left: 12px;
+  margin-block: auto;
+  color: var(--muted);
+}
+.purchases-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px 9px 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.purchase-day > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-medium);
+}
+.purchase-day > h3 > span:first-child::first-letter {
+  text-transform: uppercase;
+}
+.purchase-day > ul {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  list-style: none;
+}
+.purchase-day li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 60px;
+  padding: 8px 8px 8px 14px;
+}
+.purchase-day li + li {
+  border-top: 1px solid var(--border);
+}
+.purchase-text {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+.purchase-text strong {
+  font-weight: var(--weight-medium);
+}
+.purchase-text small {
+  color: var(--muted);
+}
+.purchase-amount,
+.purchase-day h3 > span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.purchase-amount:last-child {
+  padding-right: 6px;
+}
+.purchase-actions {
+  display: flex;
+}
+.purchases-more {
+  justify-self: center;
+}
+.dialog-shell .quick-jars > legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-medium);
+}
+@media (max-width: 700px) {
+  .purchases-search {
+    flex-basis: 100%;
+  }
+  .quick-spend-steps > button {
+    flex-basis: 64px;
+    padding-inline: 2px;
+    font-size: var(--font-size-14);
+  }
+  /* Three choices in one row, so the jars stay in view above them. */
+  .dialog-footer-actions:has(> .quick-again) {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 8px;
+  }
+  .dialog-footer-actions:has(> .quick-again) > button:is(button, :last-child) {
+    width: auto;
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}

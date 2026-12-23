@@ -79,6 +79,52 @@ export function parseInteger(
     : null;
 }
 
+const units: Record<string, bigint> = {
+  k: 1_000n,
+  n: 1_000n,
+  ng: 1_000n,
+  nghìn: 1_000n,
+  ngàn: 1_000n,
+  tr: 1_000_000n,
+  triệu: 1_000_000n,
+  m: 1_000_000n,
+  tỷ: 1_000_000_000n,
+  tỉ: 1_000_000_000n,
+  ty: 1_000_000_000n,
+};
+/** The start of a unit someone is still typing: "1t" on the way to "1tr". */
+export const isUnfinishedAmount = (value: string) =>
+  /^\d[\d.,]*\s*(?:t|tri|triệ|trie|ngh|nghì|ngà|nga)$/i.test(value.trim());
+/**
+ * Amounts the way people say them: 45k, 1,5tr, 1tr2 (1.200.000), 2 tỷ. Null
+ * when the text is not one, or does not come to whole đồng.
+ */
+export function parseShortAmount(
+  value: string,
+  locale: Locale = "vi",
+): string | null {
+  const match = value
+    .trim()
+    .toLocaleLowerCase("vi")
+    .normalize("NFC")
+    .match(/^(\d[\d.,]*)\s*(\p{L}+)\s*(\d{1,3})?$/u);
+  const unit = match && units[match[2]];
+  if (!match || !unit) return null;
+  const [, number, , rest = ""] = match;
+  const whole = parseInteger(number, locale);
+  // Either mark can be the decimal one here. A full group of three is not: it
+  // may be the other language's thousands, so 1,500k is asked again.
+  const parts = whole === null ? number.split(/[.,]/) : [whole];
+  if (parts.length > 2 || (parts.length === 2 && rest)) return null;
+  const digits = parts[1] ?? rest;
+  if (!parts[0] || (parts.length === 2 && !/^(\d{1,2}|\d{4,9})$/.test(digits)))
+    return null;
+  const scale = 10n ** BigInt(digits.length);
+  const extra = BigInt(digits || "0") * unit;
+  if (extra % scale) return null;
+  return (BigInt(parts[0]) * unit + extra / scale).toString();
+}
+
 export function parseDecimal(
   value: string,
   locale: Locale = "vi",

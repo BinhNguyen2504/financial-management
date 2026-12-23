@@ -135,10 +135,26 @@ export function OverviewWidget({
           <>
             <dl>
               {metric("Còn trong các hũ chi tháng này", v.left, true)}
+              {v.daily && metric("Còn được tiêu mỗi ngày", v.daily.amount)}
               {v.month && metric("Tiền đã có trong hũ", v.month.held)}
               {metric("Đã chi", v.month?.spent ?? v.total.spent)}
               {metric("Mức tháng", v.month?.target ?? v.total.target)}
             </dl>
+            {v.daily && (
+              <p className="overview-daily">
+                {t(
+                  v.daily.fixed > 0
+                    ? "Chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định."
+                    : v.daily.chosen
+                      ? "Chia đều cho {0} ngày còn lại, tính cả hôm nay."
+                      : "Chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.",
+                  { 0: number(v.daily.days), 1: number(v.daily.fixed) },
+                )}{" "}
+                <Link href="/budgets?add=fixed">
+                  {t(v.daily.chosen ? "Đổi hũ cố định" : "Chọn hũ cố định")}
+                </Link>
+              </p>
+            )}
             {v.month && BigInt(v.month.savingsSpent) > 0n && (
               <p className="expense-muted">
                 {t("Chưa gồm {0} đã dùng từ hũ tích lũy.", {

@@ -205,6 +205,8 @@ export const catalog = {
     "Link a Savings cash or deposit category as a fund's source",
   "Mỗi khoản đầu tư gồm tài sản và toàn bộ tiền chờ":
     "Each investment portfolio includes its assets and all owned cash",
+  "Xem lại, tìm và xóa từng khoản đã chi":
+    "Look back at, search and delete each purchase",
   "Ghi khoản vừa chi để biết hũ còn bao nhiêu":
     "Record what you just spent to see what is left in the jar",
   "Chi tiêu theo nhóm, tài khoản và mục đích":

@@ -528,3 +528,23 @@
 .expense-dialog-heading h2:focus {
   outline: none;
 }
+/* Help and the required mark share one row, so the first fields sit higher. */
+.form-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.form-tools .help-context {
+  width: auto;
+  max-width: 100%;
+}
+.form-tools .required-fields-note {
+  margin: 0 0 0 auto;
+}
+@media (max-width: 700px) {
+  .dialog-shell .form-tools {
+    margin-bottom: -8px;
+  }
+}

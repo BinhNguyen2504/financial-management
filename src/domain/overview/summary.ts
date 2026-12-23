@@ -1,5 +1,11 @@
 import type { WidgetId, SavedLayout } from "./layout";
-import type { ExpenseView, MonthInput } from "../expenses/types";
+import type { ExpenseView, Jar, MonthInput } from "../expenses/types";
+import {
+  dailyShare,
+  daysLeft,
+  fixedJarsChosen,
+  isFixedJar,
+} from "../expenses/daily";
 import {
   isBalancePending,
   moneyLeft,
@@ -25,6 +31,7 @@ export function expenseSummary(
   view: ExpenseView,
   widgets: readonly WidgetId[] = ["expenses", "allocation", "jars"],
   inputs: readonly MonthInput[] = view.book?.inputs ?? [],
+  jars: readonly Jar[] = view.book?.jars ?? [],
 ) {
   const rows = view.rows.filter((r) => r.month === view.today.slice(0, 7));
   const pending = new Set(
@@ -34,6 +41,13 @@ export function expenseSummary(
   const monthly = rows.filter((r) => r.kind === "monthly");
   const left = sum(monthly.map((r) => moneyLeft(r, pending.has(r.jarId))));
   const held = sum(monthly.map((r) => r.available));
+  const fixed = new Set(jars.filter(isFixedJar).map((j) => j.id));
+  const free = sum(
+    monthly
+      .filter((r) => !fixed.has(r.jarId))
+      .map((r) => moneyLeft(r, pending.has(r.jarId))),
+  );
+  const days = daysLeft(view.today);
   return {
     empty: !rows.length,
     /** Money still in this month's spending jars, never an account balance. */
@@ -52,6 +66,16 @@ export function expenseSummary(
           ),
         }
       : null,
+    /** What each remaining day can take, bills aside; nothing left shows none. */
+    daily:
+      BigInt(free) > 0n
+        ? {
+            amount: dailyShare(free, days),
+            days,
+            fixed: monthly.filter((r) => r.active && fixed.has(r.jarId)).length,
+            chosen: fixedJarsChosen(jars),
+          }
+        : null,
     /** Jars over their limit first, then those running low. */
     watch: rows
       .filter(

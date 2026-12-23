@@ -68,6 +68,7 @@ export const modules = [
     scope: [
       "Đặt số tiền dự kiến dành cho từng hũ",
       "Ghi khoản vừa chi để biết hũ còn bao nhiêu",
+      "Xem lại, tìm và xóa từng khoản đã chi",
       "Theo dõi hũ chi tháng và hũ tích lũy",
       "Kiểm tra hũ vượt mức và tiền cần bổ sung",
       "Bỏ tiền vào từng hũ hoặc tất cả bằng một lần bấm",

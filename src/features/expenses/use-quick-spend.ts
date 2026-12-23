@@ -1,9 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { focusInvalidNumber } from "@/components/localized-input";
 import { useDiscardChanges } from "@/components/discard-changes";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import { likelyJars, listPurchases } from "@/domain/expenses/purchases";
 import { quickSpend } from "@/domain/expenses/quick-spend";
 import type { ExpenseAction, ExpenseCommand } from "@/domain/expenses/schema";
 import type {
@@ -12,11 +14,13 @@ import type {
   MonthInput,
 } from "@/domain/expenses/types";
 import { useI18n } from "@/i18n/provider";
-import { generationHeaders, generationOf } from "@/lib/data-generation";
 import { normalizeInteger } from "@/lib/form-values";
-import { apiJSON, RequestError } from "./api";
+import { RequestError } from "./api";
+import { newCommand, sendCommand, unknownWrite } from "./send-command";
 
 export type QuickEntry = "spend" | "balance";
+/** More jars than this and the rest move into a list. */
+const CHOICES = 6;
 
 /** Jars that can take money out today, everyday jars first. */
 export const spendableJars = (view: ExpenseView): ExpenseRow[] => {
@@ -81,17 +85,38 @@ export function useQuickSpend({
   const formId = useId();
   const [view, setView] = useState(initialView);
   const jars = spendableJars(view);
+  const likely = useMemo(
+    () =>
+      likelyJars(
+        spendableJars(view).map((r) => r.jarId),
+        view.book ? listPurchases(view.book, view.today, view.rows) : [],
+        view.today,
+        CHOICES,
+      ),
+    [view],
+  );
   const [jarId, setJarId] = useState(
-    initialJar ?? (jars.length === 1 ? jars[0].jarId : ""),
+    initialJar ?? (jars.length === 1 ? jars[0].jarId : (likely.latest ?? "")),
   );
   const [entry, setEntry] = useState<QuickEntry>(initialEntry);
   const [value, setValue] = useState("");
+  const [note, setNote] = useState("");
+  const leaveTo = useRef<string | null>(null);
+  /** Purchases saved while the form stayed open. */
+  const [entered, setEntered] = useState(0);
   const [busy, setBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const command = useRef<{ next: ExpenseCommand; undo: ExpenseAction[] }>(null);
+  /** Without `undo`, the entry itself is taken back. */
+  const command = useRef<{
+    next: ExpenseCommand;
+    name: string;
+    undo?: ExpenseAction;
+    /** Stay open for the next purchase. */
+    again: boolean;
+  }>(null);
   // Opened while this screen's own marks are being saved: take their result,
   // with the fields locked so no typed number can change meaning. From then on
   // the view is fixed, and a change made elsewhere is a version conflict.
@@ -114,6 +139,16 @@ export function useQuickSpend({
   // The balance form is for a jar that already holds this month's money.
   const canTypeBalance = row?.kind === "monthly" && !result?.funds;
   const mode: QuickEntry = canTypeBalance ? entry : "spend";
+  // Another jar, a save or an undo can end the balance question. The number
+  // typed for one question must never answer the other.
+  const [asked, setAsked] = useState(mode);
+  if (asked !== mode) {
+    setAsked(mode);
+    if (!waiting && !settling) {
+      setEntry(mode);
+      setValue("");
+    }
+  }
   const short = before !== null && BigInt(amount || "0") > BigInt(before);
   const after = result
     ? result.after
@@ -121,7 +156,7 @@ export function useQuickSpend({
       ? null
       : (BigInt(before) - BigInt(amount || "0")).toString();
 
-  function build(): { action: ExpenseAction; undo: ExpenseAction[] } {
+  function build(): { action: ExpenseAction; undo?: ExpenseAction } {
     const current = row!;
     if (current.kind === "accumulation") {
       const id = crypto.randomUUID();
@@ -132,34 +167,28 @@ export function useQuickSpend({
           jarId: current.jarId,
           date: view.today,
           amount,
-          note: "",
+          note: note.trim(),
         },
-        undo: [{ type: "deleteSpend", id }],
+        undo: { type: "deleteSpend", id },
       };
     }
-    const restore = monthAction(current, input);
     if (mode === "balance")
-      return { action: monthAction(current, input, amount), undo: [restore] };
+      return {
+        action: monthAction(current, input, amount),
+        undo: monthAction(current, input),
+      };
     return {
       action: {
         type: "quickSpend",
         jarId: current.jarId,
         month: current.month,
         amount,
+        ...(note.trim() ? { note: note.trim() } : {}),
       },
-      undo: result?.funds
-        ? [
-            restore,
-            {
-              type: "setJarFunded",
-              jarId: current.jarId,
-              month: current.month,
-              funded: false,
-            },
-          ]
-        : [restore],
     };
   }
+  /** The field keeps the last number it could read; never act on that one. */
+  const unreadable = () => focusInvalidNumber(document.getElementById(formId));
   function validate(): Record<string, string> {
     const errors: Record<string, string> = {};
     if (!row) errors.jar = tr("Chọn hũ đã chi.");
@@ -178,10 +207,14 @@ export function useQuickSpend({
       errors.amount = tr("Hũ tích lũy chỉ còn {0}.", { 0: money(before!) });
     return errors;
   }
-  async function submit(event?: FormEvent) {
+  /** Set while a save is on its way; an undo from a toast waits for it. */
+  const saving = useRef(false);
+  async function submit(event?: FormEvent, again = false) {
     event?.preventDefault();
     if (hidden || busy || waiting || settling) return;
     if (!uncertain) {
+      // "Save and add another" is not a submit, so Modal does not check it.
+      if (unreadable()) return;
       const errors = validate();
       setFieldErrors(errors);
       if (Object.keys(errors).length) {
@@ -192,21 +225,19 @@ export function useQuickSpend({
       }
       const { action, undo } = build();
       command.current = {
-        next: {
-          id: crypto.randomUUID(),
-          expectedVersion: view.book?.version ?? 0,
-          action,
-        },
+        next: newCommand(view, action),
+        name: row!.name,
         undo,
+        again,
       };
     }
     setBusy(true);
     setError("");
     setConflict(false);
-    const { next, undo } = command.current!;
-    const name = row!.name;
+    const { next, name, undo, again: stay } = command.current!;
+    saving.current = true;
     try {
-      const saved = await send(view, next);
+      const { version, view: saved } = await sendCommand(view, next);
       toast(
         "success",
         mode === "balance"
@@ -214,10 +245,25 @@ export function useQuickSpend({
           : tr("Đã ghi khoản chi từ hũ {0}.", { 0: name }),
         saved && {
           label: tr("Hoàn tác"),
-          run: () => void revert(saved, undo, name),
+          run: () =>
+            void revert(
+              saved,
+              undo ?? { type: "undoQuickSpend", entry: version },
+              name,
+            ),
         },
       );
-      await onSaved(saved);
+      if (!stay) {
+        await onSaved(saved);
+        return;
+      }
+      const latest = saved ?? (await onReload());
+      if (saved) onView(saved);
+      setView(latest);
+      setUncertain(false);
+      setValue("");
+      setNote("");
+      setEntered((n) => n + 1);
     } catch (e) {
       if (e instanceof RequestError && e.status === 401) {
         router.replace("/login?next=%2Fbudgets");
@@ -240,39 +286,39 @@ export function useQuickSpend({
         );
       }
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
   /** Restores what was stored before, and only while nothing else has changed. */
-  async function revert(
-    from: ExpenseView,
-    undo: ExpenseAction[],
-    name: string,
-  ) {
-    let current = from;
+  async function revert(from: ExpenseView, undo: ExpenseAction, name: string) {
+    // The form may still be open for the next purchase; each waits for the other.
+    while (saving.current) await new Promise((done) => setTimeout(done, 100));
+    setBusy(true);
     try {
-      for (const action of undo) {
-        const next = await send(current, {
-          id: crypto.randomUUID(),
-          expectedVersion: current.book?.version ?? 0,
-          action,
-        });
-        current = next ?? (await onReload());
-        onView(current);
-      }
+      const { view: next } = await sendCommand(from, newCommand(from, undo));
+      const current = next ?? (await onReload());
+      onView(current);
+      setView(current);
       toast("success", tr("Đã hoàn tác thay đổi của {0}.", { 0: name }));
     } catch (e) {
       toast(
         "error",
         e instanceof RequestError && e.code === "VERSION_CONFLICT"
           ? tr(
-              "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy cập nhật lại số còn lại của hũ.",
+              undo.type === "undoQuickSpend"
+                ? "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy xóa khoản này ở thẻ Khoản chi."
+                : "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy cập nhật lại số còn lại của hũ.",
             )
           : e instanceof Error
             ? e.message
             : tr("Không thể lưu. Vui lòng thử lại."),
       );
-      await onReload().catch(() => {});
+      await onReload()
+        .then(setView)
+        .catch(() => {});
+    } finally {
+      setBusy(false);
     }
   }
   async function refresh() {
@@ -291,9 +337,12 @@ export function useQuickSpend({
     }
   }
   const { close, discardConfirmation } = useDiscardChanges(
-    value !== "",
+    value !== "" || note !== "",
     busy || uncertain,
-    onClose,
+    () => {
+      onClose();
+      if (leaveTo.current) router.push(leaveTo.current);
+    },
     formId,
   );
   return {
@@ -304,6 +353,13 @@ export function useQuickSpend({
     jars,
     row,
     fixed: !!initialJar,
+    choices: likely.choices.flatMap(
+      (id) => jars.find((r) => r.jarId === id) ?? [],
+    ),
+    others: jars.filter((r) => !likely.choices.includes(r.jarId)),
+    note,
+    setNote,
+    entered,
     setJarId: (id: string) => {
       setJarId(id);
       setFieldErrors({});
@@ -321,8 +377,15 @@ export function useQuickSpend({
       setValue(next);
       setFieldErrors({});
     },
-    add: (step: string) =>
-      setValue((BigInt(amount || "0") + BigInt(step)).toString()),
+    add: (step: string) => {
+      if (!unreadable())
+        setValue((BigInt(amount || "0") + BigInt(step)).toString());
+    },
+    /** Phones have no "k" key: 45 becomes 45.000. */
+    thousands: () => {
+      if (!unreadable()) setValue(`${amount}000`);
+    },
+    canAddThousands: !!amount && amount !== "0" && amount.length <= 9,
     amount,
     before,
     after,
@@ -336,28 +399,15 @@ export function useQuickSpend({
     fieldErrors,
     submit,
     refresh,
-    close,
+    close: () => {
+      leaveTo.current = null;
+      close();
+    },
+    /** Another kind of record: leaves this form like closing it. */
+    leave: (href: string) => {
+      leaveTo.current = href;
+      close();
+    },
     discardConfirmation,
   };
 }
-
-async function send(
-  view: ExpenseView,
-  command: ExpenseCommand,
-): Promise<ExpenseView | undefined> {
-  const result = await apiJSON<{ view?: ExpenseView }>(
-    "/commands?return=view",
-    {
-      method: "POST",
-      headers: generationHeaders(generationOf(view)),
-      body: JSON.stringify(command),
-    },
-  );
-  return result.view;
-}
-/** The server may have saved the command although the answer was lost. */
-const unknownWrite = (e: unknown) =>
-  !(e instanceof RequestError) ||
-  !e.status ||
-  e.status >= 500 ||
-  e.code === "INVALID_RESPONSE";

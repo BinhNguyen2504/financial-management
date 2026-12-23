@@ -123,7 +123,7 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
           }}
         >
           <PrivacyReveal />
-          <div className="investment-form-tools">
+          <div className="form-tools">
             <HelpButton
               pageId="investments"
               sectionId={

@@ -311,22 +311,18 @@ test("spending right after funding every jar waits for the marks and then saves"
       .filter({ visible: true })
       .first()
       .click();
-  else {
+  else
     await page
       .locator(".bottom-nav")
-      .getByRole("button", { name: "Ghi" })
+      .getByRole("link", { name: "Ghi" })
       .click();
-    await dialog.getByRole("link", { name: /Vừa chi/ }).click();
-  }
   const amount = dialog.locator("#expense-field-amount");
   const save = dialog.getByRole("button", { name: "Lưu", exact: true });
   // Nothing can be typed until the stored figures are final.
   await expect(amount).toBeDisabled();
   await expect(save).toBeDisabled();
   await expect(amount).toBeEnabled();
-  await dialog
-    .getByLabel("Chi từ hũ nào?")
-    .selectOption({ label: await optionOf(page, "Alpha") });
+  await dialog.getByRole("radio", { name: /Alpha/ }).check();
   await amount.fill("45000");
   await save.click();
   await expect(dialog).toHaveCount(0);
@@ -336,10 +332,6 @@ test("spending right after funding every jar waits for the marks and then saves"
     spent: "45000",
   });
 });
-const optionOf = async (page: Page, name: string) =>
-  (
-    await page.locator("#quick-jar option", { hasText: name }).innerText()
-  ).trim();
 
 test("updating the balance waits for the jar's own mark", async ({ page }) => {
   await seed(page);
