@@ -35,5 +35,6 @@ Trên máy (Node 22.12.0, macOS), ngày 23/12/2026:
 - Browser (Chromium máy tính và mô phỏng iPhone 13): `layout-guard`, `round9-daily`, `daily-use`, `landing` **67 qua / 1 bỏ qua**; `overview`, `zen`, `first-steps`, `expense-funded`, `keep-draft` **72 qua / 2 bỏ qua**; trước các sửa đổi sau rà soát, `workspace-spacing`, `workspace-comfort`, `round6-clarity`, `friendly-content`, `ui-quality`, `review-data` **36/36**.
 - Thử ngược: gỡ khoảng cách giữa nút Sửa và Xóa thì `layout-guard` báo lỗi đúng chỗ.
 - Rà soát độc lập (invariant-reviewer) tìm 5 điểm, đã sửa; đáng kể nhất: mực đứng yên khi gõ khoản chi cho hũ tích lũy chưa đánh dấu bỏ tiền, và bố cục để lộ số dư từ 100 triệu khi đang ẩn số tiền.
+- CI GitHub trên nhánh `ux-round-9b` (`3aba1cf`, run 51374444748): job `check` qua (gồm `test:db`), job `browser` **663 qua / 0 lỗi / 9 bỏ qua** (44,1 phút).
 
 Giới hạn: chưa kiểm trên điện thoại thật, Safari, Firefox, trình đọc màn hình, bản in hay Supabase cloud.
