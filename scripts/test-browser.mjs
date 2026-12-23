@@ -7,6 +7,12 @@ import { readFile, cp, mkdtemp, symlink, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import postgres from "postgres";
 import { register } from "node:module";
+import {
+  interruptSignal,
+  removeRunDirectory,
+  runNode,
+  stopServer,
+} from "./lib/test-run.mjs";
 import { buildReviewData, buildReviewSQL } from "./lib/review-data.mjs";
 import {
   addSavingsReviewData,
@@ -19,6 +25,7 @@ import {
 } from "./lib/investment-cloud-review.mjs";
 
 // A local Auth contract double. No test identity or bypass is compiled into production code.
+const signal = interruptSignal();
 const db = postgres(process.env.TEST_DATABASE_ADMIN_URL, { max: 1 });
 const identities = new Map();
 const sessions = new Map();
@@ -256,36 +263,36 @@ const logPath = process.env.TEST_BROWSER_LOG ?? "artifacts/browser-next.log";
 const log = createWriteStream(logPath);
 // Give tests their own Next app/build/lock; preserve any developer server and its Auth.
 const testApp = await mkdtemp(resolve("artifacts/browser-app-"));
-for (const name of [
-  "src",
-  "public",
-  "package.json",
-  "package-lock.json",
-  "next.config.ts",
-  "tsconfig.json",
-  "next-env.d.ts",
-  "postcss.config.mjs",
-  "AGENTS.md",
-]) {
-  await cp(resolve(name), join(testApp, name), { recursive: true });
-}
-await symlink(resolve("node_modules"), join(testApp, "node_modules"), "dir");
 let web;
 try {
+  for (const name of [
+    "src",
+    "public",
+    "package.json",
+    "package-lock.json",
+    "next.config.ts",
+    "tsconfig.json",
+    "next-env.d.ts",
+    "postcss.config.mjs",
+    "AGENTS.md",
+  ]) {
+    await cp(resolve(name), join(testApp, name), { recursive: true });
+  }
+  await symlink(resolve("node_modules"), join(testApp, "node_modules"), "dir");
+  signal.throwIfAborted();
   const interactive = process.env.TEST_BROWSER_MCP === "1";
   if (!interactive) {
     // Production has no Fast Refresh: compiling another route must not reload a draft.
-    const build = spawn(
-      process.execPath,
+    const code = await runNode(
       ["node_modules/next/dist/bin/next", "build", testApp, "--webpack"],
       { env: environment, stdio: ["ignore", "pipe", "pipe"] },
+      signal,
+      (build) => {
+        build.stdout.pipe(log, { end: false });
+        build.stderr.pipe(log, { end: false });
+      },
     );
-    build.stdout.pipe(log, { end: false });
-    build.stderr.pipe(log, { end: false });
-    const code = await new Promise((resolve, reject) => {
-      build.once("error", reject);
-      build.once("exit", resolve);
-    });
+    signal.throwIfAborted();
     if (code !== 0)
       throw new Error(`Next test production build failed; see ${logPath}`);
   }
@@ -307,6 +314,7 @@ try {
   web.stderr.pipe(log, { end: false });
   let ready = false;
   for (let i = 0; i < 120; i++) {
+    signal.throwIfAborted();
     if (web.exitCode !== null)
       throw new Error(
         `Next test server exited before becoming ready; see ${logPath}`,
@@ -344,32 +352,26 @@ try {
         `MCP test app ready: ${baseURL} (Auth: ${authURL}). Use any @example.test email and OTP 12345678.`,
       );
     await new Promise((resolve) => {
-      process.once("SIGTERM", resolve);
-      process.once("SIGINT", resolve);
+      if (signal.aborted) resolve();
+      else signal.addEventListener("abort", resolve, { once: true });
     });
   } else {
-    const tests = spawn(
-      process.execPath,
+    process.exitCode = await runNode(
       [
         "node_modules/@playwright/test/cli.js",
         "test",
         ...process.argv.slice(2),
       ],
       { env: environment, stdio: "inherit" },
+      signal,
     );
-    process.exitCode = await new Promise((resolve) =>
-      tests.on("exit", (code) => resolve(code ?? 1)),
-    );
-    if (process.exitCode)
+    if (process.exitCode && !signal.aborted)
       console.error((await readFile(logPath, "utf8")).slice(-5000));
   }
 } finally {
-  try {
-    if (web?.pid) process.kill(-web.pid, "SIGTERM");
-  } catch {
-    /* Already stopped. */
-  }
+  await stopServer(web);
   await new Promise((resolve) => auth.close(resolve));
   await db.end();
   log.end();
+  await removeRunDirectory(testApp);
 }

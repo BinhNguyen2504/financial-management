@@ -4,8 +4,8 @@ const child = spawn(
   ["scripts/test-postgres.mjs", "--browser"],
   { stdio: "inherit", env: { ...process.env, TEST_REVIEW_PREVIEW: "1" } },
 );
-for (const signal of ["SIGINT", "SIGTERM"])
-  process.once(signal, () => child.kill(signal));
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"])
+  process.on(signal, () => child.kill(signal));
 child.once("exit", (code) => {
   process.exitCode = code ?? 1;
 });

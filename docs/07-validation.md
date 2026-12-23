@@ -1486,3 +1486,11 @@ Bằng chứng và giới hạn nằm trong [tài liệu đợt 8](features/ux-r
 - Browser Chromium desktop + mô phỏng iPhone, production build cô lập, Auth double: `expense-funded`, `daily-use` **32 qua / 2 bỏ qua có chủ đích**. `first-steps`, `expense-sort-filter-delete` qua ở lượt trước đó, trước khi sửa hộp thoại Vừa chi lần cuối.
 - Rà soát độc lập (invariant-reviewer) tìm ra hai lỗi của bản đầu trong hộp thoại Vừa chi: số đã gõ có thể đổi nghĩa giữa "đã chi" và "còn lại", và thay đổi từ thiết bị khác không còn báo xung đột. Đã sửa và thêm test cho cả hai.
 - Giới hạn: `sin1` chỉ có hiệu lực sau khi deploy, chưa đo lại trên bản online; chưa kiểm Firefox/WebKit hay thiết bị thật.
+
+## Runner test tự dọn thư mục tạm — 23/12/2026
+
+- Thay đổi: `test:db`, `test:e2e`, `test:seo` và `data:preview` tắt server và xóa bản build/database tạm khi xong; trước đây mỗi lượt để lại một thư mục, và bị ngắt giữa chừng thì PostgreSQL vẫn chạy tiếp. Không đổi app, dữ liệu, API hay migration.
+- Trên máy (Node 22.12.0, macOS, PostgreSQL 14): `npm run test:db` **135/135**; `test:e2e` với `localization` và `scroll-navigation` trên Chromium desktop **11/11**; `test:seo -- enabled` **5/5**; 5 unit mới trong `tests/test-run-cleanup.test.ts`.
+- Ngắt giữa chừng, kiểm thư mục và tiến trình con còn lại: SIGTERM lúc đang build và lúc chạy `test:db`, Ctrl+C lúc Playwright đang chạy, lúc build SEO và khi mở preview, SIGHUP lúc Playwright đang chạy. Không còn thư mục tạm hay tiến trình nào. Lượt test lỗi và thiếu `PG_BIN` cũng sạch; `TEST_KEEP_TEMP=1` giữ lại đúng thư mục.
+- Giới hạn: chưa chạy toàn bộ bộ browser trên máy; hai cấu hình SEO còn lại, Firefox và WebKit chưa chạy. `kill -9` hoặc mất điện vẫn để lại thư mục.
+- Đã rà tài liệu: cập nhật README và [bảo trì source](11-source-maintenance.md); catalog, landing và preview không cần đổi.

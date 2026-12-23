@@ -1,12 +1,17 @@
-import { spawnSync, spawn } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, readdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import net from "node:net";
 import postgres from "postgres";
+import {
+  interruptSignal,
+  removeRunDirectory,
+  runNode,
+} from "./lib/test-run.mjs";
 
 // This runner owns an isolated local cluster; it never uses DATABASE_URL or cloud data.
+const signal = interruptSignal();
 await mkdir("artifacts", { recursive: true });
-const directory = await mkdtemp(resolve("artifacts/expense-postgres-"));
 const pgBin =
   process.env.PG_BIN ??
   spawnSync("pg_config", ["--bindir"], { encoding: "utf8" }).stdout?.trim();
@@ -19,11 +24,13 @@ const port = await new Promise((resolvePort) => {
     server.close(() => resolvePort(address.port));
   });
 });
+const directory = await mkdtemp(resolve("artifacts/expense-postgres-"));
 function pg(name, args) {
   const result = spawnSync(join(pgBin, name), args, { encoding: "utf8" });
   if (result.status !== 0)
     throw new Error(`${name} failed: ${result.stderr || result.stdout}`);
 }
+let started = false;
 let running = false;
 let admin;
 try {
@@ -38,6 +45,7 @@ try {
     "-U",
     "postgres",
   ]);
+  started = true;
   pg("pg_ctl", [
     "-D",
     join(directory, "data"),
@@ -68,8 +76,8 @@ try {
     TEST_DATABASE_ADMIN_URL: adminURL,
   };
   const browser = process.argv.includes("--browser");
-  const child = spawn(
-    process.execPath,
+  signal.throwIfAborted();
+  process.exitCode = await runNode(
     browser
       ? [
           "scripts/test-browser.mjs",
@@ -82,20 +90,14 @@ try {
           "vitest.postgres.config.mts",
         ],
     { env: testEnv, stdio: "inherit" },
+    signal,
   );
-  const stopPreview = () => child.kill("SIGTERM");
-  if (process.env.TEST_REVIEW_PREVIEW === "1") {
-    process.once("SIGTERM", stopPreview);
-    process.once("SIGINT", stopPreview);
-  }
-  const code = await new Promise((resolveCode) =>
-    child.once("exit", resolveCode),
-  );
-  process.removeListener("SIGTERM", stopPreview);
-  process.removeListener("SIGINT", stopPreview);
-  process.exitCode = typeof code === "number" ? code : 1;
 } finally {
   await admin?.end();
   if (running)
     pg("pg_ctl", ["-D", join(directory, "data"), "-m", "fast", "-w", "stop"]);
+  // A server that failed to start may still be running, and its log says why.
+  if (started && !running)
+    console.error(`PostgreSQL did not start; see ${directory}/postgres.log`);
+  else await removeRunDirectory(directory);
 }

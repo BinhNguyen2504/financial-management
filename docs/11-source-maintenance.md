@@ -47,6 +47,8 @@ TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e
 
 `check` gồm ESLint, kiểm kiến trúc, Prettier, unit, TypeScript và production build. CI hiện có gọi cùng lệnh, sau đó chạy PostgreSQL integration. Browser là lượt kiểm tra riêng, dùng production build cô lập, PostgreSQL local và Auth double; không dùng tài khoản/cloud thật. Đặt output/log riêng nếu chạy nhiều runner.
 
+Phần kết thúc của các runner nằm trong `scripts/lib/test-run.mjs`: nhận Ctrl+C, yêu cầu dừng hoặc terminal bị đóng, chờ tiến trình con thoát hẳn, rồi xóa đúng thư mục mà lượt đó đã tạo. Runner mới tạo thư mục trong `artifacts/` nên dùng lại các hàm này. Nếu tiến trình bị `kill -9` hoặc máy tắt đột ngột thì không dọn được; xóa tay `artifacts/browser-app-*` và `artifacts/expense-postgres-*` khi không có lượt test nào đang chạy. PostgreSQL không khởi động được thì thư mục của nó được giữ để đọc `postgres.log`.
+
 Kiểm tra kiến trúc dùng TypeScript Compiler API để resolve alias, re-export và dynamic import. Type import được phân biệt với runtime; domain/application vẫn phải tuân thủ chiều phụ thuộc khi chỉ nhập type. Runtime cycle và client kéo server/Node code bị chặn. Guard page được tìm trong default page function, không chấp nhận await trong callback lồng nhau làm bằng chứng bảo vệ trang.
 
 ESLint dùng flat config của Next.js và TypeScript. Các ngoại lệ cục bộ có giải thích để giữ lịch hydration, account reset, foreground refresh, native dialog và browser preferences đã được kiểm chứng. Không bật React Compiler hoặc thay đổi lịch effect để vượt lint. Node giữ baseline 22.12; `typescript-eslint` trong eslint-config-next được khóa 8.55.0 qua override để tránh visitor-keys 5 yêu cầu Node 22.13. Khi nâng runtime/lint, kiểm tra lại override và lockfile cùng nhau.
