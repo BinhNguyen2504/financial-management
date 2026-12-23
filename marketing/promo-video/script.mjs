@@ -1,8 +1,13 @@
 // The approved script. Each phrase is one caption; `say` overrides only what the voice reads.
 export const voice = {
-  name: "vi-VN-HoaiMyNeural",
-  alternative: "vi-VN-NamMinhNeural",
-  rate: "-6%",
+  name: "vi-VN-Chirp3-HD-Sulafat",
+  rate: 0.96,
+  samples: [
+    { name: "vi-VN-Chirp3-HD-Sulafat", label: "1-nu-Sulafat" },
+    { name: "vi-VN-Chirp3-HD-Aoede", label: "2-nu-Aoede" },
+    { name: "vi-VN-Chirp3-HD-Achird", label: "3-nam-Achird" },
+    { name: "vi-VN-Chirp3-HD-Charon", label: "4-nam-Charon" },
+  ],
 };
 export const scenes = [
   {

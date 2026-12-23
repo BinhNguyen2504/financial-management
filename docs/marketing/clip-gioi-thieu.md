@@ -16,7 +16,7 @@ Clip ngang 16:9, 1920×1080, 30 hình/giây, khoảng 76 giây. Kịch bản đ�
 | 8   | 1:00–1:07 | Báo cáo: thu 28.500.000, chi 10.500.000, còn lại 18.000.000 ₫ | Cuối tháng, một câu tóm tắt: thu bao nhiêu, chi bao nhiêu, còn lại bao nhiêu.                                      | Một câu, đủ hiểu.            |
 | 9   | 1:07–1:16 | Logo, slogan, tên các phần                                    | Làm chủ tiền bạc. Sống trọn điều bạn muốn. Financial Manager. Đăng ký bằng email, bắt đầu ngay hôm nay.            | Đăng ký và bắt đầu hôm nay   |
 
-Mốc giờ trên là ước lượng; khi có giọng thật, `timeline.mjs` tính lại theo độ dài lời đọc.
+Mốc giờ trên là của kịch bản, bản xuất lệch vài giây; `timeline.mjs` tính lại theo độ dài lời đọc.
 
 ## Quy tắc nội dung
 
@@ -43,14 +43,18 @@ Sửa lời, chữ lớn hoặc nhịp ở `script.mjs`; sửa chuyển động 
 
 ## Giọng đọc
 
-`voice.mjs` dùng Azure AI Speech, giọng `vi-VN-HoaiMyNeural`, và chỉ gửi lời trong `script.mjs`. Tạo `marketing/promo-video/.env.speech` (Git bỏ qua) với `AZURE_SPEECH_KEY` và `AZURE_SPEECH_REGION`.
+`voice.mjs` dùng Google Cloud Text-to-Speech, giọng Chirp 3 HD (`voice.name` trong `script.mjs`), và chỉ gửi lời trong `script.mjs`. Tạo `marketing/promo-video/.env.speech` (Git bỏ qua) với `GOOGLE_TTS_KEY`. Khóa nên giới hạn chỉ cho Cloud Text-to-Speech API.
 
-- **Dùng gói S0 (trả phí).** Theo bản tóm tắt [Product Terms](https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzure/MCA) và [hỏi đáp Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/5805156/please-clarify-the-conflicting-information-regardi), quyền dùng giọng dựng sẵn cho mục đích thương mại chỉ áp dụng cho gói trả phí. Chưa đối chiếu được nguyên văn điều khoản.
-- **Công bố giọng AI.** [Quy tắc ứng xử AI của Microsoft](https://learn.microsoft.com/en-us/legal/ai-code-of-conduct) yêu cầu điều này. Bản có giọng hiện "Giọng đọc được tạo bằng AI" ở cảnh cuối; nên ghi thêm trong phần mô tả khi đăng.
+- Nghe thử các giọng: `node --env-file=.env.speech voice.mjs --samples <thư mục>`.
+- Mỗi lần tạo cho kết quả hơi khác nhau. Giọng được tạo theo từng câu; mốc phụ đề lấy từ khoảng lặng trong âm thanh.
+- [Trang giá](https://cloud.google.com/text-to-speech/pricing) (đọc 23/12/2026): miễn phí 1 triệu ký tự mỗi tháng, sau đó 30 USD mỗi triệu. Một lần tạo bản đầy đủ khoảng 735 ký tự. Phải bật thanh toán.
+- **Clip xong thì xóa khóa và gỡ thanh toán khỏi project của clip.**
+- [Quy tắc của Google](https://policies.google.com/terms/generative-ai/use-policy) cấm nói nội dung AI là do người làm. Clip hiện "Giọng đọc được tạo bằng AI" ở cảnh cuối.
+- Đã cân nhắc Azure: quyền dùng giọng ở gói miễn phí chưa rõ, nên cần gói trả phí.
 
 ## Kiểm tra 23/12/2026
 
-Mới có **bản nháp chưa có giọng**: hai file MP4 1920×1080, 30 hình/giây, 76,167 giây, −16,1 LUFS, đỉnh −1 dBFS. Đã xem khung đầu, giữa, cuối của từng cảnh trong file xuất: số liệu khớp app, không có thông tin cá nhân hay logo ngân hàng. Chưa ai nghe duyệt nhạc; `voice.mjs` chưa chạy với Azure thật.
+Bản có giọng Sulafat: hai file MP4 1920×1080, 30 hình/giây, 79,267 giây, −14,1 LUFS, đỉnh −1,2 dBFS. Đã xem khung giữa và cuối của từng câu phụ đề trong file xuất: số liệu khớp app, không có thông tin cá nhân hay logo ngân hàng. Phát âm, độ tự nhiên của giọng và nhạc cần người nghe duyệt.
 
 ## Nhạc và công cụ
 

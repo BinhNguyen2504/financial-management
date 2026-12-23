@@ -41,7 +41,7 @@ const blurIn = (selector, at, step = 0.07) =>
   );
 const pressed = (id, at) => {
   tl.set("#press-" + id, { opacity: 0.28 }, at);
-  tl.to("#press-" + id, { opacity: 0, duration: 0.22 }, at + 0.1);
+  tl.to("#press-" + id, { opacity: 0, duration: 0.07 }, at + 0.05);
 };
 const outline = (id, at) =>
   tl.fromTo(

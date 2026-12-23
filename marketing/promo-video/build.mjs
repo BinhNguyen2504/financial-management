@@ -127,9 +127,9 @@ body{background:#faf9f6}
 #window{position:absolute;left:120px;top:176px;width:1680px;height:744px;border-radius:30px;overflow:hidden;background:#f6f2ea;border:2px solid #dfddd5;box-shadow:0 30px 70px #29272421}
 .page{position:absolute;inset:0;overflow:hidden;background:#f6f2ea}
 .plane{position:absolute;left:0;top:0;width:1280px;transform-origin:0 0}
-.shot,.mark,.line,.row,.press,#dim,/* The menu footer would be cut in half by the frame. */
+.shot,.mark,.line,.row,.press,#dim,#track{position:absolute;display:block}
+/* The menu footer would be cut in half by the frame. */
 .menu-end{position:absolute;left:0;top:795px;width:230px;height:38px;background:#fffcf6}
-#track{position:absolute;display:block}
 .mark{border:3px solid #a74425;border-radius:14px}
 .line{background:#a74425;border-radius:2px;transform-origin:0 50%}
 .row{background:#7fa37c}
