@@ -541,7 +541,7 @@ export const expenses = {
   "Chọn hũ cố định": "Choose regular bill jars",
   "Hũ cố định: không tính vào số còn được tiêu mỗi ngày.":
     "Regular bill: left out of what you can spend each day.",
-  "Lưu và ghi tiếp": "Save and add another",
+  "Lưu và ghi tiếp": "Save and next",
   Xong: "Done",
   "Thêm 000 vào số đang nhập": "Add 000 to the amount",
   "Hũ khác": "Other jars",

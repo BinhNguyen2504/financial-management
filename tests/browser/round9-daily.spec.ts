@@ -358,10 +358,19 @@ test("transaction forms show the amount without scrolling on a short phone", asy
   );
   await page.goto("/budgets?add=record");
   await expect(save(page)).toBeVisible();
-  const tops = await footer
-    .getByRole("button")
-    .evaluateAll((all) => all.map((b) => b.getBoundingClientRect().top));
-  expect(new Set(tops.map(Math.round)).size, "one row of actions").toBe(1);
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 664 });
+    const tops = await footer
+      .getByRole("button")
+      .evaluateAll((all) => all.map((b) => b.getBoundingClientRect().top));
+    expect(new Set(tops.map(Math.round)).size, `one row at ${width}`).toBe(1);
+    // A label wider than its button would be cut off.
+    expect(
+      await footer
+        .getByRole("button")
+        .evaluateAll((all) => all.every((b) => b.scrollWidth <= b.clientWidth)),
+    ).toBe(true);
+  }
   const jar = (await dialog(page)
     .locator(".quick-jar-choices label")
     .first()
