@@ -1545,6 +1545,7 @@ td > .expense-funded-state {
 }
 .purchase-actions {
   display: flex;
+  gap: 8px;
 }
 .purchases-more {
   justify-self: center;

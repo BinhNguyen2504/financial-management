@@ -461,3 +461,40 @@ test("a number typed for one question never answers the other", async ({
   expect(await rowOf(page, "Ăn uống")).toMatchObject({ spent: "20000" });
   expect(await rowOf(page, "Đi lại")).toMatchObject({ spent: "30000" });
 });
+
+test("edit and delete stay apart for a thumb", async ({ page }, info) => {
+  await start(page);
+  const id = randomUUID();
+  await command(page, "expenses", {
+    type: "createJar",
+    id,
+    kind: "accumulation",
+    start: month,
+    opening: "5000000",
+    description: "",
+    group: "",
+    method: "Tiền mặt",
+    name: "Du lịch",
+    amount: "500000",
+  });
+  await command(page, "expenses", {
+    type: "upsertSpend",
+    id: randomUUID(),
+    jarId: id,
+    date: today,
+    amount: "700000",
+    note: "Vé xe về quê",
+  });
+  await page.goto("/budgets");
+  const list = await openList(page);
+  const edit = (await list
+    .getByRole("button", { name: /^Sửa khoản/ })
+    .boundingBox())!;
+  const remove = (await list
+    .getByRole("button", { name: /^Xóa khoản/ })
+    .boundingBox())!;
+  expect(remove.x - (edit.x + edit.width)).toBeGreaterThanOrEqual(8);
+  if (info.project.name === "mobile")
+    for (const box of [edit, remove])
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+});

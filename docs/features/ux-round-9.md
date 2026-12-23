@@ -50,5 +50,6 @@ Trên máy (Node 22.12.0, macOS), ngày 23/12/2026:
 - Xem ảnh trên dữ liệu review ở 1440px, 390px và 360px, tiếng Việt và tiếng Anh ở 360px. Lượt này bắt được nút Save bị cắt trong bản tiếng Anh và ghi chú bị ép từng từ một; cả hai đã sửa.
 - Rà soát độc lập (invariant-reviewer) tìm 13 điểm trong bản đầu, nặng nhất: số gõ cho "vừa chi" có thể bị lưu thành "số còn lại" sau khi đổi hũ; `1,500k` bị đọc nhỏ đi 1000 lần; hoàn tác hết có thể giữ dấu đã bỏ tiền. Các điểm này đã sửa; các lỗi tính toán và lưu dữ liệu có ca kiểm thử.
 - CI GitHub trên nhánh `ux-round-9` (`49e5976`, run 51345192599): job `check` qua (gồm `test:db`), job `browser` **655 qua / 0 lỗi / 9 bỏ qua** (59,3 phút).
+- Phản hồi trên iPhone (PWA) sau khi lên `main`: hai nút Sửa và Xóa ở thẻ Khoản chi dính nhau. Nay cách nhau 8px, mỗi nút 44×44px, có ca kiểm thử. Đo lại mười trang và danh sách này ở 390px: không còn cặp nút có viền nào cách nhau dưới 6px. `round9-daily`, `ui-quality` chạy lại **27 qua / 1 bỏ qua**.
 
 Giới hạn: chưa kiểm trên điện thoại thật, Safari, Firefox, trình đọc màn hình hay Supabase cloud.
