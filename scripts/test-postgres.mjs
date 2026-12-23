@@ -1,5 +1,5 @@
 import { spawnSync, spawn } from "node:child_process";
-import { mkdtemp, mkdir, readFile, readdir } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import net from "node:net";
 import postgres from "postgres";
@@ -25,6 +25,7 @@ function pg(name, args) {
     throw new Error(`${name} failed: ${result.stderr || result.stdout}`);
 }
 let running = false;
+let passed = false;
 let admin;
 try {
   pg("initdb", [
@@ -94,8 +95,11 @@ try {
   process.removeListener("SIGTERM", stopPreview);
   process.removeListener("SIGINT", stopPreview);
   process.exitCode = typeof code === "number" ? code : 1;
+  passed = code === 0;
 } finally {
   await admin?.end();
   if (running)
     pg("pg_ctl", ["-D", join(directory, "data"), "-m", "fast", "-w", "stop"]);
+  // A failed run keeps its database log.
+  if (passed) await rm(directory, { recursive: true, force: true });
 }

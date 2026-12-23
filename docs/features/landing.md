@@ -245,3 +245,7 @@ Preview Tổng quan có sáu thẻ minh họa cố định theo thứ tự mới
 ## Chữ minh họa tối thiểu 11px — 18/12/2026
 
 Giữ nhận diện landing; chỉ nâng các chữ trong hình minh họa đang nhỏ hơn 11px lên 11px. Dữ liệu preview vẫn cố định.
+
+## Hình hũ trong tab Chi tiêu — 23/12/2026
+
+Tab Chi tiêu của bản xem trước vẽ hai hũ minh họa bằng hình hũ có mực như ứng dụng, thay thanh mức dùng. Mực khớp số cố định (đã dùng 65% và 56%); bấm ẩn số tiền thì mực cũng ẩn. Các tab khác giữ nguyên.

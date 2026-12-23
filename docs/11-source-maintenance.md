@@ -42,10 +42,13 @@ nvm use
 npm ci
 npm run check
 npm run test:db
+npm run test:visual
 TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e
 ```
 
 `check` gồm ESLint, kiểm kiến trúc, Prettier, unit, TypeScript và production build. CI hiện có gọi cùng lệnh, sau đó chạy PostgreSQL integration. Browser là lượt kiểm tra riêng, dùng production build cô lập, PostgreSQL local và Auth double; không dùng tài khoản/cloud thật. Đặt output/log riêng nếu chạy nhiều runner.
+
+Khi đổi giao diện: ở bản chưa sửa chạy `npm run test:visual -- --update-snapshots`, sửa xong chạy `npm run test:visual` rồi xem từng ảnh `-diff` trong `artifacts/browser`. `tests/browser/layout-guard.spec.ts` (chạy trong CI) đo khoảng cách nút, chữ bị cắt và độ tương phản trên tài khoản đủ dữ liệu; dùng `openReviewAccount` cho kiểm thử bố cục mới, vì tài khoản trống không có phần lớn nút và dòng.
 
 Kiểm tra kiến trúc dùng TypeScript Compiler API để resolve alias, re-export và dynamic import. Type import được phân biệt với runtime; domain/application vẫn phải tuân thủ chiều phụ thuộc khi chỉ nhập type. Runtime cycle và client kéo server/Node code bị chặn. Guard page được tìm trong default page function, không chấp nhận await trong callback lồng nhau làm bằng chứng bảo vệ trang.
 

@@ -124,6 +124,10 @@
   border-radius: 16px;
   background: var(--canvas);
 }
+.dialog-summary > .jar-vessel {
+  float: right;
+  margin-left: 16px;
+}
 .dialog-summary-label {
   color: var(--muted);
   font-size: var(--font-size-14);

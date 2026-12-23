@@ -883,8 +883,8 @@ export const help = {
     "If you do not remember each spend, choose I only know what is left and enter the money still in the jar.",
   "Thêm ghi chú nếu muốn, rồi chọn Lưu; Lưu và ghi tiếp giữ form mở cho khoản sau. Nhập nhầm thì chọn Hoàn tác trong thông báo, hoặc xóa khoản đó ở thẻ Khoản chi.":
     "Add a note if you like, then choose Save; Save and next keeps the form open. If you made a mistake, choose Undo in the message or delete the entry in the Purchases tab.",
-  "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.":
-    "Result: the jar's spent and remaining amounts change at once. Each entry is in this page's Purchases tab. Entries made before you typed a remaining amount cannot be deleted, because that amount already includes them.",
+  "Kết quả: số đã chi và số còn lại của hũ đổi ngay, mực trong hình hũ hạ theo số còn lại. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.":
+    "Result: the jar's spent and remaining amounts change at once, and the fill in the jar picture drops to what is left. Each entry is in this page's Purchases tab. Entries made before you typed a remaining amount cannot be deleted, because that amount already includes them.",
   "Xem tiền đã đi đâu": "See where the money went",
   "Khi muốn xem lại từng khoản hoặc tìm một khoản ghi nhầm.":
     "When you want to look back at each purchase or find a wrong one.",

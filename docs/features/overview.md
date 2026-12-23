@@ -96,3 +96,7 @@ Thẻ Chi tiêu có thêm số còn được tiêu mỗi ngày, không gồm cá
 ## Các số trên thẻ Chi tiêu cộng khớp — 22/12/2026
 
 Thẻ Chi tiêu tính Tiền đã có trong hũ, Đã chi và Mức tháng trên cùng các hũ chi tháng với số Còn. Tiền dùng từ hũ tích lũy có dòng riêng. Chi tiết tại [đợt 8](ux-round-8.md#thẻ-chi-tiêu-ở-tổng-quan).
+
+## Khối số chính — 23/12/2026
+
+Khi thẻ Chi tiêu đứng đầu, số còn trong hũ chi tháng và số còn được tiêu mỗi ngày nằm trong một khối nền đậm, có hình hũ cho biết còn nhiều hay ít. Đổi thứ tự thẻ thì khối trở lại dạng thường. Chi tiết ở [đợt 9, phần B](ux-round-9b.md).

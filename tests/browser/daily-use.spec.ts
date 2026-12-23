@@ -385,6 +385,8 @@ test("Budgets names its total for every jar and its spending part matches Overvi
   await expect(note).toHaveText(
     "Hũ chi tháng này 4.800.000 ₫ · Hũ tích lũy 500.000 ₫",
   );
+  // The page shows the result before every jar is saved; leaving now loses some.
+  await expect(page.getByText(/^Đã bỏ tiền vào \d+ hũ\.$/)).toBeVisible();
   await page.goto("/overview");
   const first = page.locator(
     '[data-widget="expenses"] .overview-value-main dd',

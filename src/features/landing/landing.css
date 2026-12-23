@@ -449,6 +449,10 @@
   font-size: var(--font-size-18);
   flex-shrink: 0;
 }
+.preview-row > .jar-vessel {
+  width: 34px;
+  height: 40px;
+}
 .preview-row-info {
   flex: 1;
   min-width: 0;

@@ -239,3 +239,9 @@ Danh sách thẻ hũ trên điện thoại (thứ tự mặc định) vẫn đ�
 ## Khoản chi, ghi chú và hũ cố định — 23/12/2026
 
 Trang có thẻ **Khoản chi**; Vừa chi có ghi chú, gõ tắt và Lưu và ghi tiếp; hũ chi tháng đánh dấu được là cố định (`setFixedJars`). Cột tên trong bảng đổi từ "Khoản chi" thành **Hũ** để không trùng thẻ mới. Chi tiết tại [đợt 9](ux-round-9.md).
+
+## Hình hũ và khối số chính — 23/12/2026
+
+- Danh sách hũ, chi tiết hũ và form Vừa chi vẽ mỗi hũ bằng một hình hũ có mực (`components/jar-vessel`). Mức mực là số còn lại so với số lớn hơn giữa tiền có trong hũ tháng này và mức tháng (`jarLevel` trong `domain/expenses/balance.ts`). Hình này thay thanh mức dùng; dòng "Đã dùng …% mức tháng" vẫn còn.
+- **Còn trong mọi hũ** là khối nền đậm; bốn số còn lại bỏ viền thẻ.
+- Chi tiết ở [đợt 9, phần B](ux-round-9b.md).

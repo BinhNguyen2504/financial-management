@@ -1,6 +1,6 @@
 # Đợt 9, phần A: ghi nhanh và xem lại từng khoản chi — 23/12/2026
 
-Đợt này phục vụ hai việc làm hằng ngày: ghi khoản vừa chi và xem tiền đã đi đâu. Công thức tiền và định dạng số của CSV không đổi; **không có migration**. Phần nhìn mới (khối số chính, hình hũ vơi dần) thuộc phần B, chưa làm.
+Đợt này phục vụ hai việc làm hằng ngày: ghi khoản vừa chi và xem tiền đã đi đâu. Công thức tiền và định dạng số của CSV không đổi; **không có migration**. Phần nhìn mới nằm ở [đợt 9, phần B](ux-round-9b.md).
 
 ## Vừa chi
 

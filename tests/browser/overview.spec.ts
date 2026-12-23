@@ -55,7 +55,7 @@ async function login(page: Page, seed = false) {
       await admin.end();
     }
     await page.reload();
-    await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+    await expect(page.locator(".overview-hero")).toBeVisible();
   }
   return { email, owner };
 }
@@ -268,7 +268,7 @@ test("partial source failure preserves successful widgets and labels retained fi
   await expect(page.locator('[data-widget="income"]')).toContainText(
     "số liệu lần tải trước",
   );
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeAttached();
+  await expect(page.locator(".overview-hero")).toBeAttached();
   await page.keyboard.press("Escape");
   await page.reload();
   await expect(page.locator('[data-widget="income"]')).toContainText(
@@ -491,7 +491,7 @@ test("customizer fetches only new capabilities and cancel preserves previously l
   await login(page, true);
   await save(page, ["income", "expenses"]);
   await page.reload();
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   const reads: string[] = [];
   page.on("request", (r) => {
     if (/\/api\/v1\/overview(?:\?.*)?$/.test(r.url()) && r.method() === "GET")
@@ -515,7 +515,7 @@ test("customizer fetches only new capabilities and cancel preserves previously l
     "data-widget",
     "income",
   );
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   await page.waitForLoadState("networkidle");
   expect(reads).toHaveLength(1);
 });
@@ -571,7 +571,7 @@ test("background refresh keeps a layout draft and invalidates details omitted fr
   await login(page, true);
   await save(page, ["income", "expenses"]);
   await page.reload();
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   await page
     .getByRole("button", { name: "Tùy chỉnh Tổng quan", exact: true })
     .click();

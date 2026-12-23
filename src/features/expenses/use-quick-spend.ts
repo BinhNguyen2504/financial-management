@@ -5,6 +5,7 @@ import { focusInvalidNumber } from "@/components/localized-input";
 import { useDiscardChanges } from "@/components/discard-changes";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import { isBalancePending, jarAfterSpending } from "@/domain/expenses/balance";
 import { likelyJars, listPurchases } from "@/domain/expenses/purchases";
 import { quickSpend } from "@/domain/expenses/quick-spend";
 import type { ExpenseAction, ExpenseCommand } from "@/domain/expenses/schema";
@@ -155,6 +156,16 @@ export function useQuickSpend({
     : before === null || short
       ? null
       : (BigInt(before) - BigInt(amount || "0")).toString();
+
+  const jar =
+    row && before !== null
+      ? jarAfterSpending(
+          row,
+          before,
+          mode === "balance" ? amount || before : (after ?? "0"),
+          isBalancePending(row, view.book?.inputs ?? []),
+        )
+      : null;
 
   function build(): { action: ExpenseAction; undo?: ExpenseAction } {
     const current = row!;
@@ -389,6 +400,7 @@ export function useQuickSpend({
     amount,
     before,
     after,
+    jar,
     shortfall: result && BigInt(result.shortfall) > 0n ? result.shortfall : "",
     funds: result?.funds ? (input?.funding ?? row!.required) : "",
     busy,

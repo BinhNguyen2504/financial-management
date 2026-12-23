@@ -12,6 +12,7 @@ import { Garden } from "@/components/garden";
 import { SafetyScene } from "@/components/safety-scene";
 import { ThemeIcon, ThemeText } from "@/components/theme-decoration";
 
+import { JarPicture } from "@/components/jar-vessel";
 import { ModuleIcon } from "@/components/module-icon";
 import { modules, navigationModules } from "@/features/catalog";
 import { LabelName } from "@/features/expenses/label-visual";
@@ -563,18 +564,27 @@ export function ProductPreview({
                           </div>
                           {selected.rows.map((row) => (
                             <div className="preview-row" key={tr(row.name)}>
-                              <span
-                                className="preview-row-emoji"
-                                aria-hidden="true"
-                              >
-                                {neutral || active === "goals" ? (
-                                  <ModuleIcon name={item.icon} size={21} />
-                                ) : active === "funds" ? (
-                                  <ThemeIcon size={21} />
-                                ) : (
-                                  row.emoji
-                                )}
-                              </span>
+                              {active === "budgets" ? (
+                                <JarPicture
+                                  level={100 - row.percent}
+                                  hidden={hidden}
+                                >
+                                  {!neutral && row.emoji}
+                                </JarPicture>
+                              ) : (
+                                <span
+                                  className="preview-row-emoji"
+                                  aria-hidden="true"
+                                >
+                                  {neutral || active === "goals" ? (
+                                    <ModuleIcon name={item.icon} size={21} />
+                                  ) : active === "funds" ? (
+                                    <ThemeIcon size={21} />
+                                  ) : (
+                                    row.emoji
+                                  )}
+                                </span>
+                              )}
                               <div className="preview-row-info">
                                 <strong>{tr(row.name)}</strong>
                                 <small>
@@ -599,7 +609,9 @@ export function ProductPreview({
                                 )}
                                 <span
                                   className="preview-progress"
-                                  hidden={active === "funds"}
+                                  hidden={
+                                    active === "funds" || active === "budgets"
+                                  }
                                 >
                                   <i style={{ width: `${row.percent}%` }} />
                                 </span>

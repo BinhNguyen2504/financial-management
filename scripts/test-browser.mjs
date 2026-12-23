@@ -3,7 +3,14 @@ import net from "node:net";
 import { randomUUID, createHmac, createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { createWriteStream } from "node:fs";
-import { readFile, cp, mkdtemp, symlink, writeFile } from "node:fs/promises";
+import {
+  readFile,
+  cp,
+  mkdtemp,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { resolve, join } from "node:path";
 import postgres from "postgres";
 import { register } from "node:module";
@@ -372,4 +379,9 @@ try {
   await new Promise((resolve) => auth.close(resolve));
   await db.end();
   log.end();
+  // Each run builds its own copy of the app; kept copies fill the disk.
+  // Failing to tidy up must not fail the tests.
+  await rm(testApp, { recursive: true, force: true, maxRetries: 5 }).catch(
+    (error) => console.warn(`Could not remove ${testApp}: ${error.message}`),
+  );
 }
