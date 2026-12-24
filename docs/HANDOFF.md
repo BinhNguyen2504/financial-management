@@ -2,14 +2,14 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 24/12/2026, 22:55 (giờ Việt Nam).
+Cập nhật: 24/12/2026, 23:00 (giờ Việt Nam).
 
 ## Đang ở đâu
 
 - **UX đợt 9, phần A:** đã lên `main`. [Chi tiết](features/ux-round-9.md)
 - **UX đợt 9, phần B, Tổng quan và Chi tiêu** (khối số chính, hình hũ vơi dần): đã lên `main`, CI trên `main` qua hết ở `bbb79f2`. [Chi tiết](features/ux-round-9b.md)
 
-- **Clip giới thiệu:** mã dựng clip đã gộp vào `main` (`marketing/promo-video`, [kịch bản](marketing/clip-gioi-thieu.md)). Video thành phẩm chỉ có trên máy của chủ dự án.
+- **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
 
 ## Đang chờ chủ dự án
