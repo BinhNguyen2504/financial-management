@@ -36,5 +36,6 @@ Trên máy (Node 22.12.0, macOS), ngày 23/12/2026:
 - Thử ngược: gỡ khoảng cách giữa nút Sửa và Xóa thì `layout-guard` báo lỗi đúng chỗ.
 - Rà soát độc lập (invariant-reviewer) tìm 5 điểm, đã sửa; đáng kể nhất: mực đứng yên khi gõ khoản chi cho hũ tích lũy chưa đánh dấu bỏ tiền, và bố cục để lộ số dư từ 100 triệu khi đang ẩn số tiền.
 - CI GitHub trên nhánh `ux-round-9b` (`3aba1cf`, run 51374444748): job `check` qua (gồm `test:db`), job `browser` **663 qua / 0 lỗi / 9 bỏ qua** (44,1 phút).
+- CI chạy lại trên `main` (`acca9f0`): **662 qua / 1 lỗi / 9 bỏ qua**. Lỗi ở ca “a jar empties as its money is spent” trên máy tính, do ca kiểm thử chứ không do app: dữ liệu mẫu có năm hũ dùng cùng ngày nên hũ chọn sẵn thay đổi theo lượt; trúng hũ 36 triệu thì 300.000 ₫ chưa tới 1% và mức mực giữ nguyên 88. Ca này nay luôn chọn hũ Du lịch.
 
 Giới hạn: chưa kiểm trên điện thoại thật, Safari, Firefox, trình đọc màn hình, bản in hay Supabase cloud.
