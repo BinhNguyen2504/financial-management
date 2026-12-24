@@ -181,7 +181,7 @@ npm run format:check
 npm run check
 ```
 
-`npm run check` kiểm lint, ranh giới kiến trúc, định dạng, unit, TypeScript và production build. CI dùng cùng lệnh và chạy thêm PostgreSQL integration; từ 20/12/2026 CI còn có job **browser** chạy toàn bộ `npm run test:e2e` (Chromium desktop + iPhone 13 giả lập, PostgreSQL tạm, Auth double, giờ Việt Nam) song song, lưu trace/ảnh lỗi 7 ngày khi có ca đỏ. Trên máy vẫn chạy được từng spec khi cần. Xem [hướng dẫn bảo trì và thêm module](docs/11-source-maintenance.md).
+`npm run check` kiểm lint, ranh giới kiến trúc, định dạng, unit, TypeScript và production build. CI dùng cùng lệnh và chạy thêm PostgreSQL integration; từ 20/12/2026 CI còn có job **browser** chạy toàn bộ `npm run test:e2e` (Chromium desktop + iPhone 13 giả lập, PostgreSQL tạm, Auth double, giờ Việt Nam) song song, lưu trace/ảnh lỗi 7 ngày khi có ca đỏ. Từ 24/12/2026 job này chia sáu phần và được bỏ qua khi chỉ tài liệu thay đổi. Trên máy vẫn chạy được từng spec khi cần. Xem [hướng dẫn bảo trì và thêm module](docs/11-source-maintenance.md).
 
 `npm run test:visual` so ảnh các trang trên máy với bộ ảnh đã chụp trước khi sửa (chạy với `-- --update-snapshots` ở bản gốc). Ảnh nằm trong `artifacts/visual`, không vào Git và chỉ so được trong cùng ngày, cùng máy.
 
