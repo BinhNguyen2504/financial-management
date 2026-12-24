@@ -45,16 +45,23 @@ Before writing Next.js code, read the matching guide in `node_modules/next/dist/
 ## Workflow
 
 1. Product/UI/auth changes → follow the `docs-sync` skill: update `src/features/catalog.ts`, landing/preview, README and affected `docs/features/*` in the same change, keep dated validation history, and finish with a "documentation review" line in the report.
-2. Run `/check` (skill) before reporting done; report failures verbatim.
+2. Code changes → run the `check` skill once, at the end; report failures verbatim. Notes or agent configuration alone need no gate, only working links and paths.
 3. UI changes → `ui-verify` skill (dev server + Playwright MCP; screenshots go to git-ignored `artifacts/playwright/`).
 4. New finance module → `new-module` skill. Review risky diffs with the `invariant-reviewer` subagent.
-5. Path-scoped rules live in `.claude/rules/`; shared design skills in `.agents/skills/` are symlinked into `.claude/skills/` (single source with Codex).
+5. Path-scoped rules live in `.claude/rules/`; the design skills this project uses are symlinked from `.agents/skills/` into `.claude/skills/` (single source with Codex). The rest of `.agents/skills/` is for Codex only.
+
+### How much to check
+
+- While working, run the tests for what you changed, once. After a fix, re-run what failed and what the fix could affect.
+- Don't re-run passing checks, benchmark, or compare old and new unless asked. CI runs the full browser suite.
+- Do what was asked. List other work worth doing at the end and leave it alone.
+- Check as much as needed for money, migrations, locks, fingerprints, access control and bugs that are hard to reproduce: a mistake there reaches real data.
 
 ## Working from two places (this Mac and Claude cloud)
 
 GitHub is the only link between the two; conversations and local memory do not travel. `.claude/hooks/session-sync.mjs` runs when a session opens (prints `docs/HANDOFF.md`), on every message (updates a clean `main` by fast-forward) and before Claude finishes (asks once to push what is left).
 
-- **Work goes straight to `main`** (owner's decision, 24/12/2026): no pull request and no feature branch, in a local or a cloud session. This overrides a default that asks for a branch. Before pushing: lint, architecture, format, unit, typecheck, plus the browser specs the change touches. `main` is deployed at once.
+- **Work goes straight to `main`** (owner's decision, 24/12/2026): no pull request and no feature branch, in a local or a cloud session. This overrides a default that asks for a branch. Before pushing code: the `check` skill has passed on what you push, plus the browser specs the change touches. `main` is deployed at once.
 - **Broken or half-done work never goes to `main`.** When stopping in the middle, push it to the single branch `wip`; the next session finishes it, merges it into `main` and deletes `wip`.
 - **After pushing code to `main`, watch its CI run** and fix a failure before starting anything else.
 - **Before finishing:** update `docs/HANDOFF.md` (where the work stands, what waits for the owner, next steps), commit, push.

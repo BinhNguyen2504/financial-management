@@ -141,7 +141,7 @@ Ngoài artifact cho Codex (`AGENTS.md`, `.codex/`, `.agents/skills/`), source c�
 - `CLAUDE.md` nhập `AGENTS.md` bằng `@AGENTS.md`, bổ sung lệnh (kèm yêu cầu `nvm use 22`), lớp kiến trúc, các bất biến cần giữ và ranh giới an toàn.
 - `.claude/settings.json` cho phép các lệnh kiểm tra chỉ đọc, chặn đọc `.env.local`, `Notion/`, `imports/`, `backups/` và các lệnh nạp dữ liệu chạm cloud; hook định dạng Prettier cho file `src`, `tests`, `scripts` vừa sửa.
 - `.mcp.json` khai báo cùng server Playwright MCP như `.codex/config.toml`; cần Google Chrome và `npm ci`.
-- `.claude/skills/`: skill thiết kế trong `.agents/skills/` được liên kết (symlink) để không nhân đôi nội dung; skill riêng `check`, `docs-sync`, `new-module`, `ui-verify`. `.claude/rules/` nạp quy tắc theo đường dẫn; `.claude/agents/invariant-reviewer.md` rà diff theo các bất biến.
+- `.claude/skills/`: các skill thiết kế dự án đang dùng được liên kết (symlink) từ `.agents/skills/` để không nhân đôi nội dung, phần còn lại chỉ dành cho Codex; skill riêng `check`, `docs-sync`, `new-module`, `ui-verify`. `.claude/rules/` nạp quy tắc theo đường dẫn; `.claude/agents/invariant-reviewer.md` rà diff theo các bất biến.
 - Cấu hình cá nhân đặt ở `.claude/settings.local.json` và `CLAUDE.local.md` (đã loại khỏi Git). Đây là công cụ phát triển, không đổi tính năng, catalog hay landing.
 
 ## Cấu trúc
