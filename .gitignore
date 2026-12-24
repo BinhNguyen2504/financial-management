@@ -16,3 +16,6 @@ artifacts/
 /backups/
 .claude/settings.local.json
 CLAUDE.local.md
+# Local state of Claude tools.
+.omc/
+.claude/worktrees/

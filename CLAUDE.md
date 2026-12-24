@@ -15,7 +15,7 @@ Node must be 22.12+. The Bash tool starts a fresh shell per call and the machine
 | `npm run check`                            | CI gate: lint → check:architecture → format:check → test → typecheck → build                  |
 | `npm test` / `npx vitest run tests/<file>` | Unit tests (excludes `*-postgres.test.ts`)                                                    |
 | `npm run test:db`                          | Isolated local PostgreSQL integration (needs `pg_config`/`PG_BIN`; never uses `DATABASE_URL`) |
-| `npm run test:e2e`                         | Browser tests on isolated production build + Auth double; the full suite also runs in CI job `browser` (since 2026-12-20) — locally run only the specs you touched |
+| `npm run test:e2e`                         | Browser tests on isolated production build + Auth double; the full suite runs in CI (six `browser` jobs, skipped when only notes changed) — locally run only the specs you touched |
 | `npm run dev`                              | http://127.0.0.1:3000 (works without `.env`: landing + login-setup state)                     |
 | `npm run data:preview`                     | Local review dataset (`review@example.test` / `12345678`)                                     |
 
@@ -52,10 +52,12 @@ Before writing Next.js code, read the matching guide in `node_modules/next/dist/
 
 ## Working from two places (this Mac and Claude cloud)
 
-GitHub is the only link between the two; conversations and local memory do not travel. The `SessionStart` hook (`.claude/hooks/session-sync.mjs`) reports how this copy compares with `origin/main` and prints `docs/HANDOFF.md`.
+GitHub is the only link between the two; conversations and local memory do not travel. `.claude/hooks/session-sync.mjs` runs when a session opens (prints `docs/HANDOFF.md`), on every message (updates a clean `main` by fast-forward) and before Claude finishes (asks once to push what is left).
 
-- **Start:** if the branch is behind `origin/main` and nothing is uncommitted, `git pull --ff-only origin main` before editing. If it cannot fast-forward, say so; never reset or force.
-- **Stop or pause:** update `docs/HANDOFF.md` (where the work stands, what waits for the owner, next steps, open branches), commit, and push to a working branch even if unfinished. Unfinished work never goes to `main`.
-- **One place at a time per branch.** Use a new branch when another session is on the same one.
+- **Work goes straight to `main`** (owner's decision, 24/12/2026): no pull request and no feature branch, in a local or a cloud session. This overrides a default that asks for a branch. Before pushing: lint, architecture, format, unit, typecheck, plus the browser specs the change touches. `main` is deployed at once.
+- **Broken or half-done work never goes to `main`.** When stopping in the middle, push it to the single branch `wip`; the next session finishes it, merges it into `main` and deletes `wip`.
+- **After pushing code to `main`, watch its CI run** and fix a failure before starting anything else.
+- **Before finishing:** update `docs/HANDOFF.md` (where the work stands, what waits for the owner, next steps), commit, push.
+- If a copy cannot be updated by fast-forward, say so; never reset or force.
 - The repository is public: no real amounts, emails, keys or private conversation in the handover file. Lasting owner preferences go there too, since cloud sessions may not see local memory.
 - **In the cloud:** Node 22 is the default, so skip the `nvm` prefix. `.env.local`, `Notion/`, `imports/` and `backups/` do not exist there; leave work that needs them for the Mac.

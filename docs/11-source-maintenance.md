@@ -87,3 +87,10 @@ Baseline cũng ghi nhận chuỗi lỗi giả lập “Mạng kiểm thử tạm
 `components/status-badge` nhận children đã dịch, tone (neutral/info/success/warning/danger), size (default/compact) và icon tùy chọn. Component chỉ trình bày, không tạo live region; giữ thông báo ở vùng status sẵn có. Màu chữ/nền dùng token badge riêng cho sáng/tối, giữ ý nghĩa màu qua năm visual themes. CSS icon chặn các rule SVG biểu đồ lan vào badge. Các class ngữ cảnh chỉ căn vị trí, không ghi đè màu, cỡ chữ hoặc trọng lượng. Xem [quy chuẩn tag](features/income-tags-2026-10-28.md).
 
 Bổ sung 29/10/2026: status-heading ghép tên với trạng thái; status-meta ghép các dữ kiện cùng phạm vi; status-stack đặt tag dưới ngày trong ô bảng. Nhóm dùng flex/grid và gap, không dùng dấu phân cách hay margin cố định để giả lập cột. MonthYearSelect nhận labelAccessory tùy chọn cho nhãn phụ như trạng thái tháng; aria-label của nhóm và các select không đổi.
+
+## CI trên GitHub — 24/12/2026
+
+- `check` chạy ở mọi lần đẩy, khoảng 3 phút.
+- `scope` quyết định có chạy bộ trình duyệt không (`scripts/ci-browser-scope.mjs`). Bộ này được bỏ qua khi commit đã qua trọn CI trước đó, hoặc chỉ khác một commit đã qua ở `docs/`, `marketing/`, tệp `.md` ở gốc, cấu hình Claude/Codex và unit test. So với lượt **đã qua**, không so với lần đẩy trước, nên một commit tài liệu không che được mã chưa kiểm. Không đọc được lịch sử thì vẫn chạy.
+- `browser` chia sáu máy bằng `--shard`; mỗi máy tự build app. Lỗi ở máy nào thì ảnh và trace nằm trong `browser-failures-<số>`.
+- Lần đẩy mới hủy lượt CI cũ trên cùng nhánh.

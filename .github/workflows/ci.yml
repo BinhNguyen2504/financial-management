@@ -2,6 +2,10 @@ name: Validate source
 on: [push, pull_request]
 permissions:
   contents: read
+# A newer push replaces the run of an older one on the same branch.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,11 +22,35 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql
           npm run test:db
+  # Notes alone, or a commit that already passed on another branch, need no
+  # second browser run. See the script for how this stays safe.
+  scope:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      needed: ${{ steps.scope.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        run: node scripts/ci-browser-scope.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
   # The full browser suite (production build, Auth double, isolated
   # PostgreSQL), run here so it no longer has to run on a laptop.
+  # Split over several machines: each builds the app and takes a share of the files.
   browser:
+    needs: scope
+    if: needs.scope.outputs.needed != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     env:
       # The app and its tests assume Vietnam time, like the owner's machine.
       TZ: Asia/Ho_Chi_Minh
@@ -40,12 +68,12 @@ jobs:
           sudo apt-get install -y postgresql
           google-chrome --version
       - name: Browser tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/6
       - name: Keep traces and screenshots of failures
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-failures
+          name: browser-failures-${{ matrix.shard }}
           path: |
             artifacts/browser/
             artifacts/browser-next.log
