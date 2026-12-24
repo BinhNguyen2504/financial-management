@@ -136,6 +136,12 @@ test("a jar empties as its money is spent, and shows no level while amounts are 
   const dialog = page.locator("dialog[open]");
   const level = async () =>
     Number(await dialog.locator(".jar-vessel").getAttribute("data-level"));
+  // Several sample jars were last used on the same day, so the one chosen for
+  // you varies between runs. In the largest, this purchase is under 1%.
+  await dialog
+    .locator(".quick-jar-choices label")
+    .filter({ hasText: "Du lịch" })
+    .click();
   await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill("0");
   const before = await level();
   await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill("300000");
