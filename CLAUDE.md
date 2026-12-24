@@ -49,3 +49,13 @@ Before writing Next.js code, read the matching guide in `node_modules/next/dist/
 3. UI changes → `ui-verify` skill (dev server + Playwright MCP; screenshots go to git-ignored `artifacts/playwright/`).
 4. New finance module → `new-module` skill. Review risky diffs with the `invariant-reviewer` subagent.
 5. Path-scoped rules live in `.claude/rules/`; shared design skills in `.agents/skills/` are symlinked into `.claude/skills/` (single source with Codex).
+
+## Working from two places (this Mac and Claude cloud)
+
+GitHub is the only link between the two; conversations and local memory do not travel. The `SessionStart` hook (`.claude/hooks/session-sync.mjs`) reports how this copy compares with `origin/main` and prints `docs/HANDOFF.md`.
+
+- **Start:** if the branch is behind `origin/main` and nothing is uncommitted, `git pull --ff-only origin main` before editing. If it cannot fast-forward, say so; never reset or force.
+- **Stop or pause:** update `docs/HANDOFF.md` (where the work stands, what waits for the owner, next steps, open branches), commit, and push to a working branch even if unfinished. Unfinished work never goes to `main`.
+- **One place at a time per branch.** Use a new branch when another session is on the same one.
+- The repository is public: no real amounts, emails, keys or private conversation in the handover file. Lasting owner preferences go there too, since cloud sessions may not see local memory.
+- **In the cloud:** Node 22 is the default, so skip the `nvm` prefix. `.env.local`, `Notion/`, `imports/` and `backups/` do not exist there; leave work that needs them for the Mac.
