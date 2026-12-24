@@ -3,8 +3,15 @@ import { createWriteStream } from "node:fs";
 import { cp, mkdir, mkdtemp, symlink } from "node:fs/promises";
 import net from "node:net";
 import { resolve, join } from "node:path";
+import {
+  interruptSignal,
+  removeRunDirectory,
+  runNode,
+  stopServer,
+} from "./lib/test-run.mjs";
 
 // Isolated production builds: no .env files, account data, DB or Auth service.
+const signal = interruptSignal();
 await mkdir("artifacts", { recursive: true });
 const origin = "https://financial-manager.example.com";
 const cases = [
@@ -31,23 +38,19 @@ const cases = [
   },
 ];
 
-function run(args, env, log) {
-  return new Promise((resolveRun, reject) => {
-    const child = spawn(process.execPath, args, {
-      env,
-      stdio: log ? ["ignore", "pipe", "pipe"] : "inherit",
-    });
-    if (log) {
+async function run(args, env, log) {
+  const code = await runNode(
+    args,
+    { env, stdio: log ? ["ignore", "pipe", "pipe"] : "inherit" },
+    signal,
+    (child) => {
+      if (!log) return;
       child.stdout.pipe(log, { end: false });
       child.stderr.pipe(log, { end: false });
-    }
-    child.once("error", reject);
-    child.once("exit", (code) =>
-      code === 0
-        ? resolveRun()
-        : reject(new Error(`Command exited ${code}: ${args.join(" ")}`)),
-    );
-  });
+    },
+  );
+  signal.throwIfAborted();
+  if (code !== 0) throw new Error(`Command exited ${code}: ${args.join(" ")}`);
 }
 
 // Resume selected configurations after an interruption, e.g. enabled preview.
@@ -59,20 +62,6 @@ for (const entry of cases.filter(
   (entry) => selected.length === 0 || selected.includes(entry.name),
 )) {
   const app = await mkdtemp(resolve(`artifacts/seo-${entry.name}-app-`));
-  for (const name of [
-    "src",
-    "public",
-    "package.json",
-    "package-lock.json",
-    "next.config.ts",
-    "tsconfig.json",
-    "next-env.d.ts",
-    "postcss.config.mjs",
-    "AGENTS.md",
-  ]) {
-    await cp(resolve(name), join(app, name), { recursive: true });
-  }
-  await symlink(resolve("node_modules"), join(app, "node_modules"), "dir");
   const port = await new Promise((resolvePort) => {
     const socket = net.createServer();
     socket.listen(0, "127.0.0.1", () => {
@@ -99,6 +88,21 @@ for (const entry of cases.filter(
   const log = createWriteStream(logPath);
   let web;
   try {
+    for (const name of [
+      "src",
+      "public",
+      "package.json",
+      "package-lock.json",
+      "next.config.ts",
+      "tsconfig.json",
+      "next-env.d.ts",
+      "postcss.config.mjs",
+      "AGENTS.md",
+    ]) {
+      await cp(resolve(name), join(app, name), { recursive: true });
+    }
+    await symlink(resolve("node_modules"), join(app, "node_modules"), "dir");
+    signal.throwIfAborted();
     console.log(
       `SEO ${entry.name}: building isolated production app (log: ${logPath})`,
     );
@@ -124,6 +128,7 @@ for (const entry of cases.filter(
     web.stderr.pipe(log, { end: false });
     let ready = false;
     for (let attempt = 0; attempt < 60; attempt++) {
+      signal.throwIfAborted();
       if (web.exitCode !== null)
         throw new Error(`SEO server exited; see ${logPath}`);
       try {
@@ -148,16 +153,8 @@ for (const entry of cases.filter(
       env,
     );
   } finally {
-    if (web?.pid) {
-      try {
-        process.kill(-web.pid, "SIGTERM");
-      } catch {
-        /* Already stopped. */
-      }
-      await new Promise((resolveExit) =>
-        web.exitCode !== null ? resolveExit() : web.once("exit", resolveExit),
-      );
-    }
+    await stopServer(web);
     log.end();
+    await removeRunDirectory(app);
   }
 }

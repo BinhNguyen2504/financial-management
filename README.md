@@ -187,6 +187,8 @@ npm run check
 
 DB/e2e cần PostgreSQL binaries (`initdb`, `pg_ctl`, `pg_config`); nếu không có trong PATH, đặt PG_BIN. Runner tự tạo cluster local riêng, không dùng credentials cloud. E2e cần Google Chrome trên máy và sử dụng Auth double local, không gửi email thật. Bật Firefox/WebKit bằng `TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e`; các browser tương ứng phải được cài trên máy. Kết quả được ghi trong artifacts, đã loại khỏi Git; chưa thay thế smoke test cloud.
 
+Các runner `test:db`, `test:e2e`, `test:seo` và `data:preview` tự tắt server và xóa thư mục tạm của mình trong `artifacts/` khi xong, kể cả khi test lỗi hoặc bấm Ctrl+C; log và ảnh được giữ. Test lỗi thì log PostgreSQL của lượt đó nằm ở `artifacts/postgres-failed.log`. Đặt `TEST_KEEP_TEMP=1` để giữ lại bản build và database khi cần tìm lỗi (mỗi lượt browser khoảng 0,3 GB).
+
 Ảnh gốc và file import/backup được loại khỏi Git. Dùng repository private khi đưa source và tài liệu dự án lên cloud. Bộ khung được chuẩn bị local; hướng Vercel/Supabase trong tài liệu là kế hoạch triển khai.
 
 Mốc Chi tiêu ban đầu: **37 unit + 9 PostgreSQL + 12 browser tests**, typecheck/build và production smoke không credentials đã qua local. Các lượt xác minh mới được bổ sung tại [bằng chứng và giới hạn nghiệm thu](docs/07-validation.md). Người dùng chọn để cấu hình cloud sau.
