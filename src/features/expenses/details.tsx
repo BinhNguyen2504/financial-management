@@ -12,7 +12,14 @@ import {
   dateLabel,
 } from "@/components/dialog-content";
 import { useMoney } from "@/components/privacy";
-import { isBalancePending } from "@/domain/expenses/balance";
+import {
+  isBalancePending,
+  jarLevel,
+  moneyLeft,
+  needsAttention,
+} from "@/domain/expenses/balance";
+import { jarEmoji } from "@/domain/expenses/emoji";
+import { JarVessel } from "@/components/jar-vessel";
 import type { ExpenseBook, ExpenseRow } from "@/domain/expenses/types";
 import {
   Archive,
@@ -133,7 +140,16 @@ export function ExpenseDetails({
               ? tr("Có trong hũ")
               : tr("Còn lại trong hũ")
         }
-        value={money(pending(row) ? row.available : row.closing)}
+        value={money(moneyLeft(row, pending(row)))}
+        picture={
+          <JarVessel
+            size="large"
+            level={jarLevel(moneyLeft(row, pending(row)), row)}
+            low={needsAttention(row, pending(row))}
+          >
+            {jarEmoji(row.name, row.kind, row.emoji)}
+          </JarVessel>
+        }
       >
         <DialogFacts
           items={[

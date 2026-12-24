@@ -2,6 +2,7 @@
 import { Save, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { LoadingSpinner } from "@/components/loading";
+import { JarVessel } from "@/components/jar-vessel";
 import { Modal } from "@/components/modal";
 import { records } from "@/components/record-choices";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
@@ -50,6 +51,7 @@ function QuickSpendForm({ switchable, ...props }: Props) {
     amount,
     before,
     after,
+    jar,
     shortfall,
     funds,
     busy,
@@ -272,23 +274,28 @@ function QuickSpendForm({ switchable, ...props }: Props) {
                 )}
               </fieldset>
             )}
-            {row && before !== null && (
-              <dl className="quick-spend-result">
-                <div>
-                  <dt>{tr("Còn trong hũ")}</dt>
-                  <dd>
-                    {balance
-                      ? money(amount || before)
-                      : after === null
-                        ? "—"
-                        : money(after)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{tr("Trước đó")}</dt>
-                  <dd>{money(before)}</dd>
-                </div>
-              </dl>
+            {row && before !== null && jar && (
+              <div className="quick-spend-outcome">
+                <JarVessel level={jar.level} low={over || jar.low}>
+                  {jarEmoji(row.name, row.kind, row.emoji)}
+                </JarVessel>
+                <dl className="quick-spend-result">
+                  <div>
+                    <dt>{tr("Còn trong hũ")}</dt>
+                    <dd>
+                      {balance
+                        ? money(amount || before)
+                        : after === null
+                          ? "—"
+                          : money(after)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{tr("Trước đó")}</dt>
+                    <dd>{money(before)}</dd>
+                  </div>
+                </dl>
+              </div>
             )}
             {!balance && funds && (
               <p className="expense-notice">

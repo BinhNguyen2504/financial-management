@@ -68,7 +68,7 @@ Rà soát spacing 04/11/2026: khối bộ lọc sở hữu lề 24px giữa các
 
 Tổng quan lấy dữ liệu tháng hiện tại từ API Chi tiêu: mức tháng, thực chi và số còn trong hũ, với nhãn tạm tính. Chưa có module tài sản ròng nên không suy ra chỉ số này. Thu nhập đã có module riêng và được đồng bộ theme/Privacy Mode; Tổng quan vẫn tập trung vào hũ. Các module chưa triển khai có nhãn đang xây dựng.
 
-Danh sách hũ giữ bảng đầy đủ trên máy tính và thẻ trên điện thoại; thẻ nhấn mạnh số còn trong hũ, số phụ nằm trong phần mở rộng. Emoji luôn đi cùng tên hũ; bộ chọn có gợi ý theo tên và lựa chọn cụ thể. Hũ chi tháng dùng thanh đã sử dụng ngân sách; hũ tích lũy dùng cây/số dư, không coi mức góp tháng là mục tiêu tiết kiệm tổng.
+Danh sách hũ giữ bảng đầy đủ trên máy tính và thẻ trên điện thoại; thẻ nhấn mạnh số còn trong hũ, số phụ nằm trong phần mở rộng. Emoji luôn đi cùng tên hũ; bộ chọn có gợi ý theo tên và lựa chọn cụ thể. Mỗi hũ có hình hũ với mực là số còn lại (từ đợt 9, trước đó hũ chi tháng dùng thanh đã sử dụng); hũ tích lũy dùng cây/số dư, không coi mức góp tháng là mục tiêu tiết kiệm tổng.
 
 Báo cáo Chi tiêu mở vào biểu đồ. Donut biểu diễn cơ cấu thực chi (tối đa năm lát, gộp phần còn lại thành Khác); thanh ngang bo tròn so kế hoạch/thực chi hoặc nhu cầu tiền; đường có vùng tô nhẹ biểu diễn diễn biến đã ghi nhận. Có nhãn, đơn vị VND, lựa chọn bằng chạm/bàn phím và bảng thay thế. Số tạm tính, kế hoạch và tháng tương lai được phân biệt. Biểu đồ không tạo dữ liệu minh họa khi không có khoản ghi nhận.
 
@@ -498,3 +498,11 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 9](features
 - **Chọn sẵn phải nhìn thấy được:** hũ được chọn sẵn nổi rõ và nằm cạnh nút Lưu.
 - **Đơn vị đang gõ dở không phải lỗi;** chỉ báo khi rời ô.
 - **Số ước tính nói rõ nó gồm gì** và có lối sửa ngay cạnh.
+
+## Đợt 9, phần B — 23/12/2026
+
+Chi tiết và giới hạn ở [đợt 9, phần B](features/ux-round-9b.md).
+
+- **Mỗi trang tối đa một khối nền đậm**, giữ con số trả lời câu hỏi chính của trang. Dùng token `--hero`, `--on-hero`, `--on-hero-soft`; không tô đậm thẻ thứ hai. Các số phụ lùi lại: bỏ viền, chỉ còn đường kẻ mảnh.
+- **Hình hũ là phần minh họa.** Mực cho biết còn nhiều hay ít, còn số tiền và trạng thái luôn có chữ bên cạnh. Ẩn số tiền thì hình không có mực.
+- **Đổi giao diện phải so ảnh trước và sau** bằng `npm run test:visual`, và người làm xem từng ảnh khác biệt.

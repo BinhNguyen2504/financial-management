@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, readFile, readdir } from "node:fs/promises";
+import { copyFile, mkdtemp, mkdir, readFile, readdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import net from "node:net";
 import postgres from "postgres";
@@ -32,6 +32,7 @@ function pg(name, args) {
 }
 let started = false;
 let running = false;
+let passed = false;
 let admin;
 try {
   pg("initdb", [
@@ -92,6 +93,7 @@ try {
     { env: testEnv, stdio: "inherit" },
     signal,
   );
+  passed = process.exitCode === 0;
 } finally {
   await admin?.end();
   if (running)
@@ -99,5 +101,13 @@ try {
   // A server that failed to start may still be running, and its log says why.
   if (started && !running)
     console.error(`PostgreSQL did not start; see ${directory}/postgres.log`);
-  else await removeRunDirectory(directory);
+  else {
+    // A failed run keeps its database log, not the whole cluster.
+    if (running && !passed && !signal.aborted) {
+      const failedLog = "artifacts/postgres-failed.log";
+      await copyFile(join(directory, "postgres.log"), failedLog);
+      console.error(`Database log of this failed run: ${failedLog}`);
+    }
+    await removeRunDirectory(directory);
+  }
 }

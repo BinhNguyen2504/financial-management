@@ -46,6 +46,50 @@ export function needsAttention(row: ExpenseRow, pending: boolean): boolean {
     row.funded !== false &&
     !pending &&
     BigInt(row.target) > 0n &&
-    (BigInt(row.over) > 0n || BigInt(row.closing) * 5n < BigInt(row.target))
+    (BigInt(row.over) > 0n || nearlyEmpty(row.closing, row.target))
   );
+}
+const nearlyEmpty = (left: string, target: string) =>
+  BigInt(left) * 5n < BigInt(target);
+
+/**
+ * How full to draw a jar, 0–100: money left against what the jar held this
+ * month or its monthly limit, whichever is larger. A jar holding a small
+ * leftover and no new money is therefore nearly empty, not full. Money left
+ * always shows at least a sliver. Presentation only.
+ */
+export function jarLevel(
+  left: string,
+  row: Pick<ExpenseRow, "available" | "target">,
+): number {
+  const amount = BigInt(left);
+  if (amount <= 0n) return 0;
+  const available = BigInt(row.available),
+    target = BigInt(row.target);
+  const full = available > target ? available : target;
+  if (amount >= full) return 100;
+  const percent = Number((amount * 100n) / full);
+  return percent < 5 ? 5 : percent;
+}
+
+/**
+ * The jar as a purchase would leave it. `before` may already count money that
+ * saving puts in first, which the row does not hold yet; without it the jar
+ * would look full until that much was spent.
+ */
+export function jarAfterSpending(
+  row: ExpenseRow,
+  before: string,
+  left: string,
+  pending: boolean,
+): { level: number; low: boolean } {
+  const available =
+    BigInt(before) > BigInt(row.available) ? before : row.available;
+  return {
+    level: jarLevel(left, { available, target: row.target }),
+    low:
+      row.kind === "monthly" &&
+      BigInt(row.target) > 0n &&
+      ((!pending && BigInt(row.over) > 0n) || nearlyEmpty(left, row.target)),
+  };
 }

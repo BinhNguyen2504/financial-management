@@ -8,6 +8,11 @@
   --water-stone: #b5c6ce;
   --dialog-scrim: #182019c2;
   --primary-shadow: #30462d0c;
+  /* The one solid block of a page, holding its main number. Each theme's own
+     colour in light mode; in dark mode a deep tint, so it does not glare. */
+  --hero: var(--primary);
+  --on-hero: var(--on-primary);
+  --on-hero-soft: color-mix(in srgb, var(--on-primary) 88%, var(--primary));
 }
 :root[data-visual-theme="water"] {
   --canvas: #f2f7fa;
@@ -54,6 +59,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --hero: color-mix(in srgb, var(--primary) 20%, var(--surface));
+    --on-hero: var(--text);
+    --on-hero-soft: color-mix(in srgb, var(--text) 82%, var(--hero));
     --brand-primary: #b4caa7;
     --brand-on-primary: #233326;
     --water-fill: #73a9c3;
@@ -103,6 +111,9 @@
   }
 }
 :root[data-theme="dark"] {
+  --hero: color-mix(in srgb, var(--primary) 20%, var(--surface));
+  --on-hero: var(--text);
+  --on-hero-soft: color-mix(in srgb, var(--text) 82%, var(--hero));
   --brand-primary: #b4caa7;
   --brand-on-primary: #233326;
   --water-fill: #73a9c3;

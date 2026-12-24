@@ -889,7 +889,7 @@ td > .expense-funded-state {
   outline-offset: 2px;
   border-radius: 4px;
 }
-/* Name and classification share a line; the progress bar sits under both. */
+/* Name and classification share a line; the share used sits under both. */
 .expense-jar-name {
   display: flex;
   flex-wrap: wrap;
@@ -902,15 +902,13 @@ td > .expense-funded-state {
 .expense-desktop-table .expense-jar-name > .expense-name-button {
   min-height: 36px;
 }
-.expense-desktop-table tbody th .jar-progress {
-  display: grid;
-  grid-template-columns: auto minmax(60px, 1fr);
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  max-width: 260px;
+.expense-desktop-table .expense-name-button .jar-vessel {
+  width: 34px;
+  height: 40px;
 }
-.expense-desktop-table tbody th .jar-progress-bar,
+.expense-desktop-table tbody th .jar-progress {
+  margin: 0;
+}
 .expense-desktop-table tbody th .jar-growth {
   margin: 0;
 }
@@ -1001,12 +999,6 @@ td > .expense-funded-state {
 .expense-jar-open > svg {
   color: var(--muted);
 }
-.expense-jar-open .jar-emoji {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  font-size: var(--font-size-20);
-}
 .expense-jar-text,
 .expense-jar-left {
   display: grid;
@@ -1031,15 +1023,8 @@ td > .expense-funded-state {
   color: var(--muted);
   font-size: var(--font-size-12);
 }
-.expense-jar-open :is(.jar-progress, .jar-growth, .jar-progress-bar) {
+.expense-jar-open :is(.jar-progress, .jar-growth) {
   margin: 0;
-}
-.expense-jar-open .jar-progress {
-  display: grid;
-  gap: 4px;
-}
-.expense-jar-open .jar-progress-bar {
-  height: 4px;
 }
 /* A funded jar needs the row's action less often, so it shares the row. */
 .expense-jar-card:has(> .expense-spend-button) {
@@ -1113,13 +1098,20 @@ td > .expense-funded-state {
 .quick-spend-steps > button:hover {
   background: var(--primary-soft);
 }
-.quick-spend-result {
-  display: grid;
-  gap: 4px;
-  margin: 0;
+.quick-spend-outcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--primary-soft);
+}
+.quick-spend-result {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  margin: 0;
 }
 .quick-spend-result > div {
   display: flex;
@@ -1269,12 +1261,42 @@ td > .expense-funded-state {
   font-size: var(--font-size-12);
   line-height: 1.4;
 }
-/* The answer people open this page for comes first and largest. */
+/* The answer people open this page for comes first, largest and solid. The
+   figures behind it step back: no card, only a hairline between them. */
+.app-shell .expense-metrics .metric {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
 .app-shell .expense-metrics .metric:first-child {
-  background: var(--primary-soft);
+  background: var(--hero);
 }
 .app-shell .expense-metrics .metric:first-child > p {
+  color: var(--on-hero);
   font-weight: var(--weight-strong);
+}
+.app-shell .expense-metrics .metric:first-child > :is(h2, small) {
+  color: var(--on-hero-soft);
+}
+@media (min-width: 1200px) {
+  .app-shell .expense-metrics {
+    grid-template-columns: minmax(280px, 1.7fr) repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .app-shell .expense-metrics .metric:first-child {
+    margin-right: 8px;
+  }
+  .app-shell .expense-metrics .metric:first-child > p {
+    font-size: var(--font-size-32);
+    line-height: 1.2;
+  }
+  .app-shell .expense-metrics .metric > p {
+    align-self: end;
+  }
+  .app-shell .expense-metrics .metric:nth-child(n + 3) {
+    border-radius: 0;
+    border-left-color: var(--border);
+  }
 }
 @media (max-width: 1199px) {
   .app-shell .expense-metrics {
@@ -1285,7 +1307,8 @@ td > .expense-funded-state {
   }
   .app-shell .expense-metrics .metric:first-child > p {
     padding-top: 4px;
-    font-size: var(--font-size-28);
+    font-size: clamp(var(--font-size-28), 9vw, 2.25rem);
+    line-height: 1.2;
   }
 }
 @media (max-width: 700px) {
@@ -1296,8 +1319,18 @@ td > .expense-funded-state {
     padding: 12px;
   }
   .app-shell .expense-metrics .metric:not(:first-child) > p {
+    margin: 0;
     padding-top: 4px;
     font-size: var(--text-metric-compact);
+  }
+  .app-shell .expense-metrics {
+    gap: 0;
+  }
+  .app-shell .expense-metrics .metric:not(:first-child) {
+    border-radius: 0;
+  }
+  .app-shell .expense-metrics .metric:nth-child(n + 4) {
+    border-top-color: var(--border);
   }
 }
 

@@ -147,7 +147,7 @@ test("privacy persists without flashing and scopes form disclosure, charts and i
   await page.getByRole("button", { name: "Bảng", exact: true }).click();
   await expect(page.locator(".expense-report")).not.toContainText(formatted);
   await page.goto("/overview");
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   await expect(page.locator("main")).not.toContainText(formatted);
   expect(await page.locator("body").ariaSnapshot()).not.toContain(formatted);
   await page.addInitScript(() => {
@@ -163,7 +163,7 @@ test("privacy persists without flashing and scopes form disclosure, charts and i
     });
   });
   await page.reload();
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   expect(
     await page.evaluate(
       () => (window as unknown as { moneyFlashed: boolean }).moneyFlashed,
@@ -373,7 +373,7 @@ test("overview distinguishes auth, missing data and retry; privacy works with bl
   await expect(page.getByRole("button", { name: "Thử tải lại" })).toBeVisible();
   await page.unroute(/\/api\/v1\/overview(?:\?.*)?$/);
   await page.getByRole("button", { name: "Thử tải lại" }).click();
-  await expect(page.locator('[data-widget="expenses"] dl')).toBeVisible();
+  await expect(page.locator(".overview-hero")).toBeVisible();
   await page.route(/\/api\/v1\/overview(?:\?.*)?$/, (route) =>
     route.fulfill({
       json: {

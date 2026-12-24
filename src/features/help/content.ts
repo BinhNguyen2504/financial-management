@@ -211,7 +211,7 @@ export const articles: HelpArticles = {
           "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.",
           "Thêm ghi chú nếu muốn, rồi chọn Lưu; Lưu và ghi tiếp giữ form mở cho khoản sau. Nhập nhầm thì chọn Hoàn tác trong thông báo, hoặc xóa khoản đó ở thẻ Khoản chi.",
         ],
-        "Kết quả: số đã chi và số còn lại của hũ đổi ngay. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.",
+        "Kết quả: số đã chi và số còn lại của hũ đổi ngay, mực trong hình hũ hạ theo số còn lại. Từng khoản nằm ở thẻ Khoản chi của trang này. Khoản đã ghi trước khi bạn nhập lại số còn lại thì không xóa được, vì đã nằm trong số đó.",
       ),
       task(
         "purchases",

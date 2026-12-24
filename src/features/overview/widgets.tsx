@@ -3,7 +3,9 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/provider";
 import { formatDate, formatDecimal, formatMonth } from "@/i18n/format";
-import { MoneyFigure, useMoney } from "@/components/privacy";
+import { JarVessel } from "@/components/jar-vessel";
+import { MoneyFigure, useMoney, useMoneyHidden } from "@/components/privacy";
+import { jarLevel } from "@/domain/expenses/balance";
 import { EmptyState } from "@/components/empty-state";
 import { DailyNote } from "@/components/daily-note";
 import { LoadingStatus, LoadingSpinner } from "@/components/loading";
@@ -36,7 +38,8 @@ export function OverviewWidget({
   onRetry: () => void;
 }) {
   const { t, locale, numberLocale } = useI18n("overview"),
-    money = useMoney();
+    money = useMoney(),
+    hidden = useMoneyHidden();
   const [expanded, setExpanded] = useState(false);
   const catalog = widgetCatalog[id],
     needed = sourcesForWidget(id, widgets);
@@ -133,13 +136,25 @@ export function OverviewWidget({
           empty
         ) : (
           <>
-            <dl>
-              {metric("Còn trong các hũ chi tháng này", v.left, true)}
-              {v.daily && metric("Còn được tiêu mỗi ngày", v.daily.amount)}
-              {v.month && metric("Tiền đã có trong hũ", v.month.held)}
-              {metric("Đã chi", v.month?.spent ?? v.total.spent)}
-              {metric("Mức tháng", v.month?.target ?? v.total.target)}
-            </dl>
+            <div
+              className="overview-hero"
+              // From 100 million up, a phone needs the whole width.
+              data-long={(!hidden && (v.left?.length ?? 0) > 8) || undefined}
+            >
+              <dl>
+                {metric("Còn trong các hũ chi tháng này", v.left, true)}
+                {v.daily && metric("Còn được tiêu mỗi ngày", v.daily.amount)}
+              </dl>
+              {v.month && v.left && (
+                <JarVessel
+                  size="large"
+                  level={jarLevel(v.left, {
+                    available: v.month.held,
+                    target: v.month.target,
+                  })}
+                />
+              )}
+            </div>
             {v.daily && (
               <p className="overview-daily">
                 {t(
@@ -155,6 +170,11 @@ export function OverviewWidget({
                 </Link>
               </p>
             )}
+            <dl>
+              {v.month && metric("Tiền đã có trong hũ", v.month.held)}
+              {metric("Đã chi", v.month?.spent ?? v.total.spent)}
+              {metric("Mức tháng", v.month?.target ?? v.total.target)}
+            </dl>
             {v.month && BigInt(v.month.savingsSpent) > 0n && (
               <p className="expense-muted">
                 {t("Chưa gồm {0} đã dùng từ hũ tích lũy.", {

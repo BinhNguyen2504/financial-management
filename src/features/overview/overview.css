@@ -472,13 +472,70 @@
 /* The question people open the app with gets the widest card and largest number. */
 .overview-widget-grid > [data-widget="expenses"]:first-child {
   grid-column: 1 / -1;
-  background: var(--primary-soft);
+}
+.overview-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.overview-hero > dl {
+  flex: 1;
+  min-width: 0;
+}
+.overview-widget-grid > [data-widget="expenses"]:first-child .overview-hero {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--hero);
+  color: var(--on-hero);
+}
+.overview-widget-grid > [data-widget="expenses"]:first-child .overview-hero dt {
+  color: var(--on-hero-soft);
+}
+.overview-hero .overview-value {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+/* Light liquid in clear glass, so the jar reads on the solid block. */
+.overview-widget-grid
+  > [data-widget="expenses"]:first-child
+  .overview-hero
+  .jar-vessel {
+  --jar-line: color-mix(in srgb, var(--on-hero) 65%, var(--hero));
+  --jar-fill: color-mix(in srgb, var(--on-hero) 62%, var(--hero));
+  --jar-edge: var(--on-hero);
+  --jar-glass: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
+}
+@container (min-width: 560px) {
+  .overview-hero > .jar-vessel {
+    order: -1;
+  }
+}
+@container (max-width: 559px) {
+  .overview-hero[data-long] > .jar-vessel {
+    display: none;
+  }
+}
+.overview-hero dt {
+  font-size: var(--font-size-14);
+}
+.overview-hero .overview-value dd {
+  margin-left: 0;
+  text-align: left;
+  font-size: var(--font-size-18);
+  font-weight: var(--weight-strong);
+}
+/* The other cards step back: the main block is the only one with an edge. */
+.overview-workspace .overview-widget {
+  border-color: transparent;
+  box-shadow: none;
 }
 .overview-widget-grid
   > [data-widget="expenses"]:first-child
   .overview-value-main
   dd {
-  font-size: clamp(30px, 5cqi, 42px);
+  font-size: clamp(26px, 8.6cqi, 42px);
   line-height: 1.2;
 }
 .overview-goals {

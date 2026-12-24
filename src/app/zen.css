@@ -370,12 +370,6 @@ button:disabled {
 .expense-name-button {
   gap: 10px;
 }
-.expense-name-button .jar-emoji {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  font-size: var(--font-size-20);
-}
 .expense-notice {
   border-radius: 12px;
 }
@@ -404,25 +398,8 @@ button:disabled {
   font-size: var(--font-size-12);
   font-weight: var(--weight-regular);
 }
-.jar-progress-bar {
-  display: block;
-  height: 6px;
-  border-radius: 10px;
-  background: var(--surface-alt);
-  overflow: hidden;
-  margin-top: 7px;
-}
-.jar-progress-bar > span {
-  display: block;
-  background: var(--primary);
-  height: 100%;
-  border-radius: inherit;
-}
 .jar-progress.is-over {
   color: var(--accent);
-}
-.jar-progress.is-over .jar-progress-bar > span {
-  background: var(--accent);
 }
 .jar-growth {
   display: block;

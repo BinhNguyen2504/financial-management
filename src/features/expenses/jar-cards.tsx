@@ -1,8 +1,9 @@
 "use client";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { JarVessel } from "@/components/jar-vessel";
 import { useMoney } from "@/components/privacy";
-import { moneyLeft, needsAttention } from "@/domain/expenses/balance";
+import { jarLevel, moneyLeft, needsAttention } from "@/domain/expenses/balance";
 import { jarEmoji } from "@/domain/expenses/emoji";
 import type { ExpenseRow } from "@/domain/expenses/types";
 import { useI18n } from "@/i18n/provider";
@@ -51,9 +52,12 @@ export function JarCards({
           aria-describedby={`jar-${row.jarId}-figures`}
           onClick={() => onOpen(row)}
         >
-          <span className="jar-emoji" aria-hidden="true">
+          <JarVessel
+            level={jarLevel(moneyLeft(row, pending), row)}
+            low={needsAttention(row, pending)}
+          >
             {jarEmoji(row.name, row.kind, row.emoji)}
-          </span>
+          </JarVessel>
           <span className="expense-jar-text">
             <strong>{row.name}</strong>
             {waiting ? (

@@ -14,13 +14,19 @@ import { ScrollTabs } from "@/components/scroll-tabs";
 import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
+import { JarVessel } from "@/components/jar-vessel";
 import { MoneyFigure } from "@/components/privacy";
 import { focusPointerControl } from "@/components/pointer-focus";
 
 import { Modal } from "@/components/modal";
 import { RecordChoices } from "@/components/record-choices";
 import { useAddRequest } from "@/components/use-add-request";
-import { fundingDue, moneyLeft } from "@/domain/expenses/balance";
+import {
+  fundingDue,
+  jarLevel,
+  moneyLeft,
+  needsAttention,
+} from "@/domain/expenses/balance";
 import { jarEmoji } from "@/domain/expenses/emoji";
 
 import type { ExpenseRow } from "@/domain/expenses/types";
@@ -646,7 +652,10 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                           <MoneyFigure value={metric.value} />
                         </p>
                         {metric.note && (
-                          <small className="metric-note">{metric.note}</small>
+                          <small className="metric-note">
+                            {/* The currency sign never starts a line. */}
+                            {metric.note.replaceAll(" ₫", "\u00a0₫")}
+                          </small>
                         )}
                       </article>
                     ),
@@ -878,16 +887,22 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                                       className="expense-name-button"
                                       onClick={() => setDetail(row)}
                                     >
-                                      <span
-                                        className="jar-emoji"
-                                        aria-hidden="true"
+                                      <JarVessel
+                                        level={jarLevel(
+                                          moneyLeft(row, balancePending(row)),
+                                          row,
+                                        )}
+                                        low={needsAttention(
+                                          row,
+                                          balancePending(row),
+                                        )}
                                       >
                                         {jarEmoji(
                                           row.name,
                                           row.kind,
                                           row.emoji,
                                         )}
-                                      </span>
+                                      </JarVessel>
                                       {row.name}
                                       <ArrowUpRight
                                         size={14}

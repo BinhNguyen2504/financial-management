@@ -1,5 +1,7 @@
 # Financial Manager
 
+Đợt 9 phần B 23/12/2026: Tổng quan và Chi tiêu có một khối số chính nổi bật; hình hũ vơi dần khi bạn ghi chi, thay thanh mức dùng. Xem [phần B](docs/features/ux-round-9b.md). Không có migration.
+
 Đợt 9 phần A 23/12/2026: nút Ghi mở thẳng form Vừa chi với hũ hay dùng bấm sẵn, gõ tắt số tiền (45k, 1tr2), ghi chú và Lưu và ghi tiếp; danh sách Khoản chi theo ngày có tìm kiếm và xóa; Tổng quan có số còn được tiêu mỗi ngày; ô số tiền lên trước trong form giao dịch. Xem [đợt 9](docs/features/ux-round-9.md). Không có migration.
 
 Đợt 8 22/12/2026: thẻ Chi tiêu ở Tổng quan tính mọi số trên hũ chi tháng nên cộng khớp nhau; Vừa chi cảnh báo rõ khi vượt số trong hũ; lịch sử hũ có số tiền; nút Back chỉ đóng hộp thoại và hỏi trước khi bỏ nội dung; hết phiên khi đang nhập thì đăng nhập lại tại chỗ rồi lưu tiếp. Xem [đợt 8](docs/features/ux-round-8.md). Không đổi dữ liệu; không có migration.
@@ -172,6 +174,7 @@ Notion/                 13 ảnh gốc trên máy, được loại khỏi Git/de
 npm test
 npm run test:db
 npm run test:e2e
+npm run test:visual
 npm run lint
 npm run check:architecture
 npm run format:check
@@ -180,9 +183,11 @@ npm run check
 
 `npm run check` kiểm lint, ranh giới kiến trúc, định dạng, unit, TypeScript và production build. CI dùng cùng lệnh và chạy thêm PostgreSQL integration; từ 20/12/2026 CI còn có job **browser** chạy toàn bộ `npm run test:e2e` (Chromium desktop + iPhone 13 giả lập, PostgreSQL tạm, Auth double, giờ Việt Nam) song song, lưu trace/ảnh lỗi 7 ngày khi có ca đỏ. Trên máy vẫn chạy được từng spec khi cần. Xem [hướng dẫn bảo trì và thêm module](docs/11-source-maintenance.md).
 
+`npm run test:visual` so ảnh các trang trên máy với bộ ảnh đã chụp trước khi sửa (chạy với `-- --update-snapshots` ở bản gốc). Ảnh nằm trong `artifacts/visual`, không vào Git và chỉ so được trong cùng ngày, cùng máy.
+
 DB/e2e cần PostgreSQL binaries (`initdb`, `pg_ctl`, `pg_config`); nếu không có trong PATH, đặt PG_BIN. Runner tự tạo cluster local riêng, không dùng credentials cloud. E2e cần Google Chrome trên máy và sử dụng Auth double local, không gửi email thật. Bật Firefox/WebKit bằng `TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e`; các browser tương ứng phải được cài trên máy. Kết quả được ghi trong artifacts, đã loại khỏi Git; chưa thay thế smoke test cloud.
 
-Các runner `test:db`, `test:e2e`, `test:seo` và `data:preview` tự tắt server và xóa thư mục tạm của mình trong `artifacts/` khi xong, kể cả khi test lỗi hoặc bấm Ctrl+C; log và ảnh được giữ. Đặt `TEST_KEEP_TEMP=1` để giữ lại bản build và database khi cần tìm lỗi (mỗi lượt browser khoảng 0,3 GB).
+Các runner `test:db`, `test:e2e`, `test:seo` và `data:preview` tự tắt server và xóa thư mục tạm của mình trong `artifacts/` khi xong, kể cả khi test lỗi hoặc bấm Ctrl+C; log và ảnh được giữ. Test lỗi thì log PostgreSQL của lượt đó nằm ở `artifacts/postgres-failed.log`. Đặt `TEST_KEEP_TEMP=1` để giữ lại bản build và database khi cần tìm lỗi (mỗi lượt browser khoảng 0,3 GB).
 
 Ảnh gốc và file import/backup được loại khỏi Git. Dùng repository private khi đưa source và tài liệu dự án lên cloud. Bộ khung được chuẩn bị local; hướng Vercel/Supabase trong tài liệu là kế hoạch triển khai.
 

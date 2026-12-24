@@ -1462,6 +1462,10 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
 
+## Đợt 9, phần B: khối số chính và hình hũ — 23/12/2026
+
+Bằng chứng và giới hạn nằm trong [tài liệu phần B](features/ux-round-9b.md#kiểm-chứng).
+
 ## Đợt 9, phần A: ghi nhanh và xem lại từng khoản chi — 23/12/2026
 
 Bằng chứng và giới hạn nằm trong [tài liệu đợt 9](features/ux-round-9.md#kiểm-chứng).
@@ -1492,5 +1496,6 @@ Bằng chứng và giới hạn nằm trong [tài liệu đợt 8](features/ux-r
 - Thay đổi: `test:db`, `test:e2e`, `test:seo` và `data:preview` tắt server và xóa bản build/database tạm khi xong; trước đây mỗi lượt để lại một thư mục, và bị ngắt giữa chừng thì PostgreSQL vẫn chạy tiếp. Không đổi app, dữ liệu, API hay migration.
 - Trên máy (Node 22.12.0, macOS, PostgreSQL 14): `npm run test:db` **135/135**; `test:e2e` với `localization` và `scroll-navigation` trên Chromium desktop **11/11**; `test:seo -- enabled` **5/5**; 5 unit mới trong `tests/test-run-cleanup.test.ts`.
 - Ngắt giữa chừng, kiểm thư mục và tiến trình con còn lại: SIGTERM lúc đang build và lúc chạy `test:db`, Ctrl+C lúc Playwright đang chạy, lúc build SEO và khi mở preview, SIGHUP lúc Playwright đang chạy. Không còn thư mục tạm hay tiến trình nào. Lượt test lỗi và thiếu `PG_BIN` cũng sạch; `TEST_KEEP_TEMP=1` giữ lại đúng thư mục.
+- CI GitHub trên nhánh, trước khi gộp đợt 9B: **657 ca browser qua, 9 bỏ qua**. Ngày 24/12/2026 gộp với bản dọn đơn giản hơn của đợt 9B: test lỗi chỉ giữ log PostgreSQL ở `artifacts/postgres-failed.log`, không giữ cả database.
 - Giới hạn: chưa chạy toàn bộ bộ browser trên máy; hai cấu hình SEO còn lại, Firefox và WebKit chưa chạy. `kill -9` hoặc mất điện vẫn để lại thư mục.
 - Đã rà tài liệu: cập nhật README và [bảo trì source](11-source-maintenance.md); catalog, landing và preview không cần đổi.

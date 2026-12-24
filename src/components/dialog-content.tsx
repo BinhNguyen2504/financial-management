@@ -47,16 +47,20 @@ export function decimalLabel(value: string, locale: Locale = "vi") {
 export function DialogSummary({
   label,
   value,
+  picture,
   children,
 }: {
   label: ReactNode;
   value: ReactNode;
+  /** Decoration beside the figure. */
+  picture?: ReactNode;
   children?: ReactNode;
 }) {
   const { t: tr } = useI18n();
 
   return (
     <section className="dialog-summary" aria-label={tr("Tóm tắt")}>
+      {picture}
       <p className="dialog-summary-label">{label}</p>
       <strong className="dialog-summary-value">{value}</strong>
       {children}

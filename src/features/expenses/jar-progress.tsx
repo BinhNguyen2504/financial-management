@@ -27,7 +27,7 @@ export function JarProgress({
     );
   if (row.status === "planned")
     return <span className="jar-growth">{tr("Kế hoạch cho tháng tới")}</span>;
-  // Without a typed balance there is nothing to measure: an "used 100%" bar
+  // Without a typed balance there is nothing to measure: "used 100%"
   // would read as if the money just put in were already gone.
   if (pending)
     return <span className="jar-growth">{tr("Chưa ghi khoản chi nào")}</span>;
@@ -36,14 +36,9 @@ export function JarProgress({
   const used = ratio(row.spent, row.target);
   return (
     <span className={`jar-progress ${used > 100 ? "is-over" : ""}`}>
-      <span>
-        {tr("Đã dùng")}{" "}
-        {used.toLocaleString(numberLocale, { maximumFractionDigits: 1 })}
-        {tr("% mức tháng")}
-      </span>
-      <span className="jar-progress-bar" aria-hidden="true">
-        <span style={{ width: `${Math.min(100, used)}%` }} />
-      </span>
+      {tr("Đã dùng")}{" "}
+      {used.toLocaleString(numberLocale, { maximumFractionDigits: 1 })}
+      {tr("% mức tháng")}
     </span>
   );
 }

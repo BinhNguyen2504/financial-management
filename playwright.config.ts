@@ -2,10 +2,14 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/browser",
   // This suite needs a separately compiled build with public Auth env vars empty.
-  testIgnore:
-    process.env.TEST_AUTH_UNCONFIGURED === "1"
-      ? undefined
-      : "**/unconfigured.spec.ts",
+  testIgnore: [
+    ...(process.env.TEST_AUTH_UNCONFIGURED === "1"
+      ? []
+      : ["**/unconfigured.spec.ts"]),
+    // Compares with local pictures of an earlier commit; see the file.
+    ...(process.env.TEST_VISUAL === "1" ? [] : ["**/visual.spec.ts"]),
+  ],
+  snapshotPathTemplate: "artifacts/visual/{projectName}/{arg}{ext}",
   workers: 1,
   timeout: 60000,
   fullyParallel: false,

@@ -1,0 +1,62 @@
+.jar-vessel {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 40px;
+  height: 46px;
+  --jar-line: color-mix(in srgb, var(--primary) 45%, var(--border));
+  --jar-fill: color-mix(in srgb, var(--primary) 34%, var(--surface));
+  --jar-edge: var(--primary);
+  --jar-glass: var(--surface);
+}
+/* The lid. */
+.jar-vessel::before {
+  content: "";
+  position: absolute;
+  inset: 0 22% auto;
+  height: 12%;
+  border-radius: 3px;
+  background: var(--garden-pot-rim);
+}
+.jar-vessel-body {
+  position: absolute;
+  inset: 14% 0 0;
+  overflow: hidden;
+  border: 1.5px solid var(--jar-line);
+  border-radius: 28% 28% 24% 24% / 24% 24% 22% 22%;
+  background: var(--jar-glass);
+}
+/* Moves by transform only, so a list of jars never lays out again. */
+.jar-vessel-fill {
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--jar-edge);
+  background: var(--jar-fill);
+  transform: translateY(var(--jar-empty));
+  transition: transform 450ms ease-out;
+}
+.jar-vessel-emoji {
+  position: absolute;
+  inset: 14% 0 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-18);
+  line-height: 1;
+}
+.jar-vessel[data-low] {
+  --jar-line: color-mix(in srgb, var(--accent) 55%, var(--border));
+  --jar-fill: color-mix(in srgb, var(--accent) 38%, var(--surface));
+  --jar-edge: var(--accent);
+}
+.jar-vessel[data-size="large"] {
+  width: 60px;
+  height: 70px;
+}
+.jar-vessel[data-size="large"] .jar-vessel-emoji {
+  font-size: var(--font-size-28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jar-vessel-fill {
+    transition: none;
+  }
+}
