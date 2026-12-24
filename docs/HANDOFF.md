@@ -2,16 +2,17 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 24/12/2026, 21:15 (giờ Việt Nam).
+Cập nhật: 24/12/2026, 22:15 (giờ Việt Nam).
 
 ## Đang ở đâu
 
 - **UX đợt 9, phần A:** đã lên `main`. [Chi tiết](features/ux-round-9.md)
-- **UX đợt 9, phần B, Tổng quan và Chi tiêu** (khối số chính, hình hũ vơi dần): đã lên `main`, CI trên nhánh qua hết ở `bbb79f2`. [Chi tiết](features/ux-round-9b.md)
+- **UX đợt 9, phần B, Tổng quan và Chi tiêu** (khối số chính, hình hũ vơi dần): đã lên `main`, CI trên `main` qua hết ở `bbb79f2`. [Chi tiết](features/ux-round-9b.md)
 
 ## Đang chờ chủ dự án
 
 - Xem Tổng quan, Chi tiêu và form Ghi trên iPhone. **Chỉ khi chủ dự án nói ổn** mới làm khối số chính cho Tiết kiệm, Đầu tư, Quỹ và Mục tiêu.
+- Trả lời: có thay các tên thật trong dữ liệu mẫu (`scripts/lib/review-data.mjs`, vài spec và `docs/10-sample-data.md`) bằng tên chung không.
 
 ## Việc tiếp theo
 
@@ -24,7 +25,6 @@ Cập nhật: 24/12/2026, 21:15 (giờ Việt Nam).
 | Nhánh | Nội dung | Ghi chú |
 | --- | --- | --- |
 | `worktree-promo-video` | Clip giới thiệu | Phiên khác đang làm, chưa vào `main` |
-| `worktree-test-temp-cleanup` | Dọn tệp tạm sau kiểm thử | Phiên khác đang làm; `main` cũng đã có một bản dọn trong `scripts/test-browser.mjs` và `scripts/test-postgres.mjs`, cần đối chiếu khi gộp |
 
 ## Cách làm việc đã thống nhất
 
