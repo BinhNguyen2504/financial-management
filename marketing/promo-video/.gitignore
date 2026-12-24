@@ -1,0 +1,4 @@
+node_modules/
+# Tạo lại bằng capture, build, music, voice và render.
+video/
+.omc/
