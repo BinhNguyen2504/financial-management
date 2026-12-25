@@ -12,7 +12,6 @@
   align-items: center;
 }
 .goal-heading p,
-.goal-card > p,
 .goal-note {
   color: var(--muted);
 }
@@ -22,32 +21,87 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-.goal-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  padding: var(--card-padding);
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+/* One goal: its jar fills as money comes in, and the whole card opens it. */
+.app-shell .goal-grid > .goal-card {
+  align-content: start;
+  align-items: start;
   gap: 12px;
+  min-height: 0;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  background: var(--surface);
 }
-.goal-card h2 {
+.goal-card > .page-row-open {
+  margin: 0 -6px 0 0;
+}
+.goal-card > .page-row-open::after {
+  inset: 0;
+  border-radius: 26px;
+}
+.goal-card-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.goal-card-progress {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.app-shell .goal-card h2 {
+  flex: 1 1 auto;
   margin: 0;
-  font-size: var(--font-size-20, 20px);
+  font-size: var(--font-size-18);
+  line-height: 1.35;
   overflow-wrap: anywhere;
-}
-.goal-card h2 button {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
 }
 .goal-card p {
   margin: 0;
+}
+.goal-card .goal-card-top {
+  gap: 4px 10px;
+  margin-bottom: 2px;
+}
+.goal-card > .expense-actions {
+  flex: 1 0 100%;
+}
+.goal-percent {
+  margin-inline-start: auto;
+  font-weight: var(--weight-strong);
+}
+.goal-amount .goal-percent {
+  color: var(--primary);
+}
+.goal-card .goal-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 12px 0 0;
+}
+.goal-card .goal-facts dd {
+  font-weight: var(--weight-strong);
+  text-align: start;
+}
+.goal-card .goal-facts dt {
+  font-size: 0.8125rem;
+}
+.goal-card .goal-warning {
+  margin-top: 10px;
+}
+.app-shell :is(.goal-card, .goal-first) .goal-warning {
+  color: var(--warning);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.goal-first .goal-warning {
+  margin: 0;
+}
+.goal-adjust {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--warning-soft);
 }
 .goal-card-top {
   flex-wrap: wrap;
@@ -73,7 +127,7 @@
 .goal-amount span {
   color: var(--muted);
 }
-:is(.goal-card, .goal-progress-summary) progress {
+.goal-progress-summary progress {
   width: 100%;
   height: 8px;
   accent-color: var(--primary);
@@ -81,22 +135,19 @@
   border-radius: 8px;
   overflow: hidden;
 }
-:is(.goal-card, .goal-progress-summary) progress::-webkit-progress-bar {
+.goal-progress-summary progress::-webkit-progress-bar {
   background: var(--primary-soft);
 }
-:is(.goal-card, .goal-progress-summary) progress::-webkit-progress-value {
+.goal-progress-summary progress::-webkit-progress-value {
   background: var(--primary);
 }
-:is(.goal-card, .goal-progress-summary) progress::-moz-progress-bar {
+.goal-progress-summary progress::-moz-progress-bar {
   background: var(--primary);
 }
 .goal-actions {
   flex-wrap: wrap;
   justify-content: flex-start;
   margin-top: auto;
-}
-.goal-card > .goal-actions {
-  justify-content: space-between;
 }
 .goal-order {
   display: flex;
@@ -119,14 +170,14 @@
   overflow-wrap: anywhere;
 }
 /* Search takes the remaining space; status and reload retain useful widths. */
-.goal-toolbar {
+.app-shell .goal-toolbar {
   display: grid;
-  gap: 16px;
-  padding: var(--card-padding);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
+  gap: 14px;
   min-width: 0;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  background: var(--surface);
 }
 .goal-filters {
   display: grid;
@@ -145,26 +196,17 @@
   width: 46px;
   height: 46px;
 }
-.goal-toolbar-bottom,
-.goal-toolbar-actions {
+.goal-toolbar-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   min-width: 0;
-}
-.goal-toolbar-bottom {
-  justify-content: space-between;
 }
 .goal-result-count {
   margin: 0;
   color: var(--muted);
-  font-size: var(--font-size-14);
-}
-.goal-toolbar-actions {
-  justify-content: flex-end;
-}
-.goal-toolbar-actions button {
   font-size: var(--font-size-14);
 }
 .goal-filters input,
@@ -267,18 +309,26 @@
   opacity: 0.5;
   cursor: default;
 }
+.app-shell .goal-toolbar > .filter-options {
+  margin: 0;
+}
+.app-shell .goals-workspace .page-summary {
+  margin: 0;
+}
 @media (max-width: 700px) {
+  .app-shell .goals-workspace {
+    gap: 16px;
+  }
+  .app-shell .goal-toolbar {
+    padding: 0;
+    background: none;
+  }
+  .goal-toolbar-bottom > button {
+    display: none;
+  }
   .goal-grid,
   .goal-form {
     grid-template-columns: minmax(0, 1fr);
-  }
-  /* "Tạo mục tiêu" does not fit beside the title and its guide button. */
-  .app-shell .goals-workspace > .goal-heading.illustrated-heading {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "actions";
-  }
-  .app-shell .goal-heading > .heading-actions {
-    justify-content: flex-start;
   }
   .goal-filters {
     grid-template-columns: minmax(0, 1fr) 46px;
@@ -286,16 +336,6 @@
   .goal-search {
     grid-column: 1/-1;
   }
-  .goal-toolbar-bottom {
-    align-items: flex-start;
-  }
-  .goal-toolbar-actions {
-    justify-content: flex-start;
-  }
-  .goal-toolbar-actions button {
-    flex: 1 1 auto;
-  }
-
   .goal-source > span {
     max-width: none;
     width: 100%;

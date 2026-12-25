@@ -13,22 +13,34 @@ import { statusNames } from "./editor-config";
 export function MonthlyShortfall({
   goal,
   required,
+  onAdjust,
 }: {
   goal: Goal;
   required: string | null;
+  /** Offers to change the plan where nothing else on the card does. */
+  onAdjust?(): void;
 }) {
   const { t: tr } = useI18n("goals");
   const money = useMoney();
   if (goal.status !== "active" || required === null) return null;
   const short = BigInt(required) - BigInt(goal.monthly);
   if (short <= 0n) return null;
-  return (
+  const text = (
     <p className="goal-warning">
       {tr("Đang định góp {0} mỗi tháng, thiếu {1} để kịp hạn.", {
         0: money(goal.monthly),
         1: money(short.toString()),
       })}
     </p>
+  );
+  if (!onAdjust) return text;
+  return (
+    <div className="goal-adjust">
+      {text}
+      <button className="expense-secondary" onClick={onAdjust}>
+        {tr("Đổi mức góp hoặc hạn")}
+      </button>
+    </div>
   );
 }
 

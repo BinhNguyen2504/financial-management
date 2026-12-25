@@ -1,4 +1,8 @@
 export const goals = {
+  "Tìm, lọc": "Search, filter",
+  "Để kịp hạn bạn đặt": "To meet your deadline",
+  "Đổi mức góp hoặc hạn": "Change contribution or deadline",
+  "Góp tiền cho {0}": "Add money to {0}",
   "Liên kết theo từng phần": "Individual position link",
   "Tài sản đầu tư": "Invested assets",
   "Tiền chờ": "Available cash",
