@@ -152,6 +152,7 @@ export function ThemePicker() {
   const [storedVisual, setVisual] = usePreference(VISUAL_THEME_KEY, "forest");
   const value = displayMode(storedMode);
   const selected = visualTheme(storedVisual);
+  const themes = localize(visualThemesSource);
   function changePreference(set: (next: string) => void, next: string) {
     // eslint-disable-next-line react-hooks/immutability -- Write the browser theme transition attribute before applying the selected preference.
     document.documentElement.dataset.themeTransition = "true";
@@ -159,44 +160,6 @@ export function ThemePicker() {
   }
   return (
     <div className="appearance-picker">
-      <h2>{tr("Giao diện")}</h2>
-      <p>
-        {tr(
-          "Chọn màu phù hợp với bạn. Tùy chọn được ghi nhớ trên trình duyệt này.",
-        )}
-      </p>
-      <fieldset className="theme-picker visual-theme-picker">
-        <legend>{tr("Chủ đề")}</legend>
-        <div className="visual-theme-options">
-          {visualThemeKeys.map((key) => {
-            const option = localize(visualThemesSource)[key];
-            return (
-              <label className="visual-theme-card" key={key}>
-                <input
-                  type="radio"
-                  name="visual-theme"
-                  value={key}
-                  aria-label={`${option.name} — ${option.colorName}`}
-                  checked={selected === key}
-                  tabIndex={selected === key ? 0 : -1}
-                  onChange={() => changePreference(setVisual, key)}
-                />
-                <div className="theme-card-art">
-                  <Garden theme={key} />
-                </div>
-                <span className="theme-card-title">
-                  {option.name}
-                  <Check size={20} aria-hidden="true" />
-                </span>
-                <span className="theme-card-color">{option.colorName}</span>
-                <span className="theme-card-description">
-                  {option.description}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
       <fieldset className="theme-picker mode-picker">
         <legend>{tr("Chế độ hiển thị")}</legend>
         <div className="theme-options">
@@ -211,17 +174,45 @@ export function ThemePicker() {
                 name="theme"
                 value={option}
                 tabIndex={value === option ? 0 : -1}
-                checked={
-                  (value === "light" || value === "dark" ? value : "system") ===
-                  option
-                }
+                checked={value === option}
                 onChange={() => changePreference(setMode, option)}
               />
-              <Icon size={22} aria-hidden="true" />
+              <Icon size={18} aria-hidden="true" />
               <span>{title}</span>
             </label>
           ))}
         </div>
+      </fieldset>
+      <fieldset className="theme-picker visual-theme-picker">
+        <legend>{tr("Chủ đề")}</legend>
+        <div className="visual-theme-options">
+          {visualThemeKeys.map((key) => {
+            const option = themes[key];
+            return (
+              <label className="visual-theme-card" key={key}>
+                <input
+                  type="radio"
+                  name="visual-theme"
+                  value={key}
+                  aria-label={`${option.name} — ${option.colorName}`}
+                  checked={selected === key}
+                  tabIndex={selected === key ? 0 : -1}
+                  onChange={() => changePreference(setVisual, key)}
+                />
+                <span className="theme-card-art">
+                  <Garden theme={key} />
+                  <Check size={14} aria-hidden="true" />
+                </span>
+                <span className="theme-card-title">{option.name}</span>
+              </label>
+            );
+          })}
+        </div>
+        {/* What the chosen one is like; the picture says it for the rest. */}
+        <p className="theme-card-description">
+          <strong>{themes[selected].colorName}.</strong>{" "}
+          {themes[selected].description}
+        </p>
       </fieldset>
     </div>
   );

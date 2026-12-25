@@ -162,7 +162,17 @@
 
 .app-shell .page-card,
 .app-shell
-  :is(.income-workspace, .savings-workspace, .investment-workspace)
+  :is(
+    .income-workspace,
+    .savings-workspace,
+    .investment-workspace,
+    .fund-workspace,
+    .goals-workspace,
+    .reports-workspace,
+    .settings-workspace,
+    .profile-workspace,
+    .planned-workspace
+  )
   .panel {
   border: 1px solid transparent;
   border-radius: 26px;
@@ -396,6 +406,28 @@
   .page-row[data-long-actions] > .expense-actions {
     padding-inline-start: 0;
   }
+}
+.app-shell progress.page-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 10px 0 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+.app-shell progress.page-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.app-shell progress.page-progress::-webkit-progress-value {
+  border-radius: 5px;
+  background: var(--primary);
+}
+.app-shell progress.page-progress::-moz-progress-bar {
+  border-radius: 5px;
+  background: var(--primary);
 }
 /* Adds one more to the list above it. */
 .app-shell .page-add {

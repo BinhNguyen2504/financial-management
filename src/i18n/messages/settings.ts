@@ -254,9 +254,8 @@ export const settings = {
   "Đang kiểm tra trạng thái dữ liệu…": "Checking data status…",
   "Thử kết nối lại": "Try reconnecting",
   "Sao lưu dữ liệu": "Back up data",
-  "Giữ một bản để có thể bắt đầu lại.": "Keep a copy so you can start again.",
-  "Tải bản sao lưu toàn bộ dữ liệu và giữ ở nơi an toàn để có thể khôi phục khi cần.":
-    "Download a backup of all your data and keep it somewhere safe so you can restore it when needed.",
+  "Giữ một bản ở nơi an toàn để khôi phục khi cần.":
+    "Keep a copy somewhere safe, ready to restore.",
   "Đang xuất…": "Exporting…",
   "Tải bản sao lưu": "Download backup",
   "File không có mật khẩu và chứa số tiền đầy đủ, kể cả khi đang che tiền. Không kèm email hay thông tin đăng nhập.":

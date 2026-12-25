@@ -530,93 +530,21 @@
   display: revert;
 }
 
-.appearance-picker h2 {
-  margin: 0 0 8px;
-  font-size: 24px;
-}
-.appearance-picker > p {
-  color: var(--muted);
-  margin: 0 0 24px;
-}
-.appearance-picker .theme-picker legend {
-  font-size: 17px;
-  margin-bottom: 14px;
-}
-.visual-theme-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
 .visual-theme-card {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
-  padding: 16px;
-  background: var(--surface);
   cursor: pointer;
-}
-.visual-theme-card:hover {
-  border-color: var(--primary);
-}
-.visual-theme-card:has(:checked) {
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
-  background: var(--primary-soft);
-}
-.visual-theme-card:has(:focus-visible) {
-  outline: 3px solid var(--primary);
-  outline-offset: 4px;
-}
-.visual-theme-card > input {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--primary);
 }
 .theme-card-art {
   display: grid;
   place-items: center;
   min-width: 0;
-  padding: 0 24px;
-}
-.theme-card-art .garden-art {
-  max-width: 250px;
-}
-.theme-card-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--text);
-}
-.theme-card-title svg {
-  visibility: hidden;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-.visual-theme-card:has(:checked) .theme-card-title svg {
-  visibility: visible;
-}
-.theme-card-color {
-  font-size: 13px;
-  color: var(--primary);
-  font-weight: 700;
-  margin-top: 3px;
 }
 .theme-card-description {
   color: var(--muted);
   font-size: 14px;
-  margin-top: 6px;
-}
-.mode-picker {
-  margin-top: 28px;
 }
 :root[data-theme-transition]
   :is(
@@ -633,19 +561,6 @@
     background-color 180ms ease,
     color 180ms ease,
     border-color 180ms ease;
-}
-@media (min-width: 561px) and (max-width: 900px) {
-  .visual-theme-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .visual-theme-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .theme-card-art .garden-art {
-    max-width: 210px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme-transition] * {

@@ -867,7 +867,7 @@ export const articles: HelpArticles = {
         "Chọn giao diện",
         "Khi muốn app phù hợp ánh sáng hoặc sở thích.",
         [
-          "Trong Giao diện, chọn chủ đề Khu vườn (xanh lục), Dòng nước (xanh lam), Kim ngân (vàng), Lửa ấm (đỏ) hoặc Đất lành (nâu).",
+          "Trong Ngôn ngữ và giao diện, chọn chủ đề Khu vườn (xanh lục), Dòng nước (xanh lam), Kim ngân (vàng), Lửa ấm (đỏ) hoặc Đất lành (nâu).",
           "Chọn Sáng, Tối hoặc Theo hệ thống; mỗi chủ đề có bảng màu sáng/tối riêng và dùng chung chế độ bạn chọn.",
           "Với Theo hệ thống, app dùng lựa chọn sáng/tối của thiết bị.",
         ],

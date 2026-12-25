@@ -101,11 +101,8 @@
 .profile-workspace {
   max-width: 920px;
 }
-.profile-workspace > .expense-page-heading {
-  align-items: flex-start;
-}
-.profile-workspace > .expense-page-heading > .expense-secondary {
-  flex: none;
+.profile-workspace > .page-top > .page-back {
+  margin-bottom: 16px;
 }
 .profile-panel {
   max-width: 760px;

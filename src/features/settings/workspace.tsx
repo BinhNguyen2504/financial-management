@@ -27,6 +27,8 @@ import { useI18n } from "@/i18n/provider";
 import { ResetData } from "./reset-data";
 import { RestoreStatus } from "./restore-status";
 import { InstallGuide } from "./install-guide";
+import "@/components/page-hero.css";
+import "@/components/page-parts.css";
 import "./settings.css";
 import { useSettingsWorkspace } from "./use-settings-workspace";
 function period(value: string | null) {
@@ -71,43 +73,52 @@ export function SettingsWorkspace() {
 
   return (
     <div className="settings-workspace">
-      <header className="settings-heading">
-        <p className="eyebrow">{tr("Không gian của bạn")}</p>
-        <HelpPageTitle>{tr("Cài đặt")}</HelpPageTitle>
-        <p className="lead">
-          {tr("Quản lý dữ liệu của bạn và cách sử dụng ứng dụng.")}
-        </p>
-      </header>
-      <PageGuide pageId="settings" />
-      {/* A long page: name its parts up front, the one that erases data last. */}
-      <nav className="settings-toc" aria-label={tr("Trên trang này")}>
-        <span>{tr("Trên trang này")}</span>
-        <ul>
-          <li>
-            <a href="#settings-appearance">{tr("Ngôn ngữ và giao diện")}</a>
-          </li>
-          <li>
-            <a href="#settings-data">{tr("Sao lưu và khôi phục")}</a>
-          </li>
-          <li>
-            <a href="#settings-install">{tr("Cài lên màn hình chính")}</a>
-          </li>
-          {user && (
+      <div className="page-top">
+        <header className="settings-heading illustrated-heading">
+          <div className="heading-copy">
+            <HelpPageTitle>{tr("Cài đặt")}</HelpPageTitle>
+            <p className="lead">
+              {tr("Quản lý dữ liệu của bạn và cách sử dụng ứng dụng.")}
+            </p>
+          </div>
+        </header>
+        <PageGuide pageId="settings" />
+        {/* A long page: name its parts up front, the one that erases data last. */}
+        <nav className="settings-toc" aria-label={tr("Trên trang này")}>
+          <span>{tr("Trên trang này")}</span>
+          <ul>
             <li>
-              <a href="#reset-data" className="settings-toc-danger">
-                {tr("Làm trống dữ liệu tài chính")}
-              </a>
+              <a href="#settings-appearance">{tr("Ngôn ngữ và giao diện")}</a>
             </li>
-          )}
-        </ul>
-      </nav>
+            <li>
+              <a href="#settings-data">{tr("Sao lưu và khôi phục")}</a>
+            </li>
+            <li>
+              <a href="#settings-install">{tr("Cài lên màn hình chính")}</a>
+            </li>
+            {user && (
+              <li>
+                <a href="#reset-data" className="settings-toc-danger">
+                  {tr("Làm trống dữ liệu tài chính")}
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      </div>
       <section
         className="panel settings-appearance"
         id="settings-appearance"
-        aria-label={tr("Ngôn ngữ và giao diện")}
+        aria-labelledby="appearance-heading"
       >
+        <h2 id="appearance-heading">{tr("Ngôn ngữ và giao diện")}</h2>
         <LanguagePicker />
         <ThemePicker />
+        <p className="page-fine">
+          {tr(
+            "Ngôn ngữ, định dạng số và giao diện được ghi nhớ trên trình duyệt này. Tiền tệ VND và giờ Việt Nam.",
+          )}
+        </p>
       </section>
       <section
         className="settings-data"
@@ -158,14 +169,9 @@ export function SettingsWorkspace() {
               </span>
               <div>
                 <h3 id="backup-heading">{tr("Sao lưu dữ liệu")}</h3>
-                <p>{tr("Giữ một bản để có thể bắt đầu lại.")}</p>
+                <p>{tr("Giữ một bản ở nơi an toàn để khôi phục khi cần.")}</p>
               </div>
             </div>
-            <p>
-              {tr(
-                "Tải bản sao lưu toàn bộ dữ liệu và giữ ở nơi an toàn để có thể khôi phục khi cần.",
-              )}
-            </p>
             <div className="settings-actions">
               <button
                 aria-busy={busy === "export"}
@@ -469,7 +475,6 @@ export function SettingsWorkspace() {
         </summary>
         <InstallGuide />
       </AnimatedDetails>
-      <ComingSoon />
       <section
         className="panel settings-privacy"
         aria-labelledby="privacy-heading"
@@ -478,6 +483,7 @@ export function SettingsWorkspace() {
         <p>{tr("Dữ liệu lưu ở đâu, ai xem được và cách xóa hẳn tài khoản.")}</p>
         <Link href="/privacy">{tr("Đọc về dữ liệu của bạn")}</Link>
       </section>
+      <ComingSoon />
       {user && (
         <ResetData
           key={user.id}

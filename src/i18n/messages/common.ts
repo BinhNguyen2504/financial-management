@@ -292,9 +292,6 @@ export const common = {
   "Đăng xuất": "Sign out",
   "Mở rộng menu": "Expand menu",
   "Thu gọn menu": "Collapse menu",
-  "Giao diện": "Appearance",
-  "Chọn màu phù hợp với bạn. Tùy chọn được ghi nhớ trên trình duyệt này.":
-    "Choose colours that suit you. Your choice is saved in this browser.",
   "Chủ đề": "Theme",
   "Chế độ hiển thị": "Display mode",
   Sáng: "Light",
@@ -533,9 +530,8 @@ export const common = {
   "**Kết quả:**": "**Result:**",
   "Có trong bản hiện tại": "Available in this version",
   "Ngôn ngữ": "Language",
-  "Ngôn ngữ hiển thị": "Display language",
-  "Ngôn ngữ và định dạng số được ghi nhớ trên trình duyệt này. Tiền tệ VND và giờ Việt Nam.":
-    "Language and number formats are saved in this browser. Currency is VND and time is Vietnam time.",
+  "Ngôn ngữ, định dạng số và giao diện được ghi nhớ trên trình duyệt này. Tiền tệ VND và giờ Việt Nam.":
+    "Language, number format and appearance are remembered in this browser. Amounts are in VND and times are Vietnam time.",
   "Đã đổi ngôn ngữ.": "Language changed.",
   Sau: "After",
   Nam: "Male",

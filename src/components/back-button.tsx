@@ -15,7 +15,7 @@ export function BackButton() {
   return (
     <button
       type="button"
-      className="expense-secondary"
+      className="expense-secondary page-back"
       onClick={() =>
         router.push(destination === "/profile" ? "/overview" : destination)
       }

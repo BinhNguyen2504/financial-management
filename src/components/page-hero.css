@@ -306,11 +306,47 @@
     clip-path: inset(50%);
   }
 
+  .app-shell .page-top .planned-title {
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+  .page-top .planned-title > .help-page-title {
+    flex: 1 1 100%;
+  }
+  .page-top .module-icon {
+    display: none;
+  }
+  /* A way back sits above the title. */
+  .app-shell .page-top > :is(.back-link, .page-back) {
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--on-hero);
+  }
+
   /* Nothing stands between the title and the number: one field. */
   .app-shell .page-top[data-joined="true"] {
     margin-bottom: 0;
     padding-bottom: 8px;
     border-radius: 0;
+  }
+  /* These pages space their parts with a grid gap. */
+  .app-shell
+    :is(
+      .fund-workspace,
+      .goals-workspace,
+      .reports-workspace,
+      .settings-workspace
+    )
+    > .page-top {
+    margin-bottom: 0;
+  }
+  .app-shell
+    :is(.fund-workspace, .goals-workspace, .reports-workspace)
+    > .page-top[data-joined="true"] {
+    margin-bottom: -16px;
   }
   .app-shell .page-top[data-joined="true"] ~ * .page-hero {
     /* One pixel over the title, so no seam shows between the two greens. */

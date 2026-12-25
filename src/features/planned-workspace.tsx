@@ -12,6 +12,8 @@ import { PageGuide } from "@/features/help/page-guide";
 import { HelpPageTitle } from "@/features/help/provider";
 import { ArrowLeft, Check } from "lucide-react";
 import Link from "next/link";
+import "@/components/page-hero.css";
+import "@/components/page-parts.css";
 export function PlannedWorkspace({ item: sourceItem }: { item: Module }) {
   const { t: tr, config: localize } = useI18n("catalog");
 
@@ -27,29 +29,31 @@ export function PlannedWorkspace({ item: sourceItem }: { item: Module }) {
     transactions: "jar",
   };
   return (
-    <>
-      <Link className="back-link" href="/overview">
-        <ArrowLeft size={16} aria-hidden="true" /> {tr("Tổng quan")}
-      </Link>
-      <div className="module-heading illustrated-heading">
-        <div className="heading-copy">
-          <span className="module-icon">
-            <ModuleIcon name={item.icon} size={24} />
-          </span>
-          <p className="eyebrow">{item.label}</p>
-          <div className="status-heading planned-title">
-            <HelpPageTitle>{item.title}</HelpPageTitle>
-            <StatusBadge tone="info" size="compact">
-              {localize(moduleStatusLabelsSource)[item.status]}
-            </StatusBadge>
+    <div className="planned-workspace">
+      <div className="page-top">
+        <Link className="back-link" href="/overview">
+          <ArrowLeft size={16} aria-hidden="true" /> {tr("Tổng quan")}
+        </Link>
+        <div className="module-heading illustrated-heading">
+          <div className="heading-copy">
+            <span className="module-icon">
+              <ModuleIcon name={item.icon} size={24} />
+            </span>
+            <p className="eyebrow">{item.label}</p>
+            <div className="status-heading planned-title">
+              <HelpPageTitle>{item.title}</HelpPageTitle>
+              <StatusBadge tone="info" size="compact">
+                {localize(moduleStatusLabelsSource)[item.status]}
+              </StatusBadge>
+            </div>
+            <p className="lead">{item.description}</p>
           </div>
-          <p className="lead">{item.description}</p>
+          <div className="heading-art">
+            <Garden variant={scenes[slug] ?? "balance"} />
+          </div>
         </div>
-        <div className="heading-art">
-          <Garden variant={scenes[slug] ?? "balance"} />
-        </div>
+        <PageGuide pageId={item.slug} />
       </div>
-      <PageGuide pageId={item.slug} />
       <div className="spec-grid">
         <section className="panel">
           <div className="status-heading">
@@ -83,6 +87,6 @@ export function PlannedWorkspace({ item: sourceItem }: { item: Module }) {
           </Link>
         </section>
       </div>
-    </>
+    </div>
   );
 }

@@ -10,6 +10,8 @@ import { HelpPageTitle } from "@/features/help/provider";
 import { BackButton } from "@/components/back-button";
 
 import Link from "next/link";
+import "@/components/page-hero.css";
+import "@/components/page-parts.css";
 
 import { useUser } from "./user-provider";
 
@@ -19,17 +21,18 @@ export function ProfileWorkspace() {
   const { user, configured, loading, error, reload } = useUser();
   return (
     <div className="profile-workspace">
-      <div className="expense-page-heading">
-        <div>
-          <p className="eyebrow">{tr("Không gian của bạn")}</p>
-          <HelpPageTitle>{tr("Thông tin cá nhân")}</HelpPageTitle>
-          <p className="lead">
-            {tr("Một vài thông tin cơ bản để làm quen và giữ liên lạc.")}
-          </p>
-        </div>
+      <div className="page-top">
         <BackButton />
+        <header className="illustrated-heading">
+          <div className="heading-copy">
+            <HelpPageTitle>{tr("Thông tin cá nhân")}</HelpPageTitle>
+            <p className="lead">
+              {tr("Một vài thông tin cơ bản để làm quen và giữ liên lạc.")}
+            </p>
+          </div>
+        </header>
+        <PageGuide pageId="profile" />
       </div>
-      <PageGuide pageId="profile" />
       {loading ? (
         <LoadingStatus>{tr("Đang tải thông tin cá nhân…")}</LoadingStatus>
       ) : error ? (

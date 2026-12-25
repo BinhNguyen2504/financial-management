@@ -24,16 +24,20 @@ export const breaks = (value: string | null) =>
 export function PageHero({
   label,
   value,
+  figure,
   missing,
   level,
   icon,
   notes = [],
+  drawing,
   reason,
   className = "",
   children,
 }: {
   label: string;
   value: string | null;
+  /** Shown in place of an amount, such as "4,5 tháng"; `em` is its width. */
+  figure?: { text: string; em: number };
   /** What to say while there is no number. */
   missing?: string;
   /** 0–100, from `jarLevel`; without it no jar is drawn. */
@@ -42,6 +46,8 @@ export function PageHero({
   icon?: IconName;
   /** Short lines under the number, the most needed first. */
   notes?: ReactNode[];
+  /** Decoration on a line of its own, under the notes. */
+  drawing?: ReactNode;
   /** "Vì sao ra số này?" */
   reason?: ReactNode;
   className?: string;
@@ -53,10 +59,13 @@ export function PageHero({
     <div
       className={`page-hero ${className}`.trim()}
       // From 100 million up, a phone needs the whole width.
-      data-long={(!hidden && value !== null && value.length > 8) || undefined}
+      data-long={
+        (!figure && !hidden && value !== null && value.length > 8) || undefined
+      }
       style={
         {
-          "--figure-em": hidden || value === null ? 5 : figureWidth(value),
+          "--figure-em":
+            figure?.em ?? (hidden || value === null ? 5 : figureWidth(value)),
         } as CSSProperties
       }
     >
@@ -64,10 +73,11 @@ export function PageHero({
         <div className="page-hero-main">
           <dt>{label}</dt>
           <dd
-            data-breaks={breaks(value)}
-            data-missing={value === null || undefined}
+            data-breaks={breaks(figure?.text ?? value)}
+            data-missing={(!figure && value === null) || undefined}
           >
-            {value === null ? missing : <MoneyFigure value={value} />}
+            {figure?.text ??
+              (value === null ? missing : <MoneyFigure value={value} />)}
           </dd>
         </div>
         {children}
@@ -83,6 +93,7 @@ export function PageHero({
           {notes.map((note, index) => note && <p key={index}>{note}</p>)}
         </div>
       )}
+      {drawing}
       {reason}
     </div>
   );

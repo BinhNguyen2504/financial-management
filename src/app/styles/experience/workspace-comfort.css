@@ -116,9 +116,6 @@
   cursor: pointer;
   color: var(--muted);
 }
-.app-shell .reports-period {
-  gap: 4px;
-}
 .app-shell .reports-inline-state,
 .app-shell .reports-metric-warning {
   color: var(--warning);
@@ -142,9 +139,6 @@
 }
 .app-shell .fund-card .fund-scene {
   max-height: 156px;
-}
-.app-shell .fund-next {
-  padding: 16px;
 }
 .fund-filter-reset {
   margin-top: 8px;
@@ -257,29 +251,6 @@
   .app-shell .reports-workspace,
   .app-shell .reports-content {
     gap: 12px;
-  }
-  .app-shell .reports-filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    padding: 12px;
-  }
-  .app-shell .reports-filters label {
-    min-width: 0;
-    font-size: var(--font-size-14);
-  }
-  .app-shell .reports-filters select {
-    width: 100%;
-    min-width: 0;
-  }
-  /* The month picker needs its own row: arrows and month in one line.
-     The period kind then has half the row, so "Tháng" is never cut. */
-  .app-shell .reports-filters:has(> .month-year-field) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-shell .reports-filters > .month-year-field {
-    grid-column: 1 / -1;
-    max-width: none;
   }
   .app-shell .fund-workspace {
     gap: 16px;

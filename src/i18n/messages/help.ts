@@ -582,8 +582,8 @@ export const help = {
   "Chọn giao diện": "Choose appearance",
   "Khi muốn app phù hợp ánh sáng hoặc sở thích.":
     "To suit lighting or your preferences.",
-  "Trong Giao diện, chọn chủ đề Khu vườn (xanh lục), Dòng nước (xanh lam), Kim ngân (vàng), Lửa ấm (đỏ) hoặc Đất lành (nâu).":
-    "Under Appearance, choose Garden (green), Water (blue), Gold (gold), Warm fire (red) or Earth (brown).",
+  "Trong Ngôn ngữ và giao diện, chọn chủ đề Khu vườn (xanh lục), Dòng nước (xanh lam), Kim ngân (vàng), Lửa ấm (đỏ) hoặc Đất lành (nâu).":
+    "Under Language and appearance, choose Garden (green), Water (blue), Gold (gold), Warm fire (red) or Earth (brown).",
   "Chọn Sáng, Tối hoặc Theo hệ thống; mỗi chủ đề có bảng màu sáng/tối riêng và dùng chung chế độ bạn chọn.":
     "Choose Light, Dark or System; each theme has separate light/dark palettes sharing your chosen mode.",
   "Với Theo hệ thống, app dùng lựa chọn sáng/tối của thiết bị.":
