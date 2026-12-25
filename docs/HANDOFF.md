@@ -41,7 +41,7 @@ Hai trang Tài khoản và Thu & chi vẫn hiện là "Sắp có" trong app; ch�
 
 ## Nhánh đang mở
 
-Không có. Mọi thứ đã ở `main`.
+`claude/upbeat-wozniak-ffb5yn` chứa UX đợt 10 và bản dựng thử các trang còn lại, đã kiểm xong. Nếu `main` chưa có `src/domain/expenses/month-figures.ts` thì đợt 10 chưa lên `main`: gộp nhánh này bằng fast-forward rồi theo dõi CI. Nếu đã có thì nhánh này không còn việc gì.
 
 ## Cách làm việc đã thống nhất
 
