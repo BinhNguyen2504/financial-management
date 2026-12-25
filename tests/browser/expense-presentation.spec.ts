@@ -126,13 +126,13 @@ test("column popover never moves the table; compact brands and preferences work 
 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
-    // The narrowest width that still shows columns; phones show jar cards.
-    await page.setViewportSize({ width: 640, height: 740 });
+    // The narrowest width that still shows columns; below it jars are cards.
+    await page.setViewportSize({ width: 900, height: 740 });
     await trigger.click();
     await expect(popup).toBeVisible();
     await withinViewport(page);
     await page.screenshot({
-      path: info.outputPath(`column-640-${colorScheme}.png`),
+      path: info.outputPath(`column-900-${colorScheme}.png`),
     });
     await popup.getByRole("button", { name: "Đóng tùy chọn cột" }).click();
     expect(
@@ -141,14 +141,14 @@ test("column popover never moves the table; compact brands and preferences work 
       ),
     ).toBe(true);
   }
-  await page.setViewportSize({ width: 844, height: 390 });
+  await page.setViewportSize({ width: 900, height: 390 });
   await trigger.click();
   await expect(popup).toBeVisible();
   await withinViewport(page);
   await popup.getByRole("checkbox").last().scrollIntoViewIfNeeded();
   await expect(popup.getByRole("checkbox").last()).toBeInViewport();
   await page.keyboard.press("Escape");
-  await page.setViewportSize({ width: 640, height: 740 });
+  await page.setViewportSize({ width: 900, height: 740 });
   await trigger.click();
   await popup
     .getByRole("checkbox", { name: "Hiện cột Mức tháng", exact: true })
@@ -286,7 +286,7 @@ test("classification rows stay balanced with long names, search, pagination and 
   await expect(panel.locator(".dialog-empty")).toBeVisible();
   await expect(panel.locator("h3")).toBeHidden();
   await panel.getByLabel("Tìm kiếm", { exact: true }).fill("");
-  await page.setViewportSize({ width: 844, height: 390 });
+  await page.setViewportSize({ width: 900, height: 390 });
   await expect(
     dialog.getByRole("button", { name: "Thêm phân loại", exact: true }),
   ).toBeInViewport();

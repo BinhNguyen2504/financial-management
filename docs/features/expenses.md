@@ -253,3 +253,15 @@ Trên điện thoại, nút **Ghi** mở form Vừa chi ngay trên trang đang x
 ## Còn tiêu được và Đang để dành — 25/12/2026
 
 Thay cho các tên ở mục 18–20/12/2026: số chính là **Còn tiêu được** (chỉ hũ chi tháng, cùng số với Tổng quan), **Đang để dành** là ô riêng cho hũ tích lũy; tháng đã qua ghi "Còn lại cuối tháng". Hàng số giữ ô **Đã bỏ vào** (tháng tương lai: **Dự kiến bỏ vào**), kèm phần của hũ tích lũy. Dưới các số có **Vì sao ra số này?**. Mất mạng khi lưu vẫn đóng được form. Chi tiết tại [đợt 10](ux-round-10.md).
+
+## Giao diện mới — 25/12/2026
+
+Chủ dự án duyệt mẫu rồi mới viết mã. Dữ liệu, API và cách tính không đổi; không có migration.
+
+- **Phần đầu.** Số **Còn tiêu được** và chiếc hũ trên nền đậm. Trên điện thoại, tiêu đề, bộ chọn tháng và ba tab nằm chung nền đó. Tháng tương lai ghi **Số dư dự kiến**.
+- **Bốn số bên dưới:** Đã chi (kèm tháng trước), Đang để dành, Mức tháng, Đã bỏ vào. Tháng tương lai ghi Dự kiến bỏ vào. Phần riêng của hũ tích lũy nằm trong **Vì sao ra số này?**.
+- **Danh sách hũ dùng tới 899px;** từ 900px là bảng như trước. Trước đây từ 640px đã hiện bảng, nên nút thao tác bị khuất khi cuộn ngang. Mỗi hũ có hình hũ, tên, số còn lại, thanh đã dùng và nút thao tác. "Cần để ý" đứng trước; "Các hũ khác" mở sẵn, vẫn gập lại được.
+- **Thêm hũ, Lọc và sắp xếp, Phân loại** nằm một hàng trên danh sách. Ô sắp xếp chuyển vào bảng lọc; máy tính vẫn thấy sẵn cả hai.
+- **Vượt mức** ghi rõ số vượt và phần trăm bằng chữ, không chỉ bằng màu.
+
+Bỏ khỏi trang: lời nhắn mỗi ngày (vẫn ở Tổng quan và các trang khác) và ô "Cần bỏ thêm vào hũ" (số này nằm trên nút **Bỏ tiền vào tất cả**, hoặc trên nút của hũ khi chỉ còn một hũ).

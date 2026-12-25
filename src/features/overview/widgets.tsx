@@ -45,7 +45,7 @@ export function OverviewWidget({
     if (v && !v.empty && v.total)
       return (
         <section
-          className="overview-widget overview-lead"
+          className="overview-widget overview-lead page-lead"
           data-widget={id}
           aria-labelledby={`overview-widget-${id}`}
           aria-busy={loading && pending}
@@ -54,7 +54,7 @@ export function OverviewWidget({
             {t(catalog.title)}
           </h2>
           <SpendingHero data={v} today={today} />
-          <div className="panel overview-lead-card">
+          <div className="page-hero-card overview-lead-card">
             {failed && (
               <SourceError stale={stale} loading={loading} onRetry={onRetry} />
             )}

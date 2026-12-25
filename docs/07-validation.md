@@ -1,5 +1,15 @@
 # Xác minh
 
+## Chi tiêu mới và khung hộp thoại — 25/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (400 tệp, 0 vi phạm), định dạng, 622 kiểm thử đơn vị, typecheck và build đều đạt.
+- Trình duyệt, chạy đủ bộ chia ba phần: 668 ca qua, 13 bỏ qua, 29 hỏng. Đã sửa rồi chạy lại mọi tệp có ca hỏng cùng các tệp dùng chung bộ lọc và hộp thoại; tất cả đều qua. Chưa chạy lại trọn bộ một lượt trên máy này, CI làm việc đó.
+- Lỗi thật của giao diện mới do bộ này bắt được và đã sửa: tên tháng trên nền đậm thiếu tương phản; "Đặt lại bộ lọc" hiện ra đẩy các ô lọc xuống khi đang chọn; viền ô xác nhận làm trống dữ liệu quá nhạt; thông báo trên thanh dưới che dòng hũ cuối trang; số bộ lọc đang chọn làm hàng nút xuống dòng. Khi rà thêm: đổi loại ghi trong "Ghi" làm form trượt lên lại, nay form đứng yên.
+- Không xóa ca nào. Các ca đổi theo thiết kế: hộp thoại điện thoại chạm mép dưới; bảng hũ và chọn cột có từ 900px thay vì 640px; danh sách hũ mở sẵn; ô nhập cao 50px. Thêm `bottom-sheet.spec.ts` cho form ở năm cỡ màn hình và một ca đổi loại ghi trong `round9-daily.spec.ts`.
+- Xem bằng mắt: Chi tiêu ở 320, 390, 820, 1200, 1440px, sáng, tối, tiếng Anh, ba tab, tháng ngoài sổ, tài khoản mới; mười hai hộp thoại của mọi module ở 390 và 1440px, một số ở 320px và nền tối; Tổng quan sau khi dùng chung phần đầu.
+- Giới hạn: chưa thử iPhone thật, Safari, bàn phím ảo thật, trình đọc màn hình hay người dùng thật; chưa mở bản đang chạy trên cloud.
+
 ## Tổng quan mới và bộ chọn tháng — 25/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.

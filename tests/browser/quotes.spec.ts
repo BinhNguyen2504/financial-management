@@ -73,7 +73,6 @@ test("every app route, SPA history and reload draw one fresh quote; public surfa
   const seen = new Set([await quoteId(page)]);
   for (const path of [
     "/income",
-    "/budgets",
     "/savings",
     "/investments",
     "/funds",

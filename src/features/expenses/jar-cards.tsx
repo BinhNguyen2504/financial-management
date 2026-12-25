@@ -1,5 +1,4 @@
 "use client";
-import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { JarVessel } from "@/components/jar-vessel";
 import { useMoney } from "@/components/privacy";
@@ -10,7 +9,7 @@ import { useI18n } from "@/i18n/provider";
 import { JarProgress } from "./jar-progress";
 import { canMarkFunded, isFunded } from "./use-funded-toggle";
 
-/** More jars than this with nothing to do today fold under "Các hũ khác (n)". */
+/** More jars than this with nothing to do today can be folded away. */
 const FOLD_AFTER = 6;
 
 /**
@@ -53,53 +52,59 @@ export function JarCards({
           onClick={() => onOpen(row)}
         >
           <JarVessel
+            size="large"
             level={jarLevel(moneyLeft(row, pending), row)}
             low={needsAttention(row, pending)}
           >
             {jarEmoji(row.name, row.kind, row.emoji)}
           </JarVessel>
-          <span className="expense-jar-text">
+          <span className="expense-jar-text" id={`jar-${row.jarId}-figures`}>
             <strong>{row.name}</strong>
-            {waiting ? (
-              <span className="jar-growth">{tr("Chưa bỏ tiền tháng này")}</span>
-            ) : row.active ? (
-              <JarProgress row={row} pending={pending} />
-            ) : (
-              <span className="jar-growth">{tr("Đã ngừng")}</span>
-            )}
-          </span>
-          <span className="expense-jar-left" id={`jar-${row.jarId}-figures`}>
-            <strong>{money(moneyLeft(row, pending))}</strong>
-            {BigInt(row.over) > 0n && !pending ? (
+            <span className="expense-jar-left">
+              <strong>{money(moneyLeft(row, pending))}</strong>{" "}
+              <span>
+                {row.status === "planned"
+                  ? tr("dự kiến")
+                  : row.kind === "accumulation"
+                    ? tr("để dành")
+                    : tr("còn lại")}
+              </span>
+            </span>
+            {BigInt(row.over) > 0n && !pending && (
               <span className="expense-over">
                 {tr("Vượt")} {money(row.over)}
               </span>
+            )}
+            {waiting ? (
+              <span className="jar-growth">{tr("Chưa bỏ tiền tháng này")}</span>
+            ) : !row.active ? (
+              <span className="jar-growth">{tr("Đã ngừng")}</span>
             ) : (
-              <span>
-                {row.status === "planned" ? tr("dự kiến") : tr("còn lại")}
-              </span>
+              // "để dành" beside the amount already says what a savings jar is.
+              row.kind !== "accumulation" && (
+                <JarProgress row={row} pending={pending} />
+              )
             )}
           </span>
-          <ChevronRight size={18} aria-hidden="true" />
         </button>
         {action(row)}
       </li>
     );
   };
-  // A long list folds the jars that need nothing today, so the ones that do
-  // fill the screen; a short list stays open (nothing to look for).
-  const folded = attention.length > 0 && rest.length > FOLD_AFTER;
+  // Every jar is one tap from recording a spend, so the list starts open; a
+  // long one can still be folded to see only the jars that need something.
+  const foldable = attention.length > 0 && rest.length > FOLD_AFTER;
   return (
     <div className="expense-mobile-cards">
       {attention.length > 0 && (
         <>
           <h3>{tr("Cần để ý")}</h3>
           <ul>{attention.map(card)}</ul>
-          {rest.length > 0 && !folded && <h3>{tr("Các hũ khác")}</h3>}
+          {rest.length > 0 && !foldable && <h3>{tr("Các hũ khác")}</h3>}
         </>
       )}
-      {folded ? (
-        <details className="expense-jar-rest">
+      {foldable ? (
+        <details className="expense-jar-rest" open>
           <summary>
             <span>{tr("Các hũ khác ({0})", { 0: rest.length })}</span>
           </summary>

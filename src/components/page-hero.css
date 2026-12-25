@@ -1,0 +1,313 @@
+/* The top of a money page: one main number with its jar on green, and a white
+   card with the figures behind it. On phones the page title, the month and the
+   tabs (.page-top) join the same green field. */
+.page-hero {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-content: center;
+  gap: 0 10px;
+  padding: 24px 24px 72px;
+  border-radius: 26px;
+  background: var(--hero);
+  color: var(--on-hero);
+}
+/* The usual ring is green: on green it could not be seen. */
+.page-hero :focus-visible {
+  outline-color: var(--on-hero);
+}
+.page-hero > dl {
+  min-width: 0;
+  margin: 0;
+}
+.page-hero dt,
+.page-hero .page-hero-more dd > span {
+  color: var(--on-hero-soft);
+  font-size: var(--font-size-16);
+  font-weight: var(--weight-regular);
+}
+.page-hero .page-hero-more dd > span {
+  display: inline-block;
+}
+.page-hero dd {
+  margin-inline: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* As large as the line allows: --figure-em is the width of the amount in ems. */
+.page-hero .page-hero-main dd {
+  --beside: 84px;
+  margin-top: 2px;
+  font-size: clamp(
+    26px,
+    calc((100cqi - var(--beside)) / var(--figure-em, 5.2)),
+    52px
+  );
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.page-hero .page-hero-more {
+  margin-top: 6px;
+}
+.page-hero .page-hero-more dd {
+  font-size: var(--font-size-18);
+  font-weight: var(--weight-strong);
+}
+.page-hero > .jar-vessel {
+  --jar-line: var(--on-hero);
+  --jar-fill: var(--garden-leaf-soft);
+  --jar-edge: var(--on-hero);
+  --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
+  width: 74px;
+  height: 90px;
+}
+@container (max-width: 299px) {
+  .page-hero > .jar-vessel {
+    width: 56px;
+    height: 68px;
+  }
+  .page-hero .page-hero-main dd {
+    --beside: 66px;
+  }
+}
+/* These two measure the green block itself. */
+@container (min-width: 480px) {
+  .page-hero > .jar-vessel {
+    width: 104px;
+    height: 127px;
+  }
+  .page-hero .page-hero-main dd {
+    --beside: 114px;
+  }
+}
+@container (max-width: 479px) {
+  .page-hero[data-long] > .jar-vessel {
+    display: none;
+  }
+  .page-hero[data-long] .page-hero-main dd {
+    --beside: 0px;
+  }
+}
+.page-hero > .figure-reason {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.page-hero > .figure-reason > summary {
+  min-height: 44px;
+  color: var(--on-hero);
+  font-size: 15px;
+  font-weight: var(--weight-strong);
+}
+.page-hero > .figure-reason > summary::after {
+  background: var(--on-hero);
+}
+.page-hero > .figure-reason :is(dt, dd, li, a) {
+  color: var(--on-hero);
+}
+.page-hero > .figure-reason dt {
+  font-size: 15px;
+}
+.page-hero > .figure-reason ul {
+  margin-bottom: 14px;
+}
+.page-hero > .figure-reason dl > div {
+  border-color: color-mix(in srgb, var(--on-hero) 28%, var(--hero));
+}
+
+/* The figures behind the number, lifted over the lower edge of the green. */
+.app-shell .page-hero-card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: -52px 16px 0;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px -24px rgb(20 32 18 / 50%);
+}
+.figure-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.figure-pair > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.figure-pair > div:last-child {
+  text-align: right;
+}
+.figure-pair dt {
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.figure-pair dd {
+  font-size: clamp(16px, 7cqi, 23px);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.app-shell :is(.page-hero, .page-hero-card) dd[data-breaks] {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Side by side when the area around them is wide enough. */
+@container (min-width: 760px) {
+  .app-shell .page-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .page-lead > .page-hero {
+    padding: 28px 32px 20px;
+  }
+  .app-shell .page-lead > .page-hero-card {
+    justify-content: center;
+    margin: 0;
+    padding: 24px;
+    box-shadow: none;
+  }
+  /* Reading the sum should not stretch the card beside it. */
+  .app-shell
+    .page-lead:has(> .page-hero > .figure-reason[open])
+    > .page-hero-card {
+    align-self: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell main {
+    --gutter: 28px;
+  }
+  .app-shell main:has(> * > .page-top) {
+    padding-top: 0;
+  }
+  .app-shell:has(.page-top) .topbar {
+    border-color: transparent;
+    background: var(--hero);
+  }
+  .app-shell:has(.page-top) .topbar .mobile-brand,
+  .app-shell:has(.page-top) .topbar > .privacy-toggle:not(:focus-visible) {
+    color: var(--on-hero);
+  }
+  .app-shell:has(.page-top) .topbar .brand-icon,
+  .app-shell:has(.page-top) .topbar > .privacy-toggle,
+  .app-shell .page-top .help-trigger {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
+    color: var(--on-hero);
+  }
+  /* The site line stays on wide screens. */
+  .app-shell:has(.page-top) .footer {
+    display: none;
+  }
+  /* Room for the last row to scroll clear of a message above the bar. */
+  .app-shell main:has(> * > .page-top) {
+    padding-bottom: 104px;
+  }
+  .app-shell .page-top {
+    margin: 0 calc(-1 * var(--gutter)) 16px;
+    padding: 10px var(--gutter) 22px;
+    border-radius: 0 0 30px 30px;
+    background: var(--hero);
+    color: var(--on-hero);
+  }
+  .app-shell .page-top .help-trigger {
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .page-top .help-trigger svg {
+    color: inherit;
+  }
+  /* The icon alone; its name stays for screen readers. */
+  .page-top .help-trigger > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Nothing stands between the title and the number: one field. */
+  .app-shell .page-top[data-joined="true"] {
+    margin-bottom: 0;
+    padding-bottom: 8px;
+    border-radius: 0;
+  }
+  .app-shell .page-top[data-joined="true"] ~ * .page-hero {
+    /* One pixel over the title, so no seam shows between the two greens. */
+    margin: -1px calc(-1 * var(--gutter)) 0;
+    padding: 11px var(--gutter) 72px;
+    border-radius: 0 0 36px 36px;
+  }
+  .app-shell .page-top[data-joined="true"] ~ * .page-hero-card {
+    margin-inline: 0;
+  }
+
+  .page-top :focus-visible:not(.period-panel *) {
+    outline-color: var(--on-hero);
+    outline-offset: 2px;
+  }
+  .page-top :is(.period-step, .period-trigger):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--on-hero) 16%, transparent);
+  }
+  /* The month and the tabs, on green. */
+  .page-top .period-picker > .month-year-controls {
+    border-color: transparent;
+    background: color-mix(in srgb, #000 16%, var(--hero));
+  }
+  .page-top .month-year-field.is-stepper {
+    max-width: none;
+  }
+  .page-top :is(.period-step, .period-trigger, .period-trigger > svg) {
+    color: var(--on-hero);
+  }
+  .page-top .scroll-tabs.page-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 18px;
+    background: color-mix(in srgb, #000 16%, var(--hero));
+  }
+  .page-top .scroll-tabs.page-tabs > button {
+    flex: 1 0 auto;
+    padding: 8px 12px;
+    border-radius: 14px;
+    color: var(--on-hero);
+    font-size: 15px;
+    font-weight: var(--weight-strong);
+  }
+  .page-top
+    .scroll-tabs.page-tabs
+    > :is([aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--surface);
+    color: var(--text);
+  }
+}
+@media (max-width: 639px) {
+  .app-shell main {
+    --gutter: 20px;
+  }
+}
+/* Three tabs stay in full view on the narrowest phones. */
+@media (max-width: 359px) {
+  .page-top .scroll-tabs.page-tabs {
+    gap: 0;
+  }
+  .page-top .scroll-tabs.page-tabs > button {
+    padding-inline: 7px;
+    font-size: var(--font-size-14);
+    letter-spacing: -0.01em;
+  }
+}

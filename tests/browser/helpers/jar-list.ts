@@ -1,8 +1,9 @@
 import { type Page } from "@playwright/test";
 
 /**
- * Phones (and small or zoomed desktop windows) fold the jars that need nothing
- * today under "Các hũ khác (n)". Open it so a test can reach any jar by name.
+ * Phones and tablets list the jars that need nothing today under
+ * "Các hũ khác (n)". It starts open and can be folded; make sure it is open so
+ * a test can reach any jar by name.
  */
 export async function showAllJars(page: Page) {
   await page

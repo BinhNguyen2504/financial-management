@@ -64,19 +64,27 @@ async function boundedDialog(page: Page) {
       height: r.height,
       viewport: v?.height ?? innerHeight,
       offset: v?.offsetTop ?? 0,
-      radius: parseFloat(style.borderBottomLeftRadius),
+      radius: parseFloat(style.borderTopLeftRadius),
+      bottomRadius: parseFloat(style.borderBottomLeftRadius),
+      // Phones: a sheet on the lower edge. Help and wider screens: a card.
+      sheet: innerWidth <= 700 && !element.matches(".dialog-help"),
       overflow: body.scrollHeight > body.clientHeight,
       width: r.width,
       viewportWidth: innerWidth,
     };
   });
   expect(geometry.top).toBeGreaterThanOrEqual(geometry.offset + 15);
-  expect(geometry.bottom).toBeLessThanOrEqual(
-    geometry.offset + geometry.viewport - 15,
-  );
+  const edge = geometry.offset + geometry.viewport;
+  if (geometry.sheet) {
+    expect(Math.abs(geometry.bottom - edge)).toBeLessThanOrEqual(1);
+    expect(geometry.width).toBeCloseTo(geometry.viewportWidth, 0);
+  } else {
+    expect(geometry.bottom).toBeLessThanOrEqual(edge - 15);
+    expect(geometry.bottomRadius).toBeGreaterThanOrEqual(16);
+    expect(geometry.width).toBeLessThanOrEqual(geometry.viewportWidth - 31);
+  }
   expect(geometry.height).toBeLessThanOrEqual(geometry.viewport * 0.9 + 1);
   expect(geometry.radius).toBeGreaterThanOrEqual(16);
-  expect(geometry.width).toBeLessThanOrEqual(geometry.viewportWidth - 31);
   return { dialog, geometry };
 }
 

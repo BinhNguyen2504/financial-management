@@ -1,0 +1,235 @@
+/* One look for every dialog: a quiet frame, filled fields, one strong button.
+   Geometry shared with the on-screen keyboard stays in dialog-viewport.css. */
+.expense-dialog.dialog-shell {
+  --field: color-mix(in srgb, var(--canvas) 72%, var(--surface));
+  border-color: transparent;
+}
+.dialog-shell.dialog-shell > .expense-dialog-heading {
+  padding: 22px 24px 10px;
+  border-bottom: 0;
+}
+.dialog-shell.dialog-shell .expense-dialog-heading h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+.dialog-shell .dialog-description {
+  margin-top: 2px;
+}
+.dialog-shell.dialog-shell .expense-dialog-heading > button {
+  align-self: flex-start;
+  border-color: transparent;
+  border-radius: 50%;
+  background: var(--surface-alt);
+}
+.dialog-shell.dialog-shell > .dialog-body {
+  padding-top: 14px;
+}
+.dialog-shell.dialog-shell > .dialog-footer {
+  position: relative;
+  padding-top: 8px;
+  border-top: 0;
+}
+/* What scrolls under the buttons fades out instead of meeting a line. */
+.dialog-shell > .dialog-footer::before {
+  content: "";
+  position: absolute;
+  inset: -20px 0 100%;
+  background: linear-gradient(transparent, var(--surface));
+  pointer-events: none;
+}
+.dialog-shell .dialog-footer-actions > :is(button, a) {
+  min-height: 50px;
+  border-radius: 16px;
+  font-weight: var(--weight-strong);
+}
+.dialog-shell .dialog-footer-actions > .expense-secondary {
+  border-color: transparent;
+  background: var(--surface-alt);
+}
+.dialog-shell .dialog-footer-actions > .expense-secondary:hover {
+  background: var(--primary-soft);
+}
+/* The words say it; a cross beside "Hủy" only competes with the main button. */
+.dialog-shell .dialog-footer-actions > .expense-secondary > svg.lucide-x {
+  display: none;
+}
+
+/* Fields: filled, one height, a clear ring while typing. */
+.expense-dialog.dialog-shell
+  .dialog-body
+  :is(input, select, textarea):not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"]
+  ) {
+  min-height: 50px;
+  border-radius: 14px;
+  background-color: var(--field);
+}
+/* The confirmation before erasing data keeps its plain, clearly outlined field. */
+.expense-dialog.dialog-shell .dialog-body .settings-reset-confirm input {
+  background-color: var(--surface);
+}
+.expense-dialog.dialog-shell
+  .dialog-body
+  :is(input, select, textarea):not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"],
+    [aria-invalid="true"],
+    .settings-reset-confirm input
+  ) {
+  border-color: color-mix(in srgb, var(--text) 16%, var(--surface));
+}
+.expense-dialog.dialog-shell
+  .dialog-body
+  :is(input, select, textarea):not([type="checkbox"], [type="radio"]):focus {
+  border-color: var(--primary);
+  outline: 3px solid color-mix(in srgb, var(--primary) 26%, transparent);
+  outline-offset: 0;
+}
+/* Every field name has one size, whichever module the form belongs to. */
+.dialog-shell .dialog-body .goal-form label {
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-medium);
+}
+.dialog-shell .dialog-filters :is(input, select) {
+  min-height: 44px;
+}
+.dialog-shell .dialog-body .money-input-hint,
+.dialog-shell .dialog-body .expense-amount > small {
+  font-size: 0.8125rem;
+}
+/* Parts of a long form are told apart by their titles, not by boxes. */
+.dialog-shell .dialog-body :is(.goal-form, .savings-form) fieldset {
+  padding: 0;
+  border: 0;
+}
+.dialog-shell .dialog-body :is(.goal-form, .savings-form) fieldset > legend {
+  padding: 0 0 10px;
+  color: var(--text);
+  font-size: var(--text-group-title);
+  font-weight: var(--weight-strong);
+}
+/* Help stays at hand without looking like a step of the form. */
+.dialog-shell .dialog-body .help-context {
+  justify-self: start;
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--primary);
+  text-align: start;
+}
+.dialog-shell .dialog-body .help-context:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The figure a detail dialog is opened for. */
+.dialog-shell .dialog-summary {
+  padding: 20px 22px;
+  border-color: transparent;
+  border-radius: 24px;
+  background: var(--primary-soft);
+}
+.dialog-shell .dialog-summary-label {
+  font-size: var(--font-size-16);
+}
+.dialog-shell .dialog-summary-value {
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.dialog-shell .dialog-summary .dialog-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr));
+  gap: 14px 16px;
+  clear: both;
+}
+.dialog-shell .dialog-summary .dialog-facts dt {
+  margin-bottom: 0;
+}
+.dialog-shell .dialog-summary .dialog-facts dd {
+  font-weight: var(--weight-strong);
+}
+.dialog-shell .dialog-tabs {
+  gap: 4px;
+  border-bottom: 0;
+}
+.dialog-shell .dialog-tabs button {
+  border-radius: 14px;
+  font-weight: var(--weight-strong);
+}
+.dialog-shell .dialog-tabs button[aria-selected="true"] {
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.dialog-shell
+  :is(
+    .income-preview,
+    .savings-preview,
+    .investment-preview,
+    .expense-preview
+  ) {
+  border-color: transparent;
+  border-radius: 20px;
+}
+
+/* Phones: a sheet from the lower edge, where the thumb is. */
+@media (max-width: 700px) {
+  .expense-dialog.dialog-shell.dialog-shell[open]:not(.dialog-help) {
+    --dialog-mobile-limit: calc(
+      var(--dialog-visible-height, 100dvh) * 0.9 - env(safe-area-inset-top, 0px)
+    );
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border: 0;
+    border-radius: 28px 28px 0 0;
+  }
+  .dialog-shell.dialog-shell > .expense-dialog-heading {
+    padding: 18px 20px 8px;
+  }
+  .dialog-shell.dialog-shell > .dialog-body {
+    padding: 10px 20px 20px;
+  }
+  .dialog-shell.dialog-shell > .dialog-footer {
+    padding: 8px 20px max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  .dialog-shell .dialog-footer-actions > :is(button, a) {
+    min-height: 52px;
+  }
+  .dialog-shell .dialog-tabs {
+    top: -10px;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .expense-dialog.dialog-shell[open]:not(.dialog-help, [data-swapped]) {
+    animation: sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .expense-dialog.dialog-shell[open]:not(
+      .dialog-help,
+      [data-swapped]
+    )::backdrop {
+    animation: sheet-scrim 220ms ease-out both;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+@keyframes sheet-scrim {
+  from {
+    opacity: 0;
+  }
+}
+@media (forced-colors: active) {
+  .expense-dialog.dialog-shell {
+    border: 1px solid CanvasText;
+  }
+}

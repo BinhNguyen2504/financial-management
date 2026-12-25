@@ -532,6 +532,8 @@ test("gold price labels follow the category unit in Vietnamese and English", asy
 test("transaction dialog picks the category first and explains each type", async ({
   page,
 }) => {
+  // Positions are compared below, so the form must not still be sliding in.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await login(page);
   await category(page, "Ví chọn trước");
   await category(page, "Sổ chọn sau", "deposit");

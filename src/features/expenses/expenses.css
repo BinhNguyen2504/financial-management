@@ -227,34 +227,6 @@
   margin: 0 4px 0 0;
   accent-color: var(--primary);
 }
-.expense-metrics {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
-.expense-metrics .metric {
-  padding: 18px 14px;
-}
-.expense-metrics h2 {
-  font-size: var(--font-size-12);
-  color: var(--muted);
-  letter-spacing: 0;
-}
-.expense-metrics p {
-  font-size: var(--text-metric);
-  font-weight: var(--weight-medium);
-  margin-top: 12px;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.expense-metrics .metric-note {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: var(--font-size-12);
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-}
 .expense-table-scroll {
   max-width: 100%;
   border: 1px solid var(--border);
@@ -381,9 +353,26 @@
   border-color: var(--primary);
   color: var(--primary);
 }
-.expense-fund-button:hover,
 .expense-spend-button:hover {
   background: var(--primary-soft);
+}
+/* In a table row, as in the list: soft to record a spend, solid to put in. */
+.expense-row-actions > .expense-spend-button {
+  border-color: transparent;
+  background: var(--primary-soft);
+  font-weight: var(--weight-strong);
+}
+.expense-row-actions > .expense-spend-button:hover {
+  background: color-mix(in srgb, var(--primary) 16%, var(--primary-soft));
+}
+.expense-row-actions > .expense-fund-button {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: var(--weight-strong);
+}
+.expense-row-actions > .expense-fund-button > svg {
+  color: inherit;
 }
 /* Two fixed slots keep every row's buttons on one line and in the same columns. */
 .expense-row-actions {
@@ -440,6 +429,26 @@ td > .expense-funded-state {
   background: var(--primary);
   color: var(--on-primary);
 }
+@media (max-width: 700px) {
+  .expense-detail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .expense-detail-actions > button {
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+  }
+  .expense-detail-actions > .expense-funded-state {
+    justify-content: flex-start;
+  }
+  .expense-detail-actions > .expense-funded-state,
+  .expense-detail-actions > .expense-funded-state + button:last-child,
+  .expense-detail-actions > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 .expense-detail-actions > .expense-funded-state {
   font-size: var(--font-size-14);
 }
@@ -453,6 +462,10 @@ td > .expense-funded-state {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
+}
+.app-shell .expense-fund-all {
+  border-color: transparent;
+  border-radius: 20px;
 }
 .expense-fund-all > .expense-primary {
   margin-top: 0;
@@ -756,12 +769,6 @@ td > .expense-funded-state {
   .expense-page-heading {
     flex-direction: column;
   }
-  .expense-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .expense-metrics p {
-    font-size: var(--text-metric-compact);
-  }
 }
 @media (max-width: 639px) {
   .expense-page-heading {
@@ -774,17 +781,6 @@ td > .expense-funded-state {
   .expense-secondary {
     font-size: var(--font-size-14);
   }
-  .expense-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .expense-metrics .metric {
-    padding: 15px 12px;
-  }
-  .expense-metrics p {
-    font-size: var(--font-size-16);
-    overflow-wrap: anywhere;
-  }
   .expense-toolbar {
     align-items: stretch;
   }
@@ -793,13 +789,6 @@ td > .expense-funded-state {
   }
   .expense-segment button {
     flex: 1;
-  }
-  .expense-desktop-table {
-    display: none;
-  }
-  .expense-mobile-cards {
-    display: grid;
-    gap: 10px;
   }
   .expense-dialog {
     width: calc(100vw - 20px);
@@ -849,6 +838,52 @@ td > .expense-funded-state {
   padding: 0;
 }
 
+@media (min-width: 701px) {
+  .app-shell .expense-filter-panel {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .app-shell .expense-filter-panel > * {
+    flex: 1 1 21%;
+  }
+  .app-shell .expense-filter-panel > .expense-checkbox {
+    flex: 0 0 auto;
+  }
+  .app-shell .expense-filter-panel > .expense-sort-control {
+    flex: 0 0 auto;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+  .app-shell .expense-filter-panel > .expense-sort-control > label {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .app-shell .expense-filter-panel > .expense-sort-control select {
+    width: 200px;
+    font-size: var(--font-size-14);
+  }
+  .app-shell .page-top .expense-toolbar {
+    align-items: center;
+    margin: 20px 0;
+  }
+  /* Months on the left, views on the right, both as one capsule. */
+  .page-top .scroll-tabs.page-tabs.expense-segment {
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+  .page-top .scroll-tabs.page-tabs.expense-segment > button {
+    min-height: 44px;
+    padding-block: 6px;
+    border-radius: 20px;
+  }
+}
 .expense-sort-control {
   display: flex;
   align-items: flex-end;
@@ -867,7 +902,7 @@ td > .expense-funded-state {
   padding: 9px 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: var(--font-size-14);
@@ -917,144 +952,195 @@ td > .expense-funded-state {
 .expense-desktop-table tbody :is(th, td) {
   padding-block: 8px;
 }
-/* Phone list: one row per jar, opened by tapping anywhere on it. */
-.expense-mobile-cards h3 {
-  margin: 8px 0 0;
-  font-size: var(--font-size-14);
-  color: var(--muted);
+/* How much of the month's level is gone, as a bar and in words. */
+.jar-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-/* A full-width row that reads as tappable: label left, arrow right. */
+.jar-track {
+  flex: 1 1 60px;
+  max-width: 180px;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 11%, var(--surface));
+  overflow: hidden;
+}
+.jar-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--primary);
+}
+.jar-progress.is-over .jar-track > span {
+  background: var(--accent);
+}
+.expense-desktop-table .jar-progress {
+  max-width: none;
+  white-space: nowrap;
+}
+/* Phones and tablets: one row per jar, opened by tapping anywhere on it. The
+   table would hide its actions behind a sideways scroll at these widths. */
+@media (max-width: 899px) {
+  .expense-desktop-table {
+    display: none;
+  }
+  .expense-mobile-cards {
+    display: grid;
+    gap: 10px;
+  }
+}
+@media (min-width: 701px) {
+  .app-shell .expense-mobile-cards ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0;
+    background: none;
+  }
+  .app-shell .expense-mobile-cards .expense-jar-card {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--surface);
+  }
+}
+.expense-mobile-cards h3,
+.expense-jar-rest > summary {
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: var(--font-size-16);
+  font-weight: var(--weight-strong);
+}
 .expense-jar-rest > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   min-height: 48px;
-  margin-top: 8px;
-  padding: 0 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
-  background: var(--surface);
-  color: var(--text);
-  font-size: var(--font-size-14);
-  font-weight: var(--weight-medium);
   cursor: pointer;
-}
-.expense-jar-rest[open] > summary {
-  margin-bottom: 8px;
 }
 .expense-mobile-cards ul {
   margin: 0;
-  padding: 0;
+  padding: 2px 14px;
   list-style: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
+  border-radius: 24px;
   background: var(--surface);
-  overflow: hidden;
 }
 .expense-jar-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
 }
-.expense-jar-card:last-child {
-  border-bottom: 0;
+.expense-jar-card + .expense-jar-card {
+  border-top: 1px solid var(--border);
 }
 .expense-jar-open {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto 18px;
+  grid-template-columns: 46px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 72px;
-  padding: 10px 12px;
+  padding: 4px 0;
   border: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
   text-align: left;
 }
+.expense-jar-open:last-child {
+  grid-column: 1 / -1;
+}
+.expense-jar-open > .jar-vessel[data-size="large"] {
+  width: 46px;
+  height: 56px;
+}
+.expense-jar-open .jar-vessel[data-size="large"] .jar-vessel-emoji {
+  font-size: 18px;
+}
 .expense-jar-open:active {
-  background: var(--primary-soft);
+  opacity: 0.7;
 }
 .expense-jar-open:focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: -3px;
+  outline-offset: 2px;
   border-radius: var(--radius-box);
 }
-.expense-jar-open > svg {
-  color: var(--muted);
-}
-.expense-jar-text,
-.expense-jar-left {
+.expense-jar-text {
   display: grid;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 .expense-jar-text > strong {
   font-size: var(--font-size-16);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-strong);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 .expense-jar-left {
-  justify-items: end;
-  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .expense-jar-left > strong {
   font-size: var(--font-size-16);
-  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+}
+.expense-jar-left > span,
+.expense-jar-text > .expense-over,
+.expense-jar-open :is(.jar-progress, .jar-growth) {
+  font-size: 0.8125rem;
 }
 .expense-jar-left > span {
   color: var(--muted);
-  font-size: var(--font-size-12);
 }
 .expense-jar-open :is(.jar-progress, .jar-growth) {
   margin: 0;
 }
-/* A funded jar needs the row's action less often, so it shares the row. */
-.expense-jar-card:has(> .expense-spend-button) {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  padding-right: 10px;
+/* The row has room for the bar and its share; the words stay for readers. */
+.expense-jar-open .jar-progress-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.expense-jar-card:has(> .expense-spend-button) .expense-jar-open {
-  grid-template-columns: 40px minmax(0, 1fr) auto;
+/* The action sits beside its jar: soft to record a spend, solid while the
+   jar still waits for its money. */
+.expense-jar-card > :is(.expense-spend-button, .expense-fund-button) {
+  min-width: 80px;
+  max-width: 116px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-color: transparent;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
 }
-.expense-jar-card:has(> .expense-spend-button) .expense-jar-open > svg {
+.expense-jar-card > :is(.expense-spend-button, .expense-fund-button) > svg {
   display: none;
 }
-.expense-jar-card > .expense-spend-button {
-  flex-direction: column;
-  gap: 1px;
-  min-width: 52px;
-  min-height: 48px;
-  padding: 4px 6px;
-  font-size: var(--font-size-12);
-}
-/* On phones the jar name and status need the whole row. "Vừa chi" moves to a
- * second line with icon and label side by side, like "Bỏ tiền vào" below. */
-@media (max-width: 479px) {
-  .expense-jar-card:has(> .expense-spend-button) {
-    grid-template-columns: minmax(0, 1fr);
-    padding-right: 0;
-  }
-  .expense-jar-card > .expense-spend-button {
-    flex-direction: row;
-    gap: 6px;
-    justify-self: start;
-    min-width: 0;
-    min-height: 44px;
-    margin: -4px 12px 12px 62px;
-    padding: 8px 14px;
-    font-size: var(--font-size-14);
-    white-space: nowrap;
-  }
-}
-.expense-jar-card.is-unfunded {
-  background: var(--accent-soft);
-}
 .expense-jar-card > .expense-fund-button {
-  margin: 0 12px 12px 62px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 359px) {
+  .expense-jar-card > :is(.expense-spend-button, .expense-fund-button) {
+    min-width: 72px;
+    max-width: 96px;
+    padding-inline: 8px;
+  }
+  .expense-jar-open {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .expense-jar-open > .jar-vessel[data-size="large"] {
+    width: 38px;
+    height: 46px;
+  }
 }
 .quick-spend-fields {
   display: grid;
@@ -1063,6 +1149,13 @@ td > .expense-funded-state {
   margin: 0;
   padding: 0;
   border: 0;
+}
+:is(.expense-notice, .data-warning) + .expense-metrics {
+  margin-top: 16px;
+}
+/* Waiting for a warning, the live region should not add a gap. */
+.quick-spend-fields > [aria-live]:empty {
+  position: absolute;
 }
 .quick-spend-steps {
   display: flex;
@@ -1239,154 +1332,181 @@ td > .expense-funded-state {
   gap: 17px;
   padding-top: 4px;
 }
-.app-shell .expense-metrics .metric > small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: var(--font-size-12);
-  line-height: 1.4;
+/* The figures behind the main number: two large, the rest quieter. */
+.expense-metrics {
+  container-type: inline-size;
+  margin-bottom: 24px;
 }
-/* The answer people open this page for comes first, largest and solid. The
-   figures behind it step back: no card, only a hairline between them. */
+.app-shell .expense-metrics .page-hero-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 0 16px;
+  padding: 8px 20px;
+}
 .app-shell .expense-metrics .metric {
-  border-color: transparent;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 0;
   background: none;
   box-shadow: none;
 }
-.app-shell .expense-metrics .metric:first-child {
-  background: var(--hero);
+.app-shell .expense-metrics .metric:nth-last-child(-n + 2) {
+  border-top: 1px solid var(--border);
 }
-.app-shell .expense-metrics .metric:first-child > p {
-  color: var(--on-hero);
+/* Without a savings jar three figures remain: the first takes the row. */
+.app-shell .expense-metrics .metric:first-child:nth-last-child(3) {
+  grid-column: 1 / -1;
+}
+.app-shell .expense-metrics .metric > h2 {
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-regular);
+}
+.app-shell .expense-metrics .metric > p {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(17px, 6.4cqi, 23px);
   font-weight: var(--weight-strong);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
-.app-shell .expense-metrics .metric:first-child > :is(h2, small) {
-  color: var(--on-hero-soft);
+.app-shell .expense-metrics .metric > p[data-breaks] {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
-@media (min-width: 1200px) {
-  .app-shell .expense-metrics {
-    /* Five figures, or six when some money is set aside. */
-    grid-template-columns: minmax(280px, 1.7fr);
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    column-gap: 0;
-  }
-  .app-shell .expense-metrics .metric:first-child {
-    margin-right: 8px;
-  }
-  .app-shell .expense-metrics .metric:first-child > p {
-    font-size: var(--font-size-32);
-    line-height: 1.2;
-  }
-  .app-shell .expense-metrics .metric > p {
-    align-self: end;
-  }
-  .app-shell
-    .expense-metrics:has(> :nth-child(6))
-    .metric:not(:first-child)
-    > p {
-    font-size: var(--text-metric-compact);
-  }
-  .app-shell .expense-metrics .metric:nth-child(n + 3) {
-    border-radius: 0;
-    border-left-color: var(--border);
-  }
+.app-shell .expense-metrics .metric:nth-last-child(-n + 2) > p {
+  font-size: clamp(15px, 4.6cqi, 17px);
 }
-/* Six figures in one row would break the amounts in two on a small laptop:
-   the main figure stays on the left, the other five take two rows. */
-@media (min-width: 1200px) and (max-width: 1439px) {
-  .app-shell .expense-metrics:has(> :nth-child(6)) {
-    grid-template-columns: minmax(280px, 1.4fr) repeat(3, minmax(0, 1fr));
-    grid-auto-flow: row;
-  }
-  .app-shell .expense-metrics:has(> :nth-child(6)) .metric:first-child {
-    grid-row: 1 / span 6;
-    grid-template-rows: auto auto;
-    align-content: center;
-  }
-  .app-shell .expense-metrics:has(> :nth-child(6)) .metric:nth-child(5) {
-    border-left-color: transparent;
-  }
-}
-@media (max-width: 1199px) {
-  .app-shell .expense-metrics {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .app-shell .expense-metrics:has(> :nth-child(6)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  /* A note under one figure must not push its neighbours down. */
-  .app-shell .expense-metrics .metric > p {
-    margin-top: 0;
-  }
-  .app-shell .expense-metrics .metric:first-child {
-    grid-column: 1 / -1;
-  }
-  .app-shell .expense-metrics .metric:first-child > p {
-    padding-top: 4px;
-    font-size: clamp(var(--font-size-28), 9vw, 2.25rem);
-    line-height: 1.2;
-  }
-}
-@media (max-width: 700px) {
-  .app-shell .expense-metrics,
-  .app-shell .expense-metrics:has(> :nth-child(6)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-shell .expense-metrics .metric:nth-child(6):last-child {
-    grid-column: 1 / -1;
-  }
-  .app-shell .expense-metrics .metric {
-    padding: 12px;
-  }
-  .app-shell .expense-metrics .metric:not(:first-child) > p {
-    margin: 0;
-    padding-top: 4px;
-    font-size: var(--text-metric-compact);
-  }
-  .app-shell .expense-metrics {
-    gap: 0;
-  }
-  .app-shell .expense-metrics .metric:not(:first-child) {
-    border-radius: 0;
-  }
-  .app-shell .expense-metrics .metric:nth-child(n + 4) {
-    border-top-color: var(--border);
-  }
+.expense-metrics .metric-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
 /* The title row cannot hold three buttons on a phone. Recording a spend is in
-   the bottom bar and on every jar; the list keeps the actions that shape it. */
-.expense-list-actions {
+   the bottom bar and on every jar; the actions that shape the list share the
+   row of the filter button. */
+.filter-options-tools > .expense-list-action {
   display: none;
+}
+.expense-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.expense-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 700px) {
   .app-shell .expense-page-heading > .heading-actions {
     display: none;
   }
-  .expense-list-actions {
+  .app-shell .page-top .expense-page-heading {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .page-top .expense-page-heading :is(.eyebrow, .lead, .heading-art) {
+    display: none;
+  }
+  .page-top .help-page-title {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .app-shell .page-top .expense-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 10px 0 0;
+  }
+  .app-shell .expense-section-heading {
+    margin: 26px 0 0;
+  }
+  .app-shell .expense-section-heading h2 {
+    font-size: 22px;
+  }
+  .app-shell .expense-section-heading + .filter-options {
+    margin-top: 16px;
+  }
+  .filter-options-tools > .expense-list-action {
+    display: inline-flex;
+  }
+  .filter-options-tools:has(> .expense-list-action) {
+    flex-wrap: wrap;
     gap: 8px;
   }
-  .expense-section-heading:has(> .expense-list-actions) {
+  /* A badge, so choosing a filter cannot push the row onto a second line. */
+  .filter-options-tools:has(> .expense-list-action) .filter-count {
+    position: absolute;
+    top: -7px;
+    right: -5px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 8px;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: var(--font-size-12);
+    line-height: 1;
   }
-  .expense-section-heading:has(> .expense-list-actions)
-    > .expense-section-tools {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
+  .filter-options-tools:has(> .expense-list-action) .filter-count > span {
+    position: absolute;
+    font-size: 0;
+  }
+  .app-shell .filter-options-tools:has(> .expense-list-action) > button {
+    position: relative;
+    flex: 1 0 auto;
+    padding-inline: 10px;
+    border-color: transparent;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: var(--weight-strong);
   }
 }
-/* The smallest phones: "Các hũ" keeps one line, its buttons go underneath. */
-@media (max-width: 379px) {
-  .expense-section-heading:has(> .expense-list-actions) {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 359px) {
+  .app-shell .filter-options-tools:has(> .expense-list-action) > button {
+    padding-inline: 6px;
+    font-size: 0.8125rem;
+  }
+  .app-shell .filter-options-tools > .expense-list-action > svg {
+    display: none;
+  }
+  .dialog-shell .quick-spend-steps {
+    gap: 5px;
+  }
+  .dialog-shell .quick-spend-steps > button {
+    flex-basis: 0;
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
   }
 }
 /* Cards (the same width as .expense-mobile-cards) have no columns to choose. */
-@media (max-width: 639px) {
+@media (max-width: 899px) {
   .expense-section-tools > .column-picker {
     display: none;
   }

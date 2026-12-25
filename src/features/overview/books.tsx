@@ -4,10 +4,10 @@ import { LoadingSpinner } from "@/components/loading";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { widgetCatalog } from "@/domain/overview/layout";
 import type { BookId } from "@/domain/overview/segments";
+import { breaks } from "@/components/page-hero";
 import { useI18n } from "@/i18n/provider";
 import { formatMonthOnly } from "@/i18n/format";
 import {
-  breaks,
   Chevron,
   RoundIcon,
   SourceError,

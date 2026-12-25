@@ -374,128 +374,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
-.overview-hero {
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  align-content: center;
-  gap: 0 10px;
-  padding: 24px 24px 72px;
-  border-radius: 26px;
-  background: var(--hero);
-  color: var(--on-hero);
-}
-.overview-hero > dl {
-  min-width: 0;
-}
-.overview-hero dt,
-.overview-hero .overview-value dd > span {
-  color: var(--on-hero-soft);
-  font-size: var(--font-size-16);
-  font-weight: var(--weight-regular);
-}
-.overview-hero .overview-value dd > span {
-  display: inline-block;
-}
-.overview-hero dd {
-  font-variant-numeric: tabular-nums;
-}
-/* As large as the line allows: --figure-em is the width of the amount in ems. */
-.overview-hero .overview-value-main dd {
-  --beside: 84px;
-  margin-top: 2px;
-  font-size: clamp(
-    26px,
-    calc((100cqi - var(--beside)) / var(--figure-em, 5.2)),
-    52px
-  );
-  font-weight: var(--weight-strong);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.overview-hero .overview-value {
-  margin-top: 6px;
-}
-.overview-hero .overview-value dd {
-  font-size: var(--font-size-18);
-  font-weight: var(--weight-strong);
-}
-.overview-hero > .jar-vessel {
-  --jar-line: var(--on-hero);
-  --jar-fill: var(--garden-leaf-soft);
-  --jar-edge: var(--on-hero);
-  --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
-  width: 74px;
-  height: 90px;
-}
-@container (max-width: 299px) {
-  .overview-hero > .jar-vessel {
-    width: 56px;
-    height: 68px;
-  }
-  .overview-hero .overview-value-main dd {
-    --beside: 66px;
-  }
-}
-.overview-hero > .figure-reason {
-  grid-column: 1 / -1;
-  margin-top: 6px;
-}
-.overview-hero > .figure-reason > summary {
-  min-height: 44px;
-  color: var(--on-hero);
-  font-size: 15px;
-  font-weight: var(--weight-strong);
-}
-.overview-hero > .figure-reason > summary::after {
-  background: var(--on-hero);
-}
-.overview-hero > .figure-reason :is(dt, dd, li, a) {
-  color: var(--on-hero);
-}
-.overview-hero > .figure-reason dt {
-  font-size: 15px;
-}
-.overview-hero > .figure-reason ul {
-  margin-bottom: 14px;
-}
-.overview-hero > .figure-reason dl > div {
-  border-color: color-mix(in srgb, var(--on-hero) 28%, var(--hero));
-}
-.app-shell .overview-lead > .overview-lead-card {
-  container-type: inline-size;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: -52px 16px 0;
-  padding: 20px;
-  border-color: transparent;
-  border-radius: 26px;
-  box-shadow: 0 16px 36px -24px rgb(20 32 18 / 50%);
-}
-.overview-pair {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-.overview-pair > div:last-child {
-  text-align: right;
-}
-.overview-pair dt {
-  color: var(--muted);
-  font-size: var(--font-size-14);
-}
-.overview-pair dd {
-  font-size: clamp(16px, 7cqi, 23px);
-  font-weight: var(--weight-strong);
-  white-space: nowrap;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
 /* Spent so far, with a mark where today falls in the month. */
 .overview-pace {
   margin-top: 6px;
@@ -673,19 +551,6 @@
 }
 
 @container (min-width: 760px) {
-  .app-shell .overview-lead {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 16px;
-  }
-  .app-shell .overview-lead > .overview-lead-card {
-    justify-content: center;
-    margin: 0;
-    padding: 24px;
-    box-shadow: none;
-  }
-  .overview-hero {
-    padding: 28px 32px 20px;
-  }
   /* A card left alone in its row takes the whole of it. */
   .overview-widget-grid:has(> .overview-lead:first-child)
     > :last-child:nth-child(even) {
@@ -696,84 +561,22 @@
     gap: 20px 32px;
   }
 }
-/* These two measure the green block itself. */
-@container (min-width: 480px) {
-  .overview-hero > .jar-vessel {
-    width: 104px;
-    height: 127px;
-  }
-  .overview-hero .overview-value-main dd {
-    --beside: 114px;
-  }
-}
-@container (max-width: 479px) {
-  .overview-hero[data-long] > .jar-vessel {
-    display: none;
-  }
-  .overview-hero[data-long] .overview-value-main dd {
-    --beside: 0px;
-  }
-}
-
 /* Phones: the top of the page is one green field that carries the date and,
    when nothing stands between, the main number. */
 @media (max-width: 700px) {
-  .overview-workspace {
-    --gutter: 28px;
-  }
-  .app-shell main:has(> .overview-workspace) {
-    padding-top: 0;
-  }
-  .app-shell:has(.overview-workspace) .topbar {
-    border-color: transparent;
-    background: var(--hero);
-  }
-  .app-shell:has(.overview-workspace) .topbar .mobile-brand,
-  .app-shell:has(.overview-workspace)
-    .topbar
-    > .privacy-toggle:not(:focus-visible) {
-    color: var(--on-hero);
-  }
-  .app-shell:has(.overview-workspace) .topbar .brand-icon,
-  .app-shell:has(.overview-workspace) .topbar > .privacy-toggle,
-  .overview-heading .help-trigger {
-    border-color: transparent;
-    background: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
-    color: var(--on-hero);
-  }
   .overview-heading {
     grid-template-columns: minmax(0, 1fr) 44px;
     grid-template-areas: "date help" "title title";
     gap: 6px 12px;
-    margin: 0 calc(-1 * var(--gutter)) 16px;
-    padding: 10px var(--gutter) 22px;
-    border-radius: 0 0 30px 30px;
-    background: var(--hero);
-    color: var(--on-hero);
   }
   .overview-heading > .help-page-title {
     display: contents;
   }
   .overview-heading h1 {
     grid-area: title;
-    font-size: 26px;
   }
   .overview-heading .help-trigger {
     grid-area: help;
-    width: 44px;
-    padding: 0;
-    border-radius: 50%;
-  }
-  .overview-heading .help-trigger svg {
-    color: inherit;
-  }
-  /* The icon alone; its name stays for screen readers. */
-  .overview-heading .help-trigger > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
   .overview-heading > :is(.garden-art, .overview-customize-top) {
     display: none;
@@ -818,49 +621,19 @@
   .app-shell .overview-widget.panel {
     padding: 18px;
   }
-  /* The page ends with its quote; the site line stays on wide screens. */
-  .app-shell:has(.overview-workspace) .footer {
-    display: none;
-  }
-
-  .overview-workspace[data-joined="true"] > .overview-heading {
-    margin-bottom: 0;
-    padding-bottom: 8px;
-    border-radius: 0;
-  }
-  .overview-workspace[data-joined="true"] h1 {
+  .overview-heading[data-joined="true"] h1 {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .overview-workspace[data-joined="true"] .overview-hero {
-    /* One pixel over the heading, so no seam shows between the two greens. */
-    margin: -1px calc(-1 * var(--gutter)) 0;
-    padding: 11px var(--gutter) 72px;
-    border-radius: 0 0 36px 36px;
-  }
-  .overview-workspace[data-joined="true"] .overview-lead-card {
-    margin-inline: 0;
-  }
 }
-@media (max-width: 639px) {
-  .overview-workspace {
-    --gutter: 20px;
-  }
-}
-.app-shell .overview-workspace dd[data-breaks] {
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-.overview-book dl,
-.overview-pair > div {
+.overview-book dl {
   min-width: 0;
   max-width: 100%;
 }
-/* Reading the sum should not stretch the card beside it. */
-.overview-lead:has(> .overview-hero > .figure-reason[open])
-  > .overview-lead-card {
-  align-self: start;
+.app-shell .overview-book dd[data-breaks] {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }

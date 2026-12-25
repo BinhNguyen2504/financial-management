@@ -10,6 +10,7 @@ import {
   buildSavingsReviewSQL,
 } from "../../scripts/lib/savings-review-data.mjs";
 import { enterTestLoginCode } from "./helpers/test-email-login";
+import { showAllJars } from "./helpers/jar-list";
 
 test("imported review data renders across budgets, income, savings, overview and privacy", async ({
   page,
@@ -45,9 +46,7 @@ test("imported review data renders across budgets, income, savings, overview and
     await admin.end();
   }
   await page.goto("/budgets");
-  // Phones fold the jars that need nothing today under "Các hũ khác (n)".
-  if (info.project.name === "mobile")
-    await page.locator(".expense-jar-rest > summary").click();
+  await showAllJars(page);
   await expect(
     page.getByRole("button", { name: "Học phí đại học", exact: true }),
   ).toBeVisible();

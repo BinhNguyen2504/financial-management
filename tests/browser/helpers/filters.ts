@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 /**
- * Narrow screens keep filters behind a "Bộ lọc" button. Opens every collapsed
+ * Narrow screens keep filters behind a "Bộ lọc" or "Lọc, sắp xếp" button. Opens every collapsed
  * one that is showing; does nothing where the filters are already visible.
  * Call it after the page content has rendered and after changing the viewport.
  */

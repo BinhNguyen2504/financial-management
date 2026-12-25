@@ -629,6 +629,45 @@ test("transaction forms show the amount without scrolling on a short phone", asy
   );
 });
 
+test("changing what to record keeps the sheet in place", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "Only phones slide the form in.");
+  await start(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    addEventListener("animationstart", (event) =>
+      seen.push(event.animationName),
+    );
+  });
+  const slides = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { seen: string[] }).seen.filter(
+          (name) => name === "sheet-in",
+        ).length,
+    );
+  await page.goto("/budgets?add=record");
+  await expect(amount(page)).toBeVisible();
+  await expect.poll(slides).toBe(1);
+  for (const kind of ["Vừa nhận tiền", "Để dành", "Vừa chi"]) {
+    await dialog(page).getByRole("button", { name: kind }).click();
+    await expect(
+      dialog(page).locator('.record-kinds [aria-current="true"]'),
+    ).toHaveText(kind);
+    await expect(save(page)).toBeVisible();
+  }
+  expect(await slides()).toBe(1);
+  // Opened again later, it slides in as before.
+  await dialog(page).getByRole("button", { name: "Hủy", exact: true }).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await page.waitForTimeout(150);
+  await page.locator(".bottom-nav").getByRole("link", { name: "Ghi" }).click();
+  await expect.poll(slides).toBe(2);
+});
+
 test("the new screens have no accessibility violations in light and dark", async ({
   page,
 }, info) => {
@@ -658,6 +697,10 @@ test("the new screens have no accessibility violations in light and dark", async
       const kind = { income: "Vừa nhận tiền", deposit: "Để dành" }[name];
       if (kind) {
         await dialog(page).getByRole("button", { name: kind }).click();
+        // The form before it has the same button, so wait for the change first.
+        await expect(
+          dialog(page).locator('.record-kinds [aria-current="true"]'),
+        ).toHaveText(kind);
         await expect(save(page)).toBeVisible();
       }
       await page.evaluate(axe);

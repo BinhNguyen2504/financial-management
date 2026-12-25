@@ -8,7 +8,8 @@ export function DailyNote({ showLabel = true }: { showLabel?: boolean }) {
   return <QuoteCard quote={useQuote()} showLabel={showLabel} />;
 }
 
+/** Overview places its own quote; on Budgets the jars come first and last. */
+const withoutQuote = ["/overview", "/budgets"];
 export function PageQuote() {
-  // Overview owns placement because its optional peace widget uses the same quote.
-  return usePathname() === "/overview" ? null : <DailyNote />;
+  return withoutQuote.includes(usePathname()) ? null : <DailyNote />;
 }

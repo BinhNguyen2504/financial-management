@@ -16,6 +16,7 @@ import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { JarVessel } from "@/components/jar-vessel";
+import { breaks, PageHero } from "@/components/page-hero";
 import { MoneyFigure } from "@/components/privacy";
 import { focusPointerControl } from "@/components/pointer-focus";
 
@@ -292,22 +293,24 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     ]
       .filter(Boolean)
       .join(" ");
-  // On the desktop these sit beside the title, on phones beside the list.
-  const listActions = (
-    <>
-      <button className="expense-secondary" onClick={() => setLabelsOpen(true)}>
-        <Tags size={18} /> {tr("Phân loại")}
-      </button>
-      {!readonly && (
-        <button
-          className={canSpend ? "expense-secondary" : "expense-primary"}
-          onClick={() => openEditor({ mode: "create" })}
-        >
-          <Plus size={18} /> {tr("Thêm hũ")}
-        </button>
-      )}
-    </>
+  // On the desktop these sit beside the title, on phones above the list.
+  const labelsButton = (place = "") => (
+    <button
+      className={`expense-secondary ${place}`}
+      onClick={() => setLabelsOpen(true)}
+    >
+      <Tags size={18} /> {tr("Phân loại")}
+    </button>
   );
+  const addJar = (place = "") =>
+    !readonly && (
+      <button
+        className={`${canSpend ? "expense-secondary" : "expense-primary"} ${place}`}
+        onClick={() => openEditor({ mode: "create" })}
+      >
+        <Plus size={18} /> {tr("Thêm hũ")}
+      </button>
+    );
   // Last month as a reference under "spent". While this month is still
   // running only last month's figure is shown: a part month against a whole
   // one would make every early week look like a big saving.
@@ -341,37 +344,183 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
       { 0: before, 1: money(previousSpent), 2: change.percent },
     );
   };
+  /** What stands behind the main number, the most asked first. */
+  const figures: { name: string; value: string; note?: string }[] = [
+    {
+      name: future ? tr("Chưa chi") : tr("Đã chi"),
+      value: totals.main?.spent ?? "0",
+      note: spentComparison(),
+    },
+    ...(totals.spending && totals.reserve
+      ? [
+          {
+            name: tr("Đang để dành"),
+            value: totals.reserve.left,
+            note: tr("Trong hũ tích lũy"),
+          },
+        ]
+      : []),
+    {
+      name: tr("Mức tháng"),
+      value: totals.main?.target ?? "0",
+      note: future ? savingsPart(totals.reserve?.target) : undefined,
+    },
+    {
+      name: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+      value: totals.main?.added ?? "0",
+      note: future ? savingsPart(totals.reserve?.added) : undefined,
+    },
+  ];
+  // A coming month is a plan, not a sum of what happened.
+  const reason = !future && totals.main && (
+    <FigureReason
+      lines={[
+        {
+          label: tr("Còn dư từ tháng trước"),
+          value: totals.main.opening,
+        },
+        {
+          label: tr("Đã bỏ vào"),
+          value: totals.main.added,
+        },
+        {
+          label: tr("Đã chi"),
+          value: totals.main.spent,
+          minus: true,
+        },
+      ]}
+      total={{ label: leftName, value: totals.main.left }}
+      notes={[
+        totals.spending &&
+          totals.reserve &&
+          tr(
+            "Chỉ tính các hũ chi trong tháng. {0} đang để dành trong hũ tích lũy được tách riêng, vì tiền đó dành cho đợt chi sau.",
+            { 0: money(totals.reserve.left) },
+          ),
+        totals.reserve &&
+          totals.spending &&
+          tr(
+            "Hũ tích lũy: mức tháng {0}, đã bỏ vào {1}, đã dùng {2} trong tháng.",
+            {
+              0: money(totals.reserve.target),
+              1: money(totals.reserve.added),
+              2: money(totals.reserve.spent),
+            },
+          ),
+        totals.pending > 0 &&
+          tr("{0} hũ chưa ghi khoản chi, đang tính là còn nguyên.", {
+            0: totals.pending,
+          }),
+        tr("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
+      ]}
+    />
+  );
+  // On a phone the main number continues the green title, unless something
+  // that has to be read first stands between them.
+  const joined =
+    !!view?.book && tab === "month" && !outsideYears && !error && !notice;
   return (
     <div
       className="expenses-workspace"
       onMouseDownCapture={focusPointerControl}
     >
-      <div className="expense-page-heading illustrated-heading">
-        <div className="heading-copy">
-          <p className="eyebrow">{tr("Mỗi khoản tiền, một mục đích")}</p>
-          <HelpPageTitle>{tr("Chi tiêu")}</HelpPageTitle>
-          <p className="lead">
-            {tr("Chuẩn bị cho tháng này. Dành sẵn cho những đợt chi sắp tới.")}
-          </p>
+      <div className="page-top" data-joined={joined}>
+        <div className="expense-page-heading illustrated-heading">
+          <div className="heading-copy">
+            <p className="eyebrow">{tr("Mỗi khoản tiền, một mục đích")}</p>
+            <HelpPageTitle>{tr("Chi tiêu")}</HelpPageTitle>
+            <p className="lead">
+              {tr(
+                "Chuẩn bị cho tháng này. Dành sẵn cho những đợt chi sắp tới.",
+              )}
+            </p>
+          </div>
+          <div className="heading-art">
+            <Garden variant="jar" />
+          </div>
+          {view?.book && (
+            <div className="expense-actions heading-actions">
+              {labelsButton()}
+              {addJar()}
+              {canSpend && (
+                <button
+                  className="expense-primary heading-spend"
+                  onClick={() => setQuick({})}
+                >
+                  <Receipt size={18} aria-hidden="true" /> {tr("Vừa chi")}
+                </button>
+              )}
+            </div>
+          )}
         </div>
-        <div className="heading-art">
-          <Garden variant="jar" />
-        </div>
+        <PageGuide pageId="budgets" hasData={view ? !!view.book : undefined} />
         {view?.book && (
-          <div className="expense-actions heading-actions">
-            {listActions}
-            {canSpend && (
-              <button
-                className="expense-primary heading-spend"
-                onClick={() => setQuick({})}
+          <div className="expense-toolbar">
+            <div className="expense-filters">
+              <PeriodPicker
+                min={view.book!.start}
+                monthDisabled={(period) => period < view.book!.start}
+                value={`${selectedYear}-${String(month ?? 1).padStart(2, "0")}`}
+                onChange={(period) => {
+                  const nextYear = Number(period.slice(0, 4));
+                  if (nextYear !== selectedYear) {
+                    setMethod([]);
+                    setGroup([]);
+                    setTab("month");
+                  }
+                  setYear(nextYear);
+                  const requested =
+                    period < view.book!.start &&
+                    nextYear === Number(view.book!.start.slice(0, 4))
+                      ? view.book!.start
+                      : period;
+                  setMonth(Number(requested.slice(5, 7)));
+                }}
+                yearLabel={(value) => {
+                  const entry = view.book!.years.find(
+                    (item) => item.year === value,
+                  );
+                  return `${value}${entry?.closedAt ? tr(" · Đã chốt") : !entry ? tr(" · Chưa có dữ liệu") : value === currentYear ? "" : tr(" · Chưa chốt")}`;
+                }}
               >
-                <Receipt size={18} aria-hidden="true" /> {tr("Vừa chi")}
+                {selectedMonth !== view.today.slice(0, 7) && (
+                  <CurrentPeriodButton
+                    onClick={() => {
+                      setYear(currentYear);
+                      setMonth(Number(view.today.slice(5, 7)));
+                    }}
+                  />
+                )}
+              </PeriodPicker>
+            </div>
+            <ScrollTabs
+              className="expense-segment page-tabs"
+              role="group"
+              aria-label={tr("Nội dung chi tiêu")}
+            >
+              <button
+                aria-pressed={tab === "month"}
+                onClick={() => setTab("month")}
+              >
+                {tr("Theo tháng")}
               </button>
-            )}
+              <button
+                aria-pressed={tab === "purchases"}
+                onClick={() => setTab("purchases")}
+              >
+                {tr("Khoản chi")}
+              </button>
+              <button
+                aria-pressed={tab === "reports"}
+                disabled={selectedYear !== currentYear}
+                onClick={() => setTab("reports")}
+              >
+                {tr("Báo cáo năm")}
+              </button>
+            </ScrollTabs>
           </div>
         )}
       </div>
-      <PageGuide pageId="budgets" hasData={view ? !!view.book : undefined} />
       {!configured ? (
         <section className="panel expense-setup">
           <Garden variant="jar" />
@@ -449,70 +598,49 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   </button>
                 </div>
               )}
-              <div className="expense-toolbar">
-                <div className="expense-filters">
-                  <PeriodPicker
-                    min={view.book!.start}
-                    monthDisabled={(period) => period < view.book!.start}
-                    value={`${selectedYear}-${String(month ?? 1).padStart(2, "0")}`}
-                    onChange={(period) => {
-                      const nextYear = Number(period.slice(0, 4));
-                      if (nextYear !== selectedYear) {
-                        setMethod([]);
-                        setGroup([]);
-                        setTab("month");
-                      }
-                      setYear(nextYear);
-                      const requested =
-                        period < view.book!.start &&
-                        nextYear === Number(view.book!.start.slice(0, 4))
-                          ? view.book!.start
-                          : period;
-                      setMonth(Number(requested.slice(5, 7)));
-                    }}
-                    yearLabel={(value) => {
-                      const entry = view.book!.years.find(
-                        (item) => item.year === value,
-                      );
-                      return `${value}${entry?.closedAt ? tr(" · Đã chốt") : !entry ? tr(" · Chưa có dữ liệu") : value === currentYear ? "" : tr(" · Chưa chốt")}`;
-                    }}
-                  >
-                    {selectedMonth !== view.today.slice(0, 7) && (
-                      <CurrentPeriodButton
-                        onClick={() => {
-                          setYear(currentYear);
-                          setMonth(Number(view.today.slice(5, 7)));
-                        }}
-                      />
-                    )}
-                  </PeriodPicker>
-                </div>
-                <ScrollTabs
-                  className="expense-segment page-tabs"
-                  role="group"
-                  aria-label={tr("Nội dung chi tiêu")}
+              {tab === "month" && (
+                <section
+                  className="expense-metrics"
+                  aria-label={tr("Tổng hợp {0}", {
+                    0: monthName(selectedMonth, locale),
+                  })}
                 >
-                  <button
-                    aria-pressed={tab === "month"}
-                    onClick={() => setTab("month")}
-                  >
-                    {tr("Theo tháng")}
-                  </button>
-                  <button
-                    aria-pressed={tab === "purchases"}
-                    onClick={() => setTab("purchases")}
-                  >
-                    {tr("Khoản chi")}
-                  </button>
-                  <button
-                    aria-pressed={tab === "reports"}
-                    disabled={selectedYear !== currentYear}
-                    onClick={() => setTab("reports")}
-                  >
-                    {tr("Báo cáo năm")}
-                  </button>
-                </ScrollTabs>
-              </div>
+                  <div className="page-lead">
+                    <PageHero
+                      label={leftName}
+                      value={totals.main?.left ?? "0"}
+                      level={
+                        totals.main
+                          ? jarLevel(totals.main.left, {
+                              available: (
+                                BigInt(totals.main.opening) +
+                                BigInt(totals.main.added)
+                              ).toString(),
+                              target: totals.main.target,
+                            })
+                          : undefined
+                      }
+                      reason={reason}
+                    />
+                    <div className="page-hero-card">
+                      {figures.map((figure) => (
+                        <article className="metric" key={figure.name}>
+                          <h2>{figure.name}</h2>
+                          <p data-breaks={breaks(figure.value)}>
+                            <MoneyFigure value={figure.value} />
+                          </p>
+                          {figure.note && (
+                            <small className="metric-note">
+                              {/* The currency sign never starts a line. */}
+                              {figure.note.replaceAll(" ₫", "\u00a0₫")}
+                            </small>
+                          )}
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
               {selectedYear < currentYear && !outsideYears && (
                 <div className="expense-notice expense-archive-note">
                   <Archive size={20} aria-hidden="true" />
@@ -608,108 +736,55 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                 </AnimatedDetails>
               )}
               {tab === "month" && (
-                <section
-                  className="expense-metrics"
-                  aria-label={tr("Tổng hợp {0}", {
-                    0: monthName(selectedMonth, locale),
-                  })}
-                >
-                  {[
-                    { name: leftName, value: totals.main?.left ?? "0" },
-                    ...(totals.spending && totals.reserve
-                      ? [
-                          {
-                            name: tr("Đang để dành"),
-                            value: totals.reserve.left,
-                            note:
-                              BigInt(totals.reserve.spent) > 0n
-                                ? tr("Đã dùng {0} trong tháng", {
-                                    0: money(totals.reserve.spent),
-                                  })
-                                : tr("Trong hũ tích lũy"),
-                          },
-                        ]
-                      : []),
-                    {
-                      name: future ? tr("Chưa chi") : tr("Đã chi"),
-                      value: totals.main?.spent ?? "0",
-                      note: spentComparison(),
-                    },
-                    {
-                      name: tr("Mức tháng"),
-                      value: totals.main?.target ?? "0",
-                      note: savingsPart(totals.reserve?.target),
-                    },
-                    {
-                      name: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
-                      value: totals.main?.added ?? "0",
-                      note: savingsPart(totals.reserve?.added),
-                    },
-                    {
-                      name: tr("Cần bỏ thêm vào hũ"),
-                      value: future ? totals.required : dueTotal,
-                    },
-                  ].map(
-                    (metric: {
-                      name: string;
-                      value: string;
-                      note?: string;
-                    }) => (
-                      <article className="metric" key={metric.name}>
-                        <h2>{metric.name}</h2>
-                        <p>
-                          <MoneyFigure value={metric.value} />
-                        </p>
-                        {metric.note && (
-                          <small className="metric-note">
-                            {/* The currency sign never starts a line. */}
-                            {metric.note.replaceAll(" ₫", "\u00a0₫")}
-                          </small>
-                        )}
-                      </article>
-                    ),
-                  )}
-                </section>
-              )}
-              {/* A coming month is a plan, not a sum of what happened. */}
-              {tab === "month" && !future && totals.main && (
-                <FigureReason
-                  lines={[
-                    {
-                      label: tr("Còn dư từ tháng trước"),
-                      value: totals.main.opening,
-                    },
-                    {
-                      label: tr("Đã bỏ vào"),
-                      value: totals.main.added,
-                    },
-                    {
-                      label: tr("Đã chi"),
-                      value: totals.main.spent,
-                      minus: true,
-                    },
-                  ]}
-                  total={{ label: leftName, value: totals.main.left }}
-                  notes={[
-                    totals.spending &&
-                      totals.reserve &&
-                      tr(
-                        "Chỉ tính các hũ chi trong tháng. {0} đang để dành trong hũ tích lũy được tách riêng, vì tiền đó dành cho đợt chi sau.",
-                        { 0: money(totals.reserve.left) },
-                      ),
-                    totals.pending > 0 &&
-                      tr(
-                        "{0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
-                        { 0: totals.pending },
-                      ),
-                    tr(
-                      "Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.",
-                    ),
-                  ]}
-                />
+                <div className="expense-section-heading">
+                  <h2>
+                    {tr("Các hũ")}{" "}
+                    <span className="expense-count">
+                      {rows.length}
+                      <span className="sr-only"> {tr("hũ")}</span>
+                    </span>
+                  </h2>
+                  <div className="expense-section-tools">
+                    {(future || readonly) && (
+                      <span className="expense-muted">
+                        {future ? tr("Kế hoạch") : tr("Chỉ xem")}
+                      </span>
+                    )}
+                    <span
+                      className={`expense-saving ${fundedToggle.saving ? "is-active" : ""}`}
+                    >
+                      {fundedToggle.saving && (
+                        <>
+                          <LoadingSpinner /> {tr("Đang lưu thay đổi…")}
+                        </>
+                      )}
+                    </span>
+                    {rows.length > 0 && (
+                      <ColumnPicker
+                        tableId="expenses-workspace-2"
+                        defaultHidden={defaultHiddenColumns}
+                        columns={[
+                          { id: tr("Hũ"), fixed: true },
+                          ...[
+                            tr("Mức tháng"),
+                            tr("Còn dư từ tháng trước"),
+                            tr("Cần bỏ thêm"),
+                            future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+                            tr("Đã chi"),
+                            tr("Còn lại"),
+                          ].map((id) => ({ id })),
+                          { id: tr("Thao tác"), fixed: true },
+                        ]}
+                      />
+                    )}
+                  </div>
+                </div>
               )}
               <FilterOptions
                 resetPlacement="after"
+                label={tab === "month" ? tr("Lọc, sắp xếp") : undefined}
+                before={tab === "month" && addJar("expense-list-action")}
+                after={tab === "month" && labelsButton("expense-list-action")}
                 count={
                   [
                     kind.length > 0,
@@ -776,6 +851,45 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     />{" "}
                     {tr("Gồm hũ đã ngừng")}
                   </label>
+                  {tab === "month" && rows.length > 1 && (
+                    <div className="expense-sort-control">
+                      <label>
+                        <span>{tr("Sắp xếp theo")}</span>
+                        <select
+                          value={sort.key}
+                          onChange={(e) =>
+                            setSort({
+                              ...sort,
+                              key: e.target.value as ExpenseSortKey | "",
+                            })
+                          }
+                        >
+                          <option value="">{tr("Mặc định")}</option>
+                          {expenseSortKeys.map((key) => (
+                            <option key={key} value={key}>
+                              {sortNames[key]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        className="expense-secondary"
+                        disabled={!sort.key}
+                        onClick={() =>
+                          setSort({
+                            ...sort,
+                            direction:
+                              sort.direction === "asc" ? "desc" : "asc",
+                          })
+                        }
+                      >
+                        {sort.direction === "asc"
+                          ? tr("Tăng dần")
+                          : tr("Giảm dần")}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </FilterOptions>
               {tab === "reports" ? (
@@ -794,83 +908,6 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                 />
               ) : (
                 <>
-                  <div className="expense-section-heading">
-                    <h2>{tr("Các hũ")}</h2>
-                    <div className="expense-list-actions">{listActions}</div>
-                    <div className="expense-section-tools">
-                      <span className="expense-muted">
-                        {rows.length} {tr("hũ")}
-                        {future ? tr(" · Kế hoạch") : ""}
-                        {readonly ? tr(" · Chỉ xem") : ""}
-                      </span>
-                      <span
-                        className={`expense-saving ${fundedToggle.saving ? "is-active" : ""}`}
-                      >
-                        {fundedToggle.saving && (
-                          <>
-                            <LoadingSpinner /> {tr("Đang lưu thay đổi…")}
-                          </>
-                        )}
-                      </span>
-                      {rows.length > 1 && (
-                        <div className="expense-sort-control">
-                          <label>
-                            <span>{tr("Sắp xếp theo")}</span>
-                            <select
-                              value={sort.key}
-                              onChange={(e) =>
-                                setSort({
-                                  ...sort,
-                                  key: e.target.value as ExpenseSortKey | "",
-                                })
-                              }
-                            >
-                              <option value="">{tr("Mặc định")}</option>
-                              {expenseSortKeys.map((key) => (
-                                <option key={key} value={key}>
-                                  {sortNames[key]}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                          <button
-                            type="button"
-                            className="expense-secondary"
-                            disabled={!sort.key}
-                            onClick={() =>
-                              setSort({
-                                ...sort,
-                                direction:
-                                  sort.direction === "asc" ? "desc" : "asc",
-                              })
-                            }
-                          >
-                            {sort.direction === "asc"
-                              ? tr("Tăng dần")
-                              : tr("Giảm dần")}
-                          </button>
-                        </div>
-                      )}
-                      {rows.length > 0 && (
-                        <ColumnPicker
-                          tableId="expenses-workspace-2"
-                          defaultHidden={defaultHiddenColumns}
-                          columns={[
-                            { id: tr("Hũ"), fixed: true },
-                            ...[
-                              tr("Mức tháng"),
-                              tr("Còn dư từ tháng trước"),
-                              tr("Cần bỏ thêm"),
-                              future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
-                              tr("Đã chi"),
-                              tr("Còn lại"),
-                            ].map((id) => ({ id })),
-                            { id: tr("Thao tác"), fixed: true },
-                          ]}
-                        />
-                      )}
-                    </div>
-                  </div>
                   {!readonly && waiting.length > 1 && (
                     <div className="expense-notice expense-fund-all">
                       <p>

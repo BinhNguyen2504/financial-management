@@ -72,7 +72,9 @@ test("filters stay separated from metrics and tables when collapsed, expanded an
       await page.getByRole("tab", { name: "Giao dịch", exact: true }).click();
     const filters = page.locator(".filter-options");
     await expect(filters).toBeVisible();
-    const trigger = filters.getByRole("button", { name: /^Bộ lọc/ });
+    const trigger = filters.getByRole("button", {
+      name: /^(Bộ lọc|Lọc, sắp xếp)/,
+    });
     if (page.viewportSize()!.width > 700) await expect(trigger).toBeHidden();
     else await expect(trigger).toBeVisible();
     const minimum = page.viewportSize()!.width <= 639 ? 16 : 24;
@@ -122,7 +124,7 @@ test("filters stay separated from metrics and tables when collapsed, expanded an
     ).toBeVisible();
     await check();
     const tools = (await filters
-      .locator(".filter-options-tools")
+      .getByRole("button", { name: "Đặt lại bộ lọc", exact: true })
       .boundingBox())!;
     const body = (await filters.locator(".filter-options-body").boundingBox())!;
     // Expenses places the reset row after the controls on desktop; measure
@@ -159,8 +161,8 @@ test("expense figures keep their hierarchy and section gaps at responsive widths
       const result = await page
         .locator(".expense-metrics")
         .evaluate((element) => {
-          const heading = element.querySelector("h2")!;
-          const value = element.querySelector("p")!;
+          const heading = element.querySelector(".metric h2")!;
+          const value = element.querySelector(".metric > p")!;
           // "Vì sao ra số này?" belongs to the figures above it.
           const next = element.nextElementSibling!;
           const last = next.matches(".figure-reason") ? next : element;

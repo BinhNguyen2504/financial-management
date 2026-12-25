@@ -109,7 +109,3 @@ export function RoundIcon({
 export const Chevron = () => (
   <ChevronRight className="overview-chevron" size={20} aria-hidden="true" />
 );
-
-/** An amount too long for one line on a phone may break; the rest never do. */
-export const breaks = (value: string | null) =>
-  (value !== null && value.length > 15) || undefined;

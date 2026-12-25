@@ -155,8 +155,14 @@ test("periods tabs and filters survive navigation and reset without crossing acc
   }
   await go(page, "budgets");
   const filters = page.locator(".filter-options");
-  if (await filters.getByRole("button", { name: /^Bộ lọc/ }).isVisible())
-    await filters.getByRole("button", { name: /^Bộ lọc/ }).click();
+  if (
+    await filters
+      .getByRole("button", { name: /^(Bộ lọc|Lọc, sắp xếp)/ })
+      .isVisible()
+  )
+    await filters
+      .getByRole("button", { name: /^(Bộ lọc|Lọc, sắp xếp)/ })
+      .click();
   let kindGroup = await openMultiFilter(page, "Loại hũ");
   await kindGroup
     .getByRole("checkbox", { name: "Tích lũy", exact: true })
@@ -167,8 +173,14 @@ test("periods tabs and filters survive navigation and reset without crossing acc
   await closeMultiFilter(page);
   await go(page, "overview");
   await go(page, "budgets");
-  if (await filters.getByRole("button", { name: /^Bộ lọc/ }).isVisible())
-    await filters.getByRole("button", { name: /^Bộ lọc/ }).click();
+  if (
+    await filters
+      .getByRole("button", { name: /^(Bộ lọc|Lọc, sắp xếp)/ })
+      .isVisible()
+  )
+    await filters
+      .getByRole("button", { name: /^(Bộ lọc|Lọc, sắp xếp)/ })
+      .click();
   // Both choices survive leaving and returning to the page.
   const kindTrigger = page.getByRole("button", { name: /^Loại hũ/ });
   await expect(kindTrigger).toContainText("2 đã chọn");

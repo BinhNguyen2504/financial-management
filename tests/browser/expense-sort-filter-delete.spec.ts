@@ -78,12 +78,15 @@ test("sorts jars by monthly amount in both directions and keeps the choice", asy
   page,
 }) => {
   await seed(page);
+  await openFilters(page);
   const key = page.getByRole("combobox", { name: /^Sắp xếp theo/ });
   await key.selectOption("target");
   expect(await names(page)).toEqual(["Beta", "Gamma", "Alpha"]);
   await page.getByRole("button", { name: "Tăng dần", exact: true }).click();
   expect(await names(page)).toEqual(["Alpha", "Gamma", "Beta"]);
   await page.reload();
+  await expect(page.locator(jarNames)).toHaveCount(3);
+  await openFilters(page);
   await expect(key).toHaveValue("target");
   expect(await names(page)).toEqual(["Alpha", "Gamma", "Beta"]);
   await key.selectOption("");
@@ -245,7 +248,10 @@ test("the delete-usage confirmation keeps its preview table inside the dialog", 
       .click();
     await expect(dialog.getByText("Du lịch").first()).toBeVisible();
     const box = (await dialog.boundingBox())!;
-    expect(box.width).toBeLessThanOrEqual(viewport.width - 8);
+    // A sheet uses the whole width of a phone; a card keeps its margins.
+    expect(box.width).toBeLessThanOrEqual(
+      viewport.width <= 700 ? viewport.width : viewport.width - 8,
+    );
     // The preview must get a real width instead of the 480px confirmation box.
     if (viewport.width >= 1000) expect(box.width).toBeGreaterThan(600);
     const overflow = await dialog

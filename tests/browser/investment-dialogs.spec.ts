@@ -155,7 +155,7 @@ test("investment forms align every transaction type at narrow, tablet, desktop a
         `${viewport.width}/${kind}`,
       ).toBeLessThanOrEqual(1);
       for (const height of measurements.heights)
-        expect(Math.abs(height - 46), `${viewport.width}/${kind}`).toBeLessThan(
+        expect(Math.abs(height - 50), `${viewport.width}/${kind}`).toBeLessThan(
           1,
         );
       if (viewport.width >= 640) {

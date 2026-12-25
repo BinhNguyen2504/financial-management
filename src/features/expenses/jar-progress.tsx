@@ -36,9 +36,14 @@ export function JarProgress({
   const used = ratio(row.spent, row.target);
   return (
     <span className={`jar-progress ${used > 100 ? "is-over" : ""}`}>
-      {tr("Đã dùng")}{" "}
-      {used.toLocaleString(numberLocale, { maximumFractionDigits: 1 })}
-      {tr("% mức tháng")}
+      <span className="jar-track" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, used)}%` }} />
+      </span>
+      <span>
+        <span className="jar-progress-word">{tr("Đã dùng")} </span>
+        {used.toLocaleString(numberLocale, { maximumFractionDigits: 1 })}%
+        <span className="jar-progress-word">{tr(" mức tháng")}</span>
+      </span>
     </span>
   );
 }

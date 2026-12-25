@@ -91,8 +91,8 @@ function AccountOverview({
     !expenses.data.empty &&
     !!expenses.data.total;
   return (
-    <div className="zen-overview overview-workspace" data-joined={joined}>
-      <header className="overview-heading">
+    <div className="zen-overview overview-workspace">
+      <header className="page-top overview-heading" data-joined={joined}>
         <DateLine locale={locale} />
         <HelpPageTitle>{t("Tổng quan")}</HelpPageTitle>
         <Garden variant="jar" />

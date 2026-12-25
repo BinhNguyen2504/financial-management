@@ -167,9 +167,13 @@ test("a funded and an unfunded jar look different without relying on colour alon
     (page.viewportSize()?.width ?? 0) >= 900 ? "Đã bỏ tiền" : "Vừa chi",
   );
   await expect(unfunded.first()).toContainText("Chưa bỏ tiền");
-  // Table rows paint their cells, cards paint themselves.
+  // Table rows paint their cells; in the list the action beside the jar differs.
   const paint = (el: Element) =>
-    getComputedStyle(el.matches("tr") ? el.children[1] : el).backgroundColor;
+    getComputedStyle(
+      el.matches("tr")
+        ? el.children[1]
+        : el.querySelector(".expense-spend-button, .expense-fund-button")!,
+    ).backgroundColor;
   const [a, b] = await Promise.all([
     funded.first().evaluate(paint),
     unfunded.first().evaluate(paint),

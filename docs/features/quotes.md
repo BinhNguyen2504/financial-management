@@ -41,3 +41,5 @@ Theo yêu cầu chủ dự án, lời nhắn ở Tổng quan (đầu trang hoặ
 - Âm lịch tính tại chỗ bằng `src/domain/shared/lunar-calendar.ts` (thuật toán Hồ Ngọc Đức, múi giờ UTC+7), không gọi mạng, không thêm thư viện. Ngày và giờ đọc theo `Asia/Ho_Chi_Minh` dù máy đặt múi giờ khác. Kiểm bằng `tests/lunar-calendar.test.ts`: Tết 2023–2027, tháng 2 nhuận 2023, tháng 6 nhuận 2025, Trung thu 2024, ranh giới nửa đêm.
 - Dòng ngày dùng `useSyncExternalStore`: SSR và lần render đầu là khung chờ rỗng, có giờ sau khi hydrate, nên không lệch hydration. `<time datetime>` cho ngày và giờ.
 - Card hẹp (≤560px, theo container) đưa âm lịch xuống dòng riêng; ở 320–360px ngày, giờ và âm lịch mỗi phần một dòng. Dấu "·" có bề rộng cố định và bị cắt ở mép trái, nên không dòng nào mở đầu bằng dấu này ở mọi bề rộng và ngôn ngữ. Trang khác, landing preview và trang đăng nhập không có dòng ngày.
+
+Từ 25/12/2026, trang Chi tiêu không hiện thẻ lời nhắn vì danh sách hũ cần chỗ. Các trang khác không đổi.

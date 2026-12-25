@@ -1,28 +1,17 @@
 "use client";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FigureReason } from "@/components/figure-reason";
-import { JarVessel } from "@/components/jar-vessel";
-import { MoneyFigure, useMoney, useMoneyHidden } from "@/components/privacy";
+import { breaks, PageHero } from "@/components/page-hero";
+import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { jarLevel } from "@/domain/expenses/balance";
 import type { WidgetId } from "@/domain/overview/layout";
 import { spendPace } from "@/domain/overview/pace";
 import type { OverviewData } from "@/domain/overview/summary";
 import { useI18n } from "@/i18n/provider";
 import { formatMonthOnly } from "@/i18n/format";
-import { breaks, Chevron } from "./figures";
+import { Chevron } from "./figures";
 
 type Expenses = OverviewData["expenses"];
-
-/** Roughly how wide the amount is, in ems, so that it fills its line and fits. */
-const figureWidth = (value: string) =>
-  Number(
-    (
-      value.length * 0.6 +
-      Math.floor((value.length - 1) / 3) * 0.25 +
-      0.7
-    ).toFixed(2),
-  );
 
 /** The main number, what a day can take, the jar, and how the number comes about. */
 export function SpendingHero({
@@ -33,103 +22,95 @@ export function SpendingHero({
   today: string;
 }) {
   const { t, locale, numberLocale } = useI18n("overview"),
-    money = useMoney(),
-    hidden = useMoneyHidden();
+    money = useMoney();
   const number = (n: number) => new Intl.NumberFormat(numberLocale).format(n);
   const main = v.left ?? v.reserve ?? "0";
   return (
-    <div
+    <PageHero
       className="overview-hero"
-      // From 100 million up, a phone needs the whole width.
-      data-long={(!hidden && main.length > 8) || undefined}
-      style={{ "--figure-em": hidden ? 5 : figureWidth(main) } as CSSProperties}
+      label={
+        v.left === null && v.reserve !== null
+          ? t("Đang để dành")
+          : t("Còn tiêu được trong {0}", {
+              0: formatMonthOnly(today, locale),
+            })
+      }
+      value={main}
+      level={
+        v.month && v.left
+          ? jarLevel(v.left, {
+              available: v.month.held,
+              target: v.month.target,
+            })
+          : undefined
+      }
+      reason={
+        v.month &&
+        v.left && (
+          <FigureReason
+            lines={[
+              { label: t("Còn dư từ tháng trước"), value: v.month.opening },
+              {
+                label: t("Đã bỏ vào hũ chi tháng này"),
+                value: v.month.added,
+                href: "/budgets",
+              },
+              {
+                label: t("Đã chi từ các hũ đó"),
+                value: v.month.spent,
+                minus: true,
+                href: "/budgets",
+              },
+            ]}
+            total={{ label: t("Còn tiêu được"), value: v.left }}
+            notes={[
+              v.daily && (
+                <>
+                  {t(
+                    v.daily.fixed > 0
+                      ? "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định."
+                      : v.daily.chosen
+                        ? "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay."
+                        : "Số mỗi ngày chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.",
+                    { 0: number(v.daily.days), 1: number(v.daily.fixed) },
+                  )}{" "}
+                  <Link href="/budgets?add=fixed">
+                    {t(v.daily.chosen ? "Đổi hũ cố định" : "Chọn hũ cố định")}
+                  </Link>
+                </>
+              ),
+              v.main && t("Mức tháng: {0}.", { 0: money(v.main.target) }),
+              BigInt(v.month.savingsSpent) > 0n &&
+                t("Đã chi chưa gồm {0} lấy từ hũ tích lũy.", {
+                  0: money(v.month.savingsSpent),
+                }),
+              v.reserve !== null &&
+                BigInt(v.reserve) > 0n &&
+                t(
+                  "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.",
+                  { 0: money(v.reserve) },
+                ),
+              v.pending > 0 &&
+                t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
+            ]}
+          />
+        )
+      }
     >
-      <dl>
-        <div className="overview-value-main">
-          <dt>
-            {v.left === null && v.reserve !== null
-              ? t("Đang để dành")
-              : t("Còn tiêu được trong {0}", {
-                  0: formatMonthOnly(today, locale),
-                })}
-          </dt>
-          <dd data-breaks={breaks(main)}>
-            <MoneyFigure value={main} />
+      {v.daily && (
+        <div className="page-hero-more">
+          <dt className="sr-only">{t("Còn được tiêu mỗi ngày")}</dt>
+          <dd>
+            {money(v.daily.amount)}{" "}
+            <span>
+              {t("mỗi ngày, còn {0} ngày", {
+                0: number(v.daily.days),
+              })}
+            </span>
           </dd>
         </div>
-        {v.daily && (
-          <div className="overview-value">
-            <dt className="sr-only">{t("Còn được tiêu mỗi ngày")}</dt>
-            <dd>
-              {money(v.daily.amount)}{" "}
-              <span>
-                {t("mỗi ngày, còn {0} ngày", {
-                  0: number(v.daily.days),
-                })}
-              </span>
-            </dd>
-          </div>
-        )}
-      </dl>
-      {v.month && v.left && (
-        <JarVessel
-          size="large"
-          level={jarLevel(v.left, {
-            available: v.month.held,
-            target: v.month.target,
-          })}
-        />
       )}
-      {v.month && v.left && (
-        <FigureReason
-          lines={[
-            { label: t("Còn dư từ tháng trước"), value: v.month.opening },
-            {
-              label: t("Đã bỏ vào hũ chi tháng này"),
-              value: v.month.added,
-              href: "/budgets",
-            },
-            {
-              label: t("Đã chi từ các hũ đó"),
-              value: v.month.spent,
-              minus: true,
-              href: "/budgets",
-            },
-          ]}
-          total={{ label: t("Còn tiêu được"), value: v.left }}
-          notes={[
-            v.daily && (
-              <>
-                {t(
-                  v.daily.fixed > 0
-                    ? "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định."
-                    : v.daily.chosen
-                      ? "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay."
-                      : "Số mỗi ngày chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.",
-                  { 0: number(v.daily.days), 1: number(v.daily.fixed) },
-                )}{" "}
-                <Link href="/budgets?add=fixed">
-                  {t(v.daily.chosen ? "Đổi hũ cố định" : "Chọn hũ cố định")}
-                </Link>
-              </>
-            ),
-            v.main && t("Mức tháng: {0}.", { 0: money(v.main.target) }),
-            BigInt(v.month.savingsSpent) > 0n &&
-              t("Đã chi chưa gồm {0} lấy từ hũ tích lũy.", {
-                0: money(v.month.savingsSpent),
-              }),
-            v.reserve !== null &&
-              BigInt(v.reserve) > 0n &&
-              t(
-                "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.",
-                { 0: money(v.reserve) },
-              ),
-            v.pending > 0 &&
-              t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
-          ]}
-        />
-      )}
-    </div>
+    </PageHero>
   );
 }
 
@@ -152,7 +133,7 @@ export function SpendingPace({
   return (
     <>
       {v.main && (
-        <dl className="overview-pair">
+        <dl className="figure-pair">
           <div>
             <dt>{t("Đã chi")}</dt>
             <dd data-breaks={breaks(v.main.spent)}>{money(v.main.spent)}</dd>

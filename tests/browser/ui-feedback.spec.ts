@@ -226,7 +226,7 @@ test("financial layouts align values and actions across themes and viewport size
           ),
           `${route}/${width}/${colorScheme}`,
         ).toBe(true);
-        if (route === "budgets" && width >= 768) {
+        if (route === "budgets" && width >= 900) {
           const alignment = await page
             .locator(".expense-desktop-table")
             .evaluate((el) => {

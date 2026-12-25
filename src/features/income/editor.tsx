@@ -128,16 +128,11 @@ function IncomeEditorForm({
           onChange={changed}
         >
           {frame?.header(leave, busy || uncertain)}
-          {frame ? (
-            <div className="form-tools">
-              {help}
-              <RequiredFieldsNote />
-            </div>
-          ) : (
-            !deleting && <RequiredFieldsNote />
-          )}
+          <div className="form-tools">
+            {help}
+            {!deleting && <RequiredFieldsNote />}
+          </div>
           <PrivacyReveal />
-          {!frame && help}
           {error && (
             <div
               ref={errorRef}

@@ -320,15 +320,6 @@ button:disabled {
   max-width: 65ch;
   line-height: 1.65;
 }
-.expense-metrics .metric {
-  padding: 20px;
-}
-.expense-metrics h2 {
-  font-size: var(--font-size-14);
-}
-.expense-metrics p {
-  font-weight: var(--weight-medium);
-}
 .expense-filters select,
 .expense-form input,
 .expense-form textarea,
@@ -772,9 +763,6 @@ button:disabled {
   }
   .chart-legend button {
     font-size: var(--font-size-14);
-  }
-  .expense-metrics .metric {
-    padding: 16px 12px;
   }
   .expense-page-heading > .garden-art {
     flex-basis: 100px;

@@ -9,9 +9,6 @@
 .animated-details.figure-reason > summary:focus-visible {
   outline-offset: 4px;
 }
-.expense-metrics + .figure-reason {
-  margin-top: 8px;
-}
 /* One row per part of the sum, whatever the card around it does with lists. */
 .app-shell .figure-reason dl {
   display: block;

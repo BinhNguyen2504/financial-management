@@ -181,8 +181,11 @@ export const expenses = {
   "Mức tháng": "Monthly plan",
   "Số dư dự kiến": "Projected balance",
   hũ: "jars",
-  " · Kế hoạch": " · Planned",
-  " · Chỉ xem": " · View only",
+  "Chỉ xem": "View only",
+  "để dành": "set aside",
+  "Lọc, sắp xếp": "Filter, sort",
+  "Hũ tích lũy: mức tháng {0}, đã bỏ vào {1}, đã dùng {2} trong tháng.":
+    "Savings jars: monthly level {0}, put in {1}, used {2} this month.",
   "Thao tác": "Actions",
   "Các hũ trong": "Jars in",
   Vượt: "Over",
@@ -196,7 +199,7 @@ export const expenses = {
   "Kế hoạch cho tháng tới": "Plan for next month",
   "Chưa đặt mức tháng": "No monthly plan set",
   "Đã dùng": "Used",
-  "% mức tháng": "% of monthly plan",
+  " mức tháng": " of monthly plan",
   "Chưa tải được dữ liệu. Hãy thử lại.": "Could not load data. Try again.",
   "Không gian tài chính của bạn": "Your financial workspace",
   "Bình tâm hôm nay.": "Calm today.",
@@ -483,7 +486,6 @@ export const expenses = {
   "{0}: {1}": "{0}: {1}",
   "{0}: {1} · tháng này nhiều hơn {2}%": "{0}: {1} · this month {2}% more",
   "{0}: {1} · tháng này ít hơn {2}%": "{0}: {1} · this month {2}% less",
-  "Cần bỏ thêm vào hũ": "Still to put into jars",
   "Các hũ": "Jars",
   "{0} hũ chưa được bỏ tiền tháng này.": "{0} jars are not funded this month.",
   "Bỏ tiền vào tất cả · {0}": "Fund them all · {0}",
@@ -549,7 +551,6 @@ export const expenses = {
   "Đang để dành": "Set aside",
   "Còn lại cuối tháng": "Left at month end",
   "Trong hũ tích lũy": "In accumulation jars",
-  "Đã dùng {0} trong tháng": "{0} used this month",
   "Chỉ tính các hũ chi trong tháng. {0} đang để dành trong hũ tích lũy được tách riêng, vì tiền đó dành cho đợt chi sau.":
     "Counts spending jars only. {0} set aside in accumulation jars is shown separately, because that money is for later.",
   "{0} hũ chưa ghi khoản chi, đang tính là còn nguyên.":

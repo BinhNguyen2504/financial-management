@@ -2,6 +2,7 @@
 import { useI18n } from "@/i18n/provider";
 
 import "@/components/dialog-content.css";
+import "@/components/dialog-frame.css";
 import { holdBack, setTopDialog } from "@/components/dialog-history";
 import { focusInvalidNumber } from "@/components/localized-input";
 import { focusPointerControl } from "@/components/pointer-focus";
@@ -12,6 +13,8 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 // Each open dialog with how to ask it to close, in the order they were opened.
 const openDialogs = new Map<HTMLDialogElement, { current: () => void }>();
 let previousOverflow = "";
+// When the last open dialog went away; one that opens at once takes its place.
+let emptiedAt = -Infinity;
 setTopDialog(() => [...openDialogs.values()].at(-1)?.current);
 
 function updateDialogStack() {
@@ -106,6 +109,9 @@ export function Modal({
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
     }
+    // Changing what "Ghi" records swaps the form; it should not slide in again.
+    if (openDialogs.size === 0 && performance.now() - emptiedAt < 100)
+      element.dataset.swapped = "";
     openDialogs.set(element, askToClose);
     element.showModal();
     holdBack();
@@ -153,9 +159,10 @@ export function Modal({
       element.close();
       openDialogs.delete(element);
       updateDialogStack();
-      if (openDialogs.size === 0)
+      if (openDialogs.size === 0) {
+        emptiedAt = performance.now();
         document.body.style.overflow = previousOverflow;
-      else holdBack();
+      } else holdBack();
       // React may remove the dialog before its passive cleanup; restore focus explicitly.
       const returnTarget = trigger?.isConnected
         ? trigger.getClientRects().length

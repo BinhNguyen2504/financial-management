@@ -533,4 +533,12 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Dòng bấm được cả hàng.** Biểu tượng, tên, số tiền bên phải và mũi tên; không có nút "Mở" riêng.
 - **Bộ chọn tháng** (`components/period-picker.tsx`) dùng chung cho Chi tiêu, Thu nhập, Tiết kiệm và Báo cáo: `‹ Tháng 12/2026 ›`. Hai mũi tên lùi hoặc tới một tháng. Bấm tên tháng thì mở bảng 12 tháng và danh sách năm, nên đi tới tháng xa vẫn nhanh. Chọn năm chỉ lật bảng sang năm đó; bấm tháng thì trang mới chuyển. Tháng ngoài phạm vi bị khóa; phím mũi tên đi giữa các tháng, Escape hoặc bấm ra ngoài để đóng. "Về kỳ hiện tại" giữ nguyên. Báo cáo theo quý và năm giữ ô chọn cũ.
 - **Form nhập liệu vẫn dùng hai ô Năm và Tháng**, vì ở đó người dùng điền chứ không lật xem.
-- Các trang khác và hộp thoại đổi theo cùng kiểu sau khi chủ dự án xem Tổng quan trên iPhone.
+- Chi tiêu và hộp thoại đã theo cùng kiểu, xem mục dưới. Các trang khác làm tiếp theo thứ tự trong [bàn giao](HANDOFF.md).
+
+## Chi tiêu mới và khung hộp thoại — 25/12/2026
+
+- **Phần đầu dùng chung** ở `components/page-hero.tsx`: một số chính, chiếc hũ, phần giải thích và thẻ trắng chứa các số phụ. Tổng quan và Chi tiêu dùng cùng một thành phần; trang mới dùng lại, không vẽ riêng. `.page-top` nối tiêu đề, tháng và tab vào nền đậm trên điện thoại.
+- **Viền focus trên nền đậm có màu chữ của nền đó.** Viền xanh mặc định không nhìn thấy trên nền xanh.
+- **Hộp thoại trên điện thoại (tới 700px) là tấm trượt từ mép dưới:** rộng hết màn hình, bo góc trên 28px, cao tối đa 90% phần nhìn thấy, chừa vùng an toàn và bàn phím. Bảng Hướng dẫn và màn hình rộng hơn vẫn là thẻ ở giữa. Quy tắc này thay lề hai bên của hộp thoại điện thoại trước đây.
+- **Một khuôn cho mọi form** (`components/dialog-frame.css`): ô nhập có nền, cao 50px; phần của form dài phân bằng tiêu đề, không bằng khung; một nút chính nổi bật; nội dung mờ dần dưới hàng nút thay cho đường kẻ. Module không đặt lại các giá trị này.
+- **Giữ nguyên:** đủ ô nhập, bản nháp, hỏi trước khi bỏ, chống ghi hai lần, thứ tự focus, nút Back đóng hộp thoại trước, chỗ hiện thông báo. Giảm chuyển động thì tấm trượt hiện ngay.

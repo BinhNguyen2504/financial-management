@@ -144,21 +144,23 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
             onSubmit={prepare}
             onChange={changeForm}
           >
-            <RequiredFieldsNote />
+            <div className="form-tools">
+              <HelpButton
+                pageId="budgets"
+                sectionId={
+                  editor.mode === "label" || editor.mode === "deleteLabel"
+                    ? "classification"
+                    : editor.mode === "month"
+                      ? "balance"
+                      : editor.mode === "closeYear"
+                        ? "closed-year"
+                        : "jar-types"
+                }
+                label={tr("Hiểu hũ và cách tính tiền")}
+              />
+              <RequiredFieldsNote />
+            </div>
             <PrivacyReveal />
-            <HelpButton
-              pageId="budgets"
-              sectionId={
-                editor.mode === "label" || editor.mode === "deleteLabel"
-                  ? "classification"
-                  : editor.mode === "month"
-                    ? "balance"
-                    : editor.mode === "closeYear"
-                      ? "closed-year"
-                      : "jar-types"
-              }
-              label={tr("Hiểu hũ và cách tính tiền")}
-            />
             <FormErrorSummary errors={fieldErrors} prefix="expense-field-" />
             <ExpenseEditorFields controller={controller} />
             <ExpenseEditorPreview controller={controller} />

@@ -34,7 +34,7 @@ async function reviewAccount(page: Page) {
   }
 }
 
-test("a long phone jar list folds the jars that need nothing today", async ({
+test("a long phone jar list puts jars that need attention first and can fold the rest", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "The card list is phone-only.");
@@ -46,8 +46,11 @@ test("a long phone jar list folds the jars that need nothing today", async ({
   const hidden = await rest.locator(".expense-jar-card").count();
   expect(hidden).toBeGreaterThan(6);
   await expect(rest.locator("summary")).toHaveText(`Các hũ khác (${hidden})`);
-  await cards.screenshot({ path: info.outputPath("budgets-folded.png") });
+  // Every jar is one tap away at first; the list still folds.
+  await expect(rest.locator(".expense-jar-open").first()).toBeVisible();
+  await rest.locator("summary").click();
   await expect(rest.locator(".expense-jar-open").first()).toBeHidden();
+  await cards.screenshot({ path: info.outputPath("budgets-folded.png") });
   await rest.locator("summary").click();
   await expect(rest.locator(".expense-jar-open").first()).toBeVisible();
   await expect(page.locator(".expense-jar-card")).toHaveCount(18);

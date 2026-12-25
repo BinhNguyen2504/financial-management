@@ -160,12 +160,8 @@ test("all jars are funded at once, then one amount records spending and can be u
   await expect(attention).toContainText("Ăn uống chỉ còn 500.000");
   const first = page.locator("[data-widget]").first();
   await expect(first).toHaveAttribute("data-widget", "expenses");
-  await expect(first.locator(".overview-value-main")).toContainText(
-    "Còn tiêu được",
-  );
-  await expect(first.locator(".overview-value-main dd")).toContainText(
-    "1.300.000",
-  );
+  await expect(first.locator(".page-hero-main")).toContainText("Còn tiêu được");
+  await expect(first.locator(".page-hero-main dd")).toContainText("1.300.000");
   await capture(page, info, "05-overview");
   await page.screenshot({
     path: info.outputPath("05-overview-full.png"),
@@ -282,7 +278,7 @@ test("phones get a bottom bar, with the menu in its last place", async ({
 
   // The end of the page is never under the bar.
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  const last = (await page.locator("footer").last().boundingBox())!;
+  const last = (await page.locator("main").boundingBox())!;
   const top = (await page.locator(".bottom-nav").boundingBox())!.y;
   expect(last.y + last.height).toBeLessThanOrEqual(top + 1);
 
@@ -319,16 +315,14 @@ test("phones get a bottom bar, with the menu in its last place", async ({
   await expect(page).toHaveURL(/\/funds$/);
 });
 
-test("the main number comes first and the quote closes the page", async ({
-  page,
-}, info) => {
+test("the main number comes first on Budgets", async ({ page }, info) => {
   await seeded(page);
-  const metric = page.locator(".expense-metrics .metric").first();
+  const metric = page.locator(".expense-metrics .page-hero");
   await expect(metric).toContainText("Còn tiêu được");
   const heading = (await page.locator("h1").boundingBox())!;
   const number = (await metric.boundingBox())!;
-  const note = (await page.locator("main > .daily-note").boundingBox())!;
-  expect(note.y).toBeGreaterThan(number.y);
+  // The daily words stay on the other pages; here the jars need the room.
+  await expect(page.locator("main .daily-note")).toHaveCount(0);
   if (info.project.name === "mobile") {
     expect(number.y).toBeLessThanOrEqual(300);
     const rows = page.locator(".expense-jar-open:visible");
@@ -375,8 +369,8 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
   await seeded(page);
   await page.getByRole("button", { name: /^Bỏ tiền vào tất cả/ }).click();
   await expect(page.locator(".expense-fund-all")).toHaveCount(0);
-  const metric = page.locator(".expense-metrics .metric").first();
-  await expect(metric.locator("h2")).toHaveText("Còn tiêu được");
+  const metric = page.locator(".expense-metrics .page-hero-main");
+  await expect(metric.locator("dt")).toHaveText("Còn tiêu được");
   await expect(metric).toContainText("4.800.000");
   // Money set aside is a number of its own, never part of what can be spent.
   const reserve = page.locator(".expense-metrics .metric").nth(1);
@@ -387,9 +381,8 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
     .locator(".expense-metrics .metric")
     .filter({ hasText: "Đã bỏ vào" });
   await expect(put).toContainText("4.800.000");
-  await expect(put).toContainText("Hũ tích lũy: 500.000 ₫");
   if (info.project.name === "desktop") {
-    // Six figures on a small laptop: no amount may break onto a second line.
+    // Four figures on a small laptop: no amount may break onto a second line.
     await page.setViewportSize({ width: 1200, height: 900 });
     const lines = await page
       .locator(".expense-metrics .metric > p")
@@ -404,7 +397,7 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
             : 2;
         }),
       );
-    expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(lines).toEqual([1, 1, 1, 1]);
     await page.setViewportSize({ width: 1440, height: 1000 });
   }
   const reason = page.locator(".figure-reason");
@@ -413,12 +406,11 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
     "4.800.000",
   );
   await expect(reason).toContainText("500.000 ₫ đang để dành");
+  await expect(reason).toContainText("đã bỏ vào 500.000 ₫");
   // The page shows the result before every jar is saved; leaving now loses some.
   await expect(page.getByText(/^Đã bỏ tiền vào \d+ hũ\.$/)).toBeVisible();
   await page.goto("/overview");
-  const first = page.locator(
-    '[data-widget="expenses"] .overview-value-main dd',
-  );
+  const first = page.locator('[data-widget="expenses"] .page-hero-main dd');
   await expect(first).toContainText("4.800.000");
   const card = page.locator('[data-widget="expenses"]');
   await expect(card).toContainText("Tiền đã có trong hũ");

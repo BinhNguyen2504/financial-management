@@ -17,7 +17,8 @@ import { enterTestLoginCode } from "./helpers/test-email-login";
 
 /** Visible button labels that break onto a second line, or an icon pushed
  * above its label in a row button. The bottom bar stacks icon over label on
- * purpose and is skipped. */
+ * purpose and is skipped; so does the amount under "Bỏ tiền vào" beside a jar,
+ * as long as neither the words nor the amount break. */
 function wrappedButtons(page: Page) {
   return page.evaluate(() => {
     const found: string[] = [];
@@ -38,10 +39,16 @@ function wrappedButtons(page: Page) {
           .filter((r) => r.width > 1)
           .map((r) => r.top)
           .sort((a, b) => a - b);
-        if (tops.some((top, i) => i > 0 && top - tops[i - 1] > 4))
+        const breaks = tops.filter((top, i) => i > 0 && top - tops[i - 1] > 4);
+        const allowed = el.matches(".expense-jar-card > .expense-fund-button")
+          ? 1
+          : 0;
+        if (breaks.length > allowed)
           found.push(el.innerText.replace(/\s+/g, " ").trim());
       }
-      const icon = el.querySelector(":scope > svg");
+      const icon = [...el.querySelectorAll(":scope > svg")].find(
+        (svg) => svg.getBoundingClientRect().width > 0,
+      );
       const label = [...el.childNodes].find(
         (n) => n.nodeType === 3 && n.textContent?.trim(),
       );

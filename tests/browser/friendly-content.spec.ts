@@ -224,7 +224,7 @@ test("overview guidance preserves money privacy across themes and text zoom", as
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
-  await expect(page.locator(".overview-value-main").first()).not.toContainText(
+  await expect(page.locator(".page-hero-main").first()).not.toContainText(
     "25.100.000",
   );
   expect(
