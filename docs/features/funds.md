@@ -166,3 +166,15 @@ Hệ số `"0"` của `rainy_day`/`sinking` nghĩa là chưa dùng quỹ đó (m
 ## Một hàng nút trên điện thoại — 25/12/2026
 
 Trên điện thoại, **Nơi giữ tiền** và **Điều chỉnh mục tiêu** nằm trong **Thao tác khác**, cạnh **Ghi giao dịch**. Máy tính giữ nguyên ba nút ([đợt 9, phần B](ux-round-9b.md#đầu-trang-gọn-trên-điện-thoại--25122026)).
+
+## Giao diện mới — 25/12/2026
+
+Trang theo cùng kiểu với các sổ khác ([quy ước](../04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026)).
+
+- **Số chính là số tháng đủ sống:** "Nếu ngừng có thu nhập, bạn đủ sống 4,5 tháng", kèm số tiền của Quỹ khẩn cấp và mức cần mỗi tháng. Mỗi chiếc hũ nhỏ là một tháng của mục tiêu, tối đa 12 hũ. Khi chưa có mức sinh hoạt, trang nói cần gì để tính.
+- Thẻ trắng mở đầu bằng **Ghi giao dịch** và **Thao tác khác**, rồi tới Tổng dự phòng, Tổng mục tiêu và số còn thiếu.
+- **Việc nên làm tiếp** có nút Thêm tiền cho đúng quỹ. Ba thẻ quỹ giữ hình theo chủ đề, Chi tiết và Thêm tiền.
+- Mức sinh hoạt tháng và các hũ tạo ra nó, lịch sử, lọc và nơi giữ tiền vẫn ở trên trang.
+- Phần trăm bỏ số 0 thừa: "50%" thay cho "50,00%".
+
+Không đổi cách tính, dữ liệu hay API.

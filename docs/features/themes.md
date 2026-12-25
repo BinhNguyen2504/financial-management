@@ -128,3 +128,9 @@ Bộ bảy câu đổi theo ngày được thay bằng 200 câu tự viết Vi�
 ### Font quote tiếng Việt — 04/11/2026
 
 Noto Serif italic 400 với latin/vietnamese thay font serif sẵn có trên thiết bị. Dấu, khoảng chữ và khoảng dòng dùng cùng cấu hình trên năm theme; quote trong preview dùng cùng component. Xem [quote](quotes.md).
+
+## Bảng chọn gọn trong Cài đặt — 25/12/2026
+
+- Ngôn ngữ, chế độ hiển thị và chủ đề nằm chung thẻ **Ngôn ngữ và giao diện**. Chế độ hiển thị là ba nút cạnh nhau; năm chủ đề là năm hình tròn trên một hàng.
+- Mô tả chỉ hiện cho chủ đề đang chọn. Tên đầy đủ, ví dụ "Khu vườn — Xanh lục", vẫn là tên của từng nút cho trình đọc màn hình; chủ đề đang chọn có viền và dấu chọn.
+- Khóa lưu, màu và cách áp dụng không đổi.

@@ -172,7 +172,7 @@ async function expectLedgerLayout(ledger: Locator) {
       expect(size).toBeGreaterThanOrEqual(44);
     }
     if (row.width > 480) expect(row.amountCenterOffset).toBeLessThan(2);
-    if (row.width > 700) expect(row.actionCenterOffset).toBeLessThan(2);
+    if (row.width > 540) expect(row.actionCenterOffset).toBeLessThan(2);
   }
   const edges = measurements.map((row) => row.amountRight);
   expect(Math.max(...edges) - Math.min(...edges)).toBeLessThan(2);
@@ -319,7 +319,7 @@ for (const locale of ["vi", "en"] as const) {
     const editName = english ? "Edit transaction" : "Sửa giao dịch";
     const voidName = english ? "Void transaction" : "Hủy giao dịch";
     const closeName = english ? "Close" : "Đóng";
-    const ledger = page.locator(".fund-workspace > .panel .fund-ledger");
+    const ledger = page.locator(".fund-workspace .panel .fund-ledger");
     await expect(ledger.locator(".fund-transaction")).toHaveCount(4);
 
     for (const width of [1440, 768, 390, 320]) {
@@ -662,9 +662,7 @@ for (const progressTheme of ["gold", "fire", "earth"] as const)
     await expect(page.locator(".fund-workspace")).not.toContainText(
       "27.000.000",
     );
-    await expect(page.locator('[data-fund="emergency"]')).toContainText(
-      "50,00%",
-    );
+    await expect(page.locator('[data-fund="emergency"]')).toContainText("50%");
     await page
       .locator('[data-fund="emergency"]')
       .getByRole("button", { name: "Thêm tiền", exact: true })
@@ -728,9 +726,7 @@ for (const progressTheme of ["gold", "fire", "earth"] as const)
     await expect(
       page.locator('[data-fund="emergency"] .fund-scene'),
     ).toHaveAttribute("data-progress", "1");
-    await expect(page.locator('[data-fund="emergency"]')).toContainText(
-      "200,00%",
-    );
+    await expect(page.locator('[data-fund="emergency"]')).toContainText("200%");
     await expect(page.locator('[data-fund="emergency"]')).toContainText(
       "Vượt mục tiêu",
     );

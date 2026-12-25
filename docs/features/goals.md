@@ -100,3 +100,14 @@ Khi chưa có mục tiêu nào, đầu trang không hiện nút "Tạo mục ti�
 ## Khối số chính — 25/12/2026
 
 Khi có từ hai mục tiêu, đầu trang hiện mục tiêu đang theo đuổi đứng đầu thứ tự ưu tiên mà chưa đủ tiền: số đã có, còn thiếu và cần góp mỗi tháng. Trang vẫn không cộng các mục tiêu lại. Đổi mục tiêu hiện ở đây bằng **Sắp xếp ưu tiên** ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).
+
+## Giao diện mới — 25/12/2026
+
+Trang theo cùng kiểu với các sổ khác ([quy ước](../04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026)).
+
+- **Số chính là mục tiêu ưu tiên nhất còn thiếu tiền**, theo đúng thứ tự người dùng xếp, kèm hũ có mực nước, phần trăm và hạn.
+- Thẻ trắng có **Góp tiền** cho mục tiêu đó và **Tạo mục tiêu**, số còn thiếu và số cần góp mỗi tháng.
+- Khi mức định góp không kịp hạn, thẻ nói thiếu bao nhiêu và có nút **Đổi mức góp hoặc hạn**.
+- Mỗi thẻ mục tiêu có mực nước riêng; chạm cả thẻ để mở. Trên điện thoại, tìm, trạng thái và tải lại nằm trong nút **Tìm, lọc**.
+
+Không đổi thứ tự ưu tiên, cách tính, dữ liệu hay API.

@@ -183,3 +183,7 @@ Backup giữ V3; dữ liệu nơi giữ của Quỹ có thể thêm `savings` v�
 ## Xóa hẳn tài khoản — 25/12/2026
 
 Làm trống dữ liệu giữ lại tài khoản, hồ sơ, bố cục Tổng quan và nhật ký nhập/làm trống. Bốn bảng `overview_layouts`, `data_imports`, `data_resets`, `data_generations` vẫn tham chiếu `auth.users`, nên chỉ xóa người dùng trong Supabase sẽ bị từ chối. Chủ dự án dùng [tệp SQL và các bước](../operations/delete-account.md); ứng dụng chưa có nút tự xóa. Bảng mới có `owner_id` phải được thêm vào tệp này.
+
+## Cài đặt theo giao diện mới — 25/12/2026
+
+Trang Cài đặt dùng phần đầu trang chung; bốn lối tắt nằm ngay đầu trang. Sao lưu, khôi phục, danh sách mục đang có dữ liệu, cài lên màn hình chính và làm trống dữ liệu giữ nguyên các bước. Hai thẻ Sao lưu và Khôi phục trên máy tính cao theo nội dung của mình. Xem [quy ước](../04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026).

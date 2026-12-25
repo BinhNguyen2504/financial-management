@@ -170,9 +170,9 @@ test("theme cards support keyboard, shared display mode, reload and cross-tab sy
   await expect(
     page.locator('meta[name="theme-color"][content="#241F1A"]'),
   ).not.toHaveAttribute("media");
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
   // Native engines may enter a radio group at a different member. Verify that
-  // Tab reaches the display group and Space selects the focused mode.
+  // the display group comes just before the themes and Space selects a mode.
   const focusedMode = page.locator('input[name="theme"]:focus');
   await expect(focusedMode).toHaveCount(1);
   const entryMode = await focusedMode.inputValue();

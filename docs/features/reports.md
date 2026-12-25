@@ -92,3 +92,15 @@ Mỗi bảng trong mọi tab có card riêng với viền và khoảng cách 24p
 - Các lưu ý về số liệu gom vào một mục "N điều cần lưu ý về số liệu"; lỗi tải nguồn vẫn hiện riêng.
 - Khi mọi sổ đều trống: "Cần ít nhất một tháng số liệu" với nút tới Thu nhập/Chi tiêu còn thiếu.
 - Ngày và tháng trong bảng, chi tiết và trục biểu đồ hiển thị theo định dạng chung; CSV giữ nguyên. Danh sách năm từ 10 năm trước đến năm sau.
+
+## Giao diện mới — 25/12/2026
+
+Trang theo cùng kiểu với các sổ khác ([quy ước](../04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026)). Phần này thay câu mở đầu ngày 18/12/2026.
+
+- **Tháng, Quý, Năm là ba nút** thay cho ô chọn, nên đổi loại kỳ bớt một chạm. Cập nhật báo cáo và Xuất bảng dữ liệu là hai nút riêng, không còn nằm trong "Thao tác khác".
+- **Số chính của tab Tổng hợp** là phần thu nhiều hơn chi, hoặc chi nhiều hơn thu, của kỳ. "Vì sao ra số này?" liệt kê phép trừ. Thiếu Thu nhập hoặc Chi tiêu thì trang không ghép số.
+- **Thu và chi sáu tháng gần đây** nằm cạnh nhau, kết thúc ở tháng cuối của kỳ và không vượt quá hôm nay. Số mỗi tháng tính bằng cùng hàm với báo cáo của tháng đó, có kiểm thử so hai bên. Bấm một tháng để mở báo cáo tháng đó. Thu và chi khác nhau cả độ đậm lẫn viền, không chỉ khác màu; tên nút đọc đủ hai số. Che số tiền thì cột cũng ẩn.
+- Mỗi chỉ số sức khỏe hiện kết quả và lời khuyên; số liệu dùng để tính nằm trong **Cách tính**. Chỉ số chưa đánh giá được vẫn ghi lý do ngay trên thẻ.
+- Biểu đồ chi tiết đổi tên thành **Biểu đồ trong kỳ**; phần so các khoản xếp từ lớn đến nhỏ.
+
+`Overview.recent` là trường mới trong kết quả báo cáo. CSV, cách tính các chỉ số và dữ liệu lưu không đổi.

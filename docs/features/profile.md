@@ -51,3 +51,7 @@ Giao diện, Help và thông báo dùng ngôn ngữ trong Cài đặt; định d
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
 Đã rà soát cách gọi, hướng dẫn bắt đầu/đọc số liệu và khả năng tìm thao tác theo [bảng đối chiếu nội dung và tác vụ](friendly-content-2026-11-04.md). Giữ nguyên nghiệp vụ và dữ liệu; kết quả kiểm chứng mới ghi riêng trong nhật ký validation.
+
+## Phần đầu trang dùng chung — 25/12/2026
+
+Thông tin cá nhân dùng phần đầu trang chung, nút Hướng dẫn trên điện thoại là nút tròn như các trang khác. Form và cách lưu không đổi.

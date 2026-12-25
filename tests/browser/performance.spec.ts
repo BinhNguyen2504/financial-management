@@ -174,7 +174,7 @@ test("shared action menus keep reload controls inside narrow viewports", async (
   page,
 }) => {
   await login(page);
-  for (const path of ["/savings", "/investments", "/reports"]) {
+  for (const path of ["/savings", "/investments"]) {
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(path);
@@ -193,6 +193,18 @@ test("shared action menus keep reload controls inside narrow viewports", async (
       }
       await page.keyboard.press("Escape");
       await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    }
+  }
+  // Reports has no menu: both of its tools are in view.
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/reports");
+    for (const name of ["Cập nhật báo cáo", "Xuất bảng dữ liệu"]) {
+      const tool = page.getByRole("button", { name, exact: true });
+      await expect(tool).toBeVisible();
+      const bounds = (await tool.boundingBox())!;
+      expect(bounds.x).toBeGreaterThanOrEqual(19);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width - 19);
     }
   }
 });

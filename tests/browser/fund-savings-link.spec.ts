@@ -165,7 +165,7 @@ test("links a Savings category to a fund, shows balances and warns before a with
 
   // 1 + 50 million against a 27 million target reads as ready.
   await expect(emergency).toContainText("51.000.000");
-  await expect(emergency).toContainText("100,00%");
+  await expect(emergency).toContainText("100%");
   await expect(emergency).toContainText("Gồm 50.000.000 ₫ từ Tiết kiệm");
   await expect(emergency).toContainText("Đã đủ mức dự phòng");
   await emergency.screenshot({ path: info.outputPath("fund-card.png") });

@@ -65,10 +65,10 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
   const cards = page.locator(".fund-card");
   await expect(cards).toHaveCount(3);
   await expect(cards.nth(0)).toContainText("27.000.000");
-  await expect(cards.nth(0)).toContainText("50,00%");
-  await expect(cards.nth(1)).toContainText("105,00%");
+  await expect(cards.nth(0)).toContainText("50%");
+  await expect(cards.nth(1)).toContainText("105%");
   await expect(cards.nth(1)).toContainText("Vượt mục tiêu 2.100.000");
-  await expect(cards.nth(2)).toContainText("25,00%");
+  await expect(cards.nth(2)).toContainText("25%");
   await expect(page.locator(".fund-next")).toContainText("Quỹ khẩn cấp");
   const living = page.locator(".fund-living");
   await living.getByText("Xem các hũ cấu thành", { exact: true }).click();
@@ -98,7 +98,7 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
   );
   await sourceToggle.uncheck();
   await configure.getByRole("button", { name: "Đóng", exact: true }).click();
-  const ledger = page.locator(".fund-workspace > .panel .fund-ledger");
+  const ledger = page.locator(".fund-workspace .panel .fund-ledger");
   // Ten transactions per page; the sample set spans several pages.
   await expect(ledger).toContainText("1–10 /");
   await expect(ledger).toContainText(/Trang 1\/[2-9]/);
@@ -207,7 +207,7 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
   await page.getByRole("button", { name: "Đóng", exact: true }).click();
   await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
   await expect(cards.nth(0)).not.toContainText("27.000.000");
-  await expect(cards.nth(1)).toContainText("105,00%");
+  await expect(cards.nth(1)).toContainText("105%");
   await cards.nth(1).getByRole("button", { name: /Xem/ }).click();
   await page.getByRole("tab", { name: "Lịch sử", exact: true }).click();
   await dialog.locator(".fund-history summary").first().click();

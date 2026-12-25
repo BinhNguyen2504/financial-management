@@ -113,15 +113,14 @@ test("reports reconcile active-tab CSV and source detail, retain periods and sho
       exact: true,
     }),
   ).toBeFocused();
-  await page
-    .getByRole("combobox", { name: "Kỳ báo cáo", exact: true })
-    .selectOption("year");
+  const kinds = page.getByRole("group", { name: "Kỳ báo cáo", exact: true });
+  await kinds.getByRole("button", { name: "Năm", exact: true }).click();
   await ready(page);
   await expect(page).toHaveURL(/period=year/);
   await page.reload();
   await expect(
-    page.getByRole("combobox", { name: "Kỳ báo cáo", exact: true }),
-  ).toHaveValue("year");
+    kinds.getByRole("button", { name: "Năm", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await ready(page);
   const point = page.locator(".reports-chart [data-tooltip-key]").first();
   await point.focus();

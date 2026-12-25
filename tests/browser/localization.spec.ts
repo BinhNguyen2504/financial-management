@@ -155,7 +155,7 @@ test("language preference and neutral logo cover every theme and display mode", 
   await expect(page.locator(".locale-scope")).toHaveAttribute("lang", "en");
   const html = await (await context.request.get("/settings")).text();
   expect(html).toContain('lang="en"');
-  expect(html).toContain("Display language");
+  expect(html).toContain("Language and appearance");
   const second = await context.newPage();
   await second.goto("/settings");
   await second.getByRole("radio", { name: "Tiếng Việt", exact: true }).check();

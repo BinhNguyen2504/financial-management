@@ -55,6 +55,19 @@ Máy mở bản cũ và bản mới cùng dữ liệu mẫu, vào từng tab, m�
 
 Lượt so đầu tìm ra hai chỗ mất, đã sửa trước khi đưa lên: "Thêm khoản thu khác" ở hai tab phụ của Thu nhập, và "Xem tài sản tại ngày khác" trên điện thoại.
 
+### Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt — đã viết mã 25/12/2026
+
+Máy mở bản cũ và bản mới cùng dữ liệu mẫu, tài khoản đầy và tài khoản mới, ở 390px và 1440px, đủ sáu tab Báo cáo, rồi so nút, liên kết, ô chọn và chữ. Không chức năng nào mất. Những chỗ khác:
+
+| Trang       | Khác gì                                                                          | Vì sao                                       |
+| ----------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
+| Quỹ an toàn | Phần trăm ghi "50%" thay cho "50,00%"; bỏ các câu khích lệ lặp lại               | Dễ đọc; số tiền và lời nhắc cần làm vẫn hiện |
+| Mục tiêu    | Trên điện thoại, tìm, trạng thái và tải lại nằm trong nút "Tìm, lọc"             | Danh sách lên cao; thêm một chạm khi cần lọc |
+| Báo cáo     | Tháng, Quý, Năm là ba nút; Cập nhật và Xuất bảng là hai nút riêng                | Bớt một chạm                                 |
+| Báo cáo     | Số liệu dùng để tính chỉ số sức khỏe nằm trong "Cách tính"                       | Thẻ chỉ còn kết quả và lời khuyên            |
+| Báo cáo     | "Diễn biến trong kỳ" đổi tên thành "Biểu đồ trong kỳ"                            | Có thêm sáu tháng ở đầu trang                |
+| Cài đặt     | Mô tả chỉ hiện cho chủ đề đang chọn; các câu trùng về ngôn ngữ và sao lưu gộp lại | Trang ngắn hơn                               |
+
 ## Chức năng phải còn
 
 Lấy từ các lệnh máy chủ nhận và các phần đang có trên màn hình. Dùng để rà lại khi viết mã cho từng trang.

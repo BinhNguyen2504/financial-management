@@ -19,12 +19,12 @@ const pages = [
 ];
 
 /** The sample account has no goals. Returns their names in priority order. */
-async function addGoals(page: Page) {
-  const goals = [
-    { name: "Quỹ học đã đủ", target: "5000000", saved: "5000000" },
-    { name: "Mua xe", target: "98765432100", saved: "12345678900" },
-    { name: "Du lịch", target: "20000000", saved: "3000000" },
-  ];
+const sampleGoals = [
+  { name: "Quỹ học đã đủ", target: "5000000", saved: "5000000" },
+  { name: "Mua xe", target: "98765432100", saved: "12345678900" },
+  { name: "Du lịch", target: "20000000", saved: "3000000" },
+];
+async function addGoals(page: Page, goals = sampleGoals) {
   const command = async (action: object) => {
     const view = await (await page.request.get("/api/v1/goals")).json();
     const response = await page.request.post("/api/v1/goals/commands", {
@@ -193,8 +193,8 @@ test("the main number of a page stays readable in every theme, light and dark", 
     ["/income", ".page-hero"],
     ["/savings", ".page-hero"],
     ["/investments", ".page-hero"],
-    ["/funds", ".main-figures > :first-child"],
-    ["/goals", ".main-figures > :first-child"],
+    ["/funds", ".page-hero"],
+    ["/goals", ".page-hero"],
   ] as const) {
     await page.goto(path);
     await expect(page.locator(main).first()).toBeVisible();
@@ -296,7 +296,9 @@ test("Goals leads with the first goal in order that still needs money, never a s
   await page.goto("/goals");
   const main = page.getByRole("region", { name: "Mục tiêu ưu tiên nhất" });
   await expect(main).toContainText(`Ưu tiên nhất · ${car}`);
-  await expect(main.locator("strong").first()).toHaveText("12.345.678.900 ₫");
+  await expect(main.locator(".page-hero-main dd")).toHaveText(
+    "12.345.678.900 ₫",
+  );
   await expect(main).toContainText("86.419.753.200");
   await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
   await expect(main).not.toContainText("12.345");
@@ -334,9 +336,7 @@ test("a jar empties as its money is spent, and shows no level while amounts are 
   await expect(page.locator(".overview-hero[data-long]")).toHaveCount(0);
 });
 
-test("a 24-digit amount never widens Income, Savings or Investments", async ({
-  page,
-}) => {
+test("a 24-digit amount never widens a page of money", async ({ page }) => {
   await openReviewAccount(page);
   const amount = "9".repeat(24);
   const command = async (module: string, action: object) => {
@@ -397,11 +397,33 @@ test("a 24-digit amount never widens Income, Savings or Investments", async ({
         amount,
       },
     });
-  for (const path of ["/income", "/savings", "/investments"]) {
+  const funds = await (await page.request.get("/api/v1/funds")).json();
+  await command("funds", {
+    type: "postTransaction",
+    transaction: {
+      id: randomUUID(),
+      kind: "deposit",
+      fundId: "emergency",
+      locationId: funds.book.locations.find(
+        (l: { active: boolean; savings?: unknown }) => l.active && !l.savings,
+      ).id,
+      // The fund already holds money, and its total may not pass 24 digits.
+      amount: "8".repeat(24),
+      occurredAt: new Date().toISOString(),
+      note: "",
+    },
+  });
+  await addGoals(page, [{ name: "Số rất lớn", target: amount, saved: "1" }]);
+  for (const [path, money] of [
+    ["/income", ".page-hero"],
+    ["/savings", ".page-hero"],
+    ["/investments", ".page-hero"],
+    ["/reports", ".page-hero"],
+    ["/funds", ".fund-health"],
+    ["/goals", ".page-summary"],
+  ]) {
     await page.goto(path);
-    await expect(page.locator(".page-hero")).toContainText(
-      "1.000.000.000.000.000.",
-    );
+    await expect(page.locator(money)).toContainText(/\d(\.\d{3}){7}/);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       // Not innerWidth: a phone grows it to fit whatever is too wide.
@@ -412,4 +434,34 @@ test("a 24-digit amount never widens Income, Savings or Investments", async ({
         .toBeLessThanOrEqual(width + 1);
     }
   }
+});
+
+test("Reports opens any of the last six months, and hides their bars with the amounts", async ({
+  page,
+}) => {
+  await openReviewAccount(page);
+  await page.goto("/reports");
+  const recent = page.getByRole("region", {
+    name: "Thu và chi 6 tháng gần đây",
+  });
+  const months = recent.getByRole("button");
+  await expect(months).toHaveCount(6);
+  await expect(months.last()).toHaveAttribute("aria-current", "true");
+  expect(
+    await recent.locator('[data-flow="income"][style]').count(),
+  ).toBeGreaterThan(0);
+  // The name says the same as the bars, for people who cannot see them.
+  const name = (await months.nth(4).getAttribute("aria-label"))!;
+  expect(name).toMatch(/^Tháng \d+\/\d{4}: thu .+, chi .+/i);
+  await months.nth(4).click();
+  await expect(page.locator(".reports-filters .period-trigger")).toContainText(
+    name.split(":")[0],
+  );
+  await expect(months.last()).toHaveAttribute("aria-label", name);
+  await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
+  await expect(recent.locator("[data-flow][style]")).toHaveCount(0);
+  await expect(recent).not.toContainText(/\d{1,3}\.\d{3}/);
+  expect(await months.last().getAttribute("aria-label")).not.toMatch(
+    /\d\.\d{3}/,
+  );
 });

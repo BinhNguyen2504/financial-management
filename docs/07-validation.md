@@ -1,5 +1,14 @@
 # Xác minh
 
+## Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới — 25/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (406 tệp, 0 vi phạm), định dạng, 624 kiểm thử đơn vị và typecheck đều đạt. Hai ca đơn vị mới so từng tháng của biểu đồ sáu tháng với báo cáo của tháng đó.
+- Trình duyệt: chạy các spec chạm tới bốn trang. Lỗi thật tìm ra và đã sửa: hàng nút trong lịch sử Quỹ tràn 10px khi khung hẹp. Các ca hỏng khác do kiểm thử còn trỏ vào cách sắp cũ (ô chọn loại kỳ, phần trăm "50,00%", bộ lọc Mục tiêu trên điện thoại, thứ tự phím Tab ở Cài đặt); đã cập nhật, không xóa ca nào. Ca kiểm số 24 chữ số nay gồm cả Quỹ, Mục tiêu và Báo cáo; thêm ca bấm một trong sáu tháng gần đây và ẩn số tiền. CI chạy trọn bộ trước khi lên `main`.
+- Xem bằng mắt: bốn trang ở 320, 390 và 1440px, nền tối, tiếng Anh với bốn chủ đề khác nhau, chữ 200%; Thông tin cá nhân và trang "Sắp có" trên điện thoại.
+- So chức năng bản cũ và bản mới bằng máy: [bảng so](audits/2026-12-25-feature-parity.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt--đã-viết-mã-25122026).
+- Giới hạn: chưa thử iPhone thật, Safari, trình đọc màn hình hay người dùng thật; chưa mở bản đang chạy.
+
 ## Thu nhập, Tiết kiệm, Đầu tư mới — 25/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.

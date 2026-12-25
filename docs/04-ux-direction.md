@@ -543,6 +543,14 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Việc còn thiếu đứng trước:** nguồn thu chưa nhập, sổ gần đến hạn, giá vàng đã cũ.
 - **Một kiểu tab** cho mọi trang; `Hướng dẫn` trên điện thoại là nút tròn hình cuốn sách.
 
+## Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới — 25/12/2026
+
+- **Số chính trả lời câu hỏi của trang bằng lời thường:** Quỹ an toàn nói đủ sống mấy tháng, Mục tiêu nói mục tiêu ưu tiên nhất đang có bao nhiêu, Báo cáo nói thu hay chi nhiều hơn. Cài đặt không có số nên đầu trang là các lối tắt.
+- **Lựa chọn ít và hay đổi là nút cạnh nhau**, không phải ô chọn: Tháng/Quý/Năm, Sáng/Tối/Theo hệ thống, hai ngôn ngữ, năm chủ đề.
+- **Hai chuỗi số trong một biểu đồ khác nhau cả độ đậm lẫn viền**, để người mù màu và bản in vẫn phân biệt được. Không dùng cặp màu xanh và đỏ.
+- **Phần trăm và số tháng không có số 0 thừa.**
+- **Mọi trang trong app dùng `.page-top`**, kể cả Thông tin cá nhân và các trang "Sắp có", nên nút Hướng dẫn giống nhau. Chỉ trang giới thiệu cho khách còn kiểu riêng.
+
 ## Chi tiêu mới và khung hộp thoại — 25/12/2026
 
 - **Phần đầu dùng chung** ở `components/page-hero.tsx`: một số chính, chiếc hũ, phần giải thích và thẻ trắng chứa các số phụ. Tổng quan và Chi tiêu dùng cùng một thành phần; trang mới dùng lại, không vẽ riêng. `.page-top` nối tiêu đề, tháng và tab vào nền đậm trên điện thoại.

@@ -20,24 +20,22 @@ Cập nhật: 25/12/2026, 20:30 (giờ Việt Nam).
 - **UX đợt 10** (đợt 1 của kế hoạch đó): lối thoát khi mất mạng, một tên cho một con số, "Vì sao ra số này?" và các lỗi nhỏ. Ba con số bị giấu hoặc mất trong đợt này đã hiện lại. [Chi tiết](features/ux-round-10.md)
 - **Tổng quan mới và bộ chọn tháng (25/12/2026):** đã viết mã theo mẫu được duyệt, cho điện thoại và máy tính. Bộ chọn tháng `‹ Tháng 12/2026 ›` dùng ở Chi tiêu, Thu nhập, Tiết kiệm và Báo cáo. [Chi tiết](features/overview.md#giao-diện-mới--25122026), [quy ước](04-ux-direction.md#tổng-quan-mới-và-bộ-chọn-tháng--25122026)
 - **Chi tiêu mới và khung hộp thoại chung (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mọi form dùng một khuôn; trên điện thoại là tấm trượt từ mép dưới. Phần đầu trang dùng chung ở `components/page-hero.tsx`. [Chi tiết](features/expenses.md#giao-diện-mới--25122026), [quy ước](04-ux-direction.md#chi-tiêu-mới-và-khung-hộp-thoại--25122026)
-- **Thu nhập, Tiết kiệm, Đầu tư mới (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mảnh dùng chung ở `components/page-hero.tsx` và `components/page-parts.tsx`; trang mới dùng lại hai tệp này. Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt và trang giới thiệu **chưa** đổi bố cục. [Quy ước](04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
+- **Thu nhập, Tiết kiệm, Đầu tư mới (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mảnh dùng chung ở `components/page-hero.tsx` và `components/page-parts.tsx`; trang mới dùng lại hai tệp này. [Quy ước](04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
+- **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân và các trang "Sắp có" dùng chung phần đầu trang. Chỉ còn trang giới thiệu **chưa** đổi. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 
 ## Đang chờ chủ dự án
 
-- **Xem Thu nhập, Tiết kiệm và Đầu tư mới trên iPhone.** Ổn thì làm Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt. Chủ dự án đã xem Tổng quan và Chi tiêu mới và đồng ý làm tiếp. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**.
+- **Xem Quỹ an toàn, Mục tiêu, Báo cáo và Cài đặt mới trên iPhone.** Ổn thì làm trang giới thiệu. Chủ dự án đã đồng ý với các trang trước đó. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**.
 - **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
-- Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
+- Xem cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
 - Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
 ## Việc tiếp theo
 
-Thứ tự sau khi chủ dự án xem ba trang trên:
-
-1. **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt**. Mỗi trang dùng phần đầu chung (`.page-top`), nên nút **Hướng dẫn** trên điện thoại thành nút tròn hình cuốn sách như năm trang đã làm; kiểm cả Thông tin cá nhân và các trang "Sắp có" để không sót trang nào còn nút kiểu cũ.
-2. **Trang giới thiệu**, để hình minh họa giống app thật.
+Sau khi chủ dự án xem bốn trang trên: **trang giới thiệu**, để chữ, màu, hũ và hình minh họa giống app thật. Số minh họa phải cố định, không đọc dữ liệu tài khoản.
 
 Sau đó làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 

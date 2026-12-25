@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/shared/clock";
 import type { GoalView } from "../../src/domain/goals/engine";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { openFilters } from "./helpers/filters";
 import { enterTestLoginCode } from "./helpers/test-email-login";
 const clock = vietnamClock();
 async function login(page: Page) {
@@ -549,6 +550,7 @@ test("stages multiple priorities, preserves filtered-out goals, and discards wit
   }
   const before = (await view(page)).book!;
   const names = before.goals.sort((a, b) => a.rank - b.rank).map((g) => g.name);
+  await openFilters(page);
   await page
     .getByRole("searchbox", { name: "Tìm mục tiêu", exact: true })
     .fill("Mua xe");
@@ -633,10 +635,13 @@ test("stages multiple priorities, preserves filtered-out goals, and discards wit
     after.goals.sort((a, b) => a.rank - b.rank).map((g) => g.name),
   ).toEqual(["Học thêm", "Mua xe", "Du lịch"]);
   expect(new Set(after.goals.map((g) => g.id)).size).toBe(3);
+  await openFilters(page);
   await expect(
     page.getByRole("searchbox", { name: "Tìm mục tiêu", exact: true }),
   ).toHaveValue("Mua xe");
   await page.reload();
+  await expect(page.locator(".goal-card")).toHaveCount(1);
+  await openFilters(page);
   await page
     .getByRole("button", { name: "Đặt lại bộ lọc", exact: true })
     .click();

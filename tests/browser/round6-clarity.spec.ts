@@ -127,8 +127,9 @@ test("Reports steps through months on one line", async ({ page }) => {
     .click();
   await expect(shown).not.toHaveAttribute("datetime", before);
   await filters
-    .getByRole("combobox", { name: "Kỳ báo cáo", exact: true })
-    .selectOption("quarter");
+    .getByRole("group", { name: "Kỳ báo cáo", exact: true })
+    .getByRole("button", { name: "Quý", exact: true })
+    .click();
   await expect(
     filters.getByRole("combobox", { name: "Quý", exact: true }),
   ).toBeVisible();
