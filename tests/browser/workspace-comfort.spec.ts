@@ -371,7 +371,7 @@ test("secondary action menus fit narrow screens in both languages and recover af
   for (const language of ["Tiếng Việt", "English"]) {
     await go(page, "settings");
     await page.getByRole("radio", { name: language, exact: true }).check();
-    for (const route of ["savings", "investments", "reports"]) {
+    for (const route of ["savings", "investments", "funds"]) {
       await go(page, route);
       for (const width of [320, 390, 768]) {
         await page.setViewportSize({ width, height: 844 });

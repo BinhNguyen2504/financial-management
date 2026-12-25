@@ -335,7 +335,7 @@ for (const locale of ["vi", "en"] as const) {
       ).toBe(true);
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
-    for (const width of [479, 480, 481, 699, 700, 701]) {
+    for (const width of [479, 480, 481, 539, 540, 541, 699, 700, 701]) {
       await ledger.evaluate((element, size) => {
         element.style.width = `${size}px`;
       }, width);

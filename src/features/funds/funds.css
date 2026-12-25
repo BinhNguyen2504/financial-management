@@ -97,8 +97,11 @@
 .fund-percentage {
   color: var(--primary);
   font-weight: var(--weight-strong);
-  white-space: nowrap;
   font-size: var(--font-size-18);
+  /* A share in the millions of percent breaks instead of widening the page. */
+  max-width: 60%;
+  overflow-wrap: break-word;
+  text-align: right;
 }
 .fund-card .fund-balance {
   font-size: var(--text-metric);

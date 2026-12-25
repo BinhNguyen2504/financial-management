@@ -1,4 +1,5 @@
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { openFilters } from "./helpers/filters";
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
@@ -82,6 +83,7 @@ test("Goal review sample renders statuses, transaction pages and retained comple
   }
   await page.reload();
   await expect(page.locator(".goal-card")).toHaveCount(11);
+  await openFilters(page);
   await page
     .getByRole("combobox", { name: "Trạng thái", exact: true })
     .selectOption("all");
