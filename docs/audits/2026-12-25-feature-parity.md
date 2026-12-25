@@ -14,30 +14,27 @@ Muốn làm khác điều 1 hoặc 2 ở bất cứ chỗ nào thì phải hỏi
 
 ## Kết quả so
 
-Giao diện mới được viết thành CSS và áp lên app thật với dữ liệu mẫu: [trong app](../design/ux-2026-12-25/giao-dien-moi.css) và [trang giới thiệu](../design/ux-2026-12-25/giao-dien-moi-trang-gioi-thieu.css). Máy đọc mọi chữ và nút trước và sau khi áp. Số bên dưới là số mục còn lại trên số mục ban đầu.
+Lần đầu, giao diện mới chỉ đổi CSS cho chín trang. Không mất gì, nhưng chủ dự án nhận xét **gần như không khác bản cũ**, nên bản đó đã bỏ. Bản hiện nay sắp lại chính các phần đang có của Tổng quan và Chi tiêu trên điện thoại ([CSS](../design/ux-2026-12-25/mau-dien-thoai.css), [cách sắp](../design/ux-2026-12-25/mau-dien-thoai.js)); đây là bản thử, không phải mã để đưa vào app.
 
-| Trang | Chữ và số, điện thoại | Nút, điện thoại | Chữ và số, máy tính | Nút, máy tính |
-| --- | --- | --- | --- | --- |
-| Tổng quan | 88/88 | 23/23 | 100/100 | 29/29 |
-| Chi tiêu | 55/55 | 27/27 | 167/167 | 109/109 |
-| Thu nhập | 46/46 | 27/27 | 58/58 | 32/32 |
-| Tiết kiệm | 97/97 | 29/29 | 114/114 | 37/37 |
-| Đầu tư | 77/77 | 27/27 | 98/98 | 36/36 |
-| Quỹ an toàn | 115/115 | 46/46 | 128/128 | 52/52 |
-| Mục tiêu | 63/63 | 23/23 | 75/75 | 28/28 |
-| Báo cáo | 155/155 | 37/37 | 163/163 | 42/42 |
-| Cài đặt | 86/86 | 40/40 | 93/93 | 46/46 |
+| Trang | Chữ và số còn đủ | Nút và liên kết còn đủ |
+| --- | --- | --- |
+| Tổng quan, 390 px và nền tối | 88/88 | 23/23 |
+| Tổng quan, 320 px | 87/87 | 23/23 |
+| Chi tiêu, 390 px và nền tối | 103/103 | 61/61 |
+| Chi tiêu, 320 px | 102/102 | 61/61 |
 
-Ở 320 px, máy tính bảng 820 px và điện thoại nền tối cũng không mất mục nào; tổng cộng 45 màn hình. Không trang nào phải cuộn ngang. Trang giới thiệu giữ đủ 36 nút và liên kết trên điện thoại, 39 trên máy tính.
+Chi tiêu được so khi danh sách "Các hũ khác" đang mở ở cả hai bản. Trang giới thiệu chỉ đổi [CSS và phần đầu](../design/ux-2026-12-25/giao-dien-moi-trang-gioi-thieu.css), giữ đủ 36 nút và liên kết trên điện thoại, 39 trên máy tính.
 
 ## Những chỗ khác bản cũ
 
 | Chỗ | Khác gì | Vì sao tốt hơn |
 | --- | --- | --- |
-| Tổng quan trên điện thoại | Thứ, ngày, âm lịch và giờ từ cuối trang lên đầu trang | Thấy ngay khi mở app; trước đây phải cuộn hết trang |
-| Thu nhập, Tiết kiệm, Đầu tư, Cài đặt trên điện thoại | Xếp gọn hơn, cùng nội dung | Trang ngắn hơn 10 đến 20% |
-| Trang giới thiệu | Ba thẻ trang trí nghiêng thành bộ hũ bấm thử; tiêu đề mới, khẩu hiệu cũ lên dòng trên; chữ in hoa thành chữ thường | Khách hiểu cách dùng hũ trước khi đăng ký. Số thu nhập và tiết kiệm mẫu vẫn có trong phần xem thử |
-| Mọi trang | Bớt viền; nút phụ dịu hơn; thanh tiến độ dày hơn | Số chính và nút chính nổi bật hơn |
+| Tổng quan | Phần đầu xanh tràn màn hình; ngày, âm lịch, giờ từ cuối lên đầu trang | Thấy ngay khi mở app |
+| Tổng quan | Thêm thanh so phần đã chi với phần tháng đã qua | Biết tiêu nhanh hay chậm mà không phải tính |
+| Tổng quan | Thu nhập, Tiết kiệm, Đầu tư, Quỹ có biểu tượng, số tiền bên phải | Dễ dò; trang ngắn hơn 8% |
+| Chi tiêu | Hũ có mực nước; nút Vừa chi ngang hàng với hũ | Thấy hũ nào sắp cạn |
+| Chi tiêu | "Các hũ khác" mở sẵn | Bớt một chạm, nhưng trang dài hơn; **chờ chủ dự án chọn** |
+| Trang giới thiệu | Ba thẻ trang trí thành bộ hũ bấm thử; tiêu đề mới | Hiểu cách dùng hũ trước khi đăng ký |
 
 ## Chức năng phải còn
 
@@ -59,6 +56,7 @@ Lấy từ các lệnh máy chủ nhận và các phần đang có trên màn h�
 
 ## Giới hạn
 
-- Mới so trang ở trạng thái mở ra. Hộp thoại và form không đổi trong giao diện mới này; khi đổi tới thì phải so lại.
+- Mới dựng hai trang trên điện thoại. Máy tính, hộp thoại, form, bốn chủ đề còn lại và các trang khác chưa dựng.
+- Phần đầu xanh dựa vào thẻ Chi tiêu đứng đầu. Khi người dùng xếp thẻ khác lên trước hoặc tắt thẻ này thì phải có cách hiện khác.
 - So sánh cho biết còn đủ, không cho biết người dùng thấy dễ hơn. Điều đó cần người dùng thật.
 - Chưa thử iPhone thật, Safari hay trình đọc màn hình.
