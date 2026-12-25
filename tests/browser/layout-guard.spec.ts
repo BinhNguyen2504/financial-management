@@ -256,12 +256,18 @@ test("on phones one row of buttons and the main number are in view without scrol
       await more.click();
       await expect(option).toBeVisible();
       // The open menu is whole, above the bottom bar, which nothing covers.
-      const menu = (await page
-        .locator(".action-options-body:visible")
-        .boundingBox())!;
-      expect(menu.y + menu.height, `${path} ${width}`).toBeLessThanOrEqual(
-        bar.y,
-      );
+      // It scrolls there smoothly, so wait for the scrolling to end.
+      await expect
+        .poll(
+          async () => {
+            const menu = (await page
+              .locator(".action-options-body:visible")
+              .boundingBox())!;
+            return menu.y + menu.height;
+          },
+          { message: `${path} ${width}` },
+        )
+        .toBeLessThanOrEqual(bar.y);
       expect(
         await page.evaluate(() => {
           const nav = document.querySelector(".bottom-nav")!;
@@ -275,7 +281,9 @@ test("on phones one row of buttons and the main number are in view without scrol
         `${path} ${width}`,
       ).toBe(true);
       await page.keyboard.press("Escape");
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" }),
+      );
     }
   }
 });
