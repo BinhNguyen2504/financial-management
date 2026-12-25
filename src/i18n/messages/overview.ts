@@ -354,11 +354,6 @@ export const overview = {
   "Khi bạn sẵn sàng:": "When you are ready:",
   "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.":
     "Estimate: {0} jars have no spending recorded and count as untouched.",
-  "Tiền đã có trong hũ": "Money put in the jars",
-  "Chưa gồm {0} đã dùng từ hũ tích lũy.":
-    "Not counting {0} used from savings jars.",
-  "Tạm tính từ các hũ bạn đã ghi, không phải số dư tài khoản.":
-    "Estimated from the jars you recorded, not an account balance.",
   "Chưa cập nhật số còn lại": "Remaining amount not updated",
   "Tiền còn trong các hũ chi, số đã chi và mức tháng.":
     "Money left in spending jars, amount spent and monthly plan.",
@@ -367,7 +362,7 @@ export const overview = {
   "Chưa có mục tiêu đang theo đuổi. Đặt tên cho điều bạn muốn và số tiền cần có.":
     "No active goals. Name something you want and how much it needs.",
   "Mở Mục tiêu để xem tiến độ": "Open Goals to see progress",
-  "Còn trong các hũ chi tháng này": "Left in this month's spending jars",
+  "Còn tiêu được": "Left to spend",
   "Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.":
     "Based on the jars you recorded, not an account balance.",
   "Còn {0} mục tiêu khác.": "{0} more goals.",
@@ -391,4 +386,10 @@ export const overview = {
     "Shared evenly over the {0} days left. Rent, power and other bills are still counted, so it may be too high.",
   "Chọn hũ cố định": "Choose regular bill jars",
   "Đổi hũ cố định": "Change regular bill jars",
+  "Đã bỏ vào hũ chi tháng này": "Put into this month's spending jars",
+  "Đã chi từ các hũ đó": "Spent from those jars",
+  "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.":
+    "Does not include {0} set aside in accumulation jars, because that money is for later.",
+  "Đã chi chưa gồm {0} lấy từ hũ tích lũy.":
+    "Spending does not include {0} taken from accumulation jars.",
 } as const;

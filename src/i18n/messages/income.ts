@@ -147,8 +147,6 @@ export const income = {
     "Check the highlighted fields below.",
   "Không thể lưu. Kiểm tra kết nối và thử lại.":
     "Could not save. Check your connection and try again.",
-  "Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Save again to check.",
   "Chưa hoàn tất. Hãy thử lại.": "Not completed. Try again.",
   Hủy: "Cancel",
   "Đang xử lý…": "Processing…",
@@ -157,8 +155,6 @@ export const income = {
   "Xác nhận lưu": "Confirm save",
   Lưu: "Save",
   "là thông tin cần nhập.": "is required.",
-  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Lưu lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Your draft is kept; choose Save again to check.",
   "Hiểu khoản thu đang nhập": "Understand this income entry",
   "Đã tải dữ liệu mới. Kiểm tra nội dung trước khi lưu lại.":
     "New data loaded. Review your draft before saving again.",
@@ -244,4 +240,5 @@ export const income = {
   ", {0} nguồn thu chưa nhập": ", {0} categories not entered",
   " · {0} nguồn thu chưa nhập": " · {0} categories not entered",
   "Đã thêm nguồn thu {0}.": "Added the income source {0}.",
+  "Đã ghi khoản thu {0}.": "Recorded income of {0}.",
 } as const;

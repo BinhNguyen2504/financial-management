@@ -8,6 +8,7 @@ import { MultiSelectFilter } from "@/components/multi-select-filter";
 import { expenseSortKeys, nextSort, type ExpenseSortKey } from "./sort";
 import { CurrentPeriodButton } from "@/components/view-controls";
 import { AnimatedDetails } from "@/components/animated-details";
+import { FigureReason } from "@/components/figure-reason";
 import { StatusBadge } from "@/components/status-badge";
 import { MonthYearSelect } from "@/components/month-year-select";
 import { ScrollTabs } from "@/components/scroll-tabs";
@@ -126,7 +127,6 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     selectedMonth,
     totals,
     future,
-    funding,
     rows,
     setDetail,
     editor,
@@ -311,15 +311,23 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   // Last month as a reference under "spent". While this month is still
   // running only last month's figure is shown: a part month against a whole
   // one would make every early week look like a big saving.
+  /** One name for each meaning: spendable now, set aside, or a month's end. */
+  const leftName = future
+    ? tr("Số dư dự kiến")
+    : !totals.spending
+      ? tr("Đang để dành")
+      : currentMonth
+        ? tr("Còn tiêu được")
+        : tr("Còn lại cuối tháng");
   const spentComparison = () => {
-    if (future || previousSpent === null) return undefined;
+    if (future || !totals.main || previousSpent === null) return undefined;
     const before = monthName(previousMonth, locale);
     if (currentMonth)
       return tr("Cả {0}: {1}", {
         0: locale === "vi" ? before.toLowerCase() : before,
         1: money(previousSpent),
       });
-    const change = monthChange(totals.spent, previousSpent);
+    const change = monthChange(totals.main!.spent, previousSpent);
     if (!change) return tr("{0}: {1}", { 0: before, 1: money(previousSpent) });
     return tr(
       change.direction === "more"
@@ -603,35 +611,29 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   })}
                 >
                   {[
+                    { name: leftName, value: totals.main?.left ?? "0" },
+                    ...(totals.spending && totals.reserve
+                      ? [
+                          {
+                            name: tr("Đang để dành"),
+                            value: totals.reserve.left,
+                            note:
+                              BigInt(totals.reserve.spent) > 0n
+                                ? tr("Đã dùng {0} trong tháng", {
+                                    0: money(totals.reserve.spent),
+                                  })
+                                : tr("Trong hũ tích lũy"),
+                          },
+                        ]
+                      : []),
                     {
-                      name: future
-                        ? tr("Số dư dự kiến")
-                        : tr("Còn trong mọi hũ"),
-                      value: totals.left,
-                      // Overview counts only this month's spending jars; say
-                      // how this total splits so the two never look different.
-                      // A filtered list covers only some jars, so no split then.
-                      note:
-                        !future && !filtered && totals.kinds > 1
-                          ? tr("Hũ chi tháng này {0} · Hũ tích lũy {1}", {
-                              0: money(totals.monthlyLeft),
-                              1: money(totals.accumulationLeft),
-                            })
-                          : undefined,
-                    },
-                    {
-                      name: future
-                        ? tr("Chưa chi")
-                        : currentMonth
-                          ? tr("Đã chi tới hôm nay")
-                          : tr("Đã chi"),
-                      value: totals.spent,
+                      name: future ? tr("Chưa chi") : tr("Đã chi"),
+                      value: totals.main?.spent ?? "0",
                       note: spentComparison(),
                     },
-                    { name: tr("Mức tháng"), value: totals.target },
                     {
-                      name: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
-                      value: funding,
+                      name: tr("Mức tháng"),
+                      value: totals.main?.target ?? "0",
                     },
                     {
                       name: tr("Cần bỏ thêm vào hũ"),
@@ -658,6 +660,42 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     ),
                   )}
                 </section>
+              )}
+              {tab === "month" && totals.main && (
+                <FigureReason
+                  lines={[
+                    {
+                      label: tr("Còn dư từ tháng trước"),
+                      value: totals.main.opening,
+                    },
+                    {
+                      label: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+                      value: totals.main.added,
+                    },
+                    {
+                      label: future ? tr("Chưa chi") : tr("Đã chi"),
+                      value: totals.main.spent,
+                      minus: true,
+                    },
+                  ]}
+                  total={{ label: leftName, value: totals.main.left }}
+                  notes={[
+                    totals.spending &&
+                      totals.reserve &&
+                      tr(
+                        "Chỉ tính các hũ chi trong tháng. {0} đang để dành trong hũ tích lũy được tách riêng, vì tiền đó dành cho đợt chi sau.",
+                        { 0: money(totals.reserve.left) },
+                      ),
+                    totals.pending > 0 &&
+                      tr(
+                        "{0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
+                        { 0: totals.pending },
+                      ),
+                    tr(
+                      "Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.",
+                    ),
+                  ]}
+                />
               )}
               <FilterOptions
                 resetPlacement="after"

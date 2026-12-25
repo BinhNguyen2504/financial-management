@@ -41,6 +41,7 @@ function IncomeEditorForm({
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     deleting,
     formId,
     conflict,
@@ -75,7 +76,8 @@ function IncomeEditorForm({
       <ExpenseModal
         title={frame ? tr(recordTitle(frame.kind)) : localizedTitles[mode.type]}
         onClose={onClose}
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         size={deleting || frame ? "confirm" : "form"}
         startInField={!deleting}
         footer={
@@ -85,10 +87,10 @@ function IncomeEditorForm({
               type="button"
               className="expense-secondary"
               onClick={onClose}
-              disabled={busy || uncertain}
+              disabled={busy}
             >
               <X size={18} aria-hidden="true" />
-              {tr("Hủy")}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             <button
               form={formId}
@@ -133,13 +135,6 @@ function IncomeEditorForm({
             </div>
           ) : (
             !deleting && <RequiredFieldsNote />
-          )}
-          {uncertain && (
-            <p role="status" className="expense-notice">
-              {tr(
-                "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Lưu lại để kiểm tra.",
-              )}
-            </p>
           )}
           <PrivacyReveal />
           {!frame && help}

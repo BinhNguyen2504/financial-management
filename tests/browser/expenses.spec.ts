@@ -264,7 +264,7 @@ test("network errors preserve drafts and Escape restores keyboard access", async
   );
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
-    page.getByRole("dialog").locator(".expense-error"),
+    page.getByRole("dialog").locator(".dialog-notice"),
   ).toContainText("Chưa xác nhận kết quả lưu");
   await expect(page.getByLabel("Tên hũ")).toHaveValue("Bản nháp còn nguyên");
   expect(
@@ -280,9 +280,13 @@ test("network errors preserve drafts and Escape restores keyboard access", async
   });
   await page.getByRole("button", { name: "Xác nhận lưu" }).click();
   await expect(
-    page.getByRole("dialog").locator(".expense-error"),
+    page.getByRole("dialog").locator(".dialog-notice"),
   ).toContainText("Chưa xác nhận kết quả lưu");
-  expect((await view(page)).book?.jars).toHaveLength(1);
+  // The message stays up while the same command is sent again.
+  await expect.poll(async () => (await view(page)).book?.jars.length).toBe(1);
+  await expect(
+    page.getByRole("button", { name: "Xác nhận lưu" }),
+  ).toBeEnabled();
   await page.unroute("**/api/v1/expenses/commands*");
   await page.getByRole("button", { name: "Xác nhận lưu" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();

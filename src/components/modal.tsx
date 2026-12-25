@@ -33,6 +33,7 @@ export function Modal({
   size = "form",
   description,
   footer,
+  notice,
   stableTabs = false,
   initialFocusRef,
   startInField = size === "form",
@@ -44,6 +45,8 @@ export function Modal({
   size?: "form" | "detail" | "confirm" | "review" | "help";
   description?: ReactNode;
   footer?: ReactNode;
+  /** The outcome of the last save, right above the buttons. */
+  notice?: ReactNode;
   stableTabs?: boolean;
   initialFocusRef?: { readonly current: HTMLElement | null };
   /** Start in the first field on a computer, or at the title on touch. */
@@ -297,6 +300,7 @@ export function Modal({
       <div className="dialog-body">{children}</div>
       {footer && (
         <div className="dialog-footer">
+          {notice}
           <div
             className="dialog-footer-actions"
             onMouseDownCapture={focusPointerControl}

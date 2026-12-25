@@ -180,7 +180,7 @@ export const common = {
   "Bộ lọc": "Filters",
   "Thao tác khác": "More actions",
   "Thu nhập & Chi tiêu": "Income & spending",
-  "Tích lũy": "Building reserves",
+  "Tích lũy": "Set aside",
   "Mở Thu nhập": "Open Income",
   "Mở Chi tiêu": "Open Expenses",
   "Mở Tiết kiệm": "Open Savings",
@@ -583,4 +583,22 @@ export const common = {
   "(không bắt buộc)": "(optional)",
   "Hiện đang có bao nhiêu?": "How much is there now?",
   "Sắp có": "Coming soon",
+  "Vì sao ra số này?": "How is this worked out?",
+  "Còn dư từ tháng trước": "Left over from last month",
+  "Kiểm tra sau": "Check later",
+  "{0} khoản chưa chắc đã lưu": "{0} entries may not be saved",
+  "Kiểm tra lại": "Check again",
+  "Đang kiểm tra…": "Checking…",
+  "Bỏ lời nhắc này": "Dismiss this reminder",
+  "Khoản vừa kiểm tra chưa được lưu. Hãy mở lại và ghi lần nữa.":
+    "The entry was not saved. Open the form and record it again.",
+  "Đã kiểm tra xong, khoản này đã được lưu.": "Checked: the entry is saved.",
+  "Vẫn chưa kết nối được. Hãy kiểm tra lại khi có mạng.":
+    "Still no connection. Check again when you are online.",
+  "Chưa có mạng nên chưa lưu được. Nội dung vẫn còn ở đây.":
+    "You are offline, so nothing was saved. What you entered is still here.",
+  "Vẫn chưa có mạng nên chưa kiểm tra được. Bạn có thể đóng lại và kiểm tra sau.":
+    "Still offline, so this could not be checked. You can close the form and check later.",
+  "Chưa xác nhận kết quả lưu. Bấm lại nút bên dưới để kiểm tra, sẽ không bị ghi hai lần. Bạn cũng có thể đóng lại và kiểm tra sau.":
+    "We could not confirm whether this was saved. Press the button below again to check; it will not be recorded twice. You can also close the form and check later.",
 } as const;

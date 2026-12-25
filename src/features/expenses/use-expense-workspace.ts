@@ -16,7 +16,8 @@ import { useMoney } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import { useForegroundRefresh } from "@/components/use-foreground-refresh";
 
-import { isBalancePending, moneyLeft } from "@/domain/expenses/balance";
+import { isBalancePending } from "@/domain/expenses/balance";
+import { monthFigures } from "@/domain/expenses/month-figures";
 import { vietnamClock } from "@/domain/expenses/engine";
 import { listPurchases, type Purchase } from "@/domain/expenses/purchases";
 import { summarize } from "@/domain/expenses/reports";
@@ -305,25 +306,17 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     selectedYear < currentYear ? summarize(yearRows, () => "year")[0] : null;
   const archivedMonths =
     selectedYear < currentYear ? summarize(yearRows, (r) => r.month) : [];
-  // Same figures as the rows below: a jar nobody recorded spending for still
-  // holds its money. Reports and next month keep the engine's own convention.
+  // The same figures as Overview; reports and next month keep the engine's own
+  // convention for a jar nobody recorded spending for.
+  const { spending, reserve } = monthFigures(rows, balancePending);
+  // Savings jars lead only when the list holds nothing else.
+  const main = spending ?? reserve;
   const totals = {
-    target: sum(rows.map((r) => r.target)),
+    spending,
+    reserve,
+    main,
     required: sum(rows.map((r) => r.required)),
-    spent: sum(rows.map((r) => (balancePending(r) ? "0" : r.spent))),
-    left: sum(rows.map((r) => moneyLeft(r, balancePending(r)))),
-    /** The same total split by jar kind; Overview shows only the monthly part. */
-    monthlyLeft: sum(
-      rows
-        .filter((r) => r.kind === "monthly")
-        .map((r) => moneyLeft(r, balancePending(r))),
-    ),
-    accumulationLeft: sum(
-      rows
-        .filter((r) => r.kind !== "monthly")
-        .map((r) => moneyLeft(r, balancePending(r))),
-    ),
-    kinds: new Set(rows.map((r) => r.kind)).size,
+    pending: rows.filter(balancePending).length,
   };
   // Last month's spending as a reference line, for the whole list only (a
   // filtered list covers some jars, so it would not compare like with like).
@@ -331,14 +324,11 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   const previousRows = filtered
     ? []
     : (view?.rows.filter((r) => r.month === previousMonth && r.active) ?? []);
-  const previousSpent = previousRows.length
-    ? sum(previousRows.map((r) => (balancePending(r) ? "0" : r.spent)))
-    : null;
+  const previous = monthFigures(previousRows, balancePending);
+  const previousSpent =
+    (spending ? previous.spending : previous.reserve)?.spent ?? null;
   const currentMonth = !!view && selectedMonth === view.today.slice(0, 7);
   const future = view ? selectedMonth > view.today.slice(0, 7) : false;
-  const funding = sum(
-    rows.map((r) => (BigInt(r.funding) + BigInt(r.extra)).toString()),
-  );
   return {
     allPurchases,
     purchases,
@@ -407,7 +397,6 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
     selectedMonth,
     totals,
     future,
-    funding,
     rows,
     setDetail,
     editor,

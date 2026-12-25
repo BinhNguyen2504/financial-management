@@ -118,7 +118,8 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 <ProfitLoss value={p.unrealized} missing={display(null)} />
               </span>
               <span>
-                {tr("Giá")} {p.priceDate ?? tr("chưa có")}
+                {tr("Giá")}{" "}
+                {p.priceDate ? formatDate(p.priceDate, locale) : tr("chưa có")}
                 {p.stale ? tr(" · cần cập nhật") : ""}
               </span>
             </>
@@ -372,10 +373,10 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                   <>
                     <div className="savings-metrics main-figures">
                       <article className="metric">
-                        <h3>
+                        <h2>
                           {tr("Tài sản tiết kiệm ·")}{" "}
                           {formatDate(view.state.asOf!, locale)}
-                        </h3>
+                        </h2>
                         <strong>
                           {view.state.total === null ? (
                             display(null)
@@ -390,7 +391,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         )}
                       </article>
                       <article className="metric">
-                        <h3>{tr("Biến động tháng")}</h3>
+                        <h2>{tr("Biến động tháng")}</h2>
                         <strong>
                           {monthly.before.total === null ||
                           monthly.after.total === null ? (
@@ -407,12 +408,12 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         <p>{tr("Gồm cả tiền góp thêm và rút ra")}</p>
                       </article>
                       <article className="metric">
-                        <h3>{tr("Đã góp thêm tháng này")}</h3>
+                        <h2>{tr("Đã góp thêm tháng này")}</h2>
                         <strong>{money(monthly.activity.external)}</strong>
                         <p>{tr("Không gồm chuyển nội bộ / mở đầu")}</p>
                       </article>
                       <article className="metric">
-                        <h3>{tr("Tiền lãi/lỗ tháng này")}</h3>
+                        <h2>{tr("Tiền lãi/lỗ tháng này")}</h2>
                         <strong>
                           <ProfitLoss
                             value={monthly.result}

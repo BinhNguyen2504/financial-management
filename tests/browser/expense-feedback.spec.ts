@@ -135,11 +135,11 @@ test("lost command response retries the same id without duplicating a saved clas
   // A classification moves no money, so it saves directly.
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
-    dialog.getByRole("status").filter({ hasText: "Chưa xác nhận kết quả lưu" }),
+    dialog.getByRole("alert").filter({ hasText: "Chưa xác nhận kết quả lưu" }),
   ).toBeVisible();
   await expect(
-    dialog.getByRole("button", { name: "Hủy", exact: true }),
-  ).toBeDisabled();
+    dialog.getByRole("button", { name: "Kiểm tra sau", exact: true }),
+  ).toBeEnabled();
   await dialog
     .getByRole("button", { name: "Xác nhận lưu", exact: true })
     .click();

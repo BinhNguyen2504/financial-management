@@ -114,7 +114,7 @@
   scroll-margin-block: 80px 24px;
 }
 .dialog-shell :focus-visible {
-  outline: 3px solid var(--accent, var(--text));
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 .dialog-summary {

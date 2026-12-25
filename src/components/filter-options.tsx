@@ -36,7 +36,8 @@ export function FilterOptions({
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          {t("Bộ lọc")} · {count}
+          {t("Bộ lọc")}
+          {count > 0 && ` · ${count}`}
         </button>
         {count > 0 && (
           <button type="button" className="expense-secondary" onClick={onReset}>

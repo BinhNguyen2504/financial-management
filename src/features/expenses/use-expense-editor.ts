@@ -10,6 +10,11 @@ import { focusFirstInvalid, nativeErrors } from "@/components/form-feedback";
 
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
 import { type JarEmoji } from "@/domain/expenses/emoji";
 import { ruleAt } from "@/domain/expenses/engine";
 
@@ -24,6 +29,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ZodError } from "zod";
 import { apiJSON, RequestError } from "./api";
+import { unknownWrite } from "./send-command";
 
 import { type EditorMode, titles } from "./editor-config";
 import { methodChoices } from "./method-choices";
@@ -93,7 +99,8 @@ export function useExpenseEditor({
   const [note, setNote] = useState(spend?.note ?? "");
   const [preview, setPreview] = useState<CommandResult | null>(null);
   const [busy, setBusy] = useState(false);
-  const [uncertain, setUncertain] = useState(false);
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [brandKey, setBrandKey] = useState(label?.brandKey ?? "");
@@ -179,6 +186,7 @@ export function useExpenseEditor({
     }
     setBusy(true);
     setError("");
+    setOffline(false);
     setConflict(false);
     try {
       const next = {
@@ -199,7 +207,8 @@ export function useExpenseEditor({
       command.current = next;
       setPreview(result);
     } catch (e) {
-      reportError(e);
+      if (notSent(e)) setOffline(true);
+      else reportError(e);
     } finally {
       setBusy(false);
     }
@@ -224,26 +233,31 @@ export function useExpenseEditor({
       errorRef.current,
     );
   }
+  const send = (next: ExpenseCommand) =>
+    apiJSON<CommandResult & { view?: ExpenseView }>("/commands?return=view", {
+      method: "POST",
+      headers: generationHeaders(generation),
+      body: JSON.stringify(next),
+    });
   async function commit() {
     if (!command.current) return;
     setBusy(true);
     setError("");
+    setOffline(false);
     try {
-      const result = await apiJSON<CommandResult & { view?: ExpenseView }>(
-        "/commands?return=view",
-        {
-          method: "POST",
-          headers: generationHeaders(generation),
-          body: JSON.stringify(command.current),
-        },
-      );
+      const result = await send(command.current);
       // Say what was done when it is something new.
       const done = command.current.action;
       toast(
         "success",
         done.type === "createJar"
           ? tr("Đã thêm hũ {0}.", { 0: done.name })
-          : tr("Đã lưu thay đổi."),
+          : done.type === "upsertSpend" && row
+            ? tr("Đã ghi {0} vào {1}.", {
+                0: money(done.amount),
+                1: row.name,
+              })
+            : tr("Đã lưu thay đổi."),
       );
       await onSaved(result.view);
     } catch (e) {
@@ -263,24 +277,13 @@ export function useExpenseEditor({
         reportError(e);
         return;
       }
-      const unknownWrite =
-        !(e instanceof RequestError) ||
-        e.status === undefined ||
-        e.status === 0 ||
-        e.status >= 500 ||
-        e.code === "INVALID_RESPONSE";
-      if (unknownWrite) {
-        setUncertain(true);
-        setError(
-          tr(
-            "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm xác nhận lại để kiểm tra.",
-          ),
-        );
-        toast(
-          "warning",
-          tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra."),
-        );
-      } else reportError(e);
+      if (notSent(e)) setOffline(true);
+      else if (unknownWrite(e)) setUncertain(true);
+      else {
+        // A clear refusal also answers an earlier attempt that got no reply.
+        if (wasRefused(e)) setUncertain(false);
+        reportError(e);
+      }
     } finally {
       setBusy(false);
     }
@@ -344,9 +347,15 @@ export function useExpenseEditor({
   };
   const { close, discardConfirmation } = useDiscardChanges(
     draft !== initialDraft,
-    busy || uncertain,
+    busy,
     onClose,
     formId,
+    uncertain
+      ? () => {
+          const sent = command.current!;
+          keepUnconfirmed(() => send(sent));
+        }
+      : undefined,
   );
   return {
     localizedTitles,
@@ -355,6 +364,7 @@ export function useExpenseEditor({
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     preview,
     formId,
     tr,

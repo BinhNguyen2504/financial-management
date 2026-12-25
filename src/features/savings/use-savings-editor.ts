@@ -11,6 +11,11 @@ import { focusFirstInvalid } from "@/components/form-feedback";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
+import {
   endOfMonth,
   nextMonth,
   quantity,
@@ -69,6 +74,8 @@ export function useSavingsEditor({
   const localizedTransactionNames = localize(transactionNames);
   const localizedTransactionHints = localize(transactionHints);
   const toast = useToast();
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const hidden = useMoneyHidden(),
     money = useMoney(),
     old = "transaction" in mode ? mode.transaction : undefined;
@@ -145,8 +152,7 @@ export function useSavingsEditor({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [fieldErrors, setFieldErrors] = useState<Record<string, string>>({}),
-    [conflict, setConflict] = useState(false),
-    [uncertain, setUncertain] = useState(false);
+    [conflict, setConflict] = useState(false);
   const [preview, setPreview] = useState<{
     command: SavingsCommand;
     result: CommandResult & { fundImpact?: FundImpactWarning | null };
@@ -306,11 +312,18 @@ export function useSavingsEditor({
       (mode.type === "transaction" &&
         ["openingCash", "deposit"].includes(txKind) &&
         f.date.slice(0, 7) === view.today.slice(0, 7)));
+  const send = (command: SavingsCommand) =>
+    savingsJSON<{ view?: SavingsView }>(
+      `/commands?return=view&asOf=${endOfMonth(month)}`,
+      command,
+      generation,
+    );
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (unchanged || (needsFundConsent && !fundsAccepted)) return;
     setBusy(true);
     setError("");
+    setOffline(false);
     let writing = false;
     try {
       const a = actionSchema.parse(action());
@@ -338,16 +351,17 @@ export function useSavingsEditor({
           : command;
         pending.current = confirmed;
         writing = true;
-        const result = await savingsJSON<{ view?: SavingsView }>(
-          `/commands?return=view&asOf=${endOfMonth(month)}`,
-          confirmed,
-          generation,
-        );
+        const result = await send(confirmed);
         toast(
           "success",
           confirmed.action.type === "createCategory"
             ? tr("Đã thêm khoản tiết kiệm {0}.", { 0: confirmed.action.name })
-            : tr("Đã lưu thay đổi."),
+            : confirmed.action.type === "postTransaction" &&
+                confirmed.action.transaction.kind === "deposit"
+              ? tr("Đã để dành {0}.", {
+                  0: money(confirmed.action.transaction.amount),
+                })
+              : tr("Đã lưu thay đổi."),
         );
         await onSaved(result.view);
       }
@@ -358,11 +372,20 @@ export function useSavingsEditor({
         );
         return;
       }
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
       const unknownWrite =
         writing &&
         (!(e instanceof SavingsAPIError) ||
           ![400, 401, 403, 409, 415, 422].includes(e.status));
-      if (unknownWrite) setUncertain(true);
+      if (unknownWrite) {
+        setUncertain(true);
+        return;
+      }
+      // A clear refusal also answers an earlier attempt that got no reply.
+      if (wasRefused(e)) setUncertain(false);
       if (e instanceof ZodError)
         setFieldErrors(fieldErrorsFromIssues(e.issues));
       else if (e instanceof SavingsAPIError && e.fieldErrors)
@@ -397,14 +420,10 @@ export function useSavingsEditor({
       );
       // Input problems are shown beside the fields and in the summary; a
       // floating message would only cover them.
-      if (unknownWrite || !(e instanceof ZodError))
+      if (!(e instanceof ZodError))
         toast(
-          unknownWrite ? "warning" : "error",
-          unknownWrite
-            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-            : e instanceof Error
-              ? e.message
-              : tr("Chưa hoàn tất. Hãy thử lại."),
+          "error",
+          e instanceof Error ? e.message : tr("Chưa hoàn tất. Hãy thử lại."),
         );
     } finally {
       setBusy(false);
@@ -414,9 +433,15 @@ export function useSavingsEditor({
   const formId = useId();
   const { close, leave, discardConfirmation } = useDiscardChanges(
     draft !== originalDraft || !!f.reason || !!saleQuantity,
-    busy || uncertain,
+    busy,
     onClose,
     formId,
+    uncertain
+      ? () => {
+          const sent = pending.current!;
+          keepUnconfirmed(() => send(sent));
+        }
+      : undefined,
   );
   const reloadAfterConflict = async () => {
     setBusy(true);
@@ -451,6 +476,7 @@ export function useSavingsEditor({
     leave,
     discardConfirmation,
     uncertain,
+    notice,
     formId,
     conflict,
     unchanged,

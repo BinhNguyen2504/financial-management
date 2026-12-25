@@ -904,7 +904,7 @@ export function buildReport(
       previous = difference(income.previous, expense.previous);
     report.metrics.splice(1, 0, {
       id: "cashflow.difference",
-      label: "Chênh lệch theo sổ",
+      label: "Thu trừ chi",
       source: "income",
       value,
       previous,

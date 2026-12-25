@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { FigureReason } from "@/components/figure-reason";
 import { EmptyState } from "@/components/empty-state";
 import { useMoney } from "@/components/privacy";
 import { useI18n } from "@/i18n/provider";
@@ -36,24 +37,53 @@ export function ReportConclusion({ report }: { report: Report }) {
   if (income === null || spent === null || left === null) return null;
   const short = BigInt(left) < 0n;
   return (
-    <p className="reports-conclusion">
-      {short
-        ? t(
-            "{period} bạn thu {income}, chi {spent}, chi nhiều hơn thu {left}.",
-            {
-              period: name,
-              income: money(income),
-              spent: money(spent),
-              left: money((-BigInt(left)).toString()),
-            },
-          )
-        : t("{period} bạn thu {income}, chi {spent}, còn lại {left}.", {
-            period: name,
-            income: money(income),
-            spent: money(spent),
-            left: money(left),
-          })}
-    </p>
+    <>
+      <p className="reports-conclusion">
+        {short
+          ? t(
+              "{period} bạn thu {income}, chi {spent}, chi nhiều hơn thu {left}.",
+              {
+                period: name,
+                income: money(income),
+                spent: money(spent),
+                left: money((-BigInt(left)).toString()),
+              },
+            )
+          : t(
+              "{period} bạn thu {income}, chi {spent}, thu nhiều hơn chi {left}.",
+              {
+                period: name,
+                income: money(income),
+                spent: money(spent),
+                left: money(left),
+              },
+            )}
+      </p>
+      <FigureReason
+        lines={[
+          {
+            label: t("Thu nhập đã ghi nhận"),
+            value: income,
+            href: "/income",
+          },
+          {
+            label: t("Chi tiêu từ mọi hũ, gồm cả hũ tích lũy"),
+            value: spent,
+            minus: true,
+            href: "/budgets",
+          },
+        ]}
+        total={{ label: t("Thu trừ chi"), value: left }}
+        notes={[
+          t(
+            "Số này khác Còn tiêu được: Còn tiêu được là tiền đang nằm trong các hũ chi, gồm cả phần dư từ tháng trước.",
+          ),
+          t(
+            "Hũ chi chưa ghi khoản nào được báo cáo tính là đã tiêu hết. Hãy ghi số còn lại của hũ để báo cáo đúng hơn.",
+          ),
+        ]}
+      />
+    </>
   );
 }
 

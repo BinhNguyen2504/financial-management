@@ -5,6 +5,10 @@ import { focusInvalidNumber } from "@/components/localized-input";
 import { useDiscardChanges } from "@/components/discard-changes";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
 import { isBalancePending, jarAfterSpending } from "@/domain/expenses/balance";
 import { likelyJars, listPurchases } from "@/domain/expenses/purchases";
 import { quickSpend } from "@/domain/expenses/quick-spend";
@@ -17,6 +21,7 @@ import type {
 import { useI18n } from "@/i18n/provider";
 import { safeReturnPath } from "@/lib/auth-return";
 import { normalizeInteger } from "@/lib/form-values";
+import { notSent } from "@/lib/save-outcome";
 import { RequestError } from "./api";
 import { newCommand, sendCommand, unknownWrite } from "./send-command";
 
@@ -103,11 +108,14 @@ export function useQuickSpend({
   );
   const [entry, setEntry] = useState<QuickEntry>(initialEntry);
   const [value, setValue] = useState("");
+  /** The field holds text that is not a number, so nothing is worked out. */
+  const [unread, setUnread] = useState(false);
   const [note, setNote] = useState("");
   /** Purchases saved while the form stayed open. */
   const [entered, setEntered] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [uncertain, setUncertain] = useState(false);
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const [conflict, setConflict] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -115,6 +123,7 @@ export function useQuickSpend({
   const command = useRef<{
     next: ExpenseCommand;
     name: string;
+    amount: string;
     undo?: ExpenseAction;
     /** Stay open for the next purchase. */
     again: boolean;
@@ -132,7 +141,8 @@ export function useQuickSpend({
   const input = view.book?.inputs.find(
     (i) => i.jarId === jarId && i.month === row?.month,
   );
-  const amount = /^\d{1,24}$/.test(value) ? normalizeInteger(value) : "";
+  const amount =
+    !unread && /^\d{1,24}$/.test(value) ? normalizeInteger(value) : "";
   const result =
     row?.kind === "monthly" ? quickSpend(row, input, amount || "0") : null;
   const before = !row
@@ -149,6 +159,7 @@ export function useQuickSpend({
     if (!waiting && !settling) {
       setEntry(mode);
       setValue("");
+      setUnread(false);
     }
   }
   const short = before !== null && BigInt(amount || "0") > BigInt(before);
@@ -239,6 +250,7 @@ export function useQuickSpend({
       command.current = {
         next: newCommand(view, action),
         name: row!.name,
+        amount,
         undo,
         again,
       };
@@ -246,7 +258,8 @@ export function useQuickSpend({
     setBusy(true);
     setError("");
     setConflict(false);
-    const { next, name, undo, again: stay } = command.current!;
+    setOffline(false);
+    const { next, name, amount: spent, undo, again: stay } = command.current!;
     saving.current = true;
     try {
       const { version, view: saved } = await sendCommand(view, next);
@@ -254,7 +267,7 @@ export function useQuickSpend({
         "success",
         mode === "balance"
           ? tr("Đã cập nhật số còn lại của {0}.", { 0: name })
-          : tr("Đã ghi khoản chi từ hũ {0}.", { 0: name }),
+          : tr("Đã ghi {0} vào {1}.", { 0: money(spent), 1: name }),
         saved && {
           label: tr("Hoàn tác"),
           run: () =>
@@ -283,14 +296,10 @@ export function useQuickSpend({
         );
         return;
       }
-      if (unknownWrite(e)) {
-        setUncertain(true);
-        setError(
-          tr(
-            "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm xác nhận lại để kiểm tra.",
-          ),
-        );
-      } else {
+      // Not sent this time; an earlier attempt may still be unanswered.
+      if (notSent(e)) setOffline(true);
+      else if (unknownWrite(e)) setUncertain(true);
+      else {
         setUncertain(false);
         setConflict(e instanceof RequestError && e.code === "VERSION_CONFLICT");
         setError(
@@ -352,9 +361,15 @@ export function useQuickSpend({
   }
   const { close, leave, discardConfirmation } = useDiscardChanges(
     value !== "" || note !== "",
-    busy || uncertain,
+    busy,
     onClose,
     formId,
+    uncertain
+      ? () => {
+          const { next } = command.current!;
+          keepUnconfirmed(() => sendCommand(view, next));
+        }
+      : undefined,
   );
   return {
     tr,
@@ -381,11 +396,14 @@ export function useQuickSpend({
     setMode: (next: QuickEntry) => {
       setEntry(next);
       setValue("");
+      setUnread(false);
       setFieldErrors({});
     },
     value,
+    onUnreadable: () => setUnread(true),
     setValue: (next: string) => {
       setValue(next);
+      setUnread(false);
       setFieldErrors({});
     },
     add: (step: string) => {
@@ -406,6 +424,7 @@ export function useQuickSpend({
     busy,
     waiting: waiting || settling,
     uncertain,
+    notice,
     conflict,
     error,
     fieldErrors,

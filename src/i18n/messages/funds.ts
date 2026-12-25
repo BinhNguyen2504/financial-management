@@ -133,8 +133,6 @@ export const funds = {
   "Chưa hoàn tất. Hãy thử lại.": "Not completed. Try again.",
   "Nhập thời điểm giao dịch hợp lệ.": "Enter a valid transaction time.",
   "Đã lưu thay đổi.": "Changes saved.",
-  "Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Save again to check.",
   "Chọn hũ sinh hoạt.": "Choose living cost jars.",
   "Chọn nơi giữ": "Choose holding location",
   " · Đã ngừng": " · Stopped",
@@ -146,8 +144,6 @@ export const funds = {
   "Xem trước thay đổi": "Preview changes",
   "là thông tin cần nhập.": "is required.",
   "Hiểu mục tiêu và số dư quỹ": "Understand fund targets and balances",
-  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.":
-    "We could not confirm whether your changes were saved. Your draft is kept; choose Confirm save to check.",
   "Tải dữ liệu mới, giữ nội dung nhập": "Load new data, keep draft",
   Bước: "Step",
   "Chi phí sinh hoạt": "Living costs",

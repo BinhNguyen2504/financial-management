@@ -426,7 +426,7 @@ test("English validation, network errors and uncertain writes retain drafts and 
   });
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog.locator(".expense-notice")).toContainText(
-    "We could not confirm whether your changes were saved.",
+    "We could not confirm whether this was saved.",
   );
   await expect(dialog.getByLabel("Name", { exact: true })).toHaveValue(
     "Khoản thu riêng",

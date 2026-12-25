@@ -60,8 +60,6 @@ export const goals = {
   "Chưa có định giá": "No valuation yet",
   "Chưa thể hoàn tất thao tác. Hãy thử lại.":
     "Unable to complete this action. Try again.",
-  "Chưa xác nhận được kết quả lưu. Giữ nguyên yêu cầu và thử Xác nhận lưu để kiểm tra lại.":
-    "The save result is unconfirmed. Keep this request and select Confirm save to check again.",
   "Chưa đủ dữ liệu": "Incomplete data",
   "Chỉ ghi giao dịch cho mục tiêu dùng sổ riêng.":
     "Only goals with a separate ledger can record transactions.",
@@ -158,8 +156,8 @@ export const goals = {
   "Mục tiêu nhận phải đang hoạt động và dùng sổ riêng.":
     "The receiving goal must be active and use a separate ledger.",
   "Mục tiêu đang ở trạng thái này.": "The goal already has this status.",
-  "Mức góp dự định thấp hơn mức cần góp để kịp hạn.":
-    "The planned contribution is below the amount needed to meet the deadline.",
+  "Đang định góp {0} mỗi tháng, thiếu {1} để kịp hạn.":
+    "Planned: {0} a month, {1} short of the deadline.",
   "Nguồn liên kết": "Linked sources",
   "Nguồn liên kết chưa sẵn sàng.": "The linked source is unavailable.",
   "Nguồn đã ngừng không nhận liên kết mới.":

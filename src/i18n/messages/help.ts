@@ -52,7 +52,7 @@ export const help = {
   "Đã chi và tạm tính": "Actual spending and provisional figures",
   "Chi tháng được suy ra từ tiền có và số dư cuối tháng; hũ tích lũy dùng các lần sử dụng đã ghi. Số của tháng hiện tại có thể là tạm tính.":
     "Monthly spending is derived from available money and closing balances; accumulation jars use recorded usage. Current-month figures may be provisional.",
-  "Còn trong hũ": "Remaining in jars",
+  "Còn tiêu được": "Left to spend",
   "Đọc bức tranh tháng": "Read the monthly picture",
   "Khi muốn kiểm tra nhanh tình hình Chi tiêu.": "To check Expenses quickly.",
   "Đọc tháng đang hiển thị cùng ba chỉ số Mức tháng, Đã chi, Còn trong hũ.":
@@ -843,8 +843,8 @@ export const help = {
     "Shows how much is left in this month's jars, then summarises Income, Goals, Savings, Investments and the Safety fund. Seven cards are on by default; you can choose from 11 kinds.",
   "Phần tiền còn lại theo những gì bạn đã ghi ở các hũ chi tháng này; **không phải số dư tài khoản ngân hàng** và không phải tổng tài sản.":
     "What is left according to what you recorded in this month's spending jars; **not a bank balance** and not your total assets.",
-  "Đọc số Còn trong các hũ chi tháng này ở thẻ đầu tiên. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.":
-    "Read Left in this month's spending jars on the first card. Needs attention names each jar that is over or nearly empty, with the amount; choose View to open the right page.",
+  "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.":
+    "Read Left to spend on the first card; select How is this worked out to see each part of the sum. Needs attention names each jar that is over or nearly empty, with the amount; choose View to open the right page.",
   "Chọn Lưu. Nếu hũ bắt đầu từ một tháng đã qua, ứng dụng cho xem trước các tháng chịu ảnh hưởng rồi mới hỏi Xác nhận lưu.":
     "Choose Save. If the jar starts in a past month, the app first shows the months affected and then asks you to confirm.",
   "Chọn tháng, mở hũ rồi chọn Sửa kế hoạch tháng này (nút bút chì trên máy tính).":
@@ -873,8 +873,8 @@ export const help = {
     "To do them all at once, choose Fund them all at the top of the list.",
   "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.":
     "If you tapped by mistake, choose Undo in the message or next to Funded.",
-  "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong mọi hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.":
-    "Result: the jar changes to Funded and Left in all jars goes up. The app only records it; no real money moves.",
+  "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn tiêu được hoặc Đang để dành tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.":
+    "Result: the jar changes to Funded, and Left to spend or Set aside goes up. The app only records it; no real money moves.",
   "Ghi khoản vừa chi": "Record what you just spent",
   "Khi vừa trả tiền cho một việc đã có hũ.":
     "When you have just paid for something that has a jar.",
@@ -905,8 +905,8 @@ export const help = {
     "When you want the money to last until the month ends.",
   "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.":
     "On the Spending card of the Overview, choose Choose regular bill jars and tick jars such as rent, power or internet.",
-  "Đọc số Còn được tiêu mỗi ngày: tiền còn trong các hũ chi tháng còn lại, chia đều cho số ngày đến hết tháng.":
-    "Read Can still spend per day: the money left in your other monthly jars, shared evenly over the days until the month ends.",
+  "Đọc số Còn được tiêu mỗi ngày: tiền còn tiêu được trong các hũ không cố định, chia đều cho số ngày đến hết tháng.":
+    "Read Can still spend per day: the money left to spend in jars that are not regular bills, shared evenly over the days until the month ends.",
   "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.":
     "Result: you have a guide for today. It changes with every entry and is not a hard limit.",
 } as const;

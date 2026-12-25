@@ -108,6 +108,11 @@
 }
 
 /* Keep both values readable when system text size leaves too little room. */
+@container month-year (max-width: 14em) {
+  .is-stepper > .month-year-controls {
+    flex-wrap: wrap;
+  }
+}
 @container month-year (max-width: 12em) {
   .month-year-field:not(.is-stepper) > .month-year-controls {
     grid-template-columns: minmax(0, 1fr);

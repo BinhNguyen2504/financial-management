@@ -7,6 +7,7 @@ import { JarVessel } from "@/components/jar-vessel";
 import { MoneyFigure, useMoney, useMoneyHidden } from "@/components/privacy";
 import { jarLevel } from "@/domain/expenses/balance";
 import { EmptyState } from "@/components/empty-state";
+import { FigureReason } from "@/components/figure-reason";
 import { DailyNote } from "@/components/daily-note";
 import { LoadingStatus, LoadingSpinner } from "@/components/loading";
 import { widgetCatalog, type WidgetId } from "@/domain/overview/layout";
@@ -142,7 +143,7 @@ export function OverviewWidget({
               data-long={(!hidden && (v.left?.length ?? 0) > 8) || undefined}
             >
               <dl>
-                {metric("Còn trong các hũ chi tháng này", v.left, true)}
+                {metric("Còn tiêu được", v.left, true)}
                 {v.daily && metric("Còn được tiêu mỗi ngày", v.daily.amount)}
               </dl>
               {v.month && v.left && (
@@ -171,36 +172,57 @@ export function OverviewWidget({
               </p>
             )}
             <dl>
-              {v.month && metric("Tiền đã có trong hũ", v.month.held)}
               {metric("Đã chi", v.month?.spent ?? v.total.spent)}
               {metric("Mức tháng", v.month?.target ?? v.total.target)}
             </dl>
-            {v.month && BigInt(v.month.savingsSpent) > 0n && (
-              <p className="expense-muted">
-                {t("Chưa gồm {0} đã dùng từ hũ tích lũy.", {
-                  0: money(v.month.savingsSpent),
-                })}
-              </p>
-            )}
             {v.over > 0 && (
               <p className="overview-warning">
                 {t("{0} hũ vượt mức tháng", { 0: number(v.over) })}
               </p>
             )}
-            {/* One short line: where the number comes from, and whether
-                it is still an estimate. */}
-            <p className="expense-muted">
-              {!v.total.provisional
-                ? t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")
-                : v.pending > 0
-                  ? t(
-                      "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
-                      { 0: number(v.pending) },
-                    )
-                  : t(
-                      "Tạm tính từ các hũ bạn đã ghi, không phải số dư tài khoản.",
-                    )}
-            </p>
+            {v.pending > 0 && (
+              <p className="expense-muted">
+                {t(
+                  "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
+                  { 0: number(v.pending) },
+                )}
+              </p>
+            )}
+            {v.month && v.left && (
+              <FigureReason
+                lines={[
+                  {
+                    label: t("Còn dư từ tháng trước"),
+                    value: v.month.opening,
+                  },
+                  {
+                    label: t("Đã bỏ vào hũ chi tháng này"),
+                    value: v.month.added,
+                    href: "/budgets",
+                  },
+                  {
+                    label: t("Đã chi từ các hũ đó"),
+                    value: v.month.spent,
+                    minus: true,
+                    href: "/budgets",
+                  },
+                ]}
+                total={{ label: t("Còn tiêu được"), value: v.left }}
+                notes={[
+                  v.reserve !== null &&
+                    BigInt(v.reserve) > 0n &&
+                    t(
+                      "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.",
+                      { 0: money(v.reserve) },
+                    ),
+                  BigInt(v.month.savingsSpent) > 0n &&
+                    t("Đã chi chưa gồm {0} lấy từ hũ tích lũy.", {
+                      0: money(v.month.savingsSpent),
+                    }),
+                  t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
+                ]}
+              />
+            )}
           </>
         );
   }

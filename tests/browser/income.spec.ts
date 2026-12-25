@@ -273,7 +273,7 @@ test("income network retry and independent session conflicts preserve drafts", a
     .getByRole("button", { name: "Lưu", exact: true })
     .click();
   await expect(
-    page.getByRole("dialog").locator(".form-error-summary"),
+    page.getByRole("dialog").locator(".dialog-notice"),
   ).toBeVisible();
   await expect(
     page.getByRole("dialog").getByLabel("Tên", { exact: true }),
@@ -354,7 +354,7 @@ test("income retries a lost response after commit without duplicating income or 
     .getByRole("button", { name: "Lưu", exact: true })
     .click();
   await expect(
-    page.getByRole("dialog").locator(".form-error-summary"),
+    page.getByRole("dialog").locator(".dialog-notice"),
   ).toBeVisible();
   expect((await view(page)).book!.version).toBe(1);
   const refresh = page.waitForResponse((response) =>

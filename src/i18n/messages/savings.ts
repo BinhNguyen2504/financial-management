@@ -210,8 +210,6 @@ export const savings = {
   "Đã lưu thay đổi.": "Changes saved.",
   "Kiểm tra các trường được đánh dấu.": "Check the highlighted fields.",
   "Không thể lưu.": "Could not save.",
-  "Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Save again to check.",
   "Chưa hoàn tất. Hãy thử lại.": "Not completed. Try again.",
   "Sửa giao dịch có lịch sử": "Edit transaction with history",
   Hủy: "Cancel",
@@ -219,8 +217,6 @@ export const savings = {
   "Xác nhận lưu": "Confirm save",
   "Xem trước thay đổi": "Preview changes",
   "là thông tin cần nhập.": "is required.",
-  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.":
-    "We could not confirm whether your changes were saved. Your draft is kept; choose Confirm save to check.",
   "Hiểu tài sản và giao dịch": "Understand assets and transactions",
   "Đã tải phiên bản mới. Kiểm tra rồi xem trước lại.":
     "New version loaded. Review and preview again.",
@@ -411,4 +407,5 @@ export const savings = {
   "Thêm một khoản tiết kiệm như tiền mặt, sổ tiết kiệm hoặc vàng, kèm số tiền hiện có. Các con số và biểu đồ sẽ hiện khi đã có khoản đầu tiên.":
     "Add a savings category such as cash, a term deposit or gold, with the amount you hold now. Figures and charts appear once the first one exists.",
   "Thêm khoản tiết kiệm đầu tiên": "Add your first savings",
+  "Đã để dành {0}.": "Set aside {0}.",
 } as const;

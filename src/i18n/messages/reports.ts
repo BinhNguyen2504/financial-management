@@ -28,7 +28,7 @@ export const reports = {
     "Choose a period, open a tab and select a figure to inspect its source.",
   "Kết quả: bảng, biểu đồ và CSV dùng cùng dữ liệu báo cáo; chi tiết chỉ đọc, sửa tại chức năng gốc.":
     "Result: tables, charts and CSV use the same report data; details are read-only, with editing in the source section.",
-  "Thu nhập 28.500.000 ₫, Chi tiêu 12.000.000 ₫: chênh lệch theo sổ là 16.500.000 ₫, chưa phải số dư tài khoản.":
+  "Thu nhập 28.500.000 ₫, Chi tiêu 12.000.000 ₫: thu trừ chi là 16.500.000 ₫, chưa phải số dư tài khoản.":
     "Income of 28,500,000 VND minus spending of 12,000,000 VND gives a ledger difference of 16,500,000 VND, not an account balance.",
   "Mất kết nối. Hãy thử lại khi có mạng.":
     "Connection lost. Please retry when online.",
@@ -55,7 +55,7 @@ export const reports = {
   "Kỳ trước đầy đủ": "Previous full period",
   "Số liệu đến": "Data through",
   "Cập nhật lúc": "Updated at",
-  "Chênh lệch theo sổ": "Ledger difference",
+  "Thu trừ chi": "Income minus spending",
   "Thu nhập đã ghi nhận": "Recorded income",
   "Chi tiêu theo sổ hũ": "Jar-ledger spending",
   "Tiền đã bỏ vào hũ": "Jar funding",
@@ -305,8 +305,8 @@ export const reports = {
   "Năm {year}": "the year {year}",
   "{period} bạn thu {income}, chi {spent}, chi nhiều hơn thu {left}.":
     "In {period} you received {income} and spent {spent}, which is {left} more than came in.",
-  "{period} bạn thu {income}, chi {spent}, còn lại {left}.":
-    "In {period} you received {income}, spent {spent} and have {left} left.",
+  "{period} bạn thu {income}, chi {spent}, thu nhiều hơn chi {left}.":
+    "{period}: you received {income} and spent {spent}, {left} more in than out.",
   "Cần ít nhất một tháng số liệu": "At least one month of figures is needed",
   "Báo cáo được tính từ những gì bạn đã ghi. Hãy ghi thu nhập hoặc chi tiêu của một tháng, rồi quay lại đây.":
     "Reports are worked out from what you have recorded. Record a month of income or spending, then come back here.",
@@ -315,4 +315,10 @@ export const reports = {
   "{count} điều cần lưu ý về số liệu":
     "{count} things to note about the figures",
   "Chi tiết kỳ báo cáo": "Report period details",
+  "Chi tiêu từ mọi hũ, gồm cả hũ tích lũy":
+    "Spending from every jar, accumulation jars included",
+  "Số này khác Còn tiêu được: Còn tiêu được là tiền đang nằm trong các hũ chi, gồm cả phần dư từ tháng trước.":
+    "This is not Left to spend, which is the money now in your spending jars, including what was left from last month.",
+  "Hũ chi chưa ghi khoản nào được báo cáo tính là đã tiêu hết. Hãy ghi số còn lại của hũ để báo cáo đúng hơn.":
+    "Reports count a spending jar with nothing recorded as fully spent. Record what is left in it for a more accurate report.",
 } as const;

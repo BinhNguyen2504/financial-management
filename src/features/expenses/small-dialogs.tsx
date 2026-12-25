@@ -31,22 +31,28 @@ export function RemovePurchaseDialog({
   const { t: tr, locale } = useI18n("expenses");
   const money = useMoney();
   const toast = useToast();
-  const { busy, uncertain, error, save } = useOneCommand(shared);
+  const { busy, uncertain, error, save, notice, keepUnconfirmed } =
+    useOneCommand(shared);
+  const close = () => {
+    keepUnconfirmed?.();
+    onClose();
+  };
   return (
     <Modal
       title={tr("Xóa khoản chi này?")}
       size="confirm"
-      busy={busy || uncertain}
-      onClose={onClose}
+      busy={busy}
+      notice={notice}
+      onClose={close}
       footer={
         <>
           <button
             type="button"
             className="expense-secondary"
-            disabled={busy || uncertain}
-            onClick={onClose}
+            disabled={busy}
+            onClick={close}
           >
-            {tr("Giữ lại")}
+            {uncertain ? tr("Kiểm tra sau") : tr("Giữ lại")}
           </button>
           <button
             type="button"
@@ -98,7 +104,8 @@ export function FixedJarsDialog({ onClose, ...shared }: Shared) {
   const toast = useToast();
   const formId = useId();
   const { view } = shared;
-  const { busy, uncertain, error, save } = useOneCommand(shared);
+  const { busy, uncertain, error, save, notice, keepUnconfirmed } =
+    useOneCommand(shared);
   const jars = view.book?.jars ?? [];
   const rows = view.rows.filter(
     (row) =>
@@ -130,26 +137,28 @@ export function FixedJarsDialog({ onClose, ...shared }: Shared) {
     chosen.every((id) => initial.includes(id));
   const { close, discardConfirmation } = useDiscardChanges(
     !same,
-    busy || uncertain,
+    busy,
     onClose,
     formId,
+    keepUnconfirmed,
   );
   return (
     <>
       <Modal
         title={tr("Hũ nào là khoản cố định?")}
         size="confirm"
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         onClose={close}
         footer={
           <>
             <button
               type="button"
               className="expense-secondary"
-              disabled={busy || uncertain}
+              disabled={busy}
               onClick={close}
             >
-              {tr("Hủy")}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             <button
               form={formId}

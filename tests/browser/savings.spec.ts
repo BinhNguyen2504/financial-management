@@ -1150,8 +1150,8 @@ test("lost commit response retries once; empty categories archive and restore wi
   });
   await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
   await expect(
-    page.getByRole("dialog").locator(".expense-error"),
-  ).toContainText("Mất kết nối");
+    page.getByRole("dialog").locator(".dialog-notice"),
+  ).toContainText("Chưa xác nhận kết quả lưu");
   await page.getByRole("button", { name: "Xác nhận lưu", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await page.unroute("**/api/v1/savings/commands*");

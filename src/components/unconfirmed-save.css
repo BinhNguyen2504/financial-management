@@ -1,0 +1,48 @@
+/* The outcome of a save stands right above the buttons that act on it. */
+.dialog-notice {
+  margin: 0 0 12px;
+}
+.dialog-notice > svg {
+  flex: none;
+}
+.dialog-notice > span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.unconfirmed-save {
+  position: fixed;
+  z-index: 18;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 6px 6px 6px 16px;
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border));
+  border-radius: var(--radius-box);
+  color: var(--warning);
+  background: var(--warning-soft);
+  font-size: var(--font-size-14);
+}
+.unconfirmed-save > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.unconfirmed-save > button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .unconfirmed-save {
+    left: 16px;
+    width: auto;
+    bottom: calc(var(--bottom-nav-height, 0px) + 12px);
+  }
+  /* A page message must not cover the button that asks again. */
+  body:has(.unconfirmed-save) .toast-viewport:not(.toast-viewport--dialog) {
+    bottom: calc(var(--bottom-nav-height, 0px) + 82px);
+  }
+}

@@ -65,7 +65,7 @@ const data = {
       "Thu–chi minh họa; trong ứng dụng còn có tài sản đã ghi nhận và sức khỏe tài chính.",
     label: "Thu nhập đã ghi nhận",
     value: illustrativeReport.income,
-    secondary: "Chênh lệch theo sổ",
+    secondary: "Thu trừ chi",
     secondaryValue: (
       BigInt(illustrativeReport.income) - BigInt(illustrativeReport.spending)
     ).toString(),
@@ -482,7 +482,7 @@ export function ProductPreview({
                     <div className="preview-overview-grid">
                       <section>
                         {cardHeading("Chi tiêu tháng này", "budgets")}
-                        <small>{tr("Còn trong các hũ chi tháng này")}</small>
+                        <small>{tr("Còn tiêu được")}</small>
                         <strong>{money(data.budgets.secondaryValue)}</strong>
                         <span>
                           {tr("Đã chi")} · {money("7350000")}

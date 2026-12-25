@@ -100,3 +100,7 @@ Thẻ Chi tiêu tính Tiền đã có trong hũ, Đã chi và Mức tháng trên
 ## Khối số chính — 23/12/2026
 
 Khi thẻ Chi tiêu đứng đầu, số còn trong hũ chi tháng và số còn được tiêu mỗi ngày nằm trong một khối nền đậm, có hình hũ cho biết còn nhiều hay ít. Đổi thứ tự thẻ thì khối trở lại dạng thường. Chi tiết ở [đợt 9, phần B](ux-round-9b.md).
+
+## Còn tiêu được — 25/12/2026
+
+Số chính của thẻ Chi tiêu đổi tên từ "Còn trong các hũ chi tháng này" thành **Còn tiêu được**, cùng tên và cùng hàm tính với trang Chi tiêu, và không tính hũ đã ngừng. Tiền đã có trong hũ cùng các câu giải thích chuyển vào **Vì sao ra số này?**. Chi tiết tại [đợt 10](ux-round-10.md#mỗi-tên-một-con-số).

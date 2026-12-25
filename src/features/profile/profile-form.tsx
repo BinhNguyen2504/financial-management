@@ -5,6 +5,7 @@ import { LoadingSpinner } from "@/components/loading";
 
 import { useToast } from "@/components/toast";
 import { comparable } from "@/lib/form-values";
+import { isOffline } from "@/lib/save-outcome";
 import { browserAuth } from "@/lib/supabase/browser";
 import type { User } from "@supabase/supabase-js";
 import { Save } from "lucide-react";
@@ -48,6 +49,10 @@ export function ProfileForm({ user }: { user: User }) {
       form.current
         ?.querySelector<HTMLInputElement>(`[name="${Object.keys(next)[0]}"]`)
         ?.focus();
+      return;
+    }
+    if (isOffline()) {
+      setError(tr("Chưa có mạng nên chưa lưu được. Nội dung vẫn còn ở đây."));
       return;
     }
     setBusy(true);

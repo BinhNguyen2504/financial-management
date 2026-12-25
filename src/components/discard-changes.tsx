@@ -13,12 +13,19 @@ export function useDiscardChanges(
   blocked: boolean,
   onClose: () => void,
   scopeId: string,
+  /** Runs instead of the question when a sent save still has no answer. */
+  closeUnconfirmed?: () => void,
 ) {
   const [confirming, setConfirming] = useState<{ next?: () => void } | null>(
     null,
   );
   function ask(next?: () => void) {
     if (blocked) return;
+    if (closeUnconfirmed) {
+      closeUnconfirmed();
+      (next ?? onClose)();
+      return;
+    }
     const invalid = document
       .getElementById(scopeId)
       ?.querySelector('[data-number-invalid="true"]');

@@ -516,3 +516,12 @@ Trước đó nút có năm kiểu bo góc, ô nhập ba kiểu, thẻ bảy ki�
 - **Một kiểu mũi tên mở/đóng:** mọi phần bấm để mở ngay tại chỗ có một hình chữ V 18px sau chữ (dòng chiếm cả hàng thì nằm cuối hàng), chỉ xuống khi đóng và chỉ lên khi mở, giống ô chọn. Chữ V chỉ sang phải chỉ dùng cho "đi tới chi tiết". Quy tắc nằm ở `src/components/animated-details.css`; không thêm mũi tên riêng, dấu +/− hay tam giác của trình duyệt. Câu hỏi thường gặp ở trang giới thiệu giữ dấu cộng.
 - **Báo cáo ở màn hình dưới 360px:** bộ lọc kỳ bỏ khung thẻ để "Tháng 12" và năm hiện đủ giữa hai nút mũi tên.
 - Khi thêm giao diện mới, dùng biến ở trên thay vì ghi số px. Ngoại lệ: logo, hình hũ và các thanh tiến độ.
+
+## Đợt 10 — 25/12/2026
+
+Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](features/ux-round-10.md).
+
+- **Một tên cho một con số, ở mọi trang.** Hai số cùng tên phải đến từ cùng một hàm và có kiểm thử so chúng. Thay quy tắc ngày 19/12/2026 về "Còn trong mọi hũ".
+- **Số chính giải thích được.** "Vì sao ra số này?" liệt kê các dòng cộng trừ ra đúng số đó, rồi nói phần nào không tính.
+- **Không bao giờ nhốt người dùng trong form.** Chỉ khóa nút đóng trong lúc đang gửi. Chưa rõ kết quả thì cho đóng và nhắc kiểm tra lại, vẫn giữ nguyên lệnh để không ghi hai lần.
+- **Lời báo về lần lưu nằm ngay trên hàng nút**, không nằm trong phần cuộn và không chỉ là thông báo nổi.

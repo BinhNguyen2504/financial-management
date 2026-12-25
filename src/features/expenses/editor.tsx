@@ -33,6 +33,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     preview,
     formId,
     tr,
@@ -60,7 +61,8 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
       <ExpenseModal
         title={localizedTitles[editor.mode]}
         onClose={onClose}
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         size={
           ["deleteSpend", "deleteLabel", "deleteJar", "closeYear"].includes(
             editor.mode,
@@ -79,11 +81,11 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
               form={formId}
               className="expense-secondary"
               type="button"
-              disabled={busy || uncertain}
+              disabled={busy}
               onClick={onClose}
             >
               <X size={18} aria-hidden="true" />
-              {tr("Hủy")}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             {confirming && (
               <button
@@ -143,13 +145,6 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
             onChange={changeForm}
           >
             <RequiredFieldsNote />
-            {uncertain && (
-              <p role="status" className="expense-notice">
-                {tr(
-                  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.",
-                )}
-              </p>
-            )}
             <PrivacyReveal />
             <HelpButton
               pageId="budgets"

@@ -1,0 +1,58 @@
+/* "Vì sao ra số này?": the sum behind a main number, line by line. */
+.figure-reason > summary {
+  width: fit-content;
+  color: var(--primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.animated-details.figure-reason > summary:focus-visible {
+  outline-offset: 4px;
+}
+.expense-metrics + .figure-reason {
+  margin-top: 8px;
+}
+/* One row per part of the sum, whatever the card around it does with lists. */
+.app-shell .figure-reason dl {
+  display: block;
+  max-width: 560px;
+  margin: 4px 0 0;
+}
+.figure-reason dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.figure-reason dt {
+  color: var(--text);
+  font-size: var(--font-size-14);
+}
+.figure-reason dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.figure-reason .figure-reason-total {
+  border-top: 2px solid var(--text);
+  font-weight: var(--weight-strong);
+}
+.figure-reason ul {
+  max-width: 65ch;
+  margin: 8px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  line-height: 1.5;
+}
+.figure-reason :is(dt, li) a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

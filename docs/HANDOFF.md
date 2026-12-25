@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 13:00 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 14:00 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -16,11 +16,12 @@ Cập nhật: 25/12/2026, 13:00 (giờ Việt Nam).
 - **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **Cấu hình Claude cho Opus 5.6 (25/12/2026):** `CLAUDE.md` có mục mức kiểm tra; skill `check` và `ui-verify` chạy được cả trên cloud (không có `nvm`) và chỉ kiểm phần bị ảnh hưởng; sáu skill thiết kế không dùng đã ẩn khỏi Claude. Xem [cấu hình cho agent](11-source-maintenance.md).
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
-- **Đánh giá UI/UX toàn ứng dụng (25/12/2026):** đã có [bản đánh giá, kế hoạch sáu đợt và đề xuất tính năng](audits/2026-12-25-ux-audit.md) cùng [bản dựng thử](design/ux-2026-12-25/index.html) (tải về rồi mở bằng trình duyệt). Chủ dự án cho biết đối tượng nay là mọi người và chọn nâng cấp giao diện nhưng giữ bản sắc. Mã ứng dụng chưa đổi.
+- **Đánh giá UI/UX toàn ứng dụng (25/12/2026):** [bản đánh giá, kế hoạch sáu đợt và đề xuất tính năng](audits/2026-12-25-ux-audit.md) cùng [bản dựng thử](design/ux-2026-12-25/index.html) (tải về rồi mở bằng trình duyệt). Đối tượng nay là mọi người; giữ bản sắc. Chủ dự án đã đồng ý hướng hình ảnh.
+- **UX đợt 10** (đợt 1 của kế hoạch đó): lối thoát khi mất mạng, một tên cho một con số, "Vì sao ra số này?" và các lỗi nhỏ. [Chi tiết](features/ux-round-10.md)
 
 ## Đang chờ chủ dự án
 
-- Xem bản dựng thử và trả lời ba câu ở cuối [bản đánh giá](audits/2026-12-25-ux-audit.md#điều-chủ-dự-án-cần-quyết): cách tính hũ không ghi gì khi hết tháng, hướng hình ảnh, có mở lại mục tự xóa tài khoản không.
+- Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
 - Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
@@ -28,15 +29,18 @@ Cập nhật: 25/12/2026, 13:00 (giờ Việt Nam).
 
 ## Việc tiếp theo
 
-Nếu chủ dự án duyệt, làm đợt 1 của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch). Chưa duyệt thì chưa sửa giao diện.
+Làm tiếp [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch) từ đợt 2 (nền hình ảnh), rồi 3 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 
-Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter, nút tự xóa tài khoản. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
+- Hũ không ghi gì khi hết tháng tính là "chưa rõ" cho tới khi người dùng trả lời (đợt 6). Hiện app vẫn tính là đã chi hết.
+- Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. Cần đọc [các bước xóa tay](operations/delete-account.md) trước khi thiết kế.
+
+Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
 
 Hai trang Tài khoản và Thu & chi vẫn hiện là "Sắp có" trong app; chủ dự án chưa quyết định có gỡ không.
 
 ## Nhánh đang mở
 
-Không có. Mọi thứ ở `main`; việc dở dang, nếu có, nằm ở nhánh `wip`.
+`claude/upbeat-wozniak-ffb5yn`: UX đợt 10, đang chờ chạy hết spec trình duyệt và rà soát; chưa ở `main`.
 
 ## Cách làm việc đã thống nhất
 

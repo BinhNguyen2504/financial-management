@@ -198,13 +198,15 @@ test("API errors, uncertain results and successful retries have distinct readabl
   await page.unroute("**/api/v1/income/commands*");
   await page.route("**/api/v1/income/commands*", (route) => route.abort());
   await save.click();
-  await expect(toast).toHaveAttribute("data-toast-kind", "warning");
-  await expect(toast.locator(".app-toast-title")).toHaveText("Cần kiểm tra");
+  // A lost answer is not a floating message: it stays above the buttons.
+  await expect(dialog.locator(".dialog-notice")).toContainText(
+    "Chưa xác nhận kết quả lưu",
+  );
+  await expect(toast).toHaveCount(0);
   await expect(dialog.getByLabel("Tên", { exact: true })).toHaveValue(
     "Bản nháp thông báo",
   );
-  await page.screenshot({ path: info.outputPath("toast-warning.png") });
-  await toast.getByRole("button").click();
+  await page.screenshot({ path: info.outputPath("notice-uncertain.png") });
   await page.unroute("**/api/v1/income/commands*");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await save.click();

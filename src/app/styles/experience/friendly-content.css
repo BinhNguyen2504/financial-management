@@ -35,7 +35,7 @@
   padding: 12px 0;
   line-height: 1.6;
 }
-.friendly-empty h3 {
+.friendly-empty :is(h2, h3) {
   margin: 0;
   font-size: 16px;
 }

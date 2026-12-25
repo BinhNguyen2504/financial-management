@@ -3,7 +3,12 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { ExpenseAction, ExpenseCommand } from "@/domain/expenses/schema";
 import type { ExpenseView } from "@/domain/expenses/types";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
 import { useI18n } from "@/i18n/provider";
+import { notSent } from "@/lib/save-outcome";
 import { RequestError } from "./api";
 import { newCommand, sendCommand, unknownWrite } from "./send-command";
 
@@ -20,7 +25,8 @@ export function useOneCommand({
   const { t: tr } = useI18n("expenses");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
-  const [uncertain, setUncertain] = useState(false);
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keep = useKeepUnconfirmed();
   const [error, setError] = useState("");
   // Repeating an unanswered command must send the same one.
   const pending = useRef<ExpenseCommand | null>(null);
@@ -30,6 +36,7 @@ export function useOneCommand({
     pending.current = command;
     setBusy(true);
     setError("");
+    setOffline(false);
     try {
       const saved = await sendCommand(view, command);
       done();
@@ -39,23 +46,31 @@ export function useOneCommand({
         router.replace("/login?next=%2Fbudgets");
         return;
       }
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
       const unknown = unknownWrite(e);
       setUncertain(unknown);
+      if (unknown) return;
       setError(
-        unknown
-          ? tr(
-              "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm xác nhận lại để kiểm tra.",
-            )
-          : e instanceof RequestError && e.code === "VERSION_CONFLICT"
-            ? tr("Dữ liệu vừa thay đổi ở nơi khác. Hãy kiểm tra rồi thử lại.")
-            : e instanceof Error
-              ? e.message
-              : tr("Không thể lưu. Vui lòng thử lại."),
+        e instanceof RequestError && e.code === "VERSION_CONFLICT"
+          ? tr("Dữ liệu vừa thay đổi ở nơi khác. Hãy kiểm tra rồi thử lại.")
+          : e instanceof Error
+            ? e.message
+            : tr("Không thể lưu. Vui lòng thử lại."),
       );
-      if (!unknown) await onReload().catch(() => {});
+      await onReload().catch(() => {});
     } finally {
       setBusy(false);
     }
   }
-  return { busy, uncertain, error, save };
+  /** For closing the dialog while the answer is still missing. */
+  const keepUnconfirmed = uncertain
+    ? () => {
+        const command = pending.current!;
+        keep(() => sendCommand(view, command));
+      }
+    : undefined;
+  return { busy, uncertain, error, save, notice, keepUnconfirmed };
 }

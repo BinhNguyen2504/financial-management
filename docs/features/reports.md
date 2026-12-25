@@ -14,7 +14,7 @@ Bấm chỉ số để xem các dòng đóng góp vào số đó; 20 dòng/trang
 
 - Thu nhập dùng tổng tháng đã ghi nhận, phân biệt cố định/phát sinh và khoản chưa nhập.
 - Chi tiêu dùng materialize sổ hũ: chi tháng suy từ tiền có trừ dư cuối; hũ tích lũy dùng các lần sử dụng. Tiền góp hũ không phải thực chi. Năm đã chốt đọc snapshot; năm cũ chưa chốt mang nhãn có thể thay đổi. API báo cáo riêng của Chi tiêu vẫn giữ phạm vi năm hiện tại.
-- Chênh lệch theo sổ = Thu nhập đã ghi nhận − Chi tiêu theo sổ hũ. Đây chưa phải số dư tài khoản hoặc tiền có thể sử dụng.
+- Thu trừ chi (tên cũ đến 25/12/2026: Chênh lệch theo sổ) = Thu nhập đã ghi nhận − Chi tiêu theo sổ hũ. Đây chưa phải số dư tài khoản hoặc tiền có thể sử dụng.
 - Tiết kiệm giữ nghiệp vụ đầu/cuối kỳ, nạp/rút bên ngoài, kết quả trong kỳ và phân bổ theo danh mục; không dùng giá tương lai, giá cũ có cảnh báo.
 - Đầu tư: tổng = tài sản đang giữ + tiền chờ; lãi/lỗ = giá trị tài sản − giá vốn phần đang giữ. Bán hết trả giá vốn/giá trị tài sản/lãi lỗ về 0, giữ tiền trong ví. Không trình bày lãi đã bán.
 - Quỹ an toàn: giải quyết bản sửa/hủy mới nhất trước, rồi lọc ngày giao dịch theo giờ Việt Nam. Từ 26/11/2026, số dư gồm danh mục Tiết kiệm đã gắn, lấy tại ngày báo cáo và chỉ từ lúc liên kết được lưu; mục góp/rút chỉ gồm giao dịch trong sổ Quỹ và báo cáo có cảnh báo. Tab Quỹ đọc thêm sổ Tiết kiệm (chỉ liệt kê là nguồn khi có liên kết); tiến độ của quỹ có liên kết đã đủ mục tiêu ghi 100%; có liên kết mà không đọc được Tiết kiệm thì phần Quỹ báo lỗi thay vì hiện số thiếu. Số đầu/cuối kỳ replay riêng; mục tiêu theo cấu hình đã xác nhận tại cuối kỳ. Góp/rút loại số dư ban đầu và chuyển nội bộ. Chuyển giữa quỹ/nơi giữ giữ nguyên tổng.

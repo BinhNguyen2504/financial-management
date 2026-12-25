@@ -9,6 +9,29 @@ import type { Goal, GoalAction } from "@/domain/goals/schema";
 import type { GoalView } from "@/domain/goals/engine";
 import { statusNames } from "./editor-config";
 
+/** Says how much the planned contribution falls short, not only that it does. */
+export function MonthlyShortfall({
+  goal,
+  required,
+}: {
+  goal: Goal;
+  required: string | null;
+}) {
+  const { t: tr } = useI18n("goals");
+  const money = useMoney();
+  if (goal.status !== "active" || required === null) return null;
+  const short = BigInt(required) - BigInt(goal.monthly);
+  if (short <= 0n) return null;
+  return (
+    <p className="goal-warning">
+      {tr("Đang định góp {0} mỗi tháng, thiếu {1} để kịp hạn.", {
+        0: money(goal.monthly),
+        1: money(short.toString()),
+      })}
+    </p>
+  );
+}
+
 export function GoalProgress({
   goal,
   view,
@@ -118,13 +141,7 @@ export function GoalProgress({
           {state.overdue && goal.status === "active" && (
             <p className="goal-warning">{tr("Quá hạn")}</p>
           )}
-          {state.requiredMonthly !== null &&
-            BigInt(goal.monthly) < BigInt(state.requiredMonthly) &&
-            goal.status === "active" && (
-              <p className="goal-warning">
-                {tr("Mức góp dự định thấp hơn mức cần góp để kịp hạn.")}
-              </p>
-            )}
+          <MonthlyShortfall goal={goal} required={state.requiredMonthly} />
           <p className="goal-note">
             {tr(
               "Ước tính tính cả tháng này, không giả định lợi nhuận và không tự ghi tiền góp.",

@@ -260,10 +260,6 @@ export const expenses = {
   "Không thể lưu. Vui lòng thử lại.": "Could not save. Try again.",
   "Chưa hoàn tất. Hãy thử lại.": "Not completed. Try again.",
   "Đã lưu thay đổi.": "Changes saved.",
-  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm xác nhận lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Your draft is kept; confirm again to check.",
-  "Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.":
-    "We could not confirm whether your changes were saved. Save again to check.",
   Hủy: "Cancel",
   "Đang lưu…": "Saving…",
   "Đang lưu thay đổi…": "Saving changes…",
@@ -272,8 +268,6 @@ export const expenses = {
   "Đang kiểm tra…": "Checking…",
   "Xem trước thay đổi": "Preview changes",
   "là thông tin cần nhập.": "is required.",
-  "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.":
-    "We could not confirm whether your changes were saved. Your draft is kept; choose Confirm save to check.",
   "Hiểu hũ và cách tính tiền": "Understand jars and calculations",
   "Thông tin cần nhập": "Required information",
   "Nơi để tiền và nhóm mục đích": "Places for money and purpose groups",
@@ -470,7 +464,6 @@ export const expenses = {
   "Hũ chỉ có {0} trong tháng này.": "The jar only has {0} this month.",
   "Hũ tích lũy chỉ còn {0}.": "The accumulation jar only has {0} left.",
   "Đã cập nhật số còn lại của {0}.": "Remaining amount of {0} updated.",
-  "Đã ghi khoản chi từ hũ {0}.": "Spending from {0} recorded.",
   "Đã hoàn tác thay đổi của {0}.": "Change to {0} undone.",
   "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy cập nhật lại số còn lại của hũ.":
     "Could not undo because the data changed afterwards. Update the jar's remaining amount instead.",
@@ -483,11 +476,7 @@ export const expenses = {
   "Hoàn tác bỏ tiền vào {0}": "Undo funding {0}",
   "Vừa chi từ {0}": "Just spent from {0}",
   "Đã bỏ vào hũ:": "Put into jars:",
-  "Còn trong mọi hũ": "Left in all jars",
-  "Hũ chi tháng này {0} · Hũ tích lũy {1}":
-    "This month's spending jars {0} · Saving jars {1}",
   "Chưa chi": "Nothing spent yet",
-  "Đã chi tới hôm nay": "Spent so far",
   "Các hũ khác ({0})": "Other jars ({0})",
   "Cả {0}: {1}": "All of {0}: {1}",
   "{0}: {1}": "{0}: {1}",
@@ -555,4 +544,14 @@ export const expenses = {
     "Monthly jar purchases from past months are for reference only.",
   "Không hoàn tác được vì dữ liệu đã thay đổi sau đó. Hãy xóa khoản này ở thẻ Khoản chi.":
     "This cannot be undone because the data changed afterwards. Delete the purchase in the Purchases tab.",
+  "Còn tiêu được": "Left to spend",
+  "Đang để dành": "Set aside",
+  "Còn lại cuối tháng": "Left at month end",
+  "Trong hũ tích lũy": "In accumulation jars",
+  "Đã dùng {0} trong tháng": "{0} used this month",
+  "Chỉ tính các hũ chi trong tháng. {0} đang để dành trong hũ tích lũy được tách riêng, vì tiền đó dành cho đợt chi sau.":
+    "Counts spending jars only. {0} set aside in accumulation jars is shown separately, because that money is for later.",
+  "{0} hũ chưa ghi khoản chi, đang tính là còn nguyên.":
+    "{0} jars have no spending recorded and count as untouched.",
+  "Đã ghi {0} vào {1}.": "Recorded {0} in {1}.",
 } as const;

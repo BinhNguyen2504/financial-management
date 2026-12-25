@@ -42,6 +42,7 @@ function QuickSpendForm({ frame, ...props }: Props) {
     setMode,
     value,
     setValue,
+    onUnreadable,
     add,
     thousands,
     canAddThousands,
@@ -57,6 +58,7 @@ function QuickSpendForm({ frame, ...props }: Props) {
     busy,
     waiting,
     uncertain,
+    notice,
     conflict,
     error,
     fieldErrors,
@@ -97,17 +99,22 @@ function QuickSpendForm({ frame, ...props }: Props) {
         description={fixed && row ? name(row) : undefined}
         size="confirm"
         startInField
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         onClose={close}
         footer={
           <>
             <button
               type="button"
               className="expense-secondary"
-              disabled={busy || uncertain}
+              disabled={busy}
               onClick={close}
             >
-              {entered ? tr("Xong") : tr("Hủy")}
+              {uncertain
+                ? tr("Kiểm tra sau")
+                : entered
+                  ? tr("Xong")
+                  : tr("Hủy")}
             </button>
             {!fixed && !balance && !over && !uncertain && (
               <button
@@ -164,6 +171,7 @@ function QuickSpendForm({ frame, ...props }: Props) {
                 }
                 value={value}
                 onChange={setValue}
+                onUnreadable={onUnreadable}
               />
             </ExpenseErrors.Provider>
             <div aria-live="polite">

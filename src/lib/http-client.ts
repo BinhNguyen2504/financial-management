@@ -1,5 +1,6 @@
 import { responseFieldErrors, responseMessage } from "@/i18n/error-messages";
 import { userFacingError } from "@/i18n/user-facing-errors";
+import { isOffline, OFFLINE } from "./save-outcome";
 import { recoverSession } from "./session-recovery";
 
 interface RequestFailure {
@@ -23,17 +24,26 @@ export async function requestJSON<T>(
   failure: RequestFailure,
 ): Promise<T> {
   let response: Response;
-  const send = () =>
-    fetch(url, {
-      ...(typeof init === "function" ? init() : init),
-      cache: "no-store",
-    });
+  let offline = false;
+  const send = () => {
+    const request = typeof init === "function" ? init() : init;
+    // Known before sending, so a form can say that nothing was stored.
+    offline = !!request.method && request.method !== "GET" && isOffline();
+    if (offline) throw new Error(OFFLINE);
+    return fetch(url, { ...request, cache: "no-store" });
+  };
   try {
     response = await send();
     // Refused before any write: with an open form, sign in and send it again.
     if (response.status === 401 && (await recoverSession()))
       response = await send();
   } catch {
+    if (offline)
+      throw failure.error(
+        "Chưa có mạng nên chưa gửi được. Hãy thử lại khi có mạng.",
+        OFFLINE,
+        undefined,
+      );
     throw failure.error(failure.network, "NETWORK_ERROR", undefined);
   }
   let value;

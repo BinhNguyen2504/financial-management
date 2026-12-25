@@ -69,6 +69,21 @@ describe.each(modules)(
       );
     });
 
+    it("sends no write while the device is offline, and says so", async () => {
+      const fetch = vi
+        .fn()
+        .mockImplementation(async () => Response.json({ ok: true }));
+      vi.stubGlobal("fetch", fetch);
+      vi.stubGlobal("navigator", { onLine: false });
+      const error = await request({ amount: "1" }).catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(ErrorType);
+      expect(error).toMatchObject({ code: "OFFLINE" });
+      expect(fetch).not.toHaveBeenCalled();
+      // Reads still try: the browser may only think it is offline.
+      await request();
+      expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
     it("retains module error identity and the existing optional status policy", async () => {
       const fetch = vi.fn().mockRejectedValue(new TypeError("network"));
       vi.stubGlobal("fetch", fetch);

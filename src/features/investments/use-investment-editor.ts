@@ -11,6 +11,11 @@ import { focusFirstInvalid } from "@/components/form-feedback";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
+import {
   activeTransactions,
   replay,
   ruleAt,
@@ -54,6 +59,8 @@ export function useInvestmentEditor({
   const { t: tr, config: localize } = useI18n("investments");
   const localizedTransactionNames = localize(transactionNames);
   const toast = useToast();
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const generation = useRef(generationOf(initial)).current;
   const [view, setView] = useState(initial),
     hidden = useMoneyHidden(),
@@ -127,8 +134,7 @@ export function useInvestmentEditor({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [fieldErrors, setFieldErrors] = useState<Record<string, string>>({}),
-    [conflict, setConflict] = useState(false),
-    [uncertain, setUncertain] = useState(false);
+    [conflict, setConflict] = useState(false);
   const [preview, setPreview] = useState<{
     command: InvestmentCommand;
     result: CommandResult;
@@ -199,7 +205,13 @@ export function useInvestmentEditor({
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const formId = useId();
   function close() {
-    if (busy || uncertain) return;
+    if (busy) return;
+    if (uncertain) {
+      const sent = pending.current!;
+      keepUnconfirmed(() => send(sent));
+      onClose();
+      return;
+    }
     // Invalid numeric text stays inside LocalizedInput rather than canonical f.
     const invalidDraft = document
       .getElementById(formId)
@@ -230,6 +242,12 @@ export function useInvestmentEditor({
     (mode.type === "transaction" &&
       ["openingCash", "deposit"].includes(kind) &&
       f.date.slice(0, 7) === view.today.slice(0, 7));
+  const send = (command: InvestmentCommand) =>
+    investmentsJSON<{ view?: InvestmentView }>(
+      `/commands?return=view&asOf=${initial.state.asOf ?? initial.today}`,
+      command,
+      generation,
+    );
   async function submit() {
     if (unchanged) return;
     if (hidden) {
@@ -238,6 +256,7 @@ export function useInvestmentEditor({
     }
     setBusy(true);
     setError("");
+    setOffline(false);
     let writing = false;
     try {
       const a = action();
@@ -262,11 +281,7 @@ export function useInvestmentEditor({
         });
       else {
         writing = true;
-        const result = await investmentsJSON<{ view?: InvestmentView }>(
-          `/commands?return=view&asOf=${initial.state.asOf ?? initial.today}`,
-          command,
-          generation,
-        );
+        const result = await send(command);
         toast(
           "success",
           command.action.type === "createCategory"
@@ -280,10 +295,20 @@ export function useInvestmentEditor({
         router.replace("/login?next=%2Finvestments");
         return;
       }
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
       const unknownWrite =
         writing &&
         (!(e instanceof InvestmentAPIError) ||
           ![400, 401, 403, 409, 415, 422].includes(e.status));
+      if (unknownWrite) {
+        setUncertain(true);
+        return;
+      }
+      // A clear refusal also answers an earlier attempt that got no reply.
+      if (wasRefused(e)) setUncertain(false);
       const fields =
         e instanceof ZodError
           ? investmentFieldErrors(e.issues, f)
@@ -301,7 +326,6 @@ export function useInvestmentEditor({
       setConflict(
         e instanceof InvestmentAPIError && e.code === "VERSION_CONFLICT",
       );
-      if (unknownWrite) setUncertain(true);
       focusFirstInvalid(
         document.querySelector(
           ".expense-dialog[open]:not([inert]) .dialog-body",
@@ -310,13 +334,7 @@ export function useInvestmentEditor({
       );
       // Input problems are shown beside the fields and in the summary; a
       // floating message would only cover them.
-      if (unknownWrite || !(fields && Object.keys(fields).length))
-        toast(
-          unknownWrite ? "warning" : "error",
-          unknownWrite
-            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-            : tr(message),
-        );
+      if (!(fields && Object.keys(fields).length)) toast("error", tr(message));
     } finally {
       setBusy(false);
     }
@@ -382,6 +400,7 @@ export function useInvestmentEditor({
     invalidatePreview: () => setPreview(null),
     busy,
     uncertain,
+    notice,
     mode,
     formId,
     conflict,

@@ -113,7 +113,7 @@ test("all jars are funded at once, then one amount records spending and can be u
   await capture(page, info, "03-spend");
   await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(toast(page)).toContainText("Đã ghi khoản chi từ hũ Ăn uống.");
+  await expect(toast(page)).toContainText(/Đã ghi [\d.]+\s₫ vào Ăn uống\./);
   expect(await rowOf(page, "Ăn uống")).toMatchObject({
     closing: "2935000",
     spent: "65000",
@@ -161,7 +161,7 @@ test("all jars are funded at once, then one amount records spending and can be u
   const first = page.locator("[data-widget]").first();
   await expect(first).toHaveAttribute("data-widget", "expenses");
   await expect(first.locator(".overview-value-main")).toContainText(
-    "Còn trong các hũ chi tháng này",
+    "Còn tiêu được",
   );
   await expect(first.locator(".overview-value-main dd")).toContainText(
     "1.300.000",
@@ -324,7 +324,7 @@ test("the main number comes first and the quote closes the page", async ({
 }, info) => {
   await seeded(page);
   const metric = page.locator(".expense-metrics .metric").first();
-  await expect(metric).toContainText("Còn trong mọi hũ");
+  await expect(metric).toContainText("Còn tiêu được");
   const heading = (await page.locator("h1").boundingBox())!;
   const number = (await metric.boundingBox())!;
   const note = (await page.locator("main > .daily-note").boundingBox())!;
@@ -369,19 +369,25 @@ test("creating savings and adding money save at once, taking money out still com
   await expect(page.locator("main")).toContainText("2.000.000");
 });
 
-test("Budgets names its total for every jar and its spending part matches Overview", async ({
+test("Budgets and Overview show the same amount to spend and explain it line by line", async ({
   page,
 }, info) => {
   await seeded(page);
   await page.getByRole("button", { name: /^Bỏ tiền vào tất cả/ }).click();
   await expect(page.locator(".expense-fund-all")).toHaveCount(0);
   const metric = page.locator(".expense-metrics .metric").first();
-  await expect(metric.locator("h2")).toHaveText("Còn trong mọi hũ");
-  await expect(metric).toContainText("5.300.000");
-  const note = metric.locator(".metric-note");
-  await expect(note).toHaveText(
-    "Hũ chi tháng này 4.800.000 ₫ · Hũ tích lũy 500.000 ₫",
+  await expect(metric.locator("h2")).toHaveText("Còn tiêu được");
+  await expect(metric).toContainText("4.800.000");
+  // Money set aside is a number of its own, never part of what can be spent.
+  const reserve = page.locator(".expense-metrics .metric").nth(1);
+  await expect(reserve.locator("h2")).toHaveText("Đang để dành");
+  await expect(reserve).toContainText("500.000");
+  const reason = page.locator(".figure-reason");
+  await reason.getByText("Vì sao ra số này?").click();
+  await expect(reason.locator(".figure-reason-total")).toContainText(
+    "4.800.000",
   );
+  await expect(reason).toContainText("500.000 ₫ đang để dành");
   // The page shows the result before every jar is saved; leaving now loses some.
   await expect(page.getByText(/^Đã bỏ tiền vào \d+ hũ\.$/)).toBeVisible();
   await page.goto("/overview");

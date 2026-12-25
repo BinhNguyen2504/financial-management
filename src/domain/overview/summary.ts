@@ -11,6 +11,7 @@ import {
   moneyLeft,
   needsAttention,
 } from "../expenses/balance";
+import { monthFigures } from "../expenses/month-figures";
 import type { GoalView } from "../goals/engine";
 import { summarize } from "../expenses/reports";
 import { isIncomeDue } from "../income/engine";
@@ -38,9 +39,8 @@ export function expenseSummary(
     rows.filter((r) => isBalancePending(r, inputs)).map((r) => r.jarId),
   );
   const total = summarize(rows, () => "month")[0];
-  const monthly = rows.filter((r) => r.kind === "monthly");
-  const left = sum(monthly.map((r) => moneyLeft(r, pending.has(r.jarId))));
-  const held = sum(monthly.map((r) => r.available));
+  const { spending, reserve } = monthFigures(rows, (r) => pending.has(r.jarId));
+  const monthly = rows.filter((r) => r.kind === "monthly" && r.active);
   const fixed = new Set(jars.filter(isFixedJar).map((j) => j.id));
   const free = sum(
     monthly
@@ -51,21 +51,21 @@ export function expenseSummary(
   return {
     empty: !rows.length,
     /** Money still in this month's spending jars, never an account balance. */
-    left: monthly.length ? left : null,
+    left: spending?.left ?? null,
     /**
      * The same spending jars, so the card adds up: held − spent = left.
      * Savings jars are counted apart; their money covers more than a month.
      */
-    month: monthly.length
-      ? {
-          held,
-          spent: (BigInt(held) - BigInt(left)).toString(),
-          target: sum(monthly.map((r) => r.target)),
-          savingsSpent: sum(
-            rows.filter((r) => r.kind === "accumulation").map((r) => r.spent),
-          ),
-        }
-      : null,
+    month: spending && {
+      opening: spending.opening,
+      added: spending.added,
+      held: spending.held,
+      spent: spending.spent,
+      target: spending.target,
+      savingsSpent: reserve?.spent ?? "0",
+    },
+    /** Set aside in savings jars; null when there are none. */
+    reserve: reserve?.left ?? null,
     /** What each remaining day can take, bills aside; nothing left shows none. */
     daily:
       BigInt(free) > 0n

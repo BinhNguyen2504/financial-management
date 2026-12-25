@@ -80,7 +80,8 @@
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: var(--font-size-12);
+    /* Fixed-height bar: labels grow a little with the text size, never past it. */
+    font-size: min(var(--font-size-12), 15px);
     font-weight: var(--weight-medium);
     line-height: 1.2;
     text-align: center;

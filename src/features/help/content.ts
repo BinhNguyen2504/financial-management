@@ -70,7 +70,7 @@ export const articles: HelpArticles = {
       ),
       term(
         "remaining",
-        "Còn trong hũ",
+        "Còn tiêu được",
         "Phần tiền còn lại theo những gì bạn đã ghi ở các hũ chi tháng này; **không phải số dư tài khoản ngân hàng** và không phải tổng tài sản.",
       ),
       term(
@@ -85,7 +85,7 @@ export const articles: HelpArticles = {
         "Đọc bức tranh tháng",
         "Khi cần nhìn nhanh toàn bộ ứng dụng.",
         [
-          "Đọc số Còn trong các hũ chi tháng này ở thẻ đầu tiên. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.",
+          "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.",
           "Mở chức năng tương ứng để đối chiếu, nhập liệu hoặc cập nhật định giá.",
         ],
         "Kết quả: Các thẻ thông tin dùng dữ liệu thực đã ghi, không tự tạo giao dịch.",
@@ -199,7 +199,7 @@ export const articles: HelpArticles = {
           "Muốn làm một lượt, chọn Bỏ tiền vào tất cả ở đầu danh sách.",
           "Bấm nhầm thì chọn Hoàn tác trong thông báo hoặc cạnh chữ Đã bỏ tiền.",
         ],
-        "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn trong mọi hũ tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.",
+        "Kết quả: hũ chuyển sang Đã bỏ tiền và số Còn tiêu được hoặc Đang để dành tăng lên. Ứng dụng chỉ ghi nhận, không chuyển tiền thật.",
       ),
       task(
         "quick-spend",
@@ -230,7 +230,7 @@ export const articles: HelpArticles = {
         "Khi muốn tiêu vừa đủ đến cuối tháng.",
         [
           "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.",
-          "Đọc số Còn được tiêu mỗi ngày: tiền còn trong các hũ chi tháng còn lại, chia đều cho số ngày đến hết tháng.",
+          "Đọc số Còn được tiêu mỗi ngày: tiền còn tiêu được trong các hũ không cố định, chia đều cho số ngày đến hết tháng.",
         ],
         "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.",
       ),
@@ -1085,7 +1085,7 @@ export const articles: HelpArticles = {
     [
       term(
         "scope",
-        "Chênh lệch theo sổ",
+        "Thu trừ chi",
         "Thu nhập trừ Chi tiêu theo sổ hũ; chưa phải số dư tài khoản hoặc tiền có thể sử dụng.",
       ),
       term(
@@ -1123,7 +1123,7 @@ export const articles: HelpArticles = {
       ),
     ],
     [
-      "Thu nhập 28.500.000 ₫, Chi tiêu 12.000.000 ₫: chênh lệch theo sổ là 16.500.000 ₫, chưa phải số dư tài khoản.",
+      "Thu nhập 28.500.000 ₫, Chi tiêu 12.000.000 ₫: thu trừ chi là 16.500.000 ₫, chưa phải số dư tài khoản.",
     ],
     [
       "Chi tiêu tháng hiện tại là số tạm tính từ sổ hũ.",

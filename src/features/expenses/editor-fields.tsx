@@ -28,6 +28,7 @@ export function Amount({
   label,
   value,
   onChange,
+  onUnreadable,
   optional = false,
   hint,
 }: {
@@ -35,6 +36,7 @@ export function Amount({
   label: string;
   value: string;
   onChange: (value: string) => void;
+  onUnreadable?: () => void;
   optional?: boolean;
   hint?: string;
 }) {
@@ -76,6 +78,7 @@ export function Amount({
           required={!optional}
           numberKind="integer"
           onValueChange={onChange}
+          onUnreadable={onUnreadable}
           onBlur={() => onChange(normalizeInteger(value))}
         />
       )}

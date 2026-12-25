@@ -19,6 +19,7 @@ import { useGoals } from "./use-goals";
 import { GoalEditor } from "./editor";
 import { newGoal, purposeNames, statusNames } from "./editor-config";
 import { GoalDetails } from "./details";
+import { MonthlyShortfall } from "./progress";
 
 export function GoalsWorkspace() {
   const controller = useGoals();
@@ -131,6 +132,7 @@ function Workspace({
           {!all.length ? (
             <section className="goal-empty panel action-message">
               <EmptyState
+                level={2}
                 title={tr("Bắt đầu từ điều bạn muốn đạt.")}
                 description={tr(
                   "Liên kết tiền đã có hoặc ghi từng khoản góp trong sổ riêng. Chọn hạn và mức góp phù hợp với bạn.",
@@ -344,6 +346,7 @@ function Workspace({
                             : money(s.requiredMonthly)}
                         </dd>
                       </dl>
+                      <MonthlyShortfall goal={g} required={s.requiredMonthly} />
                       {s.overdue && g.status === "active" && (
                         <p className="goal-warning">{tr("Quá hạn")}</p>
                       )}
@@ -366,6 +369,7 @@ function Workspace({
               {!goals.length && (
                 <section className="goal-empty panel">
                   <EmptyState
+                    level={2}
                     title={tr("Không có mục tiêu phù hợp.")}
                     description={tr(
                       "Thử tên khác hoặc đặt lại bộ lọc để xem các mục tiêu đang theo đuổi.",

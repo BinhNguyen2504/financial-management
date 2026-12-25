@@ -47,6 +47,7 @@ function EditorForm({
     leave,
     discardConfirmation,
     uncertain,
+    notice,
     formId,
     conflict,
     unchanged,
@@ -91,7 +92,8 @@ function EditorForm({
               : localizedTitles[mode.type]
         }
         onClose={onClose}
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         size={
           mode.type === "void"
             ? preview
@@ -109,9 +111,10 @@ function EditorForm({
               type="button"
               className="expense-secondary"
               onClick={onClose}
-              disabled={busy || uncertain}
+              disabled={busy}
             >
-              <X size={18} aria-hidden="true" /> {tr("Hủy")}
+              <X size={18} aria-hidden="true" />{" "}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             <button
               form={formId}
@@ -151,13 +154,6 @@ function EditorForm({
         >
           {frame?.header(leave, busy || uncertain)}
           {tools}
-          {uncertain && (
-            <p role="status" className="expense-notice">
-              {tr(
-                "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.",
-              )}
-            </p>
-          )}
           <PrivacyReveal />
           <FormErrorSummary errors={fieldErrors} prefix="savings-field-" />
           {error && (

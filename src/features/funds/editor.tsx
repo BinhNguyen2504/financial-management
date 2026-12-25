@@ -36,6 +36,7 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     mode,
     step,
     lastStep,
@@ -56,18 +57,19 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
       <ExpenseModal
         title={title}
         onClose={onClose}
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         size="form"
         footer={
           <>
             <button
               type="button"
               className="expense-secondary"
-              disabled={busy || uncertain}
+              disabled={busy}
               onClick={onClose}
             >
               <X size={18} aria-hidden="true" />
-              {tr("Hủy")}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             {mode.type === "configure" && step > 0 && !preview && (
               <button
@@ -148,13 +150,6 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
                 </ul>
               )}
             </div>
-          )}
-          {uncertain && (
-            <p role="status">
-              {tr(
-                "Chưa xác nhận kết quả lưu. Nội dung của bạn được giữ; bấm Xác nhận lưu để kiểm tra.",
-              )}
-            </p>
           )}
           {conflict && (
             <button

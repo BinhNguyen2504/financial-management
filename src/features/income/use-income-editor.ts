@@ -10,6 +10,11 @@ import { focusFirstInvalid } from "@/components/form-feedback";
 
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
 import { DEFAULT_RECEIVE_DAY, ruleAt } from "@/domain/income/engine";
 import {
   incomeActionSchema,
@@ -79,7 +84,8 @@ export function useIncomeEditor({
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [conflict, setConflict] = useState(false);
-  const [uncertain, setUncertain] = useState(false);
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const [preview, setPreview] = useState<{
     result: CommandResult;
     command: IncomeCommand;
@@ -129,11 +135,18 @@ export function useIncomeEditor({
           : mode.type === "stop"
             ? !targetRule?.active
             : false;
+  const send = (command: IncomeCommand) =>
+    incomeJSON<{ view?: IncomeView }>(
+      `/commands?return=view&year=${month.slice(0, 4)}`,
+      command,
+      generation,
+    );
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (unchanged || (hasAmount && hidden)) return;
     setBusy(true);
     setError("");
+    setOffline(false);
     setFieldErrors({});
     let writing = false;
     try {
@@ -159,25 +172,35 @@ export function useIncomeEditor({
         });
       } else {
         writing = true;
-        const result = await incomeJSON<{ view?: IncomeView }>(
-          `/commands?return=view&year=${month.slice(0, 4)}`,
-          command,
-          generation,
-        );
+        const result = await send(command);
         toast(
           "success",
           command.action.type === "createCategory"
             ? tr("Đã thêm nguồn thu {0}.", { 0: command.action.name })
-            : tr("Đã lưu thay đổi."),
+            : command.action.type === "setMonthly" ||
+                command.action.type === "upsertOneOff"
+              ? tr("Đã ghi khoản thu {0}.", {
+                  0: money(command.action.amount),
+                })
+              : tr("Đã lưu thay đổi."),
         );
         await onSaved(result.view);
       }
     } catch (e) {
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
       const unknownWrite =
         writing &&
         (!(e instanceof IncomeAPIError) ||
           ![400, 401, 403, 409, 415, 422].includes(e.status));
-      if (unknownWrite) setUncertain(true);
+      if (unknownWrite) {
+        setUncertain(true);
+        return;
+      }
+      // A clear refusal also answers an earlier attempt that got no reply.
+      if (wasRefused(e)) setUncertain(false);
       if (e instanceof IncomeAPIError && e.status === 401) {
         onAuthLost();
         return;
@@ -206,20 +229,13 @@ export function useIncomeEditor({
       );
       // Input problems are shown beside the fields and in the summary; a
       // floating message would only cover them.
-      if (
-        unknownWrite ||
-        !(
-          e instanceof ZodError ||
-          (e instanceof IncomeAPIError && e.fieldErrors)
-        )
-      )
+      if (!(
+        e instanceof ZodError ||
+        (e instanceof IncomeAPIError && e.fieldErrors)
+      ))
         toast(
-          unknownWrite ? "warning" : "error",
-          unknownWrite
-            ? tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra.")
-            : e instanceof Error
-              ? e.message
-              : tr("Chưa hoàn tất. Hãy thử lại."),
+          "error",
+          e instanceof Error ? e.message : tr("Chưa hoàn tất. Hãy thử lại."),
         );
     } finally {
       setBusy(false);
@@ -248,9 +264,15 @@ export function useIncomeEditor({
   const [originalCloseDraft] = useState(closeDraft);
   const { close, leave, discardConfirmation } = useDiscardChanges(
     closeDraft !== originalCloseDraft,
-    busy || uncertain,
+    busy,
     onClose,
     formId,
+    uncertain
+      ? () => {
+          const sent = pending.current!;
+          keepUnconfirmed(() => send(sent));
+        }
+      : undefined,
   );
   const reloadAfterConflict = async () => {
     setBusy(true);
@@ -277,6 +299,7 @@ export function useIncomeEditor({
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     deleting,
     formId,
     conflict,

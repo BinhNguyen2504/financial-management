@@ -703,7 +703,7 @@
 .settings-privacy p {
   margin: 0;
 }
-.settings-privacy a {
+:is(.settings-coming, .settings-privacy) a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

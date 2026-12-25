@@ -261,3 +261,7 @@ Mọi câu phải đúng với bản đang chạy. Khi đổi một trong các �
 - cách xóa. Hiện chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](../operations/delete-account.md).
 
 Trang nói thẳng rằng người vận hành về kỹ thuật xem được dữ liệu. Không đổi câu này thành lời hứa mạnh hơn nếu chưa có mã hóa đầu cuối. Trang chưa có địa chỉ liên hệ công khai; chủ dự án quyết định có thêm hay không.
+
+## Tên số trong preview — 25/12/2026
+
+Preview Chi tiêu và Tổng quan ghi **Còn tiêu được**, preview Báo cáo ghi **Thu trừ chi**, theo [tên mới trong app](ux-round-10.md#mỗi-tên-một-con-số). Số minh họa không đổi, không đọc API.

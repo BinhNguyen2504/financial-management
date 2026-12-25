@@ -471,4 +471,6 @@ export const errors = {
     "Only an investment can start with current holdings.",
   "Chỉ khoản tiền mặt nhận số tiền hiện có khi tạo.":
     "Only a cash category can start with money already held.",
+  "Chưa có mạng nên chưa gửi được. Hãy thử lại khi có mạng.":
+    "You are offline, so nothing was sent. Try again when you are connected.",
 } as const;

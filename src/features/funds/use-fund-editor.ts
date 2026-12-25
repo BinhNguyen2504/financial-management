@@ -11,6 +11,11 @@ import { focusFirstInvalid } from "@/components/form-feedback";
 
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
 import { useVisualTheme } from "@/components/ui-preferences";
 import { visualThemes } from "@/components/visual-theme";
 import { selectLiving } from "@/domain/funds/engine";
@@ -40,6 +45,8 @@ export function useFundEditor({
 }: Props) {
   const { t: tr, locale, config: localize } = useI18n("funds");
   const toast = useToast();
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const generation = useRef(generationOf(initial)).current;
   const [view, setView] = useState(initial),
     config = initial.book?.configurations.at(-1),
@@ -102,7 +109,6 @@ export function useFundEditor({
     [error, setError] = useState(""),
     [fieldErrors, setFieldErrors] = useState<Record<string, string>>({}),
     [conflict, setConflict] = useState(false),
-    [uncertain, setUncertain] = useState(false),
     [preview, setPreview] = useState<{
       command: FundCommand;
       result: FundCommandResult;
@@ -209,11 +215,18 @@ export function useFundEditor({
       old,
     });
   }
+  const send = (command: FundCommand) =>
+    fundsJSON<{ view?: FundView }>(
+      "/commands?return=view",
+      command,
+      generation,
+    );
   async function submit() {
     if (focusInvalidNumber(document.getElementById(`${id}-fields`))) return;
     if (hidden || !checkMonths()) return;
     setBusy(true);
     setError("");
+    setOffline(false);
     let writing = false;
     try {
       const command = pending.current ?? {
@@ -233,11 +246,7 @@ export function useFundEditor({
         });
       else {
         writing = true;
-        const result = await fundsJSON<{ view?: FundView }>(
-          "/commands?return=view",
-          command,
-          generation,
-        );
+        const result = await send(command);
         toast("success", tr("Đã lưu thay đổi."));
         onSaved(result.view);
       }
@@ -246,21 +255,25 @@ export function useFundEditor({
         onAuthLost();
         return;
       }
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
       const unknownWrite =
         writing &&
         (!(e instanceof FundAPIError) ||
           ![400, 401, 403, 409, 415, 422].includes(e.status));
-      if (unknownWrite)
-        toast(
-          "warning",
-          tr("Chưa xác nhận được kết quả lưu. Bấm lưu lại để kiểm tra."),
-        );
-      else report(e);
+      if (unknownWrite) {
+        setUncertain(true);
+        return;
+      }
+      // A clear refusal also answers an earlier attempt that got no reply.
+      if (wasRefused(e)) setUncertain(false);
+      report(e);
       setConflict(
         e instanceof FundAPIError &&
           ["VERSION_CONFLICT", "EXPENSE_VERSION_CONFLICT"].includes(e.code),
       );
-      if (unknownWrite) setUncertain(true);
     } finally {
       setBusy(false);
     }
@@ -369,9 +382,15 @@ export function useFundEditor({
   };
   const { close, discardConfirmation } = useDiscardChanges(
     draft !== originalDraft || !!f.reason,
-    busy || uncertain,
+    busy,
     onClose,
     id,
+    uncertain
+      ? () => {
+          const sent = pending.current!;
+          keepUnconfirmed(() => send(sent));
+        }
+      : undefined,
   );
   return {
     fieldErrors,
@@ -386,6 +405,7 @@ export function useFundEditor({
     discardConfirmation,
     busy,
     uncertain,
+    notice,
     mode,
     step,
     preview,

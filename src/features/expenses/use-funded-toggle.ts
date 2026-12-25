@@ -5,8 +5,10 @@ import { useToast } from "@/components/toast";
 import type { ExpenseCommand } from "@/domain/expenses/schema";
 import type { ExpenseRow, ExpenseView } from "@/domain/expenses/types";
 import { useI18n } from "@/i18n/provider";
+import { notSent } from "@/lib/save-outcome";
 import { generationHeaders, generationOf } from "@/lib/data-generation";
 import { apiJSON, RequestError } from "./api";
+import { unknownWrite } from "./send-command";
 import { withFundingMarks, type FundingMark } from "./funding-marks";
 
 /** Whether a row counts as already put in the jar. Sealed rows have no flag and were funded. */
@@ -115,13 +117,7 @@ export function useFundedToggle({
         router.replace("/login?next=%2Fbudgets");
         return false;
       }
-      const unknownWrite =
-        !(e instanceof RequestError) ||
-        e.status === undefined ||
-        e.status === 0 ||
-        e.status >= 500 ||
-        e.code === "INVALID_RESPONSE";
-      if (unknownWrite) {
+      if (unknownWrite(e)) {
         // The write may have landed; show the stored state instead of guessing.
         toast(
           "warning",
@@ -130,10 +126,11 @@ export function useFundedToggle({
       } else {
         toast(
           "error",
-          e.code === "VERSION_CONFLICT"
+          e instanceof RequestError && e.code === "VERSION_CONFLICT"
             ? tr("Dữ liệu đã thay đổi ở nơi khác. Đã tải lại, hãy thử lại.")
-            : e.message,
+            : (e as Error).message,
         );
+        if (notSent(e)) return false;
       }
       await reload()
         .then((next) => (latest.current = next))

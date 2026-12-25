@@ -24,6 +24,8 @@ type Props = Omit<
 > & {
   value: string;
   onValueChange(value: string): void;
+  /** The text cannot be read as a number; `value` stays the last one that could. */
+  onUnreadable?(): void;
   numberKind?: "integer" | "decimal";
   precision?: number;
 };
@@ -38,6 +40,7 @@ function display(value: string, kind: Props["numberKind"], locale: Locale) {
 export function LocalizedInput({
   value,
   onValueChange,
+  onUnreadable,
   numberKind,
   precision = 6,
   ...props
@@ -124,6 +127,7 @@ export function LocalizedInput({
           // Keep DOM validity in sync before another control can submit in the same event turn.
           event.currentTarget.setCustomValidity(bad ? error : "");
           if (!bad) onValueChange(parsed!);
+          else onUnreadable?.();
         }}
         onBlur={(event) => {
           props.onBlur?.(event);

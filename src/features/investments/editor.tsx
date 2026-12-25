@@ -45,6 +45,7 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
     close,
     busy,
     uncertain,
+    notice,
     mode,
     formId,
     conflict,
@@ -67,7 +68,8 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
       <ExpenseModal
         title={title}
         onClose={close}
-        busy={busy || uncertain}
+        busy={busy}
+        notice={notice}
         size={
           mode.type === "cancel" || mode.type === "archive"
             ? preview
@@ -83,9 +85,10 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
               className="expense-secondary"
               onMouseDown={focusPointerControl}
               onClick={close}
-              disabled={busy || uncertain}
+              disabled={busy}
             >
-              <X size={18} aria-hidden="true" /> {tr("Hủy")}
+              <X size={18} aria-hidden="true" />{" "}
+              {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
             </button>
             <button
               form={formId}
@@ -155,13 +158,6 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
                 </div>
               )}
             </div>
-          )}
-          {uncertain && (
-            <p className="expense-notice">
-              {tr(
-                "Chưa xác nhận kết quả lưu. Nội dung tạm giữ nguyên; bấm xác nhận lại để kiểm tra.",
-              )}
-            </p>
           )}
           <InvestmentEditorFields controller={controller} />
           <InvestmentEditorPreview controller={controller} />

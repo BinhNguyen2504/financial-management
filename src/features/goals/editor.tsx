@@ -2,6 +2,11 @@
 import { useRef, useState } from "react";
 import { Modal } from "@/components/modal";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
+import {
+  useKeepUnconfirmed,
+  useSaveOutcome,
+} from "@/components/unconfirmed-save";
+import { notSent, wasRefused } from "@/lib/save-outcome";
 import { useI18n } from "@/i18n/provider";
 import { userFacingError } from "@/i18n/user-facing-errors";
 import { fieldErrorsFromIssues } from "@/lib/field-errors";
@@ -47,8 +52,9 @@ function Editor({
     [error, setError] = useState(""),
     [fields, setFields] = useState<Record<string, string>>({}),
     [discard, setDiscard] = useState(false),
-    [needsReload, setNeedsReload] = useState(false),
-    [uncertain, setUncertain] = useState(false);
+    [needsReload, setNeedsReload] = useState(false);
+  const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
+  const keepUnconfirmed = useKeepUnconfirmed();
   const generation = useRef(view.dataGeneration ?? 0);
   const errorRef = useRef<HTMLDivElement>(null),
     dirty = JSON.stringify(action) !== JSON.stringify(initial);
@@ -59,12 +65,22 @@ function Editor({
     setFields({});
     setError("");
   }
+  const send = (sent: GoalCommand) =>
+    goalsJSON<{ view?: GoalView }>(
+      "/commands?return=view",
+      sent,
+      generation.current,
+    );
   function close() {
-    if (busy || uncertain) return;
+    if (busy) return;
+    if (uncertain && command) {
+      keepUnconfirmed(() => send(command));
+      onClose();
+      return;
+    }
     if (
       dirty ||
       preview ||
-      uncertain ||
       document
         .getElementById("goal-editor")
         ?.querySelector("[data-number-invalid=true]")
@@ -96,6 +112,7 @@ function Editor({
     }
     setBusy(true);
     setError("");
+    setOffline(false);
     // An unconfirmed save must be retried with exactly the same request.
     const payload =
       save && command
@@ -109,11 +126,7 @@ function Editor({
     if (save) setCommand(payload);
     try {
       if (save) {
-        const result = await goalsJSON<{ view?: GoalView }>(
-          "/commands?return=view",
-          payload,
-          generation.current,
-        );
+        const result = await send(payload);
         onSaved(result.view);
       } else {
         const next = await goalsJSON<GoalCommandResult>(
@@ -129,6 +142,22 @@ function Editor({
         onAuthLost();
         return;
       }
+      if (notSent(e)) {
+        setOffline(true);
+        return;
+      }
+      if (
+        save &&
+        (!(e instanceof GoalAPIError) ||
+          e.status === 0 ||
+          e.status >= 500 ||
+          e.code === "INVALID_RESPONSE")
+      ) {
+        setUncertain(true);
+        return;
+      }
+      // A clear refusal also answers an earlier attempt that got no reply.
+      if (wasRefused(e)) setUncertain(false);
       setError(
         tr(
           userFacingError(
@@ -142,16 +171,10 @@ function Editor({
       if (e instanceof GoalAPIError) {
         setFields(e.fieldErrors ?? {});
         if (e.status === 409) {
-          if (save) setUncertain(false);
           setPreview(null);
           setCommand(null);
           setNeedsReload(true);
         }
-        if (
-          save &&
-          (e.status === 0 || e.status >= 500 || e.code === "INVALID_RESPONSE")
-        )
-          setUncertain(true);
       }
       requestAnimationFrame(() => {
         errorRef.current?.focus({ preventScroll: true });
@@ -189,12 +212,8 @@ function Editor({
       currentOrder.some((id) => !action.ids.includes(id)));
   const footer = (
     <>
-      <button
-        className="expense-secondary"
-        onClick={close}
-        disabled={busy || uncertain}
-      >
-        {tr("Hủy")}
+      <button className="expense-secondary" onClick={close} disabled={busy}>
+        {uncertain ? tr("Kiểm tra sau") : tr("Hủy")}
       </button>
       {preview ? (
         <>
@@ -240,7 +259,13 @@ function Editor({
   );
   return (
     <>
-      <Modal title={tr(title)} onClose={close} busy={busy} footer={footer}>
+      <Modal
+        title={tr(title)}
+        onClose={close}
+        busy={busy}
+        notice={notice}
+        footer={footer}
+      >
         <div className="dialog-content-stack goal-editor-shell">
           <PrivacyReveal />
           {error && (
@@ -289,13 +314,6 @@ function Editor({
                 </button>
               )}
             </div>
-          )}
-          {uncertain && (
-            <p role="status">
-              {tr(
-                "Chưa xác nhận được kết quả lưu. Giữ nguyên yêu cầu và thử Xác nhận lưu để kiểm tra lại.",
-              )}
-            </p>
           )}
           {preview ? (
             <GoalPreview

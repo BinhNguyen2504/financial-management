@@ -344,6 +344,8 @@ describe("first steps and untyped jar balances", () => {
     expect(summary.total?.spent).toBe("150");
     // Nothing recorded yet: the card counts the jar as untouched, and adds up.
     expect(summary.month).toEqual({
+      opening: "0",
+      added: "150",
       held: "150",
       spent: "0",
       target: row.target,
@@ -403,7 +405,10 @@ describe("first steps and untyped jar balances", () => {
     }));
     const card = expenseSummary(view, ["expenses"], entered);
     expect(card.left).toBe("600");
+    expect(card.reserve).toBe("1000");
     expect(card.month).toEqual({
+      opening: "0",
+      added: "900",
       held: "900",
       spent: "300",
       target: "1000",
