@@ -182,9 +182,17 @@ export interface Indicator {
   fallback: boolean;
   facts: Fact[];
 }
+/** What came in and went out in one month; null while nothing is recorded. */
+export interface MonthFlow {
+  month: string;
+  income: Cell;
+  spent: Cell;
+}
 export interface Overview {
   assets: Assets;
   indicators: Indicator[];
+  /** The six months up to the end of the period, oldest first. */
+  recent: MonthFlow[];
 }
 export interface Report {
   query: ReportQuery;

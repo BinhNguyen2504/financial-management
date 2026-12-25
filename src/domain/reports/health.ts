@@ -7,6 +7,7 @@ import { toView as incomeView } from "../income/engine";
 import { buildReport as incomeReport } from "../income/reports";
 import { previousDate } from "../savings/engine";
 import { sumMoney } from "../shared/money";
+import { yearSchema } from "../shared/schema";
 import type { Clock } from "../shared/types";
 import {
   changePercent,
@@ -18,6 +19,7 @@ import {
   type Cell,
   type Fact,
   type Indicator,
+  type MonthFlow,
   type Overview,
   type Period,
   type Rating,
@@ -602,6 +604,44 @@ function goals(snapshots: Snapshots, ready: Ready): Indicator {
   });
 }
 
+/**
+ * Each month is read exactly as the report of that month reads it, so a column
+ * never disagrees with the figures it leads to.
+ */
+function recent(
+  books: Partial<Books>,
+  ready: Ready,
+  period: Period,
+  clock: Clock,
+): MonthFlow[] {
+  const last =
+    Number(period.asOf.slice(0, 4)) * 12 + Number(period.asOf.slice(5, 7)) - 1;
+  const rows =
+    ready("expenses") && books.expenses
+      ? materialize(books.expenses, clock).filter((r) => r.status !== "planned")
+      : [];
+  return Array.from({ length: 6 }, (_, i) => last - 5 + i).flatMap((index) => {
+    const year = Math.floor(index / 12),
+      number = (index % 12) + 1;
+    // Ledgers begin with the first supported year.
+    if (!yearSchema.safeParse(year).success) return [];
+    const month = `${year}-${String(number).padStart(2, "0")}`;
+    const spent = rows.filter((r) => r.month === month).map((r) => r.spent);
+    return {
+      month,
+      income: ready("income")
+        ? incomeReport(incomeView(books.income ?? null, year, clock), {
+            year,
+            from: number,
+            to: number,
+            kind: "all",
+          }).total
+        : null,
+      spent: spent.length ? sumMoney(spent) : null,
+    };
+  });
+}
+
 export function buildOverview(
   books: Partial<Books>,
   snapshots: Snapshots,
@@ -616,5 +656,6 @@ export function buildOverview(
       ...monthly(books, ready, period, clock),
       goals(snapshots, ready),
     ],
+    recent: recent(books, ready, period, clock),
   };
 }

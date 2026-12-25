@@ -141,7 +141,6 @@ export const reports = {
   "Kỳ báo cáo trên URL không hợp lệ.":
     "The report period in the URL is invalid.",
   "Về tháng hiện tại": "Go to current month",
-  "Diễn biến trong kỳ": "Changes during the period",
   "Chỉ số biểu đồ": "Chart metric",
   "So sánh kỳ chưa kết thúc với toàn bộ kỳ trước.":
     "Comparing an unfinished period with the entire previous period.",
@@ -303,10 +302,6 @@ export const reports = {
   "Khoản đầu tư": "Investment portfolios",
   "Quý {quarter}/{year}": "Q{quarter} {year}",
   "Năm {year}": "the year {year}",
-  "{period} bạn thu {income}, chi {spent}, chi nhiều hơn thu {left}.":
-    "In {period} you received {income} and spent {spent}, which is {left} more than came in.",
-  "{period} bạn thu {income}, chi {spent}, thu nhiều hơn chi {left}.":
-    "{period}: you received {income} and spent {spent}, {left} more in than out.",
   "Cần ít nhất một tháng số liệu": "At least one month of figures is needed",
   "Báo cáo được tính từ những gì bạn đã ghi. Hãy ghi thu nhập hoặc chi tiêu của một tháng, rồi quay lại đây.":
     "Reports are worked out from what you have recorded. Record a month of income or spending, then come back here.",
@@ -321,4 +316,17 @@ export const reports = {
     "This is not Left to spend, which is the money now in your spending jars, including what was left from last month.",
   "Hũ chi chưa ghi khoản nào được báo cáo tính là đã tiêu hết. Hãy ghi số còn lại của hũ để báo cáo đúng hơn.":
     "Reports count a spending jar with nothing recorded as fully spent. Record what is left in it for a more accurate report.",
+  "Biểu đồ trong kỳ": "Charts for this period",
+  "Thu trừ chi theo sổ; chưa phải số dư tài khoản.":
+    "Income minus spending in your ledgers; not an account balance.",
+  "Thu và chi {count} tháng gần đây":
+    "Money in and out over the last {count} months",
+  "Chọn một tháng để xem báo cáo của tháng đó.":
+    "Choose a month to open its report.",
+  "Thu nhập và chi tiêu": "Income and spending",
+  "{period}, bạn chi nhiều hơn thu": "{period}: you spent more than came in",
+  "{period}, bạn thu nhiều hơn chi": "{period}: more came in than you spent",
+  Thu: "Money in",
+  Chi: "Money out",
+  "{month}: thu {income}, chi {spent}": "{month}: {income} in, {spent} out",
 } as const;

@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/provider";
 import { formatMonth, formatMonthTick } from "@/i18n/format";
 /** "2026-12" reads as "Tháng 12/2026"; other labels are names. */
 const isMonth = (label: string) => /^\d{4}-\d{2}$/.test(label);
-import type { Report } from "@/domain/reports/model";
+import type { Cell, Report } from "@/domain/reports/model";
 
 export function ReportChart({
   report,
@@ -35,10 +35,35 @@ export function ReportChart({
       })),
   );
   const [selection, setSelection] = useState("");
-  const selected = options.find((o) => o.key === selection) ?? options[0];
+  // One month has no course to draw: open on where its money went instead.
+  const selected =
+    options.find((o) => o.key === selection) ??
+    options.find(
+      (o) =>
+        report.query.period === "month" &&
+        o.key === "expenses.jarId:spent" &&
+        o.data.length > 0,
+    ) ??
+    options[0];
   const plot = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
-  const data = selected?.data.slice(0, selected.time ? 12 : 20) ?? [],
+  const size = (value: Cell) => {
+    const amount = BigInt(value ?? "0");
+    return amount < 0n ? -amount : amount;
+  };
+  const data = !selected
+      ? []
+      : selected.time
+        ? selected.data.slice(0, 12)
+        : [...selected.data]
+            .sort((a, b) =>
+              size(b.value) > size(a.value)
+                ? 1
+                : size(b.value) < size(a.value)
+                  ? -1
+                  : 0,
+            )
+            .slice(0, 20),
     values = data.flatMap((r) => (r.value == null ? [] : [BigInt(r.value)]));
   useEffect(() => {
     const element = plot.current;
@@ -80,16 +105,13 @@ export function ReportChart({
     maximumFractionDigits: 1,
   });
   return (
-    <section
-      className="panel reports-chart"
-      aria-label={t("Diễn biến trong kỳ")}
-    >
+    <section className="panel reports-chart" aria-label={t("Biểu đồ trong kỳ")}>
       <div className="reports-chart-heading">
         <h2>
           {t(
             report.query.tab === "goals"
               ? "Mục tiêu hiện tại"
-              : "Diễn biến trong kỳ",
+              : "Biểu đồ trong kỳ",
           )}
         </h2>
         <label>
@@ -113,7 +135,7 @@ export function ReportChart({
       <div ref={plot}>
         {!values.length ? (
           <p>{t("Chưa có dữ liệu trong kỳ.")}</p>
-        ) : selected.time ? (
+        ) : selected.time && data.length > 1 ? (
           <div {...tooltip.container}>
             <svg viewBox={`0 0 ${width} 275`} aria-label={selected.title}>
               {(signed ? [-1, -0.5, 0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).map(
@@ -213,7 +235,9 @@ export function ReportChart({
           <div className="reports-composition">
             {data.map((d) => (
               <div key={d.id}>
-                <span>{d.label}</span>
+                <span>
+                  {isMonth(d.label) ? formatMonth(d.label, locale) : d.label}
+                </span>
                 <div className="reports-bar-track">
                   <div
                     style={{

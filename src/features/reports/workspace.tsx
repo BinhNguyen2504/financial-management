@@ -4,7 +4,6 @@ import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
 import { PeriodPicker } from "@/components/period-picker";
 import { CurrentPeriodButton } from "@/components/view-controls";
-import { ActionOptions } from "@/components/action-options";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -35,8 +34,15 @@ import { ReportDetails } from "./details";
 import { ReportAssets } from "./assets";
 import { ReportHealth } from "./health";
 import { MetricCard } from "./metric-card";
-import { ReportConclusion, ReportEmpty, reportIsEmpty } from "./conclusion";
+import {
+  periodFlow,
+  ReportConclusion,
+  ReportEmpty,
+  reportIsEmpty,
+} from "./conclusion";
+import { RecentMonths } from "./recent";
 import { sourceNames } from "./names";
+import "@/components/page-parts.css";
 import "./reports.css";
 
 const tabNames = {
@@ -47,6 +53,7 @@ const tabNames = {
   funds: "Quỹ an toàn",
   goals: "Mục tiêu",
 };
+const periodNames = { month: "Tháng", quarter: "Quý", year: "Năm" };
 /** Ten years back for history and next year for plans, plus the one in view. */
 function reportYears(selected: number) {
   const now = Number(vietnamClock().today.slice(0, 4));
@@ -177,6 +184,18 @@ function AccountReports({ configured }: { configured: boolean }) {
   /** Balances sit under the asset total; the remaining figures describe the period. */
   const isBalance = (metric: Metric) =>
     ["savings", "investments", "funds"].includes(metric.source);
+  /** The number the summary opens with; without it the page has no green field. */
+  const flow =
+    report?.overview && !needsLogin && !error && !reportIsEmpty(report)
+      ? periodFlow(report)
+      : null;
+  const chart = report && (
+    <ReportChart
+      key={key}
+      report={report}
+      goalsNote={query.tab === "summary" ? goalsNote : undefined}
+    />
+  );
   function metricCards(current: Report, list: Metric[], heading: "h2" | "h3") {
     const difference = list.some((m) => m.id === "cashflow.difference");
     return (
@@ -191,7 +210,7 @@ function AccountReports({ configured }: { configured: boolean }) {
             onDetail={setDetail}
           />
         ))}
-        {difference && (
+        {difference && !flow && (
           <p className="reports-note">
             {t(
               "Thu nhập trừ Chi tiêu theo sổ hũ; chưa phải số dư tài khoản hoặc tiền có thể sử dụng.",
@@ -218,125 +237,110 @@ function AccountReports({ configured }: { configured: boolean }) {
   }
   return (
     <div className="reports-workspace" onMouseDownCapture={focusPointerControl}>
-      <header className="reports-heading illustrated-heading">
-        <div className="heading-copy">
-          <HelpPageTitle>{t("Báo cáo")}</HelpPageTitle>
-          <p>{t("Nhìn lại từng kỳ, hiểu rõ từng sổ.")}</p>
-        </div>
-        <div className="heading-art">
-          <Garden variant="balance" />
-        </div>
-        <div className="expense-actions heading-actions">
-          <button
-            className="expense-secondary"
-            disabled={busy || !configured || selection.invalid}
-            aria-busy={busy}
-            onClick={() => void reload()}
-          >
-            {busy ? (
-              <LoadingSpinner />
+      <div className="page-top" data-joined={!!flow}>
+        <header className="reports-heading illustrated-heading">
+          <div className="heading-copy">
+            <HelpPageTitle>{t("Báo cáo")}</HelpPageTitle>
+            <p>{t("Nhìn lại từng kỳ, hiểu rõ từng sổ.")}</p>
+          </div>
+          <div className="heading-art">
+            <Garden variant="balance" />
+          </div>
+        </header>
+        <PageGuide
+          pageId="reports"
+          hasData={report ? !reportIsEmpty(report) : undefined}
+        />
+        <div className="page-toolbar">
+          <section className="reports-filters" aria-label={t("Bộ lọc báo cáo")}>
+            <div
+              className="reports-period-kind page-tabs"
+              role="group"
+              aria-label={t("Kỳ báo cáo")}
+            >
+              {(["month", "quarter", "year"] as const).map((period) => (
+                <button
+                  key={period}
+                  type="button"
+                  aria-pressed={query.period === period}
+                  onClick={() => change({ period })}
+                >
+                  {t(periodNames[period])}
+                </button>
+              ))}
+            </div>
+            {query.period === "month" ? (
+              // Same one-line "◂ month year ▸" as Budgets and Income.
+              <PeriodPicker
+                value={`${query.year}-${String(query.month).padStart(2, "0")}`}
+                onChange={(period) =>
+                  change({
+                    year: Number(period.slice(0, 4)),
+                    month: Number(period.slice(5, 7)),
+                  })
+                }
+              />
             ) : (
-              <RefreshCw size={18} aria-hidden="true" />
+              <label>
+                {t("Năm")}
+                <select
+                  value={query.year}
+                  onChange={(e) => change({ year: Number(e.target.value) })}
+                >
+                  {reportYears(query.year).map((year) => (
+                    <option key={year}>{year}</option>
+                  ))}
+                </select>
+              </label>
             )}
-            {t("Cập nhật báo cáo")}
-          </button>
-          <ActionOptions>
-            {" "}
-            <button
-              className="expense-primary"
-              disabled={!report || busy || !!error || needsLogin}
-              onClick={download}
-            >
-              <Download size={18} aria-hidden="true" />
-              {t("Xuất bảng dữ liệu")}
-            </button>
-          </ActionOptions>
+            {query.period === "quarter" && (
+              <label>
+                {t("Quý")}
+                <select
+                  value={Math.ceil(query.month / 3)}
+                  onChange={(e) =>
+                    change({ month: (Number(e.target.value) - 1) * 3 + 1 })
+                  }
+                >
+                  {Array.from({ length: 4 }, (_, i) => (
+                    <option key={i + 1} value={i + 1}>
+                      {i + 1}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {(query.period !== "month" ||
+              query.year !== Number(vietnamClock().today.slice(0, 4)) ||
+              query.month !== Number(vietnamClock().today.slice(5, 7))) && (
+              <CurrentPeriodButton
+                onClick={() =>
+                  change({ ...parseQuery({}, vietnamClock()), tab: query.tab })
+                }
+              />
+            )}
+          </section>
+          <ScrollTabs
+            as="nav"
+            className="reports-tabs page-tabs"
+            aria-label={t("Báo cáo")}
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                className={query.tab === tab ? "active" : ""}
+                aria-pressed={query.tab === tab}
+                onClick={() => change({ tab })}
+              >
+                {t(tabNames[tab])}
+              </button>
+            ))}
+          </ScrollTabs>
         </div>
-      </header>
-      <section
-        className="panel reports-filters"
-        aria-label={t("Bộ lọc báo cáo")}
-      >
-        <label>
-          {t("Kỳ báo cáo")}
-          <select
-            value={query.period}
-            onChange={(e) =>
-              change({ period: e.target.value as ReportQuery["period"] })
-            }
-          >
-            <option value="month">{t("Tháng")}</option>
-            <option value="quarter">{t("Quý")}</option>
-            <option value="year">{t("Năm")}</option>
-          </select>
-        </label>
-        {query.period === "month" ? (
-          // Same one-line "◂ month year ▸" as Budgets and Income.
-          <PeriodPicker
-            value={`${query.year}-${String(query.month).padStart(2, "0")}`}
-            onChange={(period) =>
-              change({
-                year: Number(period.slice(0, 4)),
-                month: Number(period.slice(5, 7)),
-              })
-            }
-          />
-        ) : (
-          <label>
-            {t("Năm")}
-            <select
-              value={query.year}
-              onChange={(e) => change({ year: Number(e.target.value) })}
-            >
-              {reportYears(query.year).map((year) => (
-                <option key={year}>{year}</option>
-              ))}
-            </select>
-          </label>
+        {busy && report && (
+          <LoadingStatus>{t("Đang tải Báo cáo…")}</LoadingStatus>
         )}
-        {query.period === "quarter" && (
-          <label>
-            {t("Quý")}
-            <select
-              value={Math.ceil(query.month / 3)}
-              onChange={(e) =>
-                change({ month: (Number(e.target.value) - 1) * 3 + 1 })
-              }
-            >
-              {Array.from({ length: 4 }, (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  {i + 1}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {(query.period !== "month" ||
-          query.year !== Number(vietnamClock().today.slice(0, 4)) ||
-          query.month !== Number(vietnamClock().today.slice(5, 7))) && (
-          <CurrentPeriodButton
-            onClick={() =>
-              change({ ...parseQuery({}, vietnamClock()), tab: query.tab })
-            }
-          />
-        )}
-      </section>
-      <ScrollTabs
-        as="nav"
-        className="reports-tabs page-tabs"
-        aria-label={t("Báo cáo")}
-      >
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            className={query.tab === tab ? "active" : ""}
-            aria-pressed={query.tab === tab}
-            onClick={() => change({ tab })}
-          >
-            {t(tabNames[tab])}
-          </button>
-        ))}
-      </ScrollTabs>
+      </div>
       {!configured && (
         <p className="expense-notice">
           {t("Kết nối dịch vụ đăng nhập và lưu trữ để bắt đầu.")}
@@ -353,10 +357,6 @@ function AccountReports({ configured }: { configured: boolean }) {
           </button>
         </div>
       )}
-      <PageGuide
-        pageId="reports"
-        hasData={report ? !reportIsEmpty(report) : undefined}
-      />
       {error && (
         <div className="expense-notice" role="alert">
           <p>{t(error)}</p>
@@ -372,34 +372,87 @@ function AccountReports({ configured }: { configured: boolean }) {
           )}
         </div>
       )}
-      {busy && !selection.invalid && (
+      {busy && !report && !selection.invalid && (
         <LoadingStatus>{t("Đang tải Báo cáo…")}</LoadingStatus>
       )}
+      {flow && report && (
+        <section
+          className="page-summary"
+          aria-label={t("Thu nhập và chi tiêu")}
+        >
+          <div className="page-lead">
+            <ReportConclusion report={report} flow={flow} />
+            <div className="page-hero-card">
+              <RecentMonths
+                months={report.overview!.recent}
+                income={flow.income}
+                spent={flow.spent}
+                onMonth={(month) =>
+                  change({
+                    period: "month",
+                    year: Number(month.slice(0, 4)),
+                    month: Number(month.slice(5, 7)),
+                  })
+                }
+              />
+            </div>
+          </div>
+        </section>
+      )}
+      <div className="reports-period">
+        <div>
+          {report && !needsLogin && (
+            <>
+              <p>
+                <strong>
+                  {formatDate(report.period.from, locale)} –{" "}
+                  {formatDate(report.period.to, locale)}
+                </strong>{" "}
+                · {t("Số liệu đến")} {formatDate(report.period.asOf, locale)}
+              </p>
+              {report.period.partial && !flow && (
+                <p className="reports-inline-state">
+                  {t("Kỳ này chưa kết thúc")}
+                </p>
+              )}
+              {report.period.future && (
+                <p className="reports-inline-state">
+                  {t("Kỳ này chưa diễn ra; chưa có số thực tế.")}
+                </p>
+              )}
+            </>
+          )}
+        </div>
+        <div className="expense-actions reports-tools">
+          <button
+            className="expense-secondary"
+            disabled={busy || !configured || selection.invalid}
+            aria-busy={busy}
+            onClick={() => void reload()}
+          >
+            {busy ? (
+              <LoadingSpinner />
+            ) : (
+              <RefreshCw size={18} aria-hidden="true" />
+            )}
+            <span>{t("Cập nhật báo cáo")}</span>
+          </button>
+          <button
+            className="expense-secondary"
+            disabled={!report || busy || !!error || needsLogin}
+            onClick={download}
+          >
+            <Download size={18} aria-hidden="true" />
+            <span>{t("Xuất bảng dữ liệu")}</span>
+          </button>
+        </div>
+      </div>
       {report && !needsLogin && (
         <div
           className="reports-content"
           data-report-ready="true"
           aria-busy={busy}
         >
-          <div className="reports-period">
-            <p>
-              <strong>
-                {formatDate(report.period.from, locale)} –{" "}
-                {formatDate(report.period.to, locale)}
-              </strong>{" "}
-              · {t("Số liệu đến")} {formatDate(report.period.asOf, locale)}
-            </p>
-            {report.period.partial && (
-              <p className="reports-inline-state">
-                {t("Kỳ này chưa kết thúc")}
-              </p>
-            )}
-            {report.period.future && (
-              <p className="reports-inline-state">
-                {t("Kỳ này chưa diễn ra; chưa có số thực tế.")}
-              </p>
-            )}
-          </div>
           {Object.entries(report.sources)
             .filter(([, state]) => state.status === "error")
             .map(([source]) => (
@@ -412,28 +465,34 @@ function AccountReports({ configured }: { configured: boolean }) {
             <ReportEmpty report={report} />
           ) : report.overview ? (
             <>
-              <ReportConclusion report={report} />
               <ReportHealth
                 key={key}
                 indicators={report.overview.indicators}
                 asOf={report.period.asOf}
               />
-              <ReportAssets assets={report.overview.assets}>
-                {metricCards(report, report.metrics.filter(isBalance), "h3")}
-              </ReportAssets>
-              <section
-                className="panel reports-figures"
-                aria-labelledby="reports-figures-title"
-              >
-                <header className="reports-card-heading">
-                  <h2 id="reports-figures-title">{t("Số liệu trong kỳ")}</h2>
-                </header>
-                {metricCards(
-                  report,
-                  report.metrics.filter((metric) => !isBalance(metric)),
-                  "h3",
-                )}
-              </section>
+              <div className="reports-columns">
+                <div className="reports-main">
+                  <section
+                    className="panel reports-figures"
+                    aria-labelledby="reports-figures-title"
+                  >
+                    <header className="reports-card-heading">
+                      <h2 id="reports-figures-title">
+                        {t("Số liệu trong kỳ")}
+                      </h2>
+                    </header>
+                    {metricCards(
+                      report,
+                      report.metrics.filter((metric) => !isBalance(metric)),
+                      "h3",
+                    )}
+                  </section>
+                  {chart}
+                </div>
+                <ReportAssets assets={report.overview.assets}>
+                  {metricCards(report, report.metrics.filter(isBalance), "h3")}
+                </ReportAssets>
+              </div>
             </>
           ) : (
             metricCards(report, report.metrics, "h2")
@@ -467,11 +526,7 @@ function AccountReports({ configured }: { configured: boolean }) {
                   </p>
                 ))}
               </details>
-              <ReportChart
-                key={key}
-                report={report}
-                goalsNote={query.tab === "summary" ? goalsNote : undefined}
-              />
+              {!report.overview && chart}
               {query.tab === "summary" ? (
                 <AnimatedDetails
                   key={`tables:${key}`}

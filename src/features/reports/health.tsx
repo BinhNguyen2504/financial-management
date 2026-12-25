@@ -106,23 +106,28 @@ export function ReportHealth({
                 </p>
               )}
               {item.reason && <p>{t(item.reason)}</p>}
-              {item.facts.length > 0 && (
-                <dl>
-                  {item.facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt>{t(fact.label)}</dt>
-                      <dd>{format(fact)}</dd>
-                    </div>
-                  ))}
-                </dl>
+              {unrated && note && (
+                <p className="reports-indicator-basis">{note}</p>
               )}
-              {note && <p className="reports-indicator-basis">{note}</p>}
               {unrated && list}
               <p className="reports-indicator-suggestion">
                 {t(item.suggestion)}
               </p>
               <AnimatedDetails>
                 <summary>{t("Cách tính")}</summary>
+                {item.facts.length > 0 && (
+                  <dl>
+                    {item.facts.map((fact) => (
+                      <div key={fact.label}>
+                        <dt>{t(fact.label)}</dt>
+                        <dd>{format(fact)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {!unrated && note && (
+                  <p className="reports-indicator-basis">{note}</p>
+                )}
                 <p>{t(item.formula)}</p>
                 {!unrated && list}
               </AnimatedDetails>

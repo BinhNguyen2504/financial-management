@@ -11,9 +11,6 @@
   flex-wrap: wrap;
   gap: 16px;
 }
-.reports-heading p {
-  color: var(--muted);
-}
 .reports-workspace .panel {
   box-shadow: none;
   min-width: 0;
@@ -21,11 +18,12 @@
 .reports-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: var(--card-padding);
+  align-items: center;
+  gap: 12px;
 }
-.reports-filters > .period-current {
-  align-self: end;
+.reports-filters > label {
+  display: flex;
+  align-items: center;
 }
 .reports-workspace label {
   display: grid;
@@ -44,36 +42,57 @@
   padding: 8px 12px;
   font: inherit;
 }
-.reports-tabs {
+/* One step per choice: the kind of period, then the period, then the ledger. */
+.app-shell .reports-period-kind {
   display: flex;
-  gap: 8px;
-  overflow: auto;
-  min-width: 0;
+  flex: none;
+  gap: 4px;
   padding: 4px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+}
+.app-shell .reports-period-kind > button {
+  flex: 1 1 auto;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+.app-shell .reports-period-kind > button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--primary);
 }
 .reports-tabs button {
   flex: none;
-  border: 0;
-  border-radius: var(--radius-control);
   min-height: 44px;
-  padding: 10px 16px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
   cursor: pointer;
-}
-.reports-tabs button.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--border);
 }
 .reports-period p,
 .reports-note {
   margin: 0;
 }
 .reports-period {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.reports-period > div:first-child {
+  flex: 1 1 12rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.reports-period strong {
+  color: var(--text);
 }
 .reports-period small,
 .reports-note,
@@ -86,12 +105,16 @@
   display: none;
 }
 /* Three equal columns fill the canvas: 3 * ((W - 2px) / 3) + 2px = W. */
-.reports-metrics {
+.app-shell .reports-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
-  overflow: hidden;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0 24px;
+  min-width: 0;
+}
+/* Standing alone, on the tabs of one ledger, the figures are a card. */
+.app-shell .reports-content > .reports-metrics {
+  padding: 4px 20px;
+  border-radius: 26px;
   background: var(--surface);
 }
 .reports-metrics:empty,
@@ -99,10 +122,40 @@
   display: none;
 }
 .reports-metrics article {
-  padding: 20px;
-  border-inline-end: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
   min-width: 0;
+  padding: 16px 0;
+}
+.reports-metrics article + article {
+  border-top: 1px solid var(--border);
+}
+/* In one column the name and its figure share a line. */
+@container (max-width: 520px) {
+  .reports-metrics article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 0;
+  }
+  .app-shell .reports-metrics article > :is(h2, h3) {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .reports-metrics article > .reports-metric-value {
+    grid-area: 1 / 2;
+    max-width: 62cqi;
+    text-align: end;
+  }
+  .app-shell .reports-metrics article > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+@container (min-width: 560px) {
+  .reports-metrics article:nth-child(-n + 3) {
+    border-top: 0;
+  }
 }
 .reports-metrics :is(h2, h3) {
   font-size: 14px;
@@ -139,7 +192,7 @@
 }
 .reports-metrics > .reports-note {
   grid-column: 1 / -1;
-  padding: 12px 20px;
+  padding: 0 0 12px;
 }
 .reports-table-section > .reports-note {
   margin-bottom: 16px;
@@ -150,13 +203,33 @@
 .app-shell .reports-health .reports-indicator-basis {
   font-size: var(--text-label);
 }
-.reports-assets,
-.reports-health,
-.reports-figures {
+.app-shell :is(.reports-assets, .reports-health, .reports-figures) {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  padding: var(--card-padding);
+  align-content: start;
+  gap: 12px;
+  padding: 20px;
+}
+.reports-content > .reports-metrics {
+  container-type: inline-size;
+}
+.reports-main {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+.reports-columns {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 1200px) {
+  .reports-columns {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
 }
 .reports-card-heading {
   display: flex;
@@ -183,7 +256,7 @@
   margin: 8px 0 0;
 }
 .app-shell .reports-assets > .reports-asset-total {
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: 28px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -256,13 +329,13 @@
 .reports-indicators article {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
-  font-size: 14px;
-  line-height: 1.6;
+  border-radius: 20px;
+  background: var(--surface-alt);
+  font-size: var(--font-size-14);
+  line-height: 1.55;
 }
 .reports-indicators article > header {
   display: flex;
@@ -315,7 +388,9 @@
 }
 .reports-indicators details {
   margin-top: auto;
-  border-top: 1px solid var(--border);
+}
+.reports-indicators details dl {
+  margin-bottom: 8px;
 }
 .reports-indicators summary,
 .reports-all-tables > summary {
@@ -328,7 +403,7 @@
   margin-top: 8px;
 }
 .reports-chart {
-  padding: var(--card-padding);
+  padding: 20px;
 }
 .reports-chart h2 {
   font-size: 20px;
@@ -388,8 +463,13 @@
   overflow-wrap: anywhere;
 }
 .reports-bar-track {
-  background: var(--border);
-  height: 6px;
+  overflow: hidden;
+  height: 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+.reports-bar-track > * {
+  border-radius: 5px;
 }
 .reports-bar-track > div {
   height: 100%;
@@ -495,22 +575,9 @@
   gap: 12px;
   margin-top: 16px;
 }
-@media (max-width: 900px) {
-  .reports-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 600px) {
-  .reports-metrics,
   .reports-indicators {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .reports-heading .expense-actions {
-    width: 100%;
-  }
-  /* Share the row, but move down a line before a label breaks. */
-  .reports-heading .expense-actions > button {
-    flex: 1 0 auto;
   }
   .reports-composition > div {
     grid-template-columns: minmax(80px, 1fr) minmax(100px, 1fr);
@@ -523,23 +590,164 @@
     min-height: 180px;
   }
 }
-/* One sentence that answers the period before any card. */
-.reports-conclusion {
-  margin: 0;
-  font-size: var(--font-size-18, 1.125rem);
-  line-height: 1.5;
-  font-weight: var(--weight-medium);
-  color: var(--text);
-  text-wrap: pretty;
-}
 .reports-empty {
   padding-block: 24px;
 }
-/* Month period: the shared "‹ month ›" picker takes the rest of the row
-   (its own row on a phone) and keeps its own label sizing. */
+/* Money in is an outlined light column, money out a solid dark one: they
+   differ in lightness, so telling colours apart is not needed. */
+.reports-recent {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.reports-recent > dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+}
+.reports-recent > dl > div {
+  min-width: 0;
+}
+.reports-recent dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.reports-recent dt::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--primary);
+  border-radius: 4px;
+}
+.reports-recent-bars > [data-flow="income"],
+.reports-recent dt[data-flow="income"]::before {
+  background: color-mix(in srgb, var(--primary) 18%, var(--surface));
+}
+.reports-recent-bars > [data-flow="spent"],
+.reports-recent dt[data-flow="spent"]::before {
+  background: var(--primary);
+}
+.reports-recent dd {
+  margin: 0;
+  font-size: var(--font-size-18);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.reports-recent-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.app-shell .reports-recent-months > button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.app-shell .reports-recent-months > button:hover {
+  background: var(--primary-soft);
+}
+.app-shell .reports-recent-months > button[aria-current] {
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+.reports-recent-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 104px;
+}
+.reports-recent-bars > span {
+  width: 13px;
+  border: 1.5px solid var(--primary);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+.reports-recent-bars > span[style*=":0%"],
+.reports-recent-bars > span[style*=": 0%"] {
+  border: 0;
+}
+.reports-tools > button {
+  border-radius: 14px;
+}
 .reports-filters > .month-year-field {
-  flex: 1 1 18rem;
-  align-self: end;
+  flex: 0 1 22rem;
+}
+@media (min-width: 701px) {
+  .app-shell .reports-workspace .page-toolbar {
+    display: grid;
+    gap: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .app-shell .page-top .reports-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .page-top .reports-filters > :is(.reports-period-kind, .month-year-field) {
+    grid-column: 1 / -1;
+  }
+  .app-shell .page-top .reports-period-kind {
+    background: color-mix(in srgb, #000 16%, var(--hero));
+  }
+  .app-shell .page-top .reports-period-kind > button {
+    color: var(--on-hero);
+  }
+  .app-shell .page-top .reports-period-kind > button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .app-shell .page-top .reports-filters > label {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-width: 0;
+    color: var(--on-hero);
+  }
+  .page-top .reports-filters select {
+    flex: 1;
+    min-width: 0;
+  }
+  /* The two tools are icons here; their names stay for screen readers. */
+  .app-shell .reports-period {
+    flex-wrap: nowrap;
+  }
+  .app-shell .reports-tools {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .app-shell .reports-tools > button {
+    position: relative;
+    width: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .reports-tools > button > span:last-child:not(:first-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 .reports-workspace .month-year-field label {
   min-width: 0;

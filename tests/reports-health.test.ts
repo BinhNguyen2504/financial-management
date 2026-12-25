@@ -566,4 +566,51 @@ describe("financial health indicators", () => {
       reason: "Có mục tiêu không đọc được nguồn.",
     });
   });
+
+  it("draws six months that match the report of each month", () => {
+    const books = {
+      income: income({ "2026-10": "80", "2026-11": "120" }),
+      expenses: expenses({ "2026-10": { closing: "30" } }, "2026-08"),
+    };
+    const { recent } = overview(books);
+    expect(recent).toHaveLength(6);
+    for (const { month, income, spent } of recent) {
+      const { metrics } = run(books, {
+        tab: "cashflow",
+        year: Number(month.slice(0, 4)),
+        month: Number(month.slice(5, 7)),
+      }).report;
+      const value = (id: string) => metrics.find((m) => m.id === id)!.value;
+      expect([month, income]).toEqual([month, value("income.total")]);
+      expect([month, spent]).toEqual([month, value("expenses.spent")]);
+    }
+  });
+  it("ends the six months with the period and never reaches past today", () => {
+    const months = (extra: Record<string, unknown>) =>
+      overview({}, extra).recent.map((m) => m.month);
+    expect(months({ year: 2026, month: 2 })).toEqual([
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+    ]);
+    expect(months({ period: "year", year: 2026 }).at(-1)).toBe(
+      clock.today.slice(0, 7),
+    );
+    expect(overview({}).recent.every((m) => m.spent === null)).toBe(true);
+    // One unreadable ledger leaves the other column in place.
+    const failed = overview(
+      {
+        income: income({ "2026-10": "80", "2026-11": "120" }),
+        expenses: expenses({ "2026-10": { closing: "30" } }, "2026-08"),
+      },
+      {},
+      clock,
+      ["income"],
+    ).recent;
+    expect(failed.every((m) => m.income === null)).toBe(true);
+    expect(failed.some((m) => m.spent !== null)).toBe(true);
+  });
 });
