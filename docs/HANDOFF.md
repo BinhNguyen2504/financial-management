@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 11:45 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 12:00 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -26,7 +26,9 @@ Cập nhật: 25/12/2026, 11:45 (giờ Việt Nam).
 
 ## Việc tiếp theo
 
-Không còn việc nào đã duyệt mà chưa làm. Ý chưa duyệt: nút tự xóa tài khoản trong Cài đặt, thay cho việc chủ dự án chạy SQL khi có người yêu cầu; nên làm trước khi mời nhiều người dùng thử.
+Không còn việc nào đang chờ làm. Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter, nút tự xóa tài khoản. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
+
+Hai trang Tài khoản và Thu & chi vẫn hiện là "Sắp có" trong app; chủ dự án chưa quyết định có gỡ không.
 
 ## Nhánh đang mở
 
