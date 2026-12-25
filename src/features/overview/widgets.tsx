@@ -143,7 +143,9 @@ export function OverviewWidget({
               data-long={(!hidden && (v.left?.length ?? 0) > 8) || undefined}
             >
               <dl>
-                {metric("Còn tiêu được", v.left, true)}
+                {v.left === null && v.reserve !== null
+                  ? metric("Đang để dành", v.reserve, true)
+                  : metric("Còn tiêu được", v.left ?? "0", true)}
                 {v.daily && metric("Còn được tiêu mỗi ngày", v.daily.amount)}
               </dl>
               {v.month && v.left && (
@@ -172,8 +174,8 @@ export function OverviewWidget({
               </p>
             )}
             <dl>
-              {metric("Đã chi", v.month?.spent ?? v.total.spent)}
-              {metric("Mức tháng", v.month?.target ?? v.total.target)}
+              {metric("Đã chi", v.main?.spent ?? "0")}
+              {metric("Mức tháng", v.main?.target ?? "0")}
             </dl>
             {v.over > 0 && (
               <p className="overview-warning">

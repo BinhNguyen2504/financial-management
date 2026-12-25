@@ -114,6 +114,15 @@ describe("one name, one amount", () => {
     );
     const left = monthFigures(stopped, () => false).spending!.left;
     expect(expenseSummary({ ...view, rows: stopped }).left).toBe(left);
+    // With only savings jars left, both pages fall back to those same figures.
+    const saving = rows.map((r) =>
+      r.kind === "monthly" ? { ...r, active: false } : r,
+    );
+    expect(expenseSummary({ ...view, rows: saving })).toMatchObject({
+      left: null,
+      month: null,
+      main: monthFigures(saving, () => false).reserve,
+    });
     expect(monthFigures([], () => false)).toEqual({
       spending: null,
       reserve: null,

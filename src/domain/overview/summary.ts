@@ -64,6 +64,8 @@ export function expenseSummary(
       target: spending.target,
       savingsSpent: reserve?.spent ?? "0",
     },
+    /** The figures beside the main one, from the same jars Budgets uses. */
+    main: spending ?? reserve,
     /** Set aside in savings jars; null when there are none. */
     reserve: reserve?.left ?? null,
     /** What each remaining day can take, bills aside; nothing left shows none. */

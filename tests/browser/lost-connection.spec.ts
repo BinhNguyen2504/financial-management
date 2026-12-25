@@ -212,7 +212,7 @@ test("a lost answer can be closed and checked later without a second purchase", 
   await strip(page).getByRole("button", { name: "Kiểm tra lại" }).click();
   await expect(strip(page)).toHaveCount(0);
   await expect(page.locator(".app-toast").last()).toContainText(
-    "khoản này đã được lưu",
+    /Đã lưu: Ăn uống · 45\.000\s₫/,
   );
   expect(await spent(page)).toBe(1);
 });
@@ -246,8 +246,70 @@ test("a save that never arrived is reported, not repeated over newer data", asyn
   });
   await check.click();
   await expect(page.locator(".app-toast").last()).toContainText(
-    "chưa được lưu",
+    /Chưa lưu: Ăn uống · 45\.000\s₫/,
   );
   await expect(strip(page)).toHaveCount(0);
   expect(await spent(page)).toBe(0);
+});
+
+test("two purchases waiting for an answer are each reported by name", async ({
+  page,
+}) => {
+  await jar(page);
+  await page.route(
+    "**/api/v1/expenses/commands*",
+    (route) => route.abort("failed"),
+    { times: 2 },
+  );
+  for (const amount of ["45000", "20000"]) {
+    const dialog = await openSpend(page);
+    await dialog.getByLabel("Bạn vừa chi bao nhiêu?").fill(amount);
+    await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
+    await noticeInView(dialog, "Chưa xác nhận kết quả lưu");
+    await dialog.getByRole("button", { name: "Kiểm tra sau" }).click();
+  }
+  await expect(strip(page)).toContainText("2 khoản chưa chắc đã lưu");
+  await strip(page).getByRole("button", { name: "Kiểm tra lại" }).click();
+  const answer = page.locator(".app-toast").last();
+  await expect(answer).toContainText(/Đã lưu: Ăn uống · 45\.000\s₫\./);
+  await expect(answer).toContainText(/Chưa lưu: Ăn uống · 20\.000\s₫\./);
+  expect(await spent(page)).toBe(1);
+});
+
+test("a recheck after part of the account was reset never says to record again", async ({
+  page,
+}) => {
+  await jar(page);
+  const dialog = await openSpend(page);
+  await page.route(
+    "**/api/v1/expenses/commands*",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
+  await dialog.getByRole("button", { name: "Kiểm tra sau" }).click();
+  await page.route("**/api/v1/expenses/commands*", (route) =>
+    route.fulfill({
+      status: 409,
+      json: { error: "Dữ liệu đã đổi.", code: "DATA_GENERATION_CHANGED" },
+    }),
+  );
+  await strip(page).getByRole("button", { name: "Kiểm tra lại" }).click();
+  await expect(page.locator(".app-toast").last()).toContainText(
+    "Hãy xem trong sổ trước khi ghi lại",
+  );
+  expect(await spent(page)).toBe(1);
+});
+
+test("a coming month shows its plan without a sum that cannot add up", async ({
+  page,
+}) => {
+  await jar(page);
+  await expect(page.locator(".figure-reason")).toHaveCount(1);
+  await page.getByRole("button", { name: "Tháng sau", exact: true }).click();
+  await expect(page.locator(".expense-metrics")).toContainText("Số dư dự kiến");
+  await expect(page.locator(".figure-reason")).toHaveCount(0);
 });

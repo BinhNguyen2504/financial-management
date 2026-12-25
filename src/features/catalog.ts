@@ -171,7 +171,7 @@ export const modules = [
     description:
       "Nhìn lại thu chi và biến động từng sổ theo tháng, quý hoặc năm.",
     scope: [
-      "Một câu tóm tắt tiền thu, chi và còn lại của kỳ",
+      "Một câu tóm tắt tiền thu, tiền chi và thu trừ chi của kỳ",
       "Tài sản đã ghi nhận và sức khỏe tài chính theo từng chỉ số",
       "So sánh với kỳ trước",
       "Bảng số liệu tách rõ từng nội dung",

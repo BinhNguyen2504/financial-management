@@ -32,7 +32,7 @@ export function RemovePurchaseDialog({
   const money = useMoney();
   const toast = useToast();
   const { busy, uncertain, error, save, notice, keepUnconfirmed } =
-    useOneCommand(shared);
+    useOneCommand({ ...shared, what: tr("Xóa khoản chi") + ` · ${name}` });
   const close = () => {
     keepUnconfirmed?.();
     onClose();
@@ -105,7 +105,7 @@ export function FixedJarsDialog({ onClose, ...shared }: Shared) {
   const formId = useId();
   const { view } = shared;
   const { busy, uncertain, error, save, notice, keepUnconfirmed } =
-    useOneCommand(shared);
+    useOneCommand({ ...shared, what: tr("Chọn hũ cố định") });
   const jars = view.book?.jars ?? [];
   const rows = view.rows.filter(
     (row) =>

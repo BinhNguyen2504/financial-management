@@ -8,17 +8,39 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useMoney } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import { useUser } from "@/features/profile/user-provider";
 import { useI18n } from "@/i18n/provider";
 import { announceDataChange } from "@/lib/foreground-refresh";
-import { isOffline, wasRefused } from "@/lib/save-outcome";
+import {
+  beforeReset,
+  isOffline,
+  signedOut,
+  wasRefused,
+} from "@/lib/save-outcome";
 
 /** Sends the very same command again; its id keeps it from being stored twice. */
 type Resend = () => Promise<unknown>;
-type Kept = { id: string; owner: string; resend: Resend };
+/** What the person was saving, in the words of the form. */
+type Label = { what: string; amount?: string };
+type Kept = Label & { id: string; owner: string; resend: Resend };
 
-const KeepContext = createContext<(resend: Resend) => void>(() => {});
+/** The amount inside a sent command, if it has one. */
+export function sentAmount(command: { action: object }): string | undefined {
+  const action = command.action as {
+    amount?: unknown;
+    transaction?: { amount?: unknown };
+  };
+  const amount = action.amount ?? action.transaction?.amount;
+  return typeof amount === "string" && /^\d+$/.test(amount)
+    ? amount
+    : undefined;
+}
+
+const KeepContext = createContext<(resend: Resend, label: Label) => void>(
+  () => {},
+);
 
 /** Remembers a save whose answer was lost, so its form can be closed. */
 export const useKeepUnconfirmed = () => useContext(KeepContext);
@@ -33,10 +55,10 @@ export function UnconfirmedSaveProvider({ children }: { children: ReactNode }) {
     setKept((items) => items.filter((item) => !ids.includes(item.id)));
   return (
     <KeepContext.Provider
-      value={(resend) => {
+      value={(resend, label) => {
         setKept((items) => [
           ...items,
-          { id: crypto.randomUUID(), owner, resend },
+          { ...label, id: crypto.randomUUID(), owner, resend },
         ]);
         // It may have been stored: show what the server has.
         if (!isOffline()) announceDataChange();
@@ -57,36 +79,61 @@ function UnconfirmedSaves({
 }) {
   const { t } = useI18n();
   const toast = useToast();
+  const money = useMoney();
   const [busy, setBusy] = useState(false);
+  const name = ({ what, amount }: Kept) =>
+    amount ? `${what} · ${money(amount)}` : what;
   async function check() {
     setBusy(true);
-    const saved: string[] = [];
-    const refused: string[] = [];
-    // One after another: each command expects the version before it.
-    for (const { id, resend } of items) {
+    const saved: Kept[] = [];
+    const refused: Kept[] = [];
+    const unclear: Kept[] = [];
+    let ended = false;
+    // One after another. Two commands sent from the same version cannot both be
+    // stored now, so each one's answer is reported by name.
+    for (const item of items) {
       try {
-        await resend();
-        saved.push(id);
+        await item.resend();
+        saved.push(item);
       } catch (error) {
-        if (wasRefused(error)) refused.push(id);
+        if (beforeReset(error)) unclear.push(item);
+        else if (wasRefused(error)) refused.push(item);
+        else if (signedOut(error)) {
+          ended = true;
+          break;
+        }
       }
     }
-    const answered = [...saved, ...refused];
+    const answered = [...saved, ...refused, ...unclear];
     if (answered.length) announceDataChange();
-    if (refused.length)
-      toast(
-        "error",
-        t("Khoản vừa kiểm tra chưa được lưu. Hãy mở lại và ghi lần nữa."),
-      );
-    else if (answered.length === items.length)
-      toast("success", t("Đã kiểm tra xong, khoản này đã được lưu."));
-    else
-      toast(
-        "warning",
-        t("Vẫn chưa kết nối được. Hãy kiểm tra lại khi có mạng."),
-      );
+    const say = (key: string, list: Kept[]) =>
+      list.length ? t(key, { 0: list.map(name).join("; ") }) : "";
+    const waiting = answered.length < items.length;
+    toast(
+      refused.length || unclear.length
+        ? "error"
+        : waiting
+          ? "warning"
+          : "success",
+      [
+        say("Đã lưu: {0}.", saved),
+        say("Chưa lưu: {0}. Hãy ghi lại khoản này.", refused),
+        say(
+          "Không kiểm tra được: {0}. Hãy xem trong sổ trước khi ghi lại.",
+          unclear,
+        ),
+        waiting &&
+          t(
+            ended
+              ? "Phiên đăng nhập đã hết. Hãy đăng nhập lại và xem trong sổ trước khi ghi lại."
+              : "Vẫn chưa kết nối được. Hãy kiểm tra lại khi có mạng.",
+          ),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
     setBusy(false);
-    drop(answered);
+    drop(answered.map((item) => item.id));
   }
   return (
     <div className="unconfirmed-save" role="status">

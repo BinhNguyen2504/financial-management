@@ -377,7 +377,7 @@ test("reports translate, fit five themes, and retain the app shell at three widt
       });
     await overflow(page);
     await expect(
-      page.getByRole("heading", { name: "Ledger difference", exact: true }),
+      page.getByRole("heading", { name: "Income minus spending", exact: true }),
     ).toBeVisible();
     await page.screenshot({
       path: `artifacts/reports/screenshots/${testInfo.project.name}-${theme}.png`,

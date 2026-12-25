@@ -10,10 +10,12 @@ Trước đây form bị khóa hoàn toàn khi mất mạng, còn lời giải t
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Máy đang mất mạng                        | Không gửi gì. Ngay trên hàng nút hiện "Chưa có mạng nên chưa lưu được. Nội dung vẫn còn ở đây." Mọi ô và nút Hủy vẫn dùng được. Có mạng lại thì lời báo tự mất, bấm Lưu như thường. |
 | Đã gửi nhưng không nhận được câu trả lời | Các ô giữ nguyên như đã gửi. Bấm nút lưu lần nữa sẽ gửi lại đúng lệnh cũ nên không bị ghi hai lần. Nút Hủy đổi thành **Kiểm tra sau** và luôn đóng được form.                       |
-| Đã đóng form khi chưa rõ kết quả         | Một dải nhỏ "1 khoản chưa chắc đã lưu · **Kiểm tra lại**" đi theo người dùng qua các trang. Kiểm tra xong, app nói rõ khoản đó đã được lưu hay chưa.                                |
+| Đã đóng form khi chưa rõ kết quả         | Một dải nhỏ "1 khoản chưa chắc đã lưu · **Kiểm tra lại**" đi theo người dùng qua các trang. Kiểm tra xong, app gọi tên từng khoản đã lưu và chưa lưu.                                |
 
 - Áp dụng cho Vừa chi, hũ, phân loại, bỏ tiền vào hũ, Thu nhập, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu. Hồ sơ chỉ có phần báo mất mạng. Khôi phục và làm trống dữ liệu giữ cách riêng vì là thao tác thay toàn bộ sổ.
 - Nếu trong lúc chờ có thay đổi khác được lưu trước, lệnh cũ không còn khớp phiên bản: app báo khoản đó chưa được lưu và cần ghi lại, không ghi đè.
+- Hai khoản cùng gửi từ một phiên bản sổ thì chỉ khoản đầu còn lưu được; app nêu tên và số tiền của từng khoản để không ghi lại nhầm khoản đã lưu.
+- Nếu một phần dữ liệu đã được làm trống sau khi gửi, máy chủ không cho biết khoản cũ đã lưu hay chưa. App nói "Không kiểm tra được" và nhắc xem trong sổ, không khuyên ghi lại. Hết phiên đăng nhập cũng xử lý như vậy.
 - Dải nhắc chỉ nằm trong bộ nhớ của trang: tải lại hoặc đóng app thì mất, và không hiện cho người đăng nhập khác. Đây **không phải** nhập liệu khi mất mạng; không có gì được xếp hàng để gửi sau.
 - Mã dùng chung: `src/lib/save-outcome.ts` (đọc lỗi), `src/components/unconfirmed-save.tsx` (lời báo và dải nhắc), tham số `notice` của `Modal`.
 
@@ -28,12 +30,12 @@ Trước đây form bị khóa hoàn toàn khi mất mạng, còn lời giải t
 | **Đã chi**             | Tiền đã chi từ các hũ chi tháng         | Tổng quan, Chi tiêu  | Đã chi tới hôm nay                               |
 
 - Tổng quan và Chi tiêu dùng chung một hàm, `src/domain/expenses/month-figures.ts`, nên không thể lệch nhau. `tests/month-figures.test.ts` kiểm các số cùng tên, phép cộng từng dòng, và phần Báo cáo tính khác.
-- Tổng quan nay không tính hũ đã ngừng, giống Chi tiêu.
+- Tổng quan nay không tính hũ đã ngừng, giống Chi tiêu. Khi chỉ còn hũ tích lũy, cả hai trang cùng hiện Đang để dành.
 - Ở Chi tiêu, Đã chi và Mức tháng chỉ tính hũ chi tháng; tiền dùng từ hũ tích lũy ghi dưới Đang để dành. Ô "Đã bỏ vào" bỏ khỏi hàng số vì nó cộng cả hũ tích lũy, trùng tên với dòng cùng tên trong phần giải thích; cột ở bảng hũ giữ nguyên. **Cần bỏ thêm vào hũ** vẫn tính mọi hũ, khớp nút Bỏ tiền vào tất cả.
 
 ## Vì sao ra số này?
 
-Dưới số chính của Tổng quan, Chi tiêu và câu kết luận của Báo cáo có dòng **Vì sao ra số này?**. Mở ra thấy từng dòng cộng trừ, kết quả, và phần không nằm trong số đó (tiền để dành, hũ chưa ghi khoản chi, hũ cố định). Các câu giải thích dài trước đây luôn hiện trên thẻ Tổng quan được chuyển vào đây. Thu nhập, Tiết kiệm, Đầu tư và Quỹ chưa có phần này.
+Dưới số chính của Tổng quan, Chi tiêu và câu kết luận của Báo cáo có dòng **Vì sao ra số này?**. Mở ra thấy từng dòng cộng trừ, kết quả, và phần không nằm trong số đó (tiền để dành, hũ chưa ghi khoản chi, hũ cố định). Các câu giải thích dài trước đây luôn hiện trên thẻ Tổng quan được chuyển vào đây. Tháng tương lai không có phần này vì đó là kế hoạch, chưa phải phép cộng của những gì đã ghi. Thu nhập, Tiết kiệm, Đầu tư và Quỹ chưa có.
 
 ## Sửa nhỏ
 

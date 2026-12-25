@@ -11,6 +11,7 @@ import { focusFirstInvalid } from "@/components/form-feedback";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import {
+  sentAmount,
   useKeepUnconfirmed,
   useSaveOutcome,
 } from "@/components/unconfirmed-save";
@@ -270,7 +271,10 @@ export function useIncomeEditor({
     uncertain
       ? () => {
           const sent = pending.current!;
-          keepUnconfirmed(() => send(sent));
+          keepUnconfirmed(() => send(sent), {
+            what: localizedTitles[mode.type],
+            amount: sentAmount(sent),
+          });
         }
       : undefined,
   );

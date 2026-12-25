@@ -590,9 +590,13 @@ export const common = {
   "Kiểm tra lại": "Check again",
   "Đang kiểm tra…": "Checking…",
   "Bỏ lời nhắc này": "Dismiss this reminder",
-  "Khoản vừa kiểm tra chưa được lưu. Hãy mở lại và ghi lần nữa.":
-    "The entry was not saved. Open the form and record it again.",
-  "Đã kiểm tra xong, khoản này đã được lưu.": "Checked: the entry is saved.",
+  "Đã lưu: {0}.": "Saved: {0}.",
+  "Chưa lưu: {0}. Hãy ghi lại khoản này.":
+    "Not saved: {0}. Please record it again.",
+  "Không kiểm tra được: {0}. Hãy xem trong sổ trước khi ghi lại.":
+    "Could not check: {0}. Look in the book before recording it again.",
+  "Phiên đăng nhập đã hết. Hãy đăng nhập lại và xem trong sổ trước khi ghi lại.":
+    "You are signed out. Sign in again and look in the book before recording it again.",
   "Vẫn chưa kết nối được. Hãy kiểm tra lại khi có mạng.":
     "Still no connection. Check again when you are online.",
   "Chưa có mạng nên chưa lưu được. Nội dung vẫn còn ở đây.":

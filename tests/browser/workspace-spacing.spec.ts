@@ -161,11 +161,14 @@ test("expense figures keep their hierarchy and section gaps at responsive widths
         .evaluate((element) => {
           const heading = element.querySelector("h2")!;
           const value = element.querySelector("p")!;
-          const filter = element.nextElementSibling!;
+          // "Vì sao ra số này?" belongs to the figures above it.
+          const next = element.nextElementSibling!;
+          const last = next.matches(".figure-reason") ? next : element;
+          const filter = last.nextElementSibling!;
           return {
             gap:
               filter.getBoundingClientRect().top -
-              element.getBoundingClientRect().bottom,
+              last.getBoundingClientRect().bottom,
             labelSize: parseFloat(getComputedStyle(heading).fontSize),
             valueSize: parseFloat(getComputedStyle(value).fontSize),
             overflow: document.documentElement.scrollWidth - innerWidth,

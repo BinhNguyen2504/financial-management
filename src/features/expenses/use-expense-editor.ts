@@ -11,6 +11,7 @@ import { focusFirstInvalid, nativeErrors } from "@/components/form-feedback";
 import { useMoney, useMoneyHidden } from "@/components/privacy";
 import { useToast } from "@/components/toast";
 import {
+  sentAmount,
   useKeepUnconfirmed,
   useSaveOutcome,
 } from "@/components/unconfirmed-save";
@@ -353,7 +354,10 @@ export function useExpenseEditor({
     uncertain
       ? () => {
           const sent = command.current!;
-          keepUnconfirmed(() => send(sent));
+          keepUnconfirmed(() => send(sent), {
+            what: localizedTitles[editor.mode],
+            amount: sentAmount(sent),
+          });
         }
       : undefined,
   );

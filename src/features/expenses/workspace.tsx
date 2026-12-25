@@ -661,7 +661,8 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                   )}
                 </section>
               )}
-              {tab === "month" && totals.main && (
+              {/* A coming month is a plan, not a sum of what happened. */}
+              {tab === "month" && !future && totals.main && (
                 <FigureReason
                   lines={[
                     {

@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Modal } from "@/components/modal";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
 import {
+  sentAmount,
   useKeepUnconfirmed,
   useSaveOutcome,
 } from "@/components/unconfirmed-save";
@@ -74,7 +75,10 @@ function Editor({
   function close() {
     if (busy) return;
     if (uncertain && command) {
-      keepUnconfirmed(() => send(command));
+      keepUnconfirmed(() => send(command), {
+        what: tr(title),
+        amount: sentAmount(command),
+      });
       onClose();
       return;
     }

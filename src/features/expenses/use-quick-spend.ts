@@ -21,7 +21,7 @@ import type {
 import { useI18n } from "@/i18n/provider";
 import { safeReturnPath } from "@/lib/auth-return";
 import { normalizeInteger } from "@/lib/form-values";
-import { notSent } from "@/lib/save-outcome";
+import { notSent, wasRefused } from "@/lib/save-outcome";
 import { RequestError } from "./api";
 import { newCommand, sendCommand, unknownWrite } from "./send-command";
 
@@ -300,7 +300,7 @@ export function useQuickSpend({
       if (notSent(e)) setOffline(true);
       else if (unknownWrite(e)) setUncertain(true);
       else {
-        setUncertain(false);
+        if (wasRefused(e)) setUncertain(false);
         setConflict(e instanceof RequestError && e.code === "VERSION_CONFLICT");
         setError(
           e instanceof Error
@@ -366,8 +366,11 @@ export function useQuickSpend({
     formId,
     uncertain
       ? () => {
-          const { next } = command.current!;
-          keepUnconfirmed(() => sendCommand(view, next));
+          const { next, name, amount: sent } = command.current!;
+          keepUnconfirmed(() => sendCommand(view, next), {
+            what: name,
+            amount: sent,
+          });
         }
       : undefined,
   );
