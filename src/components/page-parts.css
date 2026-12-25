@@ -4,10 +4,11 @@
   container-type: inline-size;
   margin-bottom: 20px;
 }
-/* An open menu under the figures lies over the cards after it. */
+/* An open menu under the figures lies over the cards after it, and under the
+   bottom bar (19). ActionOptions scrolls the whole menu into view. */
 .page-summary:has(.action-options[data-expanded="true"]) {
   position: relative;
-  z-index: 26;
+  z-index: 18;
 }
 .app-shell .page-summary .page-hero-card {
   gap: 16px;
@@ -138,6 +139,14 @@
   .app-shell
     :is(.page-actions > button, .page-actions .action-options-trigger) {
     padding-inline: 12px;
+  }
+}
+/* The English labels are longer. */
+@media (max-width: 374px) {
+  .app-shell:lang(en)
+    :is(.page-actions > button, .page-actions .action-options-trigger) {
+    padding-inline: 8px;
+    font-size: var(--font-size-14);
   }
 }
 @media (max-width: 359px) {

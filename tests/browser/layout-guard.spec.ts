@@ -255,7 +255,27 @@ test("on phones one row of buttons and the main number are in view without scrol
       expect(hero.y + hero.height, `${path} ${width}`).toBeLessThan(bar.y);
       await more.click();
       await expect(option).toBeVisible();
+      // The open menu is whole, above the bottom bar, which nothing covers.
+      const menu = (await page
+        .locator(".action-options-body:visible")
+        .boundingBox())!;
+      expect(menu.y + menu.height, `${path} ${width}`).toBeLessThanOrEqual(
+        bar.y,
+      );
+      expect(
+        await page.evaluate(() => {
+          const nav = document.querySelector(".bottom-nav")!;
+          const box = nav.getBoundingClientRect();
+          return [0.1, 0.3, 0.5, 0.7].every((x) =>
+            nav.contains(
+              document.elementFromPoint(box.x + box.width * x, box.y + 20),
+            ),
+          );
+        }),
+        `${path} ${width}`,
+      ).toBe(true);
       await page.keyboard.press("Escape");
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
   }
 });

@@ -39,6 +39,8 @@ export function ActionOptions({ children }: { children: ReactNode }) {
       menu.style.right = "auto";
     };
     fit();
+    // Near the bottom of a phone the last options would wait under the bar.
+    body.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
     const observer = new ResizeObserver(fit);
     if (root.current) observer.observe(root.current);
     if (body.current) observer.observe(body.current);
