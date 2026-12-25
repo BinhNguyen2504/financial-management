@@ -35,7 +35,7 @@ Cập nhật: 25/12/2026, 18:30 (giờ Việt Nam).
 
 Thứ tự sau khi chủ dự án xem Chi tiêu:
 
-1. **Thu nhập, Tiết kiệm, Đầu tư**, rồi **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt**.
+1. **Thu nhập, Tiết kiệm, Đầu tư**, rồi **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt**. Mỗi trang dùng phần đầu chung (`.page-top`), nên nút **Hướng dẫn** trên điện thoại thành nút tròn hình cuốn sách như Tổng quan và Chi tiêu; kiểm cả Thông tin cá nhân và các trang "Sắp có" để không sót trang nào còn nút kiểu cũ.
 2. **Trang giới thiệu**, để hình minh họa giống app thật.
 
 Sau đó làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
