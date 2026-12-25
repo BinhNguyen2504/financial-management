@@ -1,4 +1,16 @@
 export const funds = {
+  "Nếu tạm mất thu nhập, bạn đủ sống":
+    "If your income stopped, you could live for",
+  "Quỹ khẩn cấp có {0}, mỗi tháng cần {1}.":
+    "The Emergency fund holds {0}; each month needs {1}.",
+  "Tiền đang có trong cả ba quỹ": "Money held in all three funds",
+  "Nên góp trước: {0}": "Add to this first: {0}",
+  "Còn thiếu {0}. Bắt đầu bằng một khoản vừa sức.":
+    "{0} still missing. Start with an amount that suits you.",
+  "/ {0} ({1} tháng)": "/ {0} ({1} months)",
+  "Mỗi tháng bạn cần bao nhiêu": "What you need each month",
+  "Tính số tháng đủ sống theo mức xác nhận từ {0}.":
+    "Months covered use the amount confirmed in {0}.",
   "Emergency đủ trang trải": "Emergency coverage",
   "Số tháng Emergency dùng mức sinh hoạt này.":
     "Emergency coverage uses these living costs.",
@@ -51,8 +63,6 @@ export const funds = {
   "Các quỹ còn thiếu, cộng lại": "Still missing across funds",
   "Quỹ khẩn cấp đủ trang trải": "Emergency coverage",
   tháng: "months",
-  "Nền tảng sinh hoạt": "Living cost foundation",
-  "Mức đã xác nhận từ tháng": "Confirmed amount from month",
   "Nguồn mức sinh hoạt": "Living cost source",
   "Các hũ tính vào mức sinh hoạt": "Jars included in living costs",
   "Chọn các hũ bên dưới để tính mức sinh hoạt mới. Mục tiêu chỉ đổi sau khi bạn xem trước và xác nhận lưu.":
@@ -63,8 +73,6 @@ export const funds = {
   "Mức sinh hoạt và mục tiêu": "Living costs and targets",
   "/tháng": "/month",
   "· Mức đã xác nhận từ tháng": "· Confirmed amount from month",
-  "Số tháng Quỹ khẩn cấp dùng mức sinh hoạt này.":
-    "Emergency coverage uses these living costs.",
   "Xem các hũ cấu thành": "View contributing jars",
   "Mở Chi tiêu →": "Open Expenses →",
   "Chi phí sinh hoạt có thay đổi.": "Living costs have changed.",
@@ -75,10 +83,7 @@ export const funds = {
   "Mục tiêu đã xác nhận đang được giữ.":
     "Your confirmed targets are preserved.",
   "Xem lại mức sinh hoạt": "Review living costs",
-  "Bước tiếp theo của bạn": "Your next step",
   Còn: "Remaining",
-  "theo mục tiêu bạn chọn. Bắt đầu bằng một khoản vừa sức.":
-    "to meet your chosen target. Start with an affordable amount.",
   "Duy trì dự phòng và xem lại khi nhu cầu sinh hoạt thay đổi.":
     "Maintain reserves and review them when living needs change.",
   "Thêm tiền": "Add money",

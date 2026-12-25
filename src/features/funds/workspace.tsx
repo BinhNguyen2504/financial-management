@@ -1,6 +1,9 @@
 "use client";
 import { PageGuide } from "@/features/help/page-guide";
 import { AnimatedDetails } from "@/components/animated-details";
+import { PageHero } from "@/components/page-hero";
+import { FigureRows, PageCard, RowIcon } from "@/components/page-parts";
+import { MonthJars } from "./month-jars";
 import { StatusBadge } from "@/components/status-badge";
 
 import { SafetyScene } from "@/components/safety-scene";
@@ -25,11 +28,9 @@ import { FundLedger } from "./ledger";
 import { fundDisplay } from "./linked";
 import { ProgressScene } from "./progress-scene";
 import { useFundsWorkspace } from "./use-funds-workspace";
-import { formatDecimal } from "@/i18n/format";
+import { formatDecimal, formatMonth } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
-import { MoneyFigure } from "@/components/privacy";
 import { ActionOptions } from "@/components/action-options";
-import "@/components/main-figures.css";
 
 export function FundsWorkspace() {
   const controller = useFundsWorkspace();
@@ -53,51 +54,58 @@ export function FundsWorkspace() {
     authLost,
   } = controller;
 
+  const { state } = view ?? {};
+  const emergency = state?.funds.find((f) => f.id === "emergency");
+  const following = next && state?.funds.find((f) => f.id === next);
+  const months = state && formatDecimal(state.emergencyMonths, locale);
+  const actions = (
+    <>
+      <button
+        className="expense-primary"
+        onClick={() => setEditor({ type: "transaction" })}
+      >
+        <Plus size={18} aria-hidden="true" />
+        {tr("Ghi giao dịch")}
+      </button>
+      <ActionOptions>
+        <button
+          className="expense-secondary"
+          onClick={() => setDetail("locations")}
+        >
+          {tr("Nơi giữ tiền")}
+        </button>
+        <button
+          className="expense-secondary"
+          onClick={() => setEditor({ type: "configure" })}
+        >
+          {tr("Điều chỉnh mục tiêu")}
+        </button>
+      </ActionOptions>
+    </>
+  );
+
   return (
     <div className="fund-workspace" onMouseDownCapture={focusPointerControl}>
-      <header className="fund-heading illustrated-heading">
-        <div className="heading-copy">
-          <p className="eyebrow">
-            <ThemeIcon size={16} /> <ThemeText name="fundsEyebrow" />
-          </p>
-          <HelpPageTitle>{tr("Quỹ an toàn")}</HelpPageTitle>
-          <p>{tr("Từng khoản dự phòng nhỏ, một nền tảng an tâm hơn.")}</p>
-        </div>
-        <div className="heading-art">
-          <SafetyScene />
-        </div>
-        {view?.book && (
-          <div className="fund-actions heading-actions">
-            <button
-              className="expense-primary"
-              onClick={() => setEditor({ type: "transaction" })}
-            >
-              <Plus size={18} aria-hidden="true" />
-              {tr("Ghi giao dịch")}
-            </button>
-            <ActionOptions>
-              <button
-                className="expense-secondary"
-                onClick={() => setDetail("locations")}
-              >
-                {tr("Nơi giữ tiền")}
-              </button>
-              <button
-                className="expense-secondary"
-                onClick={() => setEditor({ type: "configure" })}
-              >
-                {tr("Điều chỉnh mục tiêu")}
-              </button>
-            </ActionOptions>
+      <div className="page-top" data-joined={!!view?.book && !error}>
+        <header className="fund-heading illustrated-heading">
+          <div className="heading-copy">
+            <p className="eyebrow">
+              <ThemeIcon size={16} /> <ThemeText name="fundsEyebrow" />
+            </p>
+            <HelpPageTitle>{tr("Quỹ an toàn")}</HelpPageTitle>
+            <p>{tr("Từng khoản dự phòng nhỏ, một nền tảng an tâm hơn.")}</p>
           </div>
-        )}
-      </header>
+          <div className="heading-art">
+            <SafetyScene />
+          </div>
+        </header>
+        <PageGuide pageId="funds" hasData={view ? !!view.book : undefined} />
+      </div>
       {loading && !view && (
         <LoadingStatus>
           <ThemeText name="fundsLoading" />
         </LoadingStatus>
       )}
-      <PageGuide pageId="funds" hasData={view ? !!view.book : undefined} />
       {error && (
         <div role="alert" className="expense-error expense-feedback">
           <p>{tr(error)}</p>
@@ -143,7 +151,7 @@ export function FundsWorkspace() {
           </section>
           <div className="fund-card-grid">
             {(["emergency", "rainy_day", "sinking"] as FundId[]).map((id) => (
-              <article className="fund-card" key={id}>
+              <article className="fund-card fund-card-intro" key={id}>
                 <ProgressScene fund={id} percent="0" />
                 <p className="eyebrow">
                   <ThemeText name={id} />
@@ -159,68 +167,54 @@ export function FundsWorkspace() {
           </div>
         </>
       )}
-      {view?.book && config && (
+      {view?.book && config && state && emergency && (
         <>
           <section
-            className="fund-health main-figures"
+            className="fund-health page-summary"
             aria-label={tr("Sức đệm tài chính")}
           >
-            <div>
-              <span>{tr("Tổng dự phòng")}</span>
-              <strong>
-                <MoneyFigure value={view.state.total} />
-              </strong>
-            </div>
-            <div>
-              <span>{tr("Tổng mục tiêu")}</span>
-              <strong>{money(view.state.target)}</strong>
-            </div>
-            <div>
-              <span>{tr("Các quỹ còn thiếu, cộng lại")}</span>
-              <strong>{money(view.state.missing)}</strong>
-            </div>
-            <div>
-              <span>{tr("Quỹ khẩn cấp đủ trang trải")}</span>
-              <strong>
-                {formatDecimal(view.state.emergencyMonths, locale)}{" "}
-                {tr("tháng")}
-              </strong>
-            </div>
-          </section>
-          <section className="fund-living panel">
-            <div className="fund-living-overview">
-              <div className="fund-section-heading">
-                <h2>{tr("Nền tảng sinh hoạt")}</h2>
-                <HelpButton
-                  pageId="funds"
-                  sectionId="living"
-                  label={tr("Mức sinh hoạt và mục tiêu")}
+            <div className="page-lead">
+              <PageHero
+                label={tr("Nếu tạm mất thu nhập, bạn đủ sống")}
+                value={null}
+                figure={{
+                  text: `${months} ${tr("tháng")}`,
+                  em: (months!.length + 6) * 0.56,
+                }}
+                notes={[
+                  tr("Quỹ khẩn cấp có {0}, mỗi tháng cần {1}.", {
+                    0: money(emergency.balance),
+                    1: money(config.living.total),
+                  }),
+                ]}
+                drawing={
+                  <MonthJars
+                    months={state.emergencyMonths}
+                    target={config.multipliers.emergency}
+                  />
+                }
+              />
+              <div className="expense-actions page-actions">{actions}</div>
+              <div className="page-hero-card">
+                <FigureRows
+                  rows={[
+                    {
+                      label: tr("Tổng dự phòng"),
+                      note: tr("Tiền đang có trong cả ba quỹ"),
+                      value: money(state.total),
+                    },
+                    {
+                      label: tr("Tổng mục tiêu"),
+                      value: money(state.target),
+                    },
+                    {
+                      label: tr("Các quỹ còn thiếu, cộng lại"),
+                      value: money(state.missing),
+                    },
+                  ]}
                 />
               </div>
-              <p className="fund-living-amount">
-                <strong>{money(config.living.total)}</strong>
-                <span>{tr("/tháng")}</span>
-              </p>
-              <p>
-                {tr("Mức đã xác nhận từ tháng")}{" "}
-                {config.living.month.split("-").reverse().join("/")}
-              </p>
-              <p className="fund-note">
-                {tr("Số tháng Quỹ khẩn cấp dùng mức sinh hoạt này.")}
-              </p>
             </div>
-            <AnimatedDetails className="fund-living-breakdown">
-              <summary>{tr("Xem các hũ cấu thành")}</summary>
-              <dl className="fund-amount-rows">
-                {config.living.items.map((i) => (
-                  <div key={i.jarId}>
-                    <dt>{i.name}</dt>
-                    <dd>{money(i.amount)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link href="/budgets">{tr("Mở Chi tiêu →")}</Link>
-            </AnimatedDetails>
           </section>
           {view.sourceChanged && (
             <section className="fund-source-change" role="status">
@@ -244,57 +238,54 @@ export function FundsWorkspace() {
               </button>
             </section>
           )}
-          <section className="fund-next">
-            <span className="fund-next-icon">
-              <ThemeIcon size={24} />
-            </span>
-            <div>
-              <p className="eyebrow">{tr("Bước tiếp theo của bạn")}</p>
-              {next ? (
-                <>
+          <section className="fund-next page-card">
+            <div className="page-row">
+              <RowIcon>
+                <ThemeIcon size={22} />
+              </RowIcon>
+              <div className="page-row-body">
+                <div className="page-row-text">
                   <h2>
-                    <ThemeText name="nextFund" /> {tr(fundNames[next])}.
+                    {following
+                      ? tr("Nên góp trước: {0}", {
+                          0: tr(fundNames[following.id]),
+                        })
+                      : tr("Các quỹ đã đủ mức bạn đặt.")}
                   </h2>
                   <p>
-                    {tr("Còn")}{" "}
-                    {money(
-                      view.state.funds.find((f) => f.id === next)!.missing,
-                    )}{" "}
-                    {tr(
-                      "theo mục tiêu bạn chọn. Bắt đầu bằng một khoản vừa sức.",
-                    )}
+                    {following
+                      ? tr("Còn thiếu {0}. Bắt đầu bằng một khoản vừa sức.", {
+                          0: money(following.missing),
+                        })
+                      : tr(
+                          "Duy trì dự phòng và xem lại khi nhu cầu sinh hoạt thay đổi.",
+                        )}
                   </p>
-                </>
-              ) : (
-                <>
-                  <h2>{tr("Các quỹ đã đủ mức bạn đặt.")}</h2>
-                  <p>
-                    {tr(
-                      "Duy trì dự phòng và xem lại khi nhu cầu sinh hoạt thay đổi.",
-                    )}
-                  </p>
-                </>
+                </div>
+              </div>
+              {following && (
+                <div className="expense-actions">
+                  <button
+                    className="expense-secondary page-row-do"
+                    onClick={() =>
+                      setEditor({
+                        type: "transaction",
+                        fundId: following.id,
+                        kind: "deposit",
+                      })
+                    }
+                  >
+                    {tr("Thêm tiền")}
+                  </button>
+                </div>
               )}
             </div>
-            {next && (
-              <button
-                className="expense-primary"
-                onClick={() =>
-                  setEditor({
-                    type: "transaction",
-                    fundId: next,
-                    kind: "deposit",
-                  })
-                }
-              >
-                {tr("Thêm tiền")}
-              </button>
-            )}
           </section>
           <div className="fund-card-grid">
-            {view.state.funds.map((f) => {
+            {state.funds.map((f) => {
               const display = fundDisplay(view, f);
               const unused = config.multipliers[f.id] === "0";
+              const percent = formatDecimal(display.percent, locale);
               return (
                 <article className="fund-card" key={f.id} data-fund={f.id}>
                   <ProgressScene
@@ -303,45 +294,61 @@ export function FundsWorkspace() {
                     percent={display.percent}
                     animate={celebration > 0}
                   />
-                  <div className="fund-card-title">
-                    <p className="eyebrow">
-                      <ThemeText name={f.id} />
+                  <div className="fund-card-body">
+                    <div className="fund-card-title">
+                      <h2>{tr(fundNames[f.id])}</h2>
+                      {!unused && (
+                        <span className="fund-percentage">{percent}%</span>
+                      )}
+                    </div>
+                    <p className="fund-note fund-card-concept">
+                      {tr(guides[f.id].concept)}
                     </p>
-                    <span className="fund-percentage">
-                      {display.percent.replace(".", ",")}%
-                    </span>
-                  </div>
-                  <h2>{tr(fundNames[f.id])}</h2>
-                  <p className="fund-note">{tr(guides[f.id].concept)}</p>
-                  <p className="fund-balance">{money(f.balance)}</p>
-                  <p>
-                    {unused ? (
-                      tr("Chưa đặt mục tiêu")
-                    ) : (
-                      <>
-                        {tr("Mục tiêu")} {money(f.target)} ·{" "}
-                        {config.multipliers[f.id]} {tr("tháng")}
-                      </>
+                    <p className="fund-card-amount">
+                      <strong className="fund-balance">
+                        {money(f.balance)}
+                      </strong>{" "}
+                      <span>
+                        {unused
+                          ? tr("Chưa đặt mục tiêu")
+                          : tr("/ {0} ({1} tháng)", {
+                              0: money(f.target),
+                              1: formatDecimal(
+                                config.multipliers[f.id],
+                                locale,
+                              ),
+                            })}
+                      </span>
+                    </p>
+                    {!unused && (
+                      <progress
+                        className="page-progress"
+                        max={100}
+                        value={Math.min(100, Number(display.percent))}
+                        aria-label={tr("Tiến độ {0}", {
+                          0: tr(fundNames[f.id]),
+                        })}
+                      />
                     )}
-                  </p>
-                  <p className="fund-note">
-                    {unused
-                      ? tr("Bạn có thể thêm quỹ này sau.")
-                      : !display.reached && BigInt(f.excess) > 0n
-                        ? tr("Vượt mục tiêu {0}", { 0: money(f.excess) })
-                        : BigInt(f.missing) > 0n
-                          ? tr("Còn {0} để đủ mức bạn chọn", {
-                              0: money(f.missing),
-                            })
-                          : tr("Đã đủ mức dự phòng")}
-                  </p>
-                  {display.places.length > 0 && (
                     <p className="fund-note">
-                      {tr("Gồm {0} từ Tiết kiệm", {
-                        0: money(display.fromSavings),
-                      })}
+                      {unused
+                        ? tr("Bạn có thể thêm quỹ này sau.")
+                        : !display.reached && BigInt(f.excess) > 0n
+                          ? tr("Vượt mục tiêu {0}", { 0: money(f.excess) })
+                          : BigInt(f.missing) > 0n
+                            ? tr("Còn {0} để đủ mức bạn chọn", {
+                                0: money(f.missing),
+                              })
+                            : tr("Đã đủ mức dự phòng")}
                     </p>
-                  )}
+                    {display.places.length > 0 && (
+                      <p className="fund-note">
+                        {tr("Gồm {0} từ Tiết kiệm", {
+                          0: money(display.fromSavings),
+                        })}
+                      </p>
+                    )}
+                  </div>
                   <div className="fund-actions">
                     <button
                       className="expense-secondary"
@@ -351,9 +358,7 @@ export function FundsWorkspace() {
                       {tr("Chi tiết")}
                     </button>
                     <button
-                      className={
-                        unused ? "expense-secondary" : "expense-primary"
-                      }
+                      className="expense-secondary page-row-do"
                       onClick={() =>
                         setEditor(
                           unused
@@ -373,8 +378,45 @@ export function FundsWorkspace() {
               );
             })}
           </div>
-          <div className="panel">
-            <FundLedger view={view} onEdit={setEditor} />
+          <div className="page-columns">
+            <div className="page-side">
+              <PageCard
+                className="fund-living"
+                title={tr("Mỗi tháng bạn cần bao nhiêu")}
+                help={
+                  <HelpButton
+                    pageId="funds"
+                    sectionId="living"
+                    label={tr("Mức sinh hoạt và mục tiêu")}
+                  />
+                }
+              >
+                <p className="fund-living-amount">
+                  <strong>{money(config.living.total)}</strong>
+                  <span>{tr("/tháng")}</span>
+                </p>
+                <p className="fund-note">
+                  {tr("Tính số tháng đủ sống theo mức xác nhận từ {0}.", {
+                    0: formatMonth(config.living.month, locale),
+                  })}
+                </p>
+                <AnimatedDetails className="fund-living-breakdown">
+                  <summary>{tr("Xem các hũ cấu thành")}</summary>
+                  <dl className="fund-amount-rows">
+                    {config.living.items.map((i) => (
+                      <div key={i.jarId}>
+                        <dt>{i.name}</dt>
+                        <dd>{money(i.amount)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <Link href="/budgets">{tr("Mở Chi tiêu →")}</Link>
+                </AnimatedDetails>
+              </PageCard>
+            </div>
+            <div className="panel">
+              <FundLedger view={view} onEdit={setEditor} />
+            </div>
           </div>
         </>
       )}

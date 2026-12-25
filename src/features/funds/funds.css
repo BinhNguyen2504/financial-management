@@ -60,15 +60,15 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.fund-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: var(--card-padding);
+.app-shell .fund-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  box-shadow: var(--card-shadow);
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: none;
 }
 .fund-card h2 {
   margin: 6px 0 12px;
@@ -106,6 +106,102 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+/* One jar per month the emergency fund should cover. */
+.month-jars {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 14px;
+}
+.month-jars > .jar-vessel {
+  --jar-line: var(--on-hero);
+  --jar-fill: var(--garden-leaf-soft);
+  --jar-edge: var(--on-hero);
+  --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
+  flex: 0 1 38px;
+  height: 44px;
+}
+/* One row however many months: the jars narrow instead of leaving one alone. */
+.month-jars[data-many] {
+  flex-wrap: nowrap;
+  column-gap: 5px;
+}
+.month-jars[data-many] > .jar-vessel {
+  flex-basis: 30px;
+  min-width: 0;
+  height: 36px;
+}
+.fund-card-body {
+  min-width: 0;
+}
+.app-shell .fund-card .fund-card-title {
+  align-items: baseline;
+  margin-top: 12px;
+}
+.app-shell .fund-card .fund-card-title h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.app-shell .fund-card .fund-card-body p {
+  margin: 4px 0 0;
+}
+.app-shell .fund-card .fund-card-amount {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.fund-card-amount > span {
+  display: inline-block;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.app-shell .fund-card .fund-card-amount > .fund-balance {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.app-shell .fund-card .fund-actions button {
+  border-color: transparent;
+  border-radius: 14px;
+}
+.app-shell .fund-card .page-row-do {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: var(--weight-strong);
+}
+.app-shell .fund-next h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.app-shell .fund-workspace > .page-card,
+.app-shell .fund-workspace .page-summary {
+  margin: 0;
+}
+.app-shell .fund-workspace .fund-next > .page-row {
+  min-height: 0;
+  padding: 0;
+}
+/* On phones the drawing stands beside the name, so a fund fits one screen. */
+@media (max-width: 700px) {
+  .app-shell .fund-card:not(.fund-card-intro) {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 18px;
+  }
+  .app-shell .fund-card:not(.fund-card-intro) > .fund-scene {
+    align-self: start;
+    border-radius: 16px;
+  }
+  .app-shell .fund-card:not(.fund-card-intro) .fund-card-title {
+    margin-top: 0;
+  }
+  .app-shell .fund-card:not(.fund-card-intro) > .fund-actions {
+    grid-column: 1 / -1;
+  }
+}
 .fund-scene {
   width: 100%;
   max-height: 220px;
@@ -126,22 +222,6 @@
     transform: translateY(0) scale(1);
   }
 }
-.fund-living {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
-}
-.fund-living-overview {
-  min-width: 0;
-}
-.fund-living .fund-section-heading {
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-.fund-living .fund-section-heading h2 {
-  font-size: var(--font-size-20);
-}
 .fund-living p {
   margin: 6px 0;
 }
@@ -161,9 +241,7 @@
 }
 .fund-living-breakdown {
   min-width: 0;
-  padding: 12px 16px;
-  background: var(--surface-alt);
-  border-radius: var(--radius-box);
+  margin-top: 8px;
 }
 .fund-living-breakdown a {
   display: inline-flex;
@@ -212,29 +290,6 @@
 .fund-source-change p {
   margin: 8px 0 16px;
 }
-.fund-next {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 12px 4px;
-}
-.fund-next > div {
-  flex: 1;
-}
-.fund-next h2 {
-  font-size: var(--font-size-24);
-  margin: 4px 0 8px;
-}
-.fund-next p {
-  margin: 0;
-}
-.fund-next-icon {
-  background: var(--primary-soft);
-  color: var(--primary);
-  padding: 16px;
-  border-radius: 50%;
-  display: inline-flex;
-}
 .fund-note {
   font-size: var(--font-size-14);
   color: var(--muted);
@@ -258,7 +313,7 @@
 }
 .fund-section-heading :is(h2, h3) {
   margin: 0;
-  font-size: var(--font-size-24);
+  font-size: var(--font-size-20);
 }
 .fund-filters {
   margin-bottom: 20px;
@@ -337,7 +392,7 @@
   height: 44px;
   white-space: nowrap;
 }
-@container (max-width: 700px) {
+@container (max-width: 540px) {
   .fund-transaction {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
   }
@@ -347,8 +402,9 @@
 }
 @container (max-width: 480px) {
   .fund-transaction {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
+    gap: 2px 12px;
+    padding: 14px 0;
   }
   .fund-transaction-info {
     display: contents;
@@ -365,15 +421,31 @@
     grid-column: 2;
     grid-row: 1;
   }
+  /* The note and the two buttons share the last line. */
+  .fund-transaction-info > p {
+    grid-column: 1;
+    align-self: center;
+  }
   .fund-transaction .fund-actions {
-    margin-top: 8px;
+    grid-column: 2;
   }
 }
-.fund-transaction small {
+.fund-transaction :is(small, span, p) {
   color: var(--muted);
+  font-size: var(--font-size-14);
+  line-height: 1.5;
 }
 .fund-transaction p {
   margin: 4px 0 0;
+}
+.app-shell .fund-transaction .fund-actions button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.app-shell .fund-transaction .fund-actions button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 .fund-pagination {
   display: flex;
@@ -742,12 +814,6 @@
   opacity: 0.55;
   cursor: default;
 }
-/* Three cards in a row: the caption beside the percentage needs the width. */
-@media (max-width: 1399px) {
-  .fund-card {
-    padding: 16px;
-  }
-}
 @media (max-width: 1199px) {
   .fund-heading {
     align-items: start;
@@ -758,26 +824,11 @@
   .fund-card-grid {
     grid-template-columns: 1fr;
   }
-  .fund-card .fund-scene {
-    max-height: 230px;
-  }
   .fund-welcome {
     grid-template-columns: 1fr;
   }
   .fund-welcome .fund-scene {
     display: none;
-  }
-  .fund-living {
-    grid-template-columns: 1fr;
-  }
-  .fund-next {
-    flex-wrap: wrap;
-  }
-  .fund-next > div {
-    flex-basis: calc(100% - 90px);
-  }
-  .fund-next > button {
-    margin-left: 76px;
   }
 }
 @media (max-width: 600px) {
@@ -819,12 +870,6 @@
   .fund-detail-summary p {
     margin-bottom: 0;
     overflow-wrap: anywhere;
-  }
-  .fund-next-icon {
-    display: none;
-  }
-  .fund-next > button {
-    margin-left: 0;
   }
   .fund-tabs button {
     flex: 1 1 40%;
