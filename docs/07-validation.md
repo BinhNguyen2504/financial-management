@@ -1451,7 +1451,7 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 
 ## UX đợt 10: tin được con số và lần lưu — 25/12/2026
 
-Bằng chứng và giới hạn nằm trong [tài liệu đợt 10](features/ux-round-10.md#kiểm-chứng).
+Bằng chứng và giới hạn nằm trong [tài liệu đợt 10](features/ux-round-10.md#kiểm-chứng). Phần sửa lại sau khi so với bản cũ có [kết quả riêng](features/ux-round-10.md#sửa-lại-sau-khi-so-với-bản-cũ--25122026).
 
 ## Trang Dữ liệu của bạn và xóa tài khoản — 25/12/2026
 

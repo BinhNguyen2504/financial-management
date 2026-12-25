@@ -382,6 +382,31 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
   const reserve = page.locator(".expense-metrics .metric").nth(1);
   await expect(reserve.locator("h2")).toHaveText("Đang để dành");
   await expect(reserve).toContainText("500.000");
+  // Nobody has to open the explanation to read what went into the jars.
+  const put = page
+    .locator(".expense-metrics .metric")
+    .filter({ hasText: "Đã bỏ vào" });
+  await expect(put).toContainText("4.800.000");
+  await expect(put).toContainText("Hũ tích lũy: 500.000 ₫");
+  if (info.project.name === "desktop") {
+    // Six figures on a small laptop: no amount may break onto a second line.
+    await page.setViewportSize({ width: 1200, height: 900 });
+    const lines = await page
+      .locator(".expense-metrics .metric > p")
+      .evaluateAll((amounts) =>
+        amounts.map((amount) => {
+          const range = document.createRange();
+          range.selectNodeContents(amount);
+          const style = getComputedStyle(amount);
+          return range.getBoundingClientRect().height <
+            parseFloat(style.lineHeight) * 1.6
+            ? 1
+            : 2;
+        }),
+      );
+    expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
   const reason = page.locator(".figure-reason");
   await reason.getByText("Vì sao ra số này?").click();
   await expect(reason.locator(".figure-reason-total")).toContainText(
@@ -395,6 +420,9 @@ test("Budgets and Overview show the same amount to spend and explain it line by 
     '[data-widget="expenses"] .overview-value-main dd',
   );
   await expect(first).toContainText("4.800.000");
+  const card = page.locator('[data-widget="expenses"]');
+  await expect(card).toContainText("Tiền đã có trong hũ");
+  await expect(card).toContainText("Tạm tính: 3 hũ chưa ghi khoản chi");
   // Phones customise after the cards; wide screens keep it in the heading.
   const customize = page.getByRole("button", {
     name: "Tùy chỉnh Tổng quan",

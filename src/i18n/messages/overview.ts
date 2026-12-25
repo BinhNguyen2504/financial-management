@@ -386,6 +386,7 @@ export const overview = {
     "Shared evenly over the {0} days left. Rent, power and other bills are still counted, so it may be too high.",
   "Chọn hũ cố định": "Choose regular bill jars",
   "Đổi hũ cố định": "Change regular bill jars",
+  "Tiền đã có trong hũ": "Money put in the jars",
   "Đã bỏ vào hũ chi tháng này": "Put into this month's spending jars",
   "Đã chi từ các hũ đó": "Spent from those jars",
   "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.":

@@ -252,4 +252,4 @@ Trên điện thoại, nút **Ghi** mở form Vừa chi ngay trên trang đang x
 
 ## Còn tiêu được và Đang để dành — 25/12/2026
 
-Thay cho các tên ở mục 18–20/12/2026: số chính là **Còn tiêu được** (chỉ hũ chi tháng, cùng số với Tổng quan), **Đang để dành** là ô riêng cho hũ tích lũy; tháng đã qua ghi "Còn lại cuối tháng". Dưới các số có **Vì sao ra số này?**. Mất mạng khi lưu vẫn đóng được form. Chi tiết tại [đợt 10](ux-round-10.md).
+Thay cho các tên ở mục 18–20/12/2026: số chính là **Còn tiêu được** (chỉ hũ chi tháng, cùng số với Tổng quan), **Đang để dành** là ô riêng cho hũ tích lũy; tháng đã qua ghi "Còn lại cuối tháng". Hàng số giữ ô **Đã bỏ vào** (tháng tương lai: **Dự kiến bỏ vào**), kèm phần của hũ tích lũy. Dưới các số có **Vì sao ra số này?**. Mất mạng khi lưu vẫn đóng được form. Chi tiết tại [đợt 10](ux-round-10.md).

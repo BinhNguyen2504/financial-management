@@ -1,124 +1,64 @@
-# Tính năng đang có và vị trí trong giao diện mới — 25/12/2026
+# Giữ đủ tính năng khi đổi giao diện — 25/12/2026
 
-Lập từ mã nguồn ở commit `efc0443`, để việc làm đẹp không làm mất tính năng. Dùng kèm [bản đánh giá và kế hoạch](2026-12-25-ux-audit.md) và [bản dựng thử](../design/ux-2026-12-25/other-pages.html). Đây là thiết kế, **chưa có trong app**.
+Yêu cầu của chủ dự án: mỗi chức năng của bản cũ phải được **giữ nguyên hoặc có cách dùng tốt hơn**; không có cách tốt hơn thì giữ đủ. Dùng kèm [bản đánh giá và kế hoạch](2026-12-25-ux-audit.md) và [ảnh so sánh cũ và mới](../design/ux-2026-12-25/other-pages.html). Giao diện mới **chưa có trong app**.
 
 ## Điều kiện để một trang mới được thay trang cũ
 
-1. Mọi dòng của trang đó trong bảng dưới đều dùng được. Bỏ hẳn một dòng phải hỏi chủ dự án trước.
-2. Kiểm thử trình duyệt của trang vẫn qua. Được sửa cách tìm nút trong ca kiểm thử, không được xóa ca để cho qua.
-3. Việc hằng ngày không tốn thêm chạm so với bản cũ: ghi khoản chi, bỏ tiền vào hũ, nhập thu nhập, thêm tiền vào quỹ, ghi giao dịch. Đếm trên bản cũ và bản mới, ghi vào tài liệu của đợt.
-4. Mỗi trang là một commit riêng, để hoàn lại được một trang mà không ảnh hưởng trang khác.
-5. Chủ dự án xem trang mới trên iPhone trước khi làm trang kế tiếp.
+1. **Không mất gì.** Mọi chữ, số, nút và liên kết hiện trên trang cũ vẫn hiện trên trang mới. Máy kiểm việc này trong bộ kiểm thử, không dựa vào mắt.
+2. **Không thêm chạm.** Áp dụng cho mọi thao tác, không chỉ việc hằng ngày. Không dời nút hay số vào menu hoặc phần phải mở ra.
+3. **Kiểm thử cũ vẫn qua.** Không xóa ca nào để cho qua.
+4. **Hoàn lại được từng trang.** Mỗi trang là một commit riêng.
+5. **Chủ dự án xem trên iPhone** rồi mới làm trang kế tiếp.
 
-## Tổng quan
+Muốn làm khác điều 1 hoặc 2 ở bất cứ chỗ nào thì phải hỏi chủ dự án trước.
 
-| Đang có | Ở bản mới |
+## Kết quả so
+
+Giao diện mới được viết thành CSS và áp lên app thật với dữ liệu mẫu: [trong app](../design/ux-2026-12-25/giao-dien-moi.css) và [trang giới thiệu](../design/ux-2026-12-25/giao-dien-moi-trang-gioi-thieu.css). Máy đọc mọi chữ và nút trước và sau khi áp. Số bên dưới là số mục còn lại trên số mục ban đầu.
+
+| Trang | Chữ và số, điện thoại | Nút, điện thoại | Chữ và số, máy tính | Nút, máy tính |
+| --- | --- | --- | --- | --- |
+| Tổng quan | 88/88 | 23/23 | 100/100 | 29/29 |
+| Chi tiêu | 55/55 | 27/27 | 167/167 | 109/109 |
+| Thu nhập | 46/46 | 27/27 | 58/58 | 32/32 |
+| Tiết kiệm | 97/97 | 29/29 | 114/114 | 37/37 |
+| Đầu tư | 77/77 | 27/27 | 98/98 | 36/36 |
+| Quỹ an toàn | 115/115 | 46/46 | 128/128 | 52/52 |
+| Mục tiêu | 63/63 | 23/23 | 75/75 | 28/28 |
+| Báo cáo | 155/155 | 37/37 | 163/163 | 42/42 |
+| Cài đặt | 86/86 | 40/40 | 93/93 | 46/46 |
+
+Ở 320 px, máy tính bảng 820 px và điện thoại nền tối cũng không mất mục nào; tổng cộng 45 màn hình. Không trang nào phải cuộn ngang. Trang giới thiệu giữ đủ 36 nút và liên kết trên điện thoại, 39 trên máy tính.
+
+## Những chỗ khác bản cũ
+
+| Chỗ | Khác gì | Vì sao tốt hơn |
+| --- | --- | --- |
+| Tổng quan trên điện thoại | Thứ, ngày, âm lịch và giờ từ cuối trang lên đầu trang | Thấy ngay khi mở app; trước đây phải cuộn hết trang |
+| Thu nhập, Tiết kiệm, Đầu tư, Cài đặt trên điện thoại | Xếp gọn hơn, cùng nội dung | Trang ngắn hơn 10 đến 20% |
+| Trang giới thiệu | Ba thẻ trang trí nghiêng thành bộ hũ bấm thử; tiêu đề mới, khẩu hiệu cũ lên dòng trên; chữ in hoa thành chữ thường | Khách hiểu cách dùng hũ trước khi đăng ký. Số thu nhập và tiết kiệm mẫu vẫn có trong phần xem thử |
+| Mọi trang | Bớt viền; nút phụ dịu hơn; thanh tiến độ dày hơn | Số chính và nút chính nổi bật hơn |
+
+## Chức năng phải còn
+
+Lấy từ các lệnh máy chủ nhận và các phần đang có trên màn hình. Dùng để rà lại khi viết mã cho từng trang.
+
+| Nơi | Chức năng |
 | --- | --- |
-| Tùy chỉnh: chọn, xếp thứ tự và khôi phục thẻ | Nút Tùy chỉnh ở nút ⋯ và cuối trang, như hiện nay |
-| 11 thẻ, gồm Hũ theo dõi, Phân bổ chi tiêu, Sổ sắp đáo hạn | Nằm dưới phần "bạn có ổn không", đúng thứ tự bạn đã chọn |
-| Cần chú ý | Lên ngay dưới số chính, hiện tối đa hai việc; còn nữa thì có "Xem tất cả" |
-| Lời nhắn mỗi ngày, thứ, ngày dương, âm lịch và giờ | Giữ nguyên, cuối phần đầu trang |
-| Các bước bắt đầu cho người mới | Giữ, đợt 4 làm ngắn hơn |
+| Tổng quan | Thứ, ngày, âm lịch, giờ; lời nhắn mỗi ngày; 11 loại thẻ, bật tắt, xếp thứ tự, khôi phục; hũ theo dõi; các số Còn tiêu được, Còn được tiêu mỗi ngày, Tiền đã có trong hũ, Đã chi, Mức tháng; Cần chú ý; Vì sao ra số này; các bước bắt đầu; liên kết tới từng sổ |
+| Chi tiêu | Vừa chi và hoàn tác; bỏ tiền vào một hũ hoặc tất cả và hoàn tác; hai loại hũ; thêm, sửa, ngừng, xóa hũ; sửa mức và số còn lại theo tháng; biểu tượng; hũ cố định; khoản dùng tiền tích lũy; phân loại; lọc, sắp xếp, chọn cột; ba tab; chốt năm |
+| Thu nhập | Nguồn thu đều đặn: thêm, sửa, ngừng, xóa; nhập, sửa, xóa số thu tháng; khoản thu khác; tháng còn thiếu; báo cáo, biểu đồ, xuất bảng |
+| Tiết kiệm | 13 loại giao dịch; sửa, hủy kèm lý do; thêm, sửa, lưu trữ khoản; cập nhật giá vàng; chốt và mở lại tháng; sổ đến hạn; bốn tab; hai biểu đồ; cảnh báo khi rút làm giảm Quỹ |
+| Đầu tư | 8 loại giao dịch; sửa, hủy kèm lý do; thêm, sửa, lưu trữ khoản; xem tại ngày khác; bốn tab; bảy con số của từng khoản |
+| Quỹ an toàn | Thêm tiền, rút, chuyển giữa các quỹ, số dư mở đầu; sửa, hủy kèm lý do; nơi giữ tiền; mục tiêu theo số tháng; mức sinh hoạt; tiền lấy từ Tiết kiệm; tìm, lọc, phân trang; hình theo chủ đề |
+| Mục tiêu | Tạo, sửa; sổ góp riêng hoặc liên kết; góp, rút, chuyển; tạm dừng, hoàn thành, lưu trữ; xếp ưu tiên; tìm, lọc, tải lại |
+| Báo cáo | Tháng, quý, năm; sáu tab; sức khỏe tài chính và cách tính; tài sản và so với kỳ trước; biểu đồ; bảng chi tiết; cập nhật; xuất bảng |
+| Cài đặt và tài khoản | Ngôn ngữ; năm chủ đề; sáng, tối, theo hệ thống; sao lưu; khôi phục có xem trước; trạng thái từng mục; cài lên màn hình chính; làm trống dữ liệu; hồ sơ; đăng xuất; Dữ liệu của bạn |
+| Trang giới thiệu | Xem thử tám mục, mở từng sổ, che số tiền; năm thẻ chức năng; câu chuyện và ba bước; tám câu hỏi; tiếng Anh; đăng nhập |
+| Mọi trang | Ẩn số tiền; Hướng dẫn, mở được cả khi đang nhập; bản nháp và hỏi trước khi bỏ; chống ghi hai lần; báo mất mạng và Kiểm tra lại; nhớ tab, bộ lọc, kỳ đang xem |
 
-## Chi tiêu
+## Giới hạn
 
-| Đang có | Ở bản mới |
-| --- | --- |
-| Nút Vừa chi hoặc Bỏ tiền ngay trên dòng hũ | Vẫn ở trên dòng, vẫn một chạm |
-| Bỏ tiền vào tất cả, hoàn tác bỏ tiền | Một dòng phía trên danh sách khi còn hũ chưa bỏ tiền |
-| Tab Theo tháng, Khoản chi, Báo cáo năm | Giữ ba tab |
-| Tìm, lọc theo loại, nơi để tiền, nhóm, đã bỏ tiền chưa; sắp xếp | Nút Tìm và lọc trên danh sách; máy tính giữ bảng, sắp xếp và chọn cột |
-| Chốt năm và tổng kết năm; Phân loại; Thêm hũ | Nút ⋯ và Thêm hũ ở đầu danh sách |
-| Sửa kế hoạch tháng, cập nhật số còn lại, hũ cố định, đổi biểu tượng, ngừng, xóa, lịch sử | Chạm vào hũ, như hiện nay |
-
-## Thu nhập
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Nhập số tiền cho từng nguồn | Bấm Đã nhận, xem lại số rồi mới ghi; sửa được số trước khi ghi |
-| Số Cố định và Phát sinh | Viết thành một câu dưới số chính |
-| Nguồn thu còn thiếu ở tháng cũ | Phần Còn chờ, có ghi rõ tháng |
-| Sửa, xóa số thu | Chạm vào dòng |
-| Nguồn thu đều đặn: thêm, sửa, ngừng | Giữ tab Nguồn thu đều đặn |
-| Báo cáo, hai kiểu biểu đồ, lọc, xuất bảng | Giữ tab Báo cáo |
-
-## Tiết kiệm
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Ghi giao dịch, 13 loại | Nút chính của trang; form mở bằng loại hay dùng, còn lại trong "Loại khác" |
-| Bốn số: tài sản, biến động, góp thêm, lãi/lỗ tháng | Một số lớn và một câu nêu đủ ba số còn lại |
-| Tab Giao dịch, Báo cáo, Khoản tiết kiệm | Giữ đủ các tab |
-| Chốt và mở lại tháng, Cập nhật giá vàng, Tải lại | Nút ⋯; giá vàng còn hiện nhắc khi giá đã cũ |
-| Giá vốn, đợt vàng, lịch sử giá, sổ đã tất toán | Chạm vào khoản, như hiện nay |
-| Cảnh báo khi rút làm giảm Quỹ an toàn | Giữ nguyên |
-
-## Đầu tư
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Ghi giao dịch: mua, bán, định giá, nạp, rút, chuyển ví, mở đầu | Nút chính của trang; ba loại hay dùng hiện sẵn, còn lại trong "Loại khác" |
-| Vốn, giá trị, tiền chờ, lãi/lỗ, tỷ lệ, ngày định giá của từng khoản | Dòng hiện vốn, giá trị và tỷ lệ; chạm vào để xem đủ. Máy tính giữ bảng |
-| Tab Giao dịch, Báo cáo, Quản lý | Giữ đủ các tab |
-| Xem tài sản tại ngày khác | Nút ⋯, như hiện nay |
-| Lưu trữ, khôi phục, tài sản mở đầu | Tab Quản lý |
-
-## Quỹ an toàn
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Thêm tiền cho từng quỹ | Nút trên từng dòng, vẫn một chạm |
-| Tổng dự phòng, tổng mục tiêu, còn thiếu | Một dòng dưới sáu hũ |
-| Hình cây, nước, lửa, đất, vàng theo chủ đề và lúc ăn mừng | Giữ trong trang của từng quỹ |
-| Mức sinh hoạt gồm những hũ nào; nhắc khi mức này thay đổi | Chạm "mỗi tháng cần"; lời nhắc hiện ở đầu trang khi có thay đổi |
-| Nơi giữ tiền, Điều chỉnh mục tiêu | Nút ⋯, như hiện nay |
-| Tìm và lọc giao dịch, sửa, hủy, lịch sử | Bấm Xem tất cả |
-| Hướng dẫn xây từng quỹ, tiền lấy từ Tiết kiệm | Trong trang của từng quỹ |
-
-## Mục tiêu
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Thứ tự ưu tiên bạn tự xếp | Vẫn quyết định thứ tự; mục tiêu bị trễ có nhãn, không tự nhảy lên |
-| Sắp xếp ưu tiên | Liên kết Đổi thứ tự trên danh sách |
-| Tìm và lọc trạng thái: tạm dừng, đã đạt, lưu trữ | Hiện khi có từ 8 mục tiêu; dưới mức đó có dòng "Đã đạt, tạm dừng" |
-| Còn thiếu, hạn, cần góp mỗi tháng, thiếu so với mức dự định | Trên mục tiêu ưu tiên nhất; mục khác chạm để xem |
-| Sổ góp riêng, nguồn liên kết, lịch sử, tạm dừng, hoàn thành | Trong từng mục tiêu, như hiện nay |
-
-## Báo cáo
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Xem theo tháng, quý, năm | Giữ ba lựa chọn |
-| Sáu tab: Tổng hợp, Thu–chi, Tiết kiệm, Đầu tư, Quỹ an toàn, Mục tiêu | Giữ đủ các tab |
-| Sức khỏe tài chính, tài sản đã ghi nhận, so với kỳ trước | Ngay dưới biểu đồ, mỗi phần một dòng mở ra |
-| Bảng chi tiết, nguồn số liệu, cách tính | Giữ, mở ra khi cần |
-| Xuất bảng dữ liệu, Cập nhật báo cáo | Nút ⋯ |
-
-## Cài đặt
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Ngôn ngữ, sáng/tối, năm chủ đề | Đầu trang, đổi chủ đề một chạm |
-| Sao lưu; khôi phục ba bước có kiểm tra và xem trước | Mỗi việc một dòng, các bước giữ nguyên |
-| Cài lên màn hình chính, Dữ liệu của bạn, Làm trống dữ liệu | Mỗi việc một dòng |
-| Phần Sắp có | Giữ, tới khi bạn quyết định có gỡ hay không |
-
-## Trang giới thiệu
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Xem thử giao diện từng mục mà không cần tài khoản | Giữ, đặt dưới phần hũ dùng thử |
-| Tám câu hỏi thường gặp | Giữ đủ tám, thêm hai câu cho người mới |
-| Nói rõ phần nào đã có, phần nào đang làm | Trong câu hỏi đầu tiên và phần xem thử |
-| Tiếng Anh, bật hoặc tắt số tiền minh họa | Giữ |
-
-## Mọi trang
-
-| Đang có | Ở bản mới |
-| --- | --- |
-| Ẩn số tiền | Nút mắt ở đầu mọi trang |
-| Thông tin cá nhân, Đăng xuất | Trong Menu và Cài đặt |
-| Hướng dẫn, mở được cả khi đang nhập | Nút ⋯ và trong form; trang trống vẫn hiện sẵn |
-| Bản nháp, hỏi trước khi bỏ, hoàn tác, chống ghi hai lần, kiểm tra lại khi mất mạng | Giữ nguyên, không sửa phần này |
-| Nhớ tab, bộ lọc và kỳ đang xem | Giữ nguyên |
+- Mới so trang ở trạng thái mở ra. Hộp thoại và form không đổi trong giao diện mới này; khi đổi tới thì phải so lại.
+- So sánh cho biết còn đủ, không cho biết người dùng thấy dễ hơn. Điều đó cần người dùng thật.
+- Chưa thử iPhone thật, Safari hay trình đọc màn hình.

@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 14:45 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 15:50 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -16,12 +16,13 @@ Cập nhật: 25/12/2026, 14:45 (giờ Việt Nam).
 - **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **Cấu hình Claude cho Opus 5.6 (25/12/2026):** `CLAUDE.md` có mục mức kiểm tra; skill `check` và `ui-verify` chạy được cả trên cloud (không có `nvm`) và chỉ kiểm phần bị ảnh hưởng; sáu skill thiết kế không dùng đã ẩn khỏi Claude. Xem [cấu hình cho agent](11-source-maintenance.md).
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
-- **Đánh giá UI/UX toàn ứng dụng (25/12/2026):** [bản đánh giá, kế hoạch sáu đợt và đề xuất tính năng](audits/2026-12-25-ux-audit.md) cùng [bản dựng thử](design/ux-2026-12-25/index.html) và [bản dựng thử landing cùng các trang còn lại](design/ux-2026-12-25/other-pages.html) (tải về rồi mở bằng trình duyệt). Đối tượng nay là mọi người; giữ bản sắc. Chủ dự án đã đồng ý hướng hình ảnh.
-- **UX đợt 10** (đợt 1 của kế hoạch đó): lối thoát khi mất mạng, một tên cho một con số, "Vì sao ra số này?" và các lỗi nhỏ. [Chi tiết](features/ux-round-10.md)
+- **Đánh giá UI/UX toàn ứng dụng (25/12/2026):** [bản đánh giá, kế hoạch sáu đợt và đề xuất tính năng](audits/2026-12-25-ux-audit.md) cùng [bản dựng thử](design/ux-2026-12-25/index.html) và [ảnh app thật khoác giao diện mới, đặt cạnh bản cũ](design/ux-2026-12-25/other-pages.html) (tải cả thư mục về rồi mở bằng trình duyệt). Giao diện mới là hai tệp CSS trong thư mục đó, làm nền cho đợt 2. Đối tượng nay là mọi người; giữ bản sắc. Chủ dự án đã đồng ý hướng hình ảnh.
+- **UX đợt 10** (đợt 1 của kế hoạch đó): lối thoát khi mất mạng, một tên cho một con số, "Vì sao ra số này?" và các lỗi nhỏ. Ba con số bị giấu hoặc mất trong đợt này đã hiện lại. [Chi tiết](features/ux-round-10.md)
 
 ## Đang chờ chủ dự án
 
-- Duyệt [bản dựng thử landing và các trang còn lại](design/ux-2026-12-25/other-pages.html); chưa viết mã đợt 2 trước khi có câu trả lời. Yêu cầu của chủ dự án: đẹp hơn nhưng không mất tính năng hay điều đã tốt; mỗi trang mới phải đạt [danh sách này](audits/2026-12-25-feature-parity.md).
+- Duyệt [ảnh so sánh cũ và mới của mười trang](design/ux-2026-12-25/other-pages.html); chưa viết mã đợt 2 trước khi có câu trả lời.
+- **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.

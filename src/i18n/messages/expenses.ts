@@ -469,6 +469,7 @@ export const expenses = {
     "Could not undo because the data changed afterwards. Update the jar's remaining amount instead.",
   "Còn dư từ tháng trước": "Left from last month",
   "Cần bỏ thêm": "Still to put in",
+  "Hũ tích lũy: {0}": "Accumulation jars: {0}",
   "Dự kiến bỏ vào": "Planned to put in",
   "Bỏ tiền vào {0}": "Put {0} in",
   "Hũ đã đủ tiền": "Jar already full",

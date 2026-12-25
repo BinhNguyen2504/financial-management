@@ -312,4 +312,8 @@ test("a coming month shows its plan without a sum that cannot add up", async ({
   await page.getByRole("button", { name: "Tháng sau", exact: true }).click();
   await expect(page.locator(".expense-metrics")).toContainText("Số dư dự kiến");
   await expect(page.locator(".figure-reason")).toHaveCount(0);
+  // Nothing else on the page says it, so the plan keeps its own figure.
+  await expect(page.locator(".expense-metrics")).toContainText(
+    "Dự kiến bỏ vào",
+  );
 });

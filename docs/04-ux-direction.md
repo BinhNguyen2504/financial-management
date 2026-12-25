@@ -525,3 +525,4 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Số chính giải thích được.** "Vì sao ra số này?" liệt kê các dòng cộng trừ ra đúng số đó, rồi nói phần nào không tính.
 - **Không bao giờ nhốt người dùng trong form.** Chỉ khóa nút đóng trong lúc đang gửi. Chưa rõ kết quả thì cho đóng và nhắc kiểm tra lại, vẫn giữ nguyên lệnh để không ghi hai lần.
 - **Lời báo về lần lưu nằm ngay trên hàng nút**, không nằm trong phần cuộn và không chỉ là thông báo nổi.
+- **Đổi giao diện không được làm mất gì.** Chữ, số và nút đang hiện sẵn phải còn hiện sẵn, không dời vào menu hay phần phải mở ra, trừ khi chủ dự án đồng ý. [Điều kiện](audits/2026-12-25-feature-parity.md)

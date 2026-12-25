@@ -103,4 +103,4 @@ Khi thẻ Chi tiêu đứng đầu, số còn trong hũ chi tháng và số còn
 
 ## Còn tiêu được — 25/12/2026
 
-Số chính của thẻ Chi tiêu đổi tên từ "Còn trong các hũ chi tháng này" thành **Còn tiêu được**, cùng tên và cùng hàm tính với trang Chi tiêu, và không tính hũ đã ngừng. Tiền đã có trong hũ cùng các câu giải thích chuyển vào **Vì sao ra số này?**. Chi tiết tại [đợt 10](ux-round-10.md#mỗi-tên-một-con-số).
+Số chính của thẻ Chi tiêu đổi tên từ "Còn trong các hũ chi tháng này" thành **Còn tiêu được**, cùng tên và cùng hàm tính với trang Chi tiêu, và không tính hũ đã ngừng. Tiền đã có trong hũ và lời nhắc số này không phải số dư tài khoản vẫn hiện trên thẻ; phép tính nằm trong **Vì sao ra số này?**. Chi tiết tại [đợt 10](ux-round-10.md#mỗi-tên-một-con-số).

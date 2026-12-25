@@ -1265,7 +1265,7 @@ td > .expense-funded-state {
 }
 @media (min-width: 1200px) {
   .app-shell .expense-metrics {
-    /* Four figures, or five when some money is set aside. */
+    /* Five figures, or six when some money is set aside. */
     grid-template-columns: minmax(280px, 1.7fr);
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
@@ -1281,16 +1281,38 @@ td > .expense-funded-state {
   .app-shell .expense-metrics .metric > p {
     align-self: end;
   }
+  .app-shell
+    .expense-metrics:has(> :nth-child(6))
+    .metric:not(:first-child)
+    > p {
+    font-size: var(--text-metric-compact);
+  }
   .app-shell .expense-metrics .metric:nth-child(n + 3) {
     border-radius: 0;
     border-left-color: var(--border);
+  }
+}
+/* Six figures in one row would break the amounts in two on a small laptop:
+   the main figure stays on the left, the other five take two rows. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .app-shell .expense-metrics:has(> :nth-child(6)) {
+    grid-template-columns: minmax(280px, 1.4fr) repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .app-shell .expense-metrics:has(> :nth-child(6)) .metric:first-child {
+    grid-row: 1 / span 6;
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .app-shell .expense-metrics:has(> :nth-child(6)) .metric:nth-child(5) {
+    border-left-color: transparent;
   }
 }
 @media (max-width: 1199px) {
   .app-shell .expense-metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .app-shell .expense-metrics:not(:has(> :nth-child(5))) {
+  .app-shell .expense-metrics:has(> :nth-child(6)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   /* A note under one figure must not push its neighbours down. */
@@ -1308,10 +1330,10 @@ td > .expense-funded-state {
 }
 @media (max-width: 700px) {
   .app-shell .expense-metrics,
-  .app-shell .expense-metrics:not(:has(> :nth-child(5))) {
+  .app-shell .expense-metrics:has(> :nth-child(6)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .app-shell .expense-metrics .metric:nth-child(4):last-child {
+  .app-shell .expense-metrics .metric:nth-child(6):last-child {
     grid-column: 1 / -1;
   }
   .app-shell .expense-metrics .metric {

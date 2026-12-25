@@ -174,22 +174,30 @@ export function OverviewWidget({
               </p>
             )}
             <dl>
+              {v.main && metric("Tiền đã có trong hũ", v.main.held)}
               {metric("Đã chi", v.main?.spent ?? "0")}
               {metric("Mức tháng", v.main?.target ?? "0")}
             </dl>
+            {v.month && BigInt(v.month.savingsSpent) > 0n && (
+              <p className="expense-muted">
+                {t("Đã chi chưa gồm {0} lấy từ hũ tích lũy.", {
+                  0: money(v.month.savingsSpent),
+                })}
+              </p>
+            )}
             {v.over > 0 && (
               <p className="overview-warning">
                 {t("{0} hũ vượt mức tháng", { 0: number(v.over) })}
               </p>
             )}
-            {v.pending > 0 && (
-              <p className="expense-muted">
-                {t(
-                  "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
-                  { 0: number(v.pending) },
-                )}
-              </p>
-            )}
+            <p className="expense-muted">
+              {v.pending > 0
+                ? t(
+                    "Tạm tính: {0} hũ chưa ghi khoản chi, đang tính là còn nguyên.",
+                    { 0: number(v.pending) },
+                  )
+                : t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.")}
+            </p>
             {v.month && v.left && (
               <FigureReason
                 lines={[
@@ -217,11 +225,8 @@ export function OverviewWidget({
                       "Không gồm {0} đang để dành trong hũ tích lũy, vì tiền đó dành cho đợt chi sau.",
                       { 0: money(v.reserve) },
                     ),
-                  BigInt(v.month.savingsSpent) > 0n &&
-                    t("Đã chi chưa gồm {0} lấy từ hũ tích lũy.", {
-                      0: money(v.month.savingsSpent),
-                    }),
-                  t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
+                  v.pending > 0 &&
+                    t("Tính từ các hũ bạn đã ghi, không phải số dư tài khoản."),
                 ]}
               />
             )}

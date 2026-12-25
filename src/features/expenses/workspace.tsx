@@ -319,6 +319,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
       : currentMonth
         ? tr("Còn tiêu được")
         : tr("Còn lại cuối tháng");
+  /** Savings jars are counted apart; their share stays readable beside it. */
+  const savingsPart = (amount = "0") =>
+    totals.spending && BigInt(amount) > 0n
+      ? tr("Hũ tích lũy: {0}", { 0: money(amount) })
+      : undefined;
   const spentComparison = () => {
     if (future || !totals.main || previousSpent === null) return undefined;
     const before = monthName(previousMonth, locale);
@@ -634,6 +639,12 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                     {
                       name: tr("Mức tháng"),
                       value: totals.main?.target ?? "0",
+                      note: savingsPart(totals.reserve?.target),
+                    },
+                    {
+                      name: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+                      value: totals.main?.added ?? "0",
+                      note: savingsPart(totals.reserve?.added),
                     },
                     {
                       name: tr("Cần bỏ thêm vào hũ"),
@@ -670,11 +681,11 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                       value: totals.main.opening,
                     },
                     {
-                      label: future ? tr("Dự kiến bỏ vào") : tr("Đã bỏ vào"),
+                      label: tr("Đã bỏ vào"),
                       value: totals.main.added,
                     },
                     {
-                      label: future ? tr("Chưa chi") : tr("Đã chi"),
+                      label: tr("Đã chi"),
                       value: totals.main.spent,
                       minus: true,
                     },

@@ -31,11 +31,11 @@ Trước đây form bị khóa hoàn toàn khi mất mạng, còn lời giải t
 
 - Tổng quan và Chi tiêu dùng chung một hàm, `src/domain/expenses/month-figures.ts`, nên không thể lệch nhau. `tests/month-figures.test.ts` kiểm các số cùng tên, phép cộng từng dòng, và phần Báo cáo tính khác.
 - Tổng quan nay không tính hũ đã ngừng, giống Chi tiêu. Khi chỉ còn hũ tích lũy, cả hai trang cùng hiện Đang để dành.
-- Ở Chi tiêu, Đã chi và Mức tháng chỉ tính hũ chi tháng; tiền dùng từ hũ tích lũy ghi dưới Đang để dành. Ô "Đã bỏ vào" bỏ khỏi hàng số vì nó cộng cả hũ tích lũy, trùng tên với dòng cùng tên trong phần giải thích; cột ở bảng hũ giữ nguyên. **Cần bỏ thêm vào hũ** vẫn tính mọi hũ, khớp nút Bỏ tiền vào tất cả.
+- Ở Chi tiêu, Đã chi và Mức tháng chỉ tính hũ chi tháng; tiền dùng từ hũ tích lũy ghi dưới Đang để dành. Ô **Đã bỏ vào** ghi riêng phần của hũ tích lũy ở dòng nhỏ bên dưới, nên khớp với dòng cùng tên trong phần giải thích. **Cần bỏ thêm vào hũ** vẫn tính mọi hũ, khớp nút Bỏ tiền vào tất cả.
 
 ## Vì sao ra số này?
 
-Dưới số chính của Tổng quan, Chi tiêu và câu kết luận của Báo cáo có dòng **Vì sao ra số này?**. Mở ra thấy từng dòng cộng trừ, kết quả, và phần không nằm trong số đó (tiền để dành, hũ chưa ghi khoản chi, hũ cố định). Các câu giải thích dài trước đây luôn hiện trên thẻ Tổng quan được chuyển vào đây. Tháng tương lai không có phần này vì đó là kế hoạch, chưa phải phép cộng của những gì đã ghi. Thu nhập, Tiết kiệm, Đầu tư và Quỹ chưa có.
+Dưới số chính của Tổng quan, Chi tiêu và câu kết luận của Báo cáo có dòng **Vì sao ra số này?**. Mở ra thấy từng dòng cộng trừ, kết quả, và phần không nằm trong số đó (tiền để dành, hũ chưa ghi khoản chi, hũ cố định). Các số và lời nhắc đang hiện sẵn thì vẫn hiện sẵn; phần này chỉ thêm phép tính. Tháng tương lai không có phần này vì đó là kế hoạch, chưa phải phép cộng của những gì đã ghi. Thu nhập, Tiết kiệm, Đầu tư và Quỹ chưa có.
 
 ## Sửa nhỏ
 
@@ -46,7 +46,7 @@ Dưới số chính của Tổng quan, Chi tiêu và câu kết luận của Bá
 - Ngày cập nhật giá ở Tiết kiệm viết theo dạng ngày Việt Nam; "Bộ lọc" không còn số 0; hũ nước, internet, điện thoại đoán đúng biểu tượng; liên kết "Sắp có" trong Cài đặt cao 44px.
 - Phóng chữ 200%: ô tháng và năm tự xuống dòng, nhãn thanh dưới không bị cắt.
 
-Phần mức 3 để lại đợt sau: bộ biểu tượng nét thay emoji, "Thao tác khác" thành menu, nút "nghìn" và "triệu".
+Phần mức 3 để lại đợt sau: "Thao tác khác" thành menu, nút "nghìn" và "triệu".
 
 ## Kiểm chứng
 
@@ -57,3 +57,22 @@ Ngày 25/12/2026, trên cloud (Node 22, Linux, PostgreSQL tạm, Auth double):
 - Rà soát độc lập phần lưu và phép tính tìm ra bốn lỗi trước khi lên `main`: app có thể khuyên ghi lại một khoản đã lưu khi có hai khoản cùng chờ, hoặc sau khi làm trống một phần dữ liệu; phép tính của tháng tương lai không cộng đúng; Tổng quan lệch Chi tiêu khi chỉ còn hũ tích lũy. Đã sửa cả bốn; hai ca đầu và tháng tương lai có ca trình duyệt, ca còn lại có unit test.
 - Đã xem bằng mắt Tổng quan, Chi tiêu, Báo cáo và Mục tiêu ở điện thoại, máy tính, 320px, 820px, nền tối và chữ 200%.
 - Giới hạn: chưa thử iPhone thật, Safari, Firefox hay trình đọc màn hình; chưa xem bằng mắt tiếng Anh, chế độ che tiền và bốn chủ đề còn lại. Hết phiên đăng nhập trong lúc kiểm tra lại chưa có ca trình duyệt. `test:db` không chạy vì SQL và máy chủ không đổi.
+
+## Sửa lại sau khi so với bản cũ — 25/12/2026
+
+Chủ dự án yêu cầu không làm mất gì của bản cũ. So từng đường bấm giữa bản trước đợt 10 và bản sau tìm ra ba chỗ đợt 10 làm kém đi. Cả ba đã sửa:
+
+| Chỗ | Đợt 10 đã làm | Nay |
+| --- | --- | --- |
+| Chi tiêu, tháng tương lai | **Mất** số Dự kiến bỏ vào | Hiện lại trong hàng số |
+| Chi tiêu, Đã bỏ vào | Phải mở "Vì sao ra số này?" | Hiện lại trong hàng số, kèm phần của hũ tích lũy |
+| Tổng quan, Tiền đã có trong hũ và lời nhắc "không phải số dư tài khoản" | Phải mở "Vì sao ra số này?" | Hiện lại trên thẻ |
+
+Ngoài ba chỗ này, các khác biệt còn lại là đổi tên (bảng "Mỗi tên một con số") hoặc phần thêm mới. Từ 1.200 đến 1.439 px, sáu số xếp thành số chính bên trái và hai hàng bên phải để số tiền không bị ngắt đôi.
+
+**Kiểm chứng ngày 25/12/2026**, trên cloud (Node 22, Linux, PostgreSQL tạm, dữ liệu mẫu, Chromium):
+
+- So đường bấm giữa bản trước đợt 10 và bản đã sửa: khoảng 680 trạng thái trên điện thoại và 650 trên máy tính cho mỗi bản, gồm cả hộp thoại. Không mất nút, liên kết hay ô nhập nào. Trên máy tính, vài mục ở Tiết kiệm được mở kiểm trực tiếp vì hai lượt chọn dòng khác nhau.
+- Lint, architecture (393 source files / 0 violations), format, typecheck, 613/613 unit và build qua.
+- Browser: 14 spec liên quan, 162 ca qua, 6 bỏ qua, 2 hỏng do câu kiểm tra mới viết sai. Sau khi sửa câu đó và cách xếp sáu số, chạy lại `daily-use`, `lost-connection` và `layout-guard`: 45 qua, 1 bỏ qua, không ca nào hỏng.
+- Giới hạn: chưa thử iPhone thật, Safari hay trình đọc màn hình. Công cụ so mở vài dòng đại diện trong mỗi danh sách, không mở mọi dòng.
