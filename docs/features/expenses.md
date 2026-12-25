@@ -245,3 +245,7 @@ Trang có thẻ **Khoản chi**; Vừa chi có ghi chú, gõ tắt và Lưu và 
 - Danh sách hũ, chi tiết hũ và form Vừa chi vẽ mỗi hũ bằng một hình hũ có mực (`components/jar-vessel`). Mức mực là số còn lại so với số lớn hơn giữa tiền có trong hũ tháng này và mức tháng (`jarLevel` trong `domain/expenses/balance.ts`). Hình này thay thanh mức dùng; dòng "Đã dùng …% mức tháng" vẫn còn.
 - **Còn trong mọi hũ** là khối nền đậm; bốn số còn lại bỏ viền thẻ.
 - Chi tiết ở [đợt 9, phần B](ux-round-9b.md).
+
+## Ghi từ mọi trang — 25/12/2026
+
+Trên điện thoại, nút **Ghi** mở form Vừa chi ngay trên trang đang xem thay vì chuyển sang Chi tiêu; lưu xong vẫn ở trang đó và số liệu tự cập nhật. Chi tiết ở [đợt 9, phần A](ux-round-9.md#ghi-ngay-trên-trang-đang-xem--25122026).

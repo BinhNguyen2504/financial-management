@@ -102,3 +102,12 @@ test("a superseded failure cannot invalidate a more recent successful read", asy
   expect(controller.refreshIfNeeded("return")).toBeUndefined();
   expect(load).toHaveBeenCalledTimes(2);
 });
+
+test("a change saved elsewhere reads again even while an older read is on its way", async () => {
+  const load = vi.fn(async () => "view");
+  const controller = createRefreshController(load);
+  const initial = controller.reload();
+  await Promise.all([initial, controller.refreshIfNeeded("changed")]);
+  await controller.refreshIfNeeded("changed");
+  expect(load).toHaveBeenCalledTimes(3);
+});

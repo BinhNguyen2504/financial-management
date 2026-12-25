@@ -4,7 +4,7 @@
 
 ## Vừa chi
 
-- **Nút Ghi trên điện thoại mở thẳng form Vừa chi** (`/budgets?add=record`). **Vừa nhận tiền** và **Để dành** nằm ở đầu form; chuyển sang đó khi đang nhập dở thì hỏi trước. Tài khoản chưa có hũ dùng được vẫn thấy ba lựa chọn như trước.
+- **Nút Ghi trên điện thoại mở thẳng form Vừa chi.** Từ 25/12/2026 form mở ngay trên trang đang xem ([chi tiết](#ghi-ngay-trên-trang-đang-xem--25122026)); địa chỉ `/budgets?add=record` vẫn dùng được. **Vừa nhận tiền** và **Để dành** nằm ở đầu form; chuyển sang đó khi đang nhập dở thì hỏi trước. Tài khoản chưa có hũ dùng được vẫn thấy ba lựa chọn như trước.
 - **Số tiền đứng đầu.** Hũ là các nút bấm: có tối đa 6 hũ thì hiện đủ, nhiều hơn thì hiện các hũ hay dùng trong 60 ngày gần đây và danh sách **Hũ khác**. Hũ dùng gần nhất được chọn sẵn.
 - **Gõ tắt** ở mọi ô số tiền VND: `45k`, `1,5tr`, `1tr2` (1.200.000), `2 tỷ`. Số đọc được hiện ngay dưới ô. Phần không ra số đồng nguyên, hoặc có thể hiểu theo hai cách như `1,500k`, thì báo lỗi. Bàn phím số không có chữ nên form có nút **000**.
 - **Ghi chú** không bắt buộc, tối đa 200 ký tự.
@@ -53,3 +53,13 @@ Trên máy (Node 22.12.0, macOS), ngày 23/12/2026:
 - Phản hồi trên iPhone (PWA) sau khi lên `main`: hai nút Sửa và Xóa ở thẻ Khoản chi dính nhau. Nay cách nhau 8px, mỗi nút 44×44px, có ca kiểm thử. Đo lại mười trang và danh sách này ở 390px: không còn cặp nút có viền nào cách nhau dưới 6px. `round9-daily`, `ui-quality` chạy lại **27 qua / 1 bỏ qua**.
 
 Giới hạn: chưa kiểm trên điện thoại thật, Safari, Firefox, trình đọc màn hình hay Supabase cloud.
+
+## Ghi ngay trên trang đang xem — 25/12/2026
+
+Trước đây nút Ghi là liên kết tới Chi tiêu, vì form nằm trong trang đó. Người dùng thấy việc chuyển trang là không cần thiết, nên:
+
+- Chạm Ghi ở trang nào thì form mở trên trang đó. Lưu, hủy hoặc bấm Back đều ở lại trang, giữ vị trí cuộn. Ở Chi tiêu, nút hoạt động như cũ.
+- Sau khi lưu hoặc hoàn tác, trang bên dưới tự đọc lại số mới (Tổng quan, Thu nhập, Quỹ, Mục tiêu, Báo cáo).
+- **Vừa nhận tiền** và **Để dành** vẫn mở trang của chúng, vì form nằm ở đó; Back đưa về trang trước. Chưa có hũ dùng được thì hiện ba lựa chọn như trước.
+- Trong lúc tải, nút hiện vòng quay. Không tải được thì báo lỗi kèm nút **Thử lại**; đã sang trang khác thì form không mở nữa.
+- Mã: `features/expenses/use-record-form.tsx` (nút, tải form khi cần) và `record-dialog.tsx`; `announceDataChange` trong `lib/foreground-refresh.ts` báo cho trang bên dưới. Dùng cùng lệnh, kiểm phiên bản và chống ghi trùng với form ở Chi tiêu; không thêm endpoint.

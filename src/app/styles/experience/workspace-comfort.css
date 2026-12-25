@@ -305,10 +305,4 @@
   .app-shell .fund-card .fund-scene {
     max-height: 128px;
   }
-  .app-shell .fund-health {
-    padding: 16px;
-  }
-  .app-shell .fund-health strong {
-    font-size: var(--font-size-20);
-  }
 }

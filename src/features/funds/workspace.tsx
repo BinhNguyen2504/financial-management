@@ -27,6 +27,8 @@ import { ProgressScene } from "./progress-scene";
 import { useFundsWorkspace } from "./use-funds-workspace";
 import { formatDecimal } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
+import { MoneyFigure } from "@/components/privacy";
+import "@/components/main-figures.css";
 
 export function FundsWorkspace() {
   const controller = useFundsWorkspace();
@@ -155,10 +157,15 @@ export function FundsWorkspace() {
       )}
       {view?.book && config && (
         <>
-          <section className="fund-health" aria-label={tr("Sức đệm tài chính")}>
+          <section
+            className="fund-health main-figures"
+            aria-label={tr("Sức đệm tài chính")}
+          >
             <div>
               <span>{tr("Tổng dự phòng")}</span>
-              <strong>{money(view.state.total)}</strong>
+              <strong>
+                <MoneyFigure value={view.state.total} />
+              </strong>
             </div>
             <div>
               <span>{tr("Tổng mục tiêu")}</span>

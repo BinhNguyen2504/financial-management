@@ -94,6 +94,101 @@ test("a purchase from the usual jar takes the amount and one tap", async ({
   expect(await rowOf(page, "Đi lại")).toMatchObject({ spent: "65000" });
 });
 
+test("Ghi opens over the page being read, which stays and shows the new figures", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "The bar is for phones.");
+  await start(page);
+  for (const name of ["Ăn uống", "Đi lại"])
+    await command(page, "expenses", {
+      type: "setJarFunded",
+      jarId: (await rowOf(page, name)).jarId,
+      month,
+      funded: true,
+    });
+  await spend(page, "Đi lại", "20000");
+  await page.goto("/overview");
+  const left = page.locator(".overview-hero dd").first();
+  const record = page.locator(".bottom-nav").getByRole("link", { name: "Ghi" });
+  await expect(left).toBeVisible();
+  const before = await left.textContent();
+  await record.click();
+  // The bar hides while a field has focus; the form must not go with it.
+  await amount(page).focus();
+  await page.keyboard.type("45k", { delay: 30 });
+  await expect(amount(page)).toBeFocused();
+  await expect(amount(page)).toHaveValue("45k");
+  await expect(page).toHaveURL(/\/overview$/);
+  await dialog(page).getByRole("button", { name: "Lưu và ghi tiếp" }).click();
+  await expect(amount(page)).toHaveValue("");
+  await amount(page).fill("5k");
+  await save(page).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/overview$/);
+  expect(await rowOf(page, "Đi lại")).toMatchObject({ spent: "70000" });
+  await expect(left).not.toHaveText(before!);
+  const after = await left.textContent();
+  // The form is gone, but its undo still reaches the page underneath.
+  await page.getByRole("button", { name: "Hoàn tác" }).click();
+  await expect(left).not.toHaveText(after!);
+  expect(await rowOf(page, "Đi lại")).toMatchObject({ spent: "65000" });
+
+  // Back closes the form, not the page.
+  await page.goto("/savings");
+  await record.click();
+  await expect(amount(page)).toBeVisible();
+  await page.goBack();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/savings$/);
+
+  // Another kind of record has its own page, and Back returns from it.
+  await record.click();
+  await dialog(page).getByRole("button", { name: "Vừa nhận tiền" }).click();
+  await page.waitForURL((url) => url.pathname === "/income");
+  await dialog(page).getByRole("button", { name: "Hủy", exact: true }).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === "/savings");
+});
+
+test("Ghi says when it cannot open, and never opens over a page reached meanwhile", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "The bar is for phones.");
+  await start(page);
+  await page.goto("/savings");
+  await expect(page.locator("main h1")).toBeVisible();
+  const bar = page.locator(".bottom-nav");
+  const record = bar.getByRole("link", { name: "Ghi" });
+  await page.route("**/api/v1/expenses", (route) => route.abort());
+  await record.click();
+  const retry = page.getByRole("button", { name: "Thử lại", exact: true });
+  await expect(retry).toBeVisible();
+  await expect(page).toHaveURL(/\/savings$/);
+  await page.unroute("**/api/v1/expenses");
+  await retry.click();
+  await expect(amount(page)).toBeVisible();
+  await dialog(page).getByRole("button", { name: "Hủy", exact: true }).click();
+
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/api/v1/expenses", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await record.click();
+  await expect(record).toHaveAttribute("aria-busy", "true");
+  await page.locator(".topbar .mobile-menu > summary").click();
+  await page
+    .locator(".mobile-menu .navigation")
+    .getByRole("link", { name: "Cài đặt" })
+    .click();
+  await page.waitForURL((url) => url.pathname === "/settings");
+  release();
+  await expect(record).not.toHaveAttribute("aria-busy", "true");
+  await expect(dialog(page)).toHaveCount(0);
+});
+
 test("amounts can be typed the way they are said, and a half-typed unit is not an error yet", async ({
   page,
 }) => {

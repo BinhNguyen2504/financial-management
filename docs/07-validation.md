@@ -1461,6 +1461,9 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Rà soát độc lập (invariant-reviewer): không vi phạm bất biến (BigInt, lớp, pageAccess, landing cố định); đã sửa các điểm nêu ra (eyebrow viết hoa còn sót, kiểm thử so tháng trước, focus sau "Về kỳ hiện tại", lưới ba thẻ Đầu tư trên tablet, tài liệu).
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
+## Đợt 9: khối số chính ở bốn trang còn lại và Ghi ngay trên trang — 25/12/2026
+
+Bằng chứng và giới hạn nằm trong [tài liệu phần B](features/ux-round-9b.md#bổ-sung-25122026-bốn-trang-còn-lại-và-nút-ghi).
 
 ## Đợt 9, phần B: khối số chính và hình hũ — 23/12/2026
 

@@ -41,6 +41,8 @@ import { ProfitLoss } from "@/components/profit-loss";
 import { AnimatedDetails } from "@/components/animated-details";
 import { InvestmentReports } from "./report-panel";
 import { useInvestmentWorkspace } from "./use-investment-workspace";
+import { MoneyFigure } from "@/components/privacy";
+import "@/components/main-figures.css";
 
 export function InvestmentWorkspace(
   props: Parameters<typeof useInvestmentWorkspace>[0],
@@ -449,13 +451,19 @@ function AccountInvestment(
                   <>
                     {/* Three answers first: how much, gain or loss, cash not
                         yet invested. Cost and bought value open on request. */}
-                    <div className="investment-metrics investment-summary">
-                      <article className="panel metric">
+                    <div className="investment-metrics investment-summary main-figures">
+                      <article className="metric">
                         <span>{tr("Tài sản trong Đầu tư")}</span>
-                        <strong>{display(state!.total)}</strong>
+                        <strong>
+                          {state!.total === null ? (
+                            display(null)
+                          ) : (
+                            <MoneyFigure value={state!.total} />
+                          )}
+                        </strong>
                         <p>{tr("Tài sản đã mua và tiền chờ")}</p>
                       </article>
-                      <article className="panel metric">
+                      <article className="metric">
                         <span>{tr("Lãi/lỗ phần đang giữ")}</span>
                         <strong>
                           <ProfitLoss
@@ -465,7 +473,7 @@ function AccountInvestment(
                         </strong>
                         <p>{tr("So với số vốn đã bỏ ra để mua")}</p>
                       </article>
-                      <article className="panel metric">
+                      <article className="metric">
                         <span>{tr("Tiền chờ")}</span>
                         <strong>
                           {display(sum(wallets.map((p) => p.cash)))}

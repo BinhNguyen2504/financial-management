@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { openReviewAccount } from "./helpers/review-account";
 import { showAllJars } from "./helpers/jar-list";
@@ -17,12 +18,69 @@ const pages = [
   "/settings",
 ];
 
+/** The sample account has no goals. Returns their names in priority order. */
+async function addGoals(page: Page) {
+  const goals = [
+    { name: "Quỹ học đã đủ", target: "5000000", saved: "5000000" },
+    { name: "Mua xe", target: "98765432100", saved: "12345678900" },
+    { name: "Du lịch", target: "20000000", saved: "3000000" },
+  ];
+  const command = async (action: object) => {
+    const view = await (await page.request.get("/api/v1/goals")).json();
+    const response = await page.request.post("/api/v1/goals/commands", {
+      headers: {
+        origin: process.env.TEST_BASE_URL!,
+        "X-Data-Generation": String(view.dataGeneration ?? 0),
+      },
+      data: {
+        id: randomUUID(),
+        expectedVersion: view.book?.version ?? 0,
+        expectedSources: view.sources.versions,
+        action,
+      },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+  };
+  for (const { name, target, saved } of goals) {
+    const id = randomUUID();
+    await command({
+      type: "saveGoal",
+      goal: {
+        id,
+        name,
+        note: "",
+        purpose: "spending",
+        mode: "ledger",
+        basis: "capital",
+        target,
+        deadline: "2099-12-31",
+        monthly: "0",
+        links: [],
+      },
+    });
+    await command({
+      type: "postTransaction",
+      transaction: {
+        id: randomUUID(),
+        goalId: id,
+        kind: "deposit",
+        toGoalId: null,
+        amount: saved,
+        occurredAt: new Date(Date.now() - 60_000).toISOString(),
+        note: "",
+      },
+    });
+  }
+  return goals.map((goal) => goal.name);
+}
+
 test("with a full account, buttons keep apart and nothing is cut off or pushes the page sideways", async ({
   page,
 }, info) => {
   test.setTimeout(180_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openReviewAccount(page);
+  await addGoals(page);
   const widths = info.project.name === "mobile" ? [390, 360] : [1440];
   for (const width of widths) {
     await page.setViewportSize({ width, height: width > 700 ? 1000 : 700 });
@@ -67,7 +125,7 @@ test("with a full account, buttons keep apart and nothing is cut off or pushes t
         // Money that does not fit its box is the costliest thing to cut off.
         const cut = [
           ...document.querySelectorAll<HTMLElement>(
-            "main :is(button, h1, h2, h3, dt, dd, .metric p)",
+            "main :is(button, h1, h2, h3, dt, dd, .metric p, .main-figures *)",
           ),
         ]
           .filter(visible)
@@ -97,11 +155,19 @@ test("with a full account, buttons keep apart and nothing is cut off or pushes t
 test("the main number of a page stays readable in every theme, light and dark", async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await openReviewAccount(page);
-  for (const path of ["/overview", "/budgets"]) {
+  await addGoals(page);
+  for (const [path, main] of [
+    ["/overview", ".jar-vessel:visible"],
+    ["/budgets", ".jar-vessel:visible"],
+    ["/savings", ".main-figures > :first-child"],
+    ["/investments", ".main-figures > :first-child"],
+    ["/funds", ".main-figures > :first-child"],
+    ["/goals", ".main-figures > :first-child"],
+  ] as const) {
     await page.goto(path);
-    await expect(page.locator(".jar-vessel:visible").first()).toBeVisible();
+    await expect(page.locator(main).first()).toBeVisible();
     await page.evaluate(axe);
     for (const scheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
@@ -126,6 +192,20 @@ test("the main number of a page stays readable in every theme, light and dark", 
       }
     }
   }
+});
+
+test("Goals leads with the first goal in order that still needs money, never a sum", async ({
+  page,
+}) => {
+  await openReviewAccount(page);
+  const [, car] = await addGoals(page);
+  await page.goto("/goals");
+  const main = page.getByRole("region", { name: "Mục tiêu ưu tiên nhất" });
+  await expect(main).toContainText(`Ưu tiên nhất · ${car}`);
+  await expect(main.locator("strong").first()).toHaveText("12.345.678.900 ₫");
+  await expect(main).toContainText("86.419.753.200");
+  await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
+  await expect(main).not.toContainText("12.345");
 });
 
 test("a jar empties as its money is spent, and shows no level while amounts are hidden", async ({

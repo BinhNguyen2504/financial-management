@@ -96,3 +96,7 @@ Tên và số tiền đích có dấu `*`; hạn, số góp dự định mỗi t
 ## Một lối bắt đầu khi trống — 19/12/2026
 
 Khi chưa có mục tiêu nào, đầu trang không hiện nút "Tạo mục tiêu" nữa; chỉ thẻ trống có nút **Tạo mục tiêu**. Có mục tiêu đầu tiên thì nút ở đầu trang xuất hiện lại.
+
+## Khối số chính — 25/12/2026
+
+Khi có từ hai mục tiêu, đầu trang hiện mục tiêu đang theo đuổi đứng đầu thứ tự ưu tiên mà chưa đủ tiền: số đã có, còn thiếu và cần góp mỗi tháng. Trang vẫn không cộng các mục tiêu lại. Đổi mục tiêu hiện ở đây bằng **Sắp xếp ưu tiên** ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).

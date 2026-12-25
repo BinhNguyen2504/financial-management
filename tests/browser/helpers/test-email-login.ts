@@ -33,4 +33,7 @@ export async function completeTestEmailLogin(page: Page, email: string) {
   expect(result.ok(), await result.text()).toBe(true);
   authOrigins.set(app.origin, new URL(result.url()).origin);
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  // "/login?next=/budgets" also ends in "/budgets": a caller that only checks the
+  // end of the address could go on before the session exists.
+  await page.waitForURL((url) => url.pathname !== "/login");
 }

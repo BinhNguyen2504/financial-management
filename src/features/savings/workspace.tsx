@@ -34,6 +34,8 @@ import { SavingsHistory } from "./history";
 import { kindNames, transactionNames } from "./editor-config";
 import { SavingsReports } from "./report-panel";
 import { useSavingsWorkspace } from "./use-savings-workspace";
+import { MoneyFigure } from "@/components/privacy";
+import "@/components/main-figures.css";
 
 export function SavingsWorkspace(
   props: Parameters<typeof useSavingsWorkspace>[0],
@@ -368,13 +370,19 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                 )}
                 {tab === "overview" && monthly && categories.length > 0 && (
                   <>
-                    <div className="savings-metrics">
+                    <div className="savings-metrics main-figures">
                       <article className="metric">
                         <h3>
                           {tr("Tài sản tiết kiệm ·")}{" "}
                           {formatDate(view.state.asOf!, locale)}
                         </h3>
-                        <strong>{display(view.state.total)}</strong>
+                        <strong>
+                          {view.state.total === null ? (
+                            display(null)
+                          ) : (
+                            <MoneyFigure value={view.state.total} />
+                          )}
+                        </strong>
                         {view.state.total === null && (
                           <p>
                             {tr("Đã định giá")} {money(view.state.knownValue)}

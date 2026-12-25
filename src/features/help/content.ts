@@ -206,7 +206,7 @@ export const articles: HelpArticles = {
         "Ghi khoản vừa chi",
         "Khi vừa trả tiền cho một việc đã có hũ.",
         [
-          "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở thẳng form này; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.",
+          "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở form này ngay trên trang đang xem; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.",
           "Nhập số tiền. Có thể gõ tắt 45k hay 1tr2, bấm 000 để thêm ba số 0, hoặc bấm các nút cộng thêm. Các hũ hay dùng hiện sẵn, hũ gần nhất được chọn trước; hãy nhìn lại hũ trước khi lưu.",
           "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.",
           "Thêm ghi chú nếu muốn, rồi chọn Lưu; Lưu và ghi tiếp giữ form mở cho khoản sau. Nhập nhầm thì chọn Hoàn tác trong thông báo, hoặc xóa khoản đó ở thẻ Khoản chi.",

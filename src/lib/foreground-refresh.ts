@@ -34,7 +34,9 @@ export function createRefreshController<T>(load: () => Promise<T>) {
     }
   }
 
-  function refreshIfNeeded(reason: "return" | "online") {
+  function refreshIfNeeded(reason: "return" | "online" | "changed") {
+    // A read already on its way may have missed the change.
+    if (reason === "changed") return reload();
     const now = Date.now();
     if (pending || now - lastAttempt < RETRY_AFTER_MS) return;
     if (
@@ -48,6 +50,13 @@ export function createRefreshController<T>(load: () => Promise<T>) {
   }
 
   return { reload, refreshIfNeeded };
+}
+
+const DATA_CHANGED = "fm-data-changed";
+
+/** Something was saved outside the page on screen, so its figures are old. */
+export function announceDataChange() {
+  window.dispatchEvent(new Event(DATA_CHANGED));
 }
 
 export function subscribeToForegroundRefresh(
@@ -65,10 +74,14 @@ export function subscribeToForegroundRefresh(
     // The owning workspace displays errors and retains its last usable view.
     void controller.refreshIfNeeded(reason)?.catch(() => {});
   };
+  const changed = () =>
+    void controller.refreshIfNeeded("changed")?.catch(() => {});
+  window.addEventListener(DATA_CHANGED, changed);
   window.addEventListener("focus", foreground);
   window.addEventListener("online", foreground);
   document.addEventListener("visibilitychange", foreground);
   return () => {
+    window.removeEventListener(DATA_CHANGED, changed);
     window.removeEventListener("focus", foreground);
     window.removeEventListener("online", foreground);
     document.removeEventListener("visibilitychange", foreground);

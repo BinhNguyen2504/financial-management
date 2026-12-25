@@ -1,5 +1,7 @@
 # Financial Manager
 
+Đợt 9 bổ sung 25/12/2026: nút Ghi trên điện thoại mở form Vừa chi ngay trên trang đang xem, không chuyển sang Chi tiêu; Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu cũng có khối số chính. Xem [phần B](docs/features/ux-round-9b.md#bốn-trang-còn-lại--25122026). Không có migration.
+
 Đợt 9 phần B 23/12/2026: Tổng quan và Chi tiêu có một khối số chính nổi bật; hình hũ vơi dần khi bạn ghi chi, thay thanh mức dùng. Xem [phần B](docs/features/ux-round-9b.md). Không có migration.
 
 Đợt 9 phần A 23/12/2026: nút Ghi mở thẳng form Vừa chi với hũ hay dùng bấm sẵn, gõ tắt số tiền (45k, 1tr2), ghi chú và Lưu và ghi tiếp; danh sách Khoản chi theo ngày có tìm kiếm và xóa; Tổng quan có số còn được tiêu mỗi ngày; ô số tiền lên trước trong form giao dịch. Xem [đợt 9](docs/features/ux-round-9.md). Không có migration.

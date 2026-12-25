@@ -158,3 +158,7 @@ Hệ số `"0"` của `rainy_day`/`sinking` nghĩa là chưa dùng quỹ đó (m
 ## Số tháng không có số 0 thừa — 19/12/2026
 
 "Quỹ khẩn cấp đủ trang trải" ghi số tháng bỏ số 0 ở cuối phần thập phân ("4,5 tháng", "3 tháng") theo ngôn ngữ đang chọn. Giá trị lưu và API vẫn là chuỗi thập phân hai chữ số như cũ.
+
+## Khối số chính — 25/12/2026
+
+"Tổng dự phòng" là khối nền đậm; ba số còn lại nằm cạnh (máy tính) hoặc thành từng hàng (điện thoại). Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).

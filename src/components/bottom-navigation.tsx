@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navigationModules } from "@/features/catalog";
+import { useRecordForm } from "@/features/expenses/use-record-form";
 import { useI18n } from "@/i18n/provider";
+import { LoadingSpinner } from "./loading";
 import { Modal } from "./modal";
 import { ModuleIcon } from "./module-icon";
 import "./bottom-navigation.css";
@@ -19,6 +21,7 @@ export function BottomNavigation() {
   const { t: tr, config: localize } = useI18n();
   const pathname = usePathname();
   const [saving, setSaving] = useState(false);
+  const record = useRecordForm();
   const items = localize(navigationModules);
   const title = (slug: string) =>
     items.find((item) => item.slug === slug)?.title ?? "";
@@ -38,9 +41,17 @@ export function BottomNavigation() {
         {tab("budgets")}
         {/* Spending is recorded most often, so its form opens at once and
             offers the other two kinds at its top. */}
-        <Link href="/budgets?add=record" className="bottom-nav-record">
+        <Link
+          {...record.link}
+          className="bottom-nav-record"
+          aria-busy={record.loading || undefined}
+        >
           <span>
-            <Plus size={24} aria-hidden="true" />
+            {record.loading ? (
+              <LoadingSpinner />
+            ) : (
+              <Plus size={24} aria-hidden="true" />
+            )}
           </span>
           <span>{tr("Ghi")}</span>
         </Link>
@@ -56,6 +67,7 @@ export function BottomNavigation() {
           <span>{tr("Tích lũy")}</span>
         </button>
       </nav>
+      {record.dialog}
       {saving && (
         <Modal
           title={tr("Tích lũy")}

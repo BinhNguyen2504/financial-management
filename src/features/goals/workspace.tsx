@@ -4,7 +4,8 @@ import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
 import { useState } from "react";
 import { ArrowDownUp, Plus, RotateCw } from "lucide-react";
-import { useMoney } from "@/components/privacy";
+import { MoneyFigure, useMoney } from "@/components/privacy";
+import "@/components/main-figures.css";
 import { useToast } from "@/components/toast";
 import { LoadingStatus } from "@/components/loading";
 import { focusPointerControl } from "@/components/pointer-focus";
@@ -61,6 +62,15 @@ function Workspace({
           .toLocaleLowerCase()
           .includes(query.toLocaleLowerCase()),
     );
+  // Goals can share the same money, so they are never added up. The main number
+  // is the first goal in the person's own order that still needs money. With a
+  // single goal its card already says all of this.
+  const stateOf = (id: string) => view!.states.find((s) => s.id === id)!;
+  const first =
+    all.length > 1
+      ? all.find((g) => g.status === "active" && !stateOf(g.id).ready)
+      : undefined;
+  const firstState = first && stateOf(first.id);
   const selected = view?.book?.goals.find((g) => g.id === detail);
   function saved(next?: NonNullable<typeof view>) {
     setEditor(null);
@@ -131,6 +141,54 @@ function Workspace({
             </section>
           ) : (
             <>
+              {first && firstState && (
+                <section
+                  className="goal-first main-figures"
+                  aria-label={tr("Mục tiêu ưu tiên nhất")}
+                >
+                  <div>
+                    <span>{tr("Ưu tiên nhất · {0}", { 0: first.name })}</span>
+                    <strong>
+                      {firstState.current === null ? (
+                        tr("Chưa đủ dữ liệu")
+                      ) : (
+                        <MoneyFigure value={firstState.current} />
+                      )}
+                    </strong>
+                    <p>
+                      {firstState.percent === null
+                        ? tr("Mục tiêu {0}", { 0: money(first.target) })
+                        : tr("{0}% của mục tiêu {1}", {
+                            0: formatDecimal(firstState.percent, locale),
+                            1: money(first.target),
+                          })}
+                    </p>
+                  </div>
+                  <div>
+                    <span>{tr("Còn thiếu")}</span>
+                    <strong>
+                      {firstState.remaining === null
+                        ? "—"
+                        : money(firstState.remaining)}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>{tr("Cần góp / tháng")}</span>
+                    <strong>
+                      {firstState.requiredMonthly === null
+                        ? "—"
+                        : money(firstState.requiredMonthly)}
+                    </strong>
+                    <p>
+                      {first.deadline
+                        ? tr("Hạn {0}", {
+                            0: formatDate(first.deadline, locale),
+                          })
+                        : tr("Không đặt hạn")}
+                    </p>
+                  </div>
+                </section>
+              )}
               <section
                 className="goal-toolbar"
                 aria-label={tr("Tìm và sắp xếp mục tiêu")}

@@ -875,8 +875,8 @@ export const help = {
   "Ghi khoản vừa chi": "Record what you just spent",
   "Khi vừa trả tiền cho một việc đã có hũ.":
     "When you have just paid for something that has a jar.",
-  "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở thẳng form này; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.":
-    "Choose Just spent on the jar or at the top of the page. On a phone, the Record button in the bottom bar opens this form at once; for income or savings, choose them at the top of the form.",
+  "Chọn Vừa chi trên hũ hoặc ở đầu trang. Trên điện thoại, nút Ghi ở thanh dưới mở form này ngay trên trang đang xem; muốn ghi thu nhập hay tiền để dành thì chọn ở đầu form.":
+    "Choose Just spent on the jar or at the top of the page. On a phone, the Record button in the bottom bar opens this form over the page you are on; for income or savings, choose them at the top of the form.",
   "Nhập số tiền. Có thể gõ tắt 45k hay 1tr2, bấm 000 để thêm ba số 0, hoặc bấm các nút cộng thêm. Các hũ hay dùng hiện sẵn, hũ gần nhất được chọn trước; hãy nhìn lại hũ trước khi lưu.":
     "Enter the amount. You can type 45k or 1.2m, tap 000 to add three zeros, or use the add buttons. The jars you use most are shown, with the latest one already chosen; check the jar before saving.",
   "Nếu quên từng khoản, chọn Tôi chỉ biết số còn lại rồi nhập số tiền còn trong hũ.":

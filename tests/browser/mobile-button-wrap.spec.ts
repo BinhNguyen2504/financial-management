@@ -74,7 +74,8 @@ test("phone buttons keep their labels on one line at 390 and 360px", async ({
     await route.fulfill({ response });
   });
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/overview$/);
+  // Not a pattern: "/login?next=/overview" would match its end.
+  await expect(page).toHaveURL((url) => url.pathname === "/overview");
   const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 });
   try {
     const sample = addInvestmentReviewData(

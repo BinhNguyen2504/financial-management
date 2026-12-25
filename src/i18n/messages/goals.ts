@@ -76,6 +76,11 @@ export const goals = {
   "Cách chuẩn bị tiền": "Preparing the money",
   "Cách ghi nhận": "Tracking method",
   "Còn thiếu": "Remaining",
+  "Mục tiêu ưu tiên nhất": "Top-priority goal",
+  "Ưu tiên nhất · {0}": "Top priority · {0}",
+  "Mục tiêu {0}": "Target {0}",
+  "{0}% của mục tiêu {1}": "{0}% of the {1} target",
+  "Hạn {0}": "Due {0}",
   "Cần góp / tháng": "Needed / month",
   "Cột mốc theo dõi toàn bộ nguồn đã chọn và có thể tham chiếu chung nguồn.":
     "Milestones track entire selected sources and may share them.",

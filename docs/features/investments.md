@@ -189,3 +189,7 @@ Chi tiết khoản đầu tư có phần **Lịch sử giá trị**: số dư đ
 ## Nút ví có chữ — 19/12/2026
 
 Nạp tiền, Rút tiền, Chuyển ví và Thêm thao tác ở từng ví hiện nhãn chữ cạnh biểu tượng, không còn phụ thuộc tooltip (điện thoại không hover được). Hàng nút tự xuống dòng khi hẹp, mỗi nút giữ nhãn trên một dòng và vùng bấm tối thiểu 44×44px. Tên truy cập, thứ tự Tab và phần "Thêm thao tác" không đổi.
+
+## Khối số chính — 25/12/2026
+
+"Tài sản trong Đầu tư" là khối nền đậm; Lãi/lỗ phần đang giữ và Tiền chờ bỏ thẻ, trên điện thoại thành từng hàng. Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).

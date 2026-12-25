@@ -182,3 +182,7 @@ Dữ liệu đã có sẵn trong sổ (`book.prices`, chỉ thêm dòng) và đ�
 ## Biến động và lãi/lỗ tháng có chữ — 19/12/2026
 
 Thẻ **Biến động tháng** ghi Tăng/Giảm/Không đổi, dấu +/− và mũi tên, kèm chú thích "Gồm cả tiền góp thêm và rút ra" để phân biệt với lãi/lỗ. Thẻ **Tiền lãi/lỗ tháng này** dùng cùng cách ghi Lãi/Lỗ/Hòa vốn như các thẻ lãi/lỗ khác; thiếu định giá vẫn ghi "Thiếu định giá". Chế độ ẩn số giữ chữ, giấu số. Công thức và dữ liệu không đổi.
+
+## Khối số chính — 25/12/2026
+
+"Tài sản tiết kiệm" là khối nền đậm ở đầu thẻ Tổng quan; ba số còn lại bỏ thẻ, trên điện thoại thành từng hàng. Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).

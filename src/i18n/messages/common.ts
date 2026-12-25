@@ -559,6 +559,8 @@ export const common = {
   "Ghi tiền vừa cất vào khoản tiết kiệm.":
     "Record money just added to savings.",
   "Điều hướng nhanh": "Quick navigation",
+  "Chưa mở được form ghi. Kiểm tra kết nối rồi thử lại.":
+    "The form could not be opened. Check your connection and try again.",
   "Bạn muốn ghi gì?": "What do you want to record?",
   "Tháng trước": "Previous month",
   "Tháng sau": "Next month",

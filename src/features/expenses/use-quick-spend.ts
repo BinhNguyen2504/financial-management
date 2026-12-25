@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { focusInvalidNumber } from "@/components/localized-input";
 import { useDiscardChanges } from "@/components/discard-changes";
@@ -15,6 +15,7 @@ import type {
   MonthInput,
 } from "@/domain/expenses/types";
 import { useI18n } from "@/i18n/provider";
+import { safeReturnPath } from "@/lib/auth-return";
 import { normalizeInteger } from "@/lib/form-values";
 import { RequestError } from "./api";
 import { newCommand, sendCommand, unknownWrite } from "./send-command";
@@ -80,6 +81,7 @@ export function useQuickSpend({
 }) {
   const { t: tr } = useI18n("expenses");
   const router = useRouter();
+  const pathname = usePathname();
   const toast = useToast();
   const money = useMoney();
   const hidden = useMoneyHidden();
@@ -277,7 +279,9 @@ export function useQuickSpend({
       setEntered((n) => n + 1);
     } catch (e) {
       if (e instanceof RequestError && e.status === 401) {
-        router.replace("/login?next=%2Fbudgets");
+        router.replace(
+          `/login?next=${encodeURIComponent(safeReturnPath(pathname))}`,
+        );
         return;
       }
       if (unknownWrite(e)) {

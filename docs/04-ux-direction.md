@@ -506,3 +506,8 @@ Chi tiết và giới hạn ở [đợt 9, phần B](features/ux-round-9b.md).
 - **Mỗi trang tối đa một khối nền đậm**, giữ con số trả lời câu hỏi chính của trang. Dùng token `--hero`, `--on-hero`, `--on-hero-soft`; không tô đậm thẻ thứ hai. Các số phụ lùi lại: bỏ viền, chỉ còn đường kẻ mảnh.
 - **Hình hũ là phần minh họa.** Mực cho biết còn nhiều hay ít, còn số tiền và trạng thái luôn có chữ bên cạnh. Ẩn số tiền thì hình không có mực.
 - **Đổi giao diện phải so ảnh trước và sau** bằng `npm run test:visual`, và người làm xem từng ảnh khác biệt.
+
+### Bổ sung 25/12/2026
+
+- **Khối số chính ở cả sáu trang.** Tiết kiệm, Đầu tư, Quỹ và Mục tiêu dùng chung `main-figures`. Trang không có tổng hợp lệ (Mục tiêu) thì nêu một mục quan trọng nhất, không cộng các mục lại.
+- **Ghi nhanh không rời trang.** Việc ghi trong vài giây mở trên trang đang xem; chỉ chuyển trang khi việc đó cần cả trang.
