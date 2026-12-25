@@ -254,7 +254,7 @@ test("income geometry: direct period selects, whole labels, equal rows and stati
       await expect(page.locator(".income-table tbody tr")).toHaveCount(3);
       const rows = page.locator(".income-table tbody tr");
       const filled = rows.filter({
-        has: page.getByRole("rowheader", { name: "Lương FSOFT", exact: true }),
+        has: page.getByRole("rowheader", { name: "Lương chính", exact: true }),
       });
       const missing = rows.filter({
         has: page.getByRole("rowheader", { name: "Tiền nhà", exact: true }),

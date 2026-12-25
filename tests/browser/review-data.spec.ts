@@ -48,7 +48,7 @@ test("imported review data renders across budgets, income, savings, overview and
   if (info.project.name === "mobile")
     await page.locator(".expense-jar-rest > summary").click();
   await expect(
-    page.getByRole("button", { name: "Thúy đại học", exact: true }),
+    page.getByRole("button", { name: "Học phí đại học", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Du lịch", exact: true }),
@@ -71,7 +71,7 @@ test("imported review data renders across budgets, income, savings, overview and
 
   await page.goto("/income");
   await expect(
-    page.getByRole("button", { name: "Nhập Lương FSOFT", exact: true }),
+    page.getByRole("button", { name: "Nhập Lương chính", exact: true }),
   ).toBeVisible();
   // The current receipt differs in January/March, so compare against API totals.
   const income = await (await page.request.get("/api/v1/income")).json();

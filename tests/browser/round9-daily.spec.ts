@@ -575,10 +575,28 @@ test("transaction forms show the amount without scrolling on a short phone", asy
     ["Để dành", /^Số tiền/],
   ] as const) {
     await dialog(page).getByRole("button", { name }).click();
+    // "Vừa chi" also asks for an amount: measure only once the kind changed.
+    await expect(dialog(page).getByRole("heading", { name })).toBeVisible();
+    await expect(dialog(page).getByLabel(label)).toBeVisible();
     const typed = (await dialog(page).getByLabel(label).boundingBox())!;
     expect(typed.y + typed.height, name).toBeLessThanOrEqual(
       (await footer.boundingBox())!.y,
     );
+  }
+  // A date control wider than the phone, like the one iOS draws, may not make
+  // the form scroll sideways. "Để dành" is still open and asks for the day.
+  await page.addStyleTag({
+    content: 'input[type="date"]::-webkit-datetime-edit { min-width: 600px }',
+  });
+  await expect(dialog(page).getByLabel(/^Ngày giao dịch/)).toBeVisible();
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 664 });
+    expect(
+      await page
+        .locator("dialog[open] .dialog-body")
+        .evaluate((body) => body.scrollWidth - body.clientWidth),
+      `sideways scroll at ${width}`,
+    ).toBeLessThanOrEqual(0);
   }
   await page.goto("/budgets?add=record");
   await expect(save(page)).toBeVisible();

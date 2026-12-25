@@ -47,9 +47,9 @@ Importer không dùng admin hoặc service-role key; từ chối connection khô
 
 ## Nội dung mẫu
 
-- **18 hũ** lấy tên/phương thức/mức tham khảo từ ảnh Notion và ảnh Expenses bổ sung: Thúy đại học, tiền nhà cho thuê, ăn uống & cà phê, mượn bác Thịnh, sinh hoạt, quan hệ, mua sắm, điện/nước, đồ gia dụng, du lịch, lãi dì hai, bỏ bóp, YouTube, thu rác, cắt tóc, Internet, iCloud.
+- **18 hũ** lấy phương thức/mức tham khảo từ ảnh Notion và ảnh Expenses bổ sung; từ 25/12/2026 các tên riêng của người và nơi làm việc đã đổi thành tên chung: Học phí đại học, tiền nhà cho thuê, ăn uống & cà phê, trả nợ người thân, sinh hoạt, quan hệ, mua sắm, điện/nước, đồ gia dụng, du lịch, trả lãi vay, bỏ bóp, YouTube, thu rác, cắt tóc, Internet, iCloud.
 - **5 phương thức**: MoMo, Timo, Cash, HSBC, ShopeePay. Nhóm mục đích: Gia đình/Bản thân. Nhãn `Saving` ở các dòng học phí, mượn, đồ gia dụng, du lịch, lãi được dùng để chọn hũ tích lũy trong **bộ mẫu**; chưa xác nhận đây là phân loại nghiệp vụ thật của từng khoản.
-- **Thu nhập**: Lương FSOFT, tiền nhà cố định; Freelance / Thưởng là phát sinh một lần. Dùng mức quý I nhìn thấy trong ảnh, thêm số liệu minh họa đến tháng hiện tại. Tháng 1–2 lương bằng 0, tháng 3 trở đi 19 triệu; tiền nhà 2,6 triệu/tháng. Đều là dữ liệu review, không xác nhận các khoản đã thực nhận.
+- **Thu nhập**: Lương chính, tiền nhà cố định; Freelance / Thưởng là phát sinh một lần. Dùng mức quý I nhìn thấy trong ảnh, thêm số liệu minh họa đến tháng hiện tại. Tháng 1–2 lương bằng 0, tháng 3 trở đi 19 triệu; tiền nhà 2,6 triệu/tháng. Đều là dữ liệu review, không xác nhận các khoản đã thực nhận.
 - Số liệu từ tháng 1 đến hôm nay theo giờ Việt Nam của năm hiện tại; tháng còn lại chỉ có kế hoạch. Có số dư chuyển tháng, bổ sung tiền, mua sắm vượt mức, sử dụng tích lũy và lịch sử nhập thu để xem bảng, báo cáo tháng/quý/năm và biểu đồ.
 
 Ảnh có tổng **21 dòng**, nhưng một số dòng/tên bị cắt. Bộ mẫu chỉ dùng 18 tên đọc được qua các ảnh; không suy diễn ba dòng thiếu. Không ép tổng mẫu bằng 19,7 triệu vì ảnh ở các thời điểm khác nhau và có cả tiền dành riêng. Số dư `Hiện tại`, ngân sách, `Month`, `Vượt` trong ảnh không tự động trở thành số dư khởi tạo thật. Số dư đầu mẫu là 0; lịch sử phát sinh và số dư trong app là minh họa có thể tính lại bằng domain engine.

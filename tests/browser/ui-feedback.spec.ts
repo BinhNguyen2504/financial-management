@@ -210,7 +210,7 @@ test("financial layouts align values and actions across themes and viewport size
           ).toBeVisible();
         if (route === "income")
           await expect(
-            page.getByRole("button", { name: "Nhập Lương FSOFT", exact: true }),
+            page.getByRole("button", { name: "Nhập Lương chính", exact: true }),
           ).toBeVisible();
         if (route === "savings")
           await expect(

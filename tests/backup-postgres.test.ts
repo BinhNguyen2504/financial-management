@@ -40,7 +40,7 @@ const sql = postgres(process.env.TEST_DATABASE_URL!, {
 });
 const repo = postgresDataRepository(sql);
 const profile = {
-  full_name: "Nguyễn Văn Bình",
+  full_name: "Trần Minh An",
   birth_date: "1994-05-20",
   gender: "male" as const,
 };

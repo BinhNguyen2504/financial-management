@@ -49,12 +49,12 @@ describe("profile data", () => {
   it("handles absent and third party metadata and Vietnamese initials", () => {
     expect(
       profileFields({
-        name: "Nguyễn Văn Bình",
+        name: "Trần Minh An",
         birth_date: 42,
         gender: "unexpected",
       }),
-    ).toEqual({ full_name: "Nguyễn Văn Bình", birth_date: "", gender: "" });
-    expect(initials("Nguyễn Văn Bình")).toBe("VB");
+    ).toEqual({ full_name: "Trần Minh An", birth_date: "", gender: "" });
+    expect(initials("Trần Minh An")).toBe("MA");
     expect(initials("")).toBe("B");
   });
 });

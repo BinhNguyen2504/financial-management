@@ -17,12 +17,12 @@ Cập nhật: 25/12/2026, 09:00 (giờ Việt Nam).
 ## Đang chờ chủ dự án
 
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
-- Trả lời: có thay các tên thật trong dữ liệu mẫu (`scripts/lib/review-data.mjs`, vài spec và `docs/10-sample-data.md`) bằng tên chung không.
+- Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
 ## Việc tiếp theo
 
-1. Chưa duyệt, đã đề xuất: thống nhất biểu tượng, tranh minh họa, bo góc và khoảng cách.
-2. Trước khi mời người khác dùng thử: trang nói rõ dữ liệu lưu ở đâu, ai xem được, cách xóa tài khoản.
+1. Đã duyệt 25/12/2026: thống nhất biểu tượng, tranh minh họa, bo góc và khoảng cách.
+2. Đã duyệt 25/12/2026, làm trước mục 1: trang nói rõ dữ liệu lưu ở đâu, ai xem được, cách xóa tài khoản.
 
 ## Nhánh đang mở
 

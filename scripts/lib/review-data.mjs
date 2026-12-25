@@ -22,17 +22,17 @@ export function vietnamToday(date = new Date()) {
 // Names/methods/amounts reference the supplied Notion screenshots. Balances and
 // transactions are deliberately synthetic, not an accounting migration.
 const jarDefinitions = [
-  ["Thúy đại học", "MoMo", "Gia đình", "accumulation", 4000000, "📚"],
+  ["Học phí đại học", "MoMo", "Gia đình", "accumulation", 4000000, "📚"],
   ["Tiền nhà cho thuê", "Cash", "Gia đình", "monthly", 2700000, "🏡"],
   ["Ăn uống & cà phê", "Timo", "Bản thân", "monthly", 2000000, "🍜"],
-  ["Mượn bác Thịnh", "Cash", "Gia đình", "accumulation", 2000000, "🫙"],
+  ["Trả nợ người thân", "Cash", "Gia đình", "accumulation", 2000000, "🫙"],
   ["Phí sinh hoạt", "Cash", "Bản thân", "monthly", 2000000, "🏡"],
   ["Các mối quan hệ", "MoMo", "Bản thân", "monthly", 1500000, "🎁"],
   ["Mua sắm", "HSBC", "Bản thân", "monthly", 1000000, "🛒"],
   ["Hóa đơn điện", "MoMo", "Gia đình", "monthly", 800000, "💡"],
   ["Đồ gia dụng", "MoMo", "Gia đình", "accumulation", 500000, "🛒"],
   ["Du lịch", "MoMo", "Bản thân", "accumulation", 500000, "✈️"],
-  ["Lãi dì hai", "MoMo", "Gia đình", "accumulation", 500000, "🫙"],
+  ["Trả lãi vay", "MoMo", "Gia đình", "accumulation", 500000, "🫙"],
   ["Bỏ bóp chi tiêu", "Cash", "Bản thân", "monthly", 200000, "🫙"],
   ["Hóa đơn nước", "MoMo", "Gia đình", "monthly", 200000, "💡"],
   ["YouTube Premium", "HSBC", "Bản thân", "monthly", 170000, "🎨"],
@@ -152,7 +152,7 @@ export function buildReviewData({
   const salary = randomUUID(),
     rent = randomUUID();
   for (const [id, name] of [
-    [salary, "Lương FSOFT"],
+    [salary, "Lương chính"],
     [rent, "Tiền nhà"],
   ])
     income.categories.push({

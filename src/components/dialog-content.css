@@ -366,6 +366,8 @@
 }
 .dialog-shell .dialog-form-section {
   display: grid;
+  /* A wide control may not widen the form. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 0;
   border: 0;

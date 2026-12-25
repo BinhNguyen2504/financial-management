@@ -15,7 +15,7 @@ test("profile persists across reload and another session; avatar menu owns logou
   browser,
 }) => {
   const address = await login(page);
-  await page.getByLabel("Họ và tên", { exact: true }).fill("Nguyễn Văn Bình");
+  await page.getByLabel("Họ và tên", { exact: true }).fill("Trần Minh An");
   await page.getByLabel("Ngày sinh", { exact: true }).fill("1994-05-20");
   await page
     .getByRole("combobox", { name: "Giới tính", exact: true })
@@ -33,7 +33,7 @@ test("profile persists across reload and another session; avatar menu owns logou
   );
   await page.reload();
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-    "Nguyễn Văn Bình",
+    "Trần Minh An",
   );
   await expect(page.getByLabel("Ngày sinh", { exact: true })).toHaveValue(
     "1994-05-20",
@@ -48,7 +48,7 @@ test("profile persists across reload and another session; avatar menu owns logou
     const second = await context.newPage();
     await login(second, address);
     await expect(second.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-      "Nguyễn Văn Bình",
+      "Trần Minh An",
     );
   } finally {
     await context.close();
@@ -56,7 +56,7 @@ test("profile persists across reload and another session; avatar menu owns logou
   for (const route of ["/income", "/budgets", "/overview", "/settings"]) {
     await page.goto(route);
     const trigger = page.getByRole("button", {
-      name: "Tài khoản của Nguyễn Văn Bình",
+      name: "Tài khoản của Trần Minh An",
       exact: true,
     });
     await trigger.click();
@@ -69,7 +69,7 @@ test("profile persists across reload and another session; avatar menu owns logou
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   }
   await page
-    .getByRole("button", { name: "Tài khoản của Nguyễn Văn Bình", exact: true })
+    .getByRole("button", { name: "Tài khoản của Trần Minh An", exact: true })
     .click();
   await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);

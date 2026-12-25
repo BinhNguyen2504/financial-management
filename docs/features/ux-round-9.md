@@ -77,3 +77,9 @@ Ba mục ở đầu form trông như tab, nhưng hai mục sau từng đóng for
 - Mã: `RecordForms` trong `features/expenses/record-dialog.tsx` giữ mục đang chọn; `features/income/record-income.tsx` và `features/savings/record-deposit.tsx` dùng lại form của trang qua `frame` (`components/record-choices.tsx`). Kiểu dáng form Tiết kiệm nằm ở `features/savings/editor.css` để dùng được ngoài trang Tiết kiệm.
 
 Kiểm chứng nằm ở [phần B](ux-round-9b.md#bổ-sung-25122026-ba-mục-trong-form-ghi).
+
+## Ô ngày không đẩy ngang form — 25/12/2026
+
+Chủ dự án báo trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch rộng hơn màn hình nên form cuộn ngang. iOS tự vẽ ô ngày với bề rộng riêng, không theo ô chứa nó. Nay trên iPhone và iPad, mọi ô ngày trong ứng dụng và trong hộp thoại bỏ kiểu vẽ riêng đó (`form-controls.css`), rộng đúng bằng các ô khác; chạm vào vẫn mở bộ chọn ngày của máy. Nhóm trường trong hộp thoại cũng không giãn theo ô rộng nhất.
+
+Kiểm chứng: Chromium không vẽ ô ngày như iOS nên không tái hiện được lỗi gốc. `round9-daily` giả lập ô ngày có nội dung rộng 600px và kiểm form không cuộn ngang ở 390 và 320px. **Cần chủ dự án xác nhận trên iPhone thật.**

@@ -27,3 +27,25 @@
     background-image: none;
   }
 }
+
+/* iPhone and iPad draw their own date control, which keeps its own width and
+ * pushes the form sideways. Without that drawing it follows the field's width;
+ * tapping it still opens the system picker. */
+@supports (-webkit-touch-callout: none) {
+  :is(.app-shell main, .dialog-shell)
+    input:is(
+      [type="date"],
+      [type="datetime-local"],
+      [type="month"],
+      [type="time"]
+    ) {
+    appearance: none;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :is(.app-shell main, .dialog-shell) input::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: start;
+  }
+}
