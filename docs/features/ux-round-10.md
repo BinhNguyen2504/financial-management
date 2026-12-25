@@ -50,4 +50,10 @@ Phần mức 3 để lại đợt sau: bộ biểu tượng nét thay emoji, "Th
 
 ## Kiểm chứng
 
-KIEMCHUNG
+Ngày 25/12/2026, trên cloud (Node 22, Linux, PostgreSQL tạm, Auth double):
+
+- Lint, architecture (**393 source files / 0 violations**), format, typecheck, **613/613 unit** và build qua.
+- Browser (Chromium máy tính và mô phỏng iPhone 13), ba nhóm: **566 ca qua, 10 bỏ qua, không ca nào hỏng**. Ca mới `lost-connection` gồm mất mạng trước khi gửi, mất câu trả lời, hai khoản cùng chờ, dữ liệu đã làm trống một phần và tháng tương lai.
+- Rà soát độc lập phần lưu và phép tính tìm ra bốn lỗi trước khi lên `main`: app có thể khuyên ghi lại một khoản đã lưu khi có hai khoản cùng chờ, hoặc sau khi làm trống một phần dữ liệu; phép tính của tháng tương lai không cộng đúng; Tổng quan lệch Chi tiêu khi chỉ còn hũ tích lũy. Đã sửa cả bốn; hai ca đầu và tháng tương lai có ca trình duyệt, ca còn lại có unit test.
+- Đã xem bằng mắt Tổng quan, Chi tiêu, Báo cáo và Mục tiêu ở điện thoại, máy tính, 320px, 820px, nền tối và chữ 200%.
+- Giới hạn: chưa thử iPhone thật, Safari, Firefox hay trình đọc màn hình; chưa xem bằng mắt tiếng Anh, chế độ che tiền và bốn chủ đề còn lại. Hết phiên đăng nhập trong lúc kiểm tra lại chưa có ca trình duyệt. `test:db` không chạy vì SQL và máy chủ không đổi.

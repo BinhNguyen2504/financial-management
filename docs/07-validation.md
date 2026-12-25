@@ -1449,6 +1449,10 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Browser (Chromium máy tính và mô phỏng iPhone 13): 27 spec về bố cục, hộp thoại, chủ đề và các trang tài chính. `illustrated-headings` nay kiểm thêm Mục tiêu và Báo cáo qua năm chủ đề, sáng và tối. Bộ đầy đủ chạy trong CI.
 - Giới hạn: chưa kiểm Safari hay thiết bị thật.
 
+## UX đợt 10: tin được con số và lần lưu — 25/12/2026
+
+Bằng chứng và giới hạn nằm trong [tài liệu đợt 10](features/ux-round-10.md#kiểm-chứng).
+
 ## Trang Dữ liệu của bạn và xóa tài khoản — 25/12/2026
 
 - Thay đổi: trang công khai `/privacy` ([mô tả](features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026)) và tệp SQL để chủ dự án xóa hẳn một tài khoản ([các bước](operations/delete-account.md)). Không đổi API, schema hay dữ liệu.
