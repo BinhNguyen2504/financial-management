@@ -46,7 +46,7 @@ export function PurchaseButtons({
           data-tooltip={tr("Sửa")}
           onClick={() => onEdit(purchase)}
         >
-          <Pencil size={17} aria-hidden="true" />
+          <Pencil size={18} aria-hidden="true" />
         </button>
       )}
       <button
@@ -56,7 +56,7 @@ export function PurchaseButtons({
         data-tooltip={tr("Xóa")}
         onClick={() => onRemove(purchase)}
       >
-        <Trash2 size={17} aria-hidden="true" />
+        <Trash2 size={18} aria-hidden="true" />
       </button>
     </span>
   );
@@ -138,7 +138,7 @@ export function PurchaseList({
         >
           {onAdd && (
             <button type="button" className="expense-primary" onClick={onAdd}>
-              <Receipt size={17} aria-hidden="true" /> {tr("Vừa chi")}
+              <Receipt size={18} aria-hidden="true" /> {tr("Vừa chi")}
             </button>
           )}
         </EmptyState>
@@ -154,7 +154,7 @@ export function PurchaseList({
           </p>
         </div>
         <label className="purchases-search">
-          <Search size={17} aria-hidden="true" />
+          <Search size={18} aria-hidden="true" />
           <input
             type="search"
             value={query}

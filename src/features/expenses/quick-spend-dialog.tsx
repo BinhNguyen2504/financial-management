@@ -128,7 +128,7 @@ function QuickSpendForm({ frame, ...props }: Props) {
               {busy || waiting ? (
                 <LoadingSpinner />
               ) : (
-                <Save size={17} aria-hidden="true" />
+                <Save size={18} aria-hidden="true" />
               )}
               {busy
                 ? tr("Đang lưu…")

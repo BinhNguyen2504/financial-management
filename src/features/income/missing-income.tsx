@@ -70,7 +70,7 @@ export function MissingIncome({
                   key={`${row.key}/${row.month}`}
                   onClick={() => onEnter(row)}
                 >
-                  <PlusCircle size={17} aria-hidden="true" />
+                  <PlusCircle size={18} aria-hidden="true" />
                   {tr("Nhập")} {row.name} · {monthName(row.month, locale)}
                 </button>
               ))}

@@ -18,7 +18,7 @@
   margin: 8px 0 18px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   line-height: 1.65;
 }
 .page-guide-copy dt {
@@ -66,7 +66,6 @@
     margin-bottom: 12px;
   }
   .overview-widget {
-    padding: 18px;
     gap: 12px;
   }
   .page-guide {

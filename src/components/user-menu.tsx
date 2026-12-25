@@ -86,7 +86,7 @@ export function UserMenu({
         data-tooltip-placement="bottom"
         onClick={() => void reload()}
       >
-        <UserRound size={19} aria-hidden="true" />
+        <UserRound size={18} aria-hidden="true" />
       </button>
     );
   if (!user)
@@ -100,7 +100,7 @@ export function UserMenu({
         data-tooltip={tr("Đăng nhập")}
         data-tooltip-placement="bottom"
       >
-        <UserRound size={19} aria-hidden="true" />
+        <UserRound size={18} aria-hidden="true" />
         {showSignInLabel && <span data-tooltip-label>{tr("Đăng nhập")}</span>}
       </Link>
     );
@@ -143,7 +143,7 @@ export function UserMenu({
         <span className="user-trigger-name" data-tooltip-label>
           {name}
         </span>
-        <ChevronDown size={15} aria-hidden="true" className="user-chevron" />
+        <ChevronDown size={16} aria-hidden="true" className="user-chevron" />
       </button>
       {open && (
         <div id={id} className="user-popover">

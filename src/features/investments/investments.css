@@ -74,7 +74,7 @@
   max-width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   padding: 10px 12px;
@@ -149,7 +149,7 @@
   background: transparent;
   color: var(--muted);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 18px;
   min-height: 44px;
   cursor: pointer;
@@ -204,7 +204,7 @@
 .investment-metrics-more dl > div {
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .investment-metrics-more dd {
   margin: 6px 0 0;
@@ -216,7 +216,7 @@
 }
 .investment-workspace [role="tabpanel"] > .panel,
 .investment-workspace [role="tabpanel"] > .investment-card-grid {
-  margin: 24px 0;
+  margin: var(--workspace-section-gap) 0;
 }
 .investment-workspace h2 {
   font-size: var(--font-size-20);
@@ -359,8 +359,8 @@
 .investment-chart-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 24px;
-  margin: 24px 0;
+  gap: var(--workspace-section-gap);
+  margin: var(--workspace-section-gap) 0;
 }
 .investment-chart {
   min-width: 0;
@@ -451,7 +451,7 @@
 .investment-preview {
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--primary-soft);
 }
 .investment-preview p,
@@ -467,7 +467,7 @@
   margin: 20px 0;
   padding: 18px;
   background: var(--surface-2, var(--primary-soft));
-  border-radius: 14px;
+  border-radius: var(--radius-box);
 }
 .investment-history-button {
   display: block;
@@ -700,7 +700,7 @@
   gap: 12px 16px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .investment-journal-icon {
   --journal-ink: var(--badge-neutral-ink);
@@ -710,7 +710,7 @@
   align-self: start;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--journal-fill);
   color: var(--journal-ink);
 }

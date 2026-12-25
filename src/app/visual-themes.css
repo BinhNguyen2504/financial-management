@@ -553,7 +553,7 @@
   flex-direction: column;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   padding: 16px;
   background: var(--surface);
   cursor: pointer;

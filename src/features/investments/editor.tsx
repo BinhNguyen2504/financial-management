@@ -85,7 +85,7 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
               onClick={close}
               disabled={busy || uncertain}
             >
-              <X size={17} aria-hidden="true" /> {tr("Hủy")}
+              <X size={18} aria-hidden="true" /> {tr("Hủy")}
             </button>
             <button
               form={formId}
@@ -97,9 +97,9 @@ function Editor(props: Parameters<typeof useInvestmentEditor>[0]) {
               {busy ? (
                 <LoadingSpinner />
               ) : preview || direct ? (
-                <Save size={17} aria-hidden="true" />
+                <Save size={18} aria-hidden="true" />
               ) : (
-                <ScanEye size={17} aria-hidden="true" />
+                <ScanEye size={18} aria-hidden="true" />
               )}
               {busy
                 ? tr("Đang kiểm tra…")

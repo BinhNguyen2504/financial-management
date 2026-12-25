@@ -24,6 +24,7 @@ import {
   ArchiveRestore,
   Ban,
   CirclePlus,
+  Plus,
   History,
   Info,
   Pencil as EditCommandGlyph,
@@ -353,6 +354,7 @@ function AccountInvestment(
                   disabled={!view || loading}
                   onClick={() => open({ type: "transaction" })}
                 >
+                  <Plus size={18} aria-hidden="true" />
                   {tr("Ghi giao dịch")}
                 </button>
               )}
@@ -790,7 +792,7 @@ function AccountInvestment(
                                   }
                                 >
                                   <EditCommandGlyph
-                                    size={17}
+                                    size={18}
                                     aria-hidden="true"
                                   />
                                   {tr("Sửa")}
@@ -809,7 +811,7 @@ function AccountInvestment(
                                     })
                                   }
                                 >
-                                  <History size={17} aria-hidden="true" />
+                                  <History size={18} aria-hidden="true" />
                                   {tr("Mở đầu")}
                                   <span className="sr-only"> {name(c.id)}</span>
                                 </button>
@@ -827,11 +829,11 @@ function AccountInvestment(
                                 >
                                   {r?.active === false ? (
                                     <ArchiveRestore
-                                      size={17}
+                                      size={18}
                                       aria-hidden="true"
                                     />
                                   ) : (
-                                    <Archive size={17} aria-hidden="true" />
+                                    <Archive size={18} aria-hidden="true" />
                                   )}
                                   {r?.active === false
                                     ? tr("Khôi phục")

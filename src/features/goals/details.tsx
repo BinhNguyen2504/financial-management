@@ -269,7 +269,7 @@ export function GoalDetails({
                                 })
                               }
                             >
-                              <Pencil size={17} aria-hidden="true" />
+                              <Pencil size={18} aria-hidden="true" />
                             </button>
                             <button
                               className="expense-icon-button"
@@ -284,7 +284,7 @@ export function GoalDetails({
                                 })
                               }
                             >
-                              <Trash2 size={17} aria-hidden="true" />
+                              <Trash2 size={18} aria-hidden="true" />
                             </button>
                           </div>
                         ),

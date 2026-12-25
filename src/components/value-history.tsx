@@ -42,7 +42,7 @@ export function ValueChange({
   const amount = money((n < 0n ? -n : n).toString());
   return (
     <span className={`value-history-change is-${tone}`}>
-      <Icon size={15} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       <span>
         {tone === "up"
           ? tr("Tăng")

@@ -83,7 +83,7 @@ export function FundLocations({
           className="expense-secondary"
           onClick={() => onEdit({ type: "location", fundId })}
         >
-          <Plus size={17} aria-hidden="true" />
+          <Plus size={18} aria-hidden="true" />
           {tr("Thêm nơi giữ tiền")}
         </button>
       </div>
@@ -128,7 +128,7 @@ export function FundLocations({
                 aria-label={`${tr("Sửa")} ${l.name}`}
                 onClick={() => onEdit({ type: "location", id: l.id })}
               >
-                <EditCommandGlyph size={17} aria-hidden="true" />
+                <EditCommandGlyph size={18} aria-hidden="true" />
                 {tr("Sửa")}
               </button>
             </div>

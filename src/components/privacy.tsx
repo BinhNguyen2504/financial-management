@@ -83,7 +83,7 @@ export function PrivacyToggle() {
       data-tooltip={hidden ? tr("Hiện số tiền") : tr("Ẩn số tiền")}
       data-tooltip-placement="bottom"
     >
-      <Icon size={19} aria-hidden="true" />
+      <Icon size={18} aria-hidden="true" />
       <span data-tooltip-label>
         {hidden ? tr("Hiện số tiền") : tr("Ẩn số tiền")}
       </span>
@@ -163,7 +163,7 @@ export function PrivacyReveal() {
         aria-pressed={!hidden}
         onClick={scope.reveal}
       >
-        <Icon size={17} aria-hidden="true" />
+        <Icon size={18} aria-hidden="true" />
         {hidden
           ? tr("Hiện tiền trong cửa sổ này")
           : tr("Ẩn tiền trong cửa sổ này")}

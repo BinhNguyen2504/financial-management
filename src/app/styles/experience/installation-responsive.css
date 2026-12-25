@@ -20,7 +20,7 @@
 .install-steps li {
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   counter-increment: steps;
 }
 .install-steps h3::before {

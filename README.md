@@ -90,19 +90,19 @@ Phương án logo 29/10/2026: xem [ba biểu tượng và bảng so sánh](docs/
 
 ## Đọc bản kế hoạch
 
-| Tài liệu | Nội dung |
-| --- | --- |
-| [00 — Phân tích Notion](docs/00-notion-analysis.md) | Ánh xạ 13 ảnh, các vấn đề dữ liệu và thay đổi cần thiết |
-| [01 — Phạm vi và lộ trình](docs/01-product-plan.md) | Giai đoạn, phụ thuộc và điều kiện nghiệm thu |
-| [02 — Kiến trúc và công nghệ](docs/02-architecture.md) | Stack, API dùng chung và hướng iOS |
-| [03 — Mô hình dữ liệu](docs/03-data-model.md) | Sổ giao dịch, tài khoản, quỹ, đầu tư và các nguyên tắc tính |
-| [04 — UI/UX](docs/04-ux-direction.md) | Điều hướng, nhập liệu, dashboard và PWA |
-| [05 — Deploy và vận hành](docs/05-deployment.md) | Local, preview, production, sao lưu và rollback |
-| [06 — Làm rõ nghiệp vụ](docs/06-feature-discovery.md) | Mẫu mô tả tính năng và các câu hỏi còn mở |
-| [07 — Xác minh](docs/07-validation.md) | Kết quả kiểm tra thực tế và giới hạn |
-| [08 — Xử lý lỗi local](docs/08-troubleshooting.md) | Hydration do extension và lỗi Chi tiêu khi thiếu migration logo phân loại |
-| [Landing và xác thực](docs/features/landing.md) | Nội dung công khai, preview, đăng nhập và quy tắc cập nhật |
-| [10 — Dữ liệu mẫu](docs/10-sample-data.md) | Nạp mẫu theo tài khoản để review, backup và reset trước khi dùng thật |
+| Tài liệu                                               | Nội dung                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [00 — Phân tích Notion](docs/00-notion-analysis.md)    | Ánh xạ 13 ảnh, các vấn đề dữ liệu và thay đổi cần thiết                   |
+| [01 — Phạm vi và lộ trình](docs/01-product-plan.md)    | Giai đoạn, phụ thuộc và điều kiện nghiệm thu                              |
+| [02 — Kiến trúc và công nghệ](docs/02-architecture.md) | Stack, API dùng chung và hướng iOS                                        |
+| [03 — Mô hình dữ liệu](docs/03-data-model.md)          | Sổ giao dịch, tài khoản, quỹ, đầu tư và các nguyên tắc tính               |
+| [04 — UI/UX](docs/04-ux-direction.md)                  | Điều hướng, nhập liệu, dashboard và PWA                                   |
+| [05 — Deploy và vận hành](docs/05-deployment.md)       | Local, preview, production, sao lưu và rollback                           |
+| [06 — Làm rõ nghiệp vụ](docs/06-feature-discovery.md)  | Mẫu mô tả tính năng và các câu hỏi còn mở                                 |
+| [07 — Xác minh](docs/07-validation.md)                 | Kết quả kiểm tra thực tế và giới hạn                                      |
+| [08 — Xử lý lỗi local](docs/08-troubleshooting.md)     | Hydration do extension và lỗi Chi tiêu khi thiếu migration logo phân loại |
+| [Landing và xác thực](docs/features/landing.md)        | Nội dung công khai, preview, đăng nhập và quy tắc cập nhật                |
+| [10 — Dữ liệu mẫu](docs/10-sample-data.md)             | Nạp mẫu theo tài khoản để review, backup và reset trước khi dùng thật     |
 
 ## Chạy local
 
@@ -195,7 +195,6 @@ Các runner `test:db`, `test:e2e`, `test:seo` và `data:preview` tự tắt serv
 
 Mốc Chi tiêu ban đầu: **37 unit + 9 PostgreSQL + 12 browser tests**, typecheck/build và production smoke không credentials đã qua local. Các lượt xác minh mới được bổ sung tại [bằng chứng và giới hạn nghiệm thu](docs/07-validation.md). Người dùng chọn để cấu hình cloud sau.
 
-
 ## Quỹ an toàn — 19/10/2026
 
 Từ 26/11/2026, ngoài nơi giữ riêng, một danh mục tiền mặt hoặc tiền gửi của Tiết kiệm có thể **gắn vào một quỹ**: quỹ lấy theo số đang có của danh mục; giao dịch Tiết kiệm làm quỹ giảm phải được xác nhận sau cảnh báo. Form Ghi giao dịch hiện số dư khả dụng tại nơi giữ đã chọn. Xem [đặc tả Quỹ an toàn](docs/features/funds.md#nguồn-từ-tiết-kiệm-và-số-dư-khả-dụng--26112026).
@@ -237,7 +236,6 @@ Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn dùng bố c
 ## Tinh chỉnh Chi tiêu — 28/10/2026
 
 Phân loại có logo PNG giữ màu/hình gốc, hàng tên căn giữa và khoảng cách biểu tượng rõ hơn. Trường loại cố định khi sửa; tạo mới vẫn chọn Phương thức/Nhóm mục đích. Bỏ “Gồm hũ đã ngừng” sẽ ẩn hũ không hoạt động trong tháng đang chọn, kể cả còn dư; lịch sử vẫn xem được khi bật lại. Xem trước tách Tháng, Hũ, Thông tin, Trước và Sau. Các module tài chính chỉ ghi những dòng thay đổi trong cùng transaction để giảm số lượt đi tới database; tốc độ cloud cần đo riêng. Xem [đợt rà soát](docs/features/expense-feedback-2026-10-28.md).
-
 
 Chi tiêu (28/10): dialog “Phương thức và nhóm” dùng hàng gọn trên mobile; 90 emoji gợi ý và nhập một emoji riêng từ bàn phím, lưu/backup theo cùng hợp đồng. Có 27 thương hiệu chia ngân hàng/ví điện tử với logo cục bộ. Xem [đặc tả](docs/features/expenses.md#phân-loại-mobile-emoji-và-thương-hiệu--28102026); danh sách này phục vụ phân loại thủ công.
 
@@ -303,10 +301,11 @@ Nút Điều kiện khôi phục nằm cùng hàng tiêu đề và cách mô t�
 
 Mỗi sổ đọc bằng projection gọn, GET/preview dùng snapshot nhất quán. Sáu module cập nhật từ view được server xác nhận sau lưu, giữ kỳ và bộ lọc; Báo cáo tải chi tiết theo số liệu được chọn. Có timing opt-in cho API, mặc định tắt. Không cần migration/package mới. Xem [hợp đồng, số đo và giới hạn](docs/features/performance-2026-11-04.md); kết quả local không phải cam kết tốc độ online.
 
+Từ 25/12/2026, bo góc, đệm trong thẻ, khoảng cách và cỡ biểu tượng dùng chung [một bộ cỡ](docs/04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026); Mục tiêu và Báo cáo có hình ở đầu trang như các trang khác.
+
 Từ 25/12/2026, trang công khai [Dữ liệu của bạn](docs/features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026) (`/privacy`) nói rõ dữ liệu lưu ở đâu, ai xem được và cách xóa. Chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](docs/operations/delete-account.md).
 
 Từ 22/12/2026, `vercel.json` đặt function ở Singapore (`sin1`) cùng vùng với database, và bỏ tiền vào hũ hiện kết quả ngay trong lúc lưu. Xem [nguyên nhân, số đo và cách kiểm tra](docs/features/performance-2026-12-22.md).
-
 
 ## Nội dung và hướng dẫn tại chỗ — 04/11/2026
 

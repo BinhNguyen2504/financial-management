@@ -17,7 +17,7 @@ export function LanguagePicker({ compact = false }: { compact?: boolean }) {
   if (compact)
     return (
       <label className="public-language">
-        <Languages size={17} aria-hidden="true" />
+        <Languages size={18} aria-hidden="true" />
         <select
           aria-label={
             locale === "vi" ? `${t("Ngôn ngữ")} / Language` : t("Ngôn ngữ")

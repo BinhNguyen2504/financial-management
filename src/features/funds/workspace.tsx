@@ -14,7 +14,7 @@ import type { FundId } from "@/domain/funds/schema";
 import { Modal as ExpenseModal } from "@/components/modal";
 import { HelpButton, HelpPageTitle } from "@/features/help/provider";
 
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { fundNames, guides } from "./content";
@@ -72,6 +72,7 @@ export function FundsWorkspace() {
               className="expense-primary"
               onClick={() => setEditor({ type: "transaction" })}
             >
+              <Plus size={18} aria-hidden="true" />
               {tr("Ghi giao dịch")}
             </button>
             <ActionOptions>
@@ -129,7 +130,7 @@ export function FundsWorkspace() {
                   onClick={() => setEditor({ type: "configure" })}
                 >
                   {tr("Bắt đầu xây quỹ")}{" "}
-                  <ArrowRight size={17} aria-hidden="true" />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
               </div>
               <p className="fund-note">

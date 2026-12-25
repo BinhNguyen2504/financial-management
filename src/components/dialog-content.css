@@ -4,7 +4,7 @@
   max-height: calc(100dvh - 32px);
   padding: 0;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   color: var(--text);
   background: var(--surface);
   font-size: var(--text-body, 1rem);
@@ -121,7 +121,7 @@
   padding: 20px;
   margin-bottom: 24px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--canvas);
 }
 .dialog-summary > .jar-vessel {
@@ -195,7 +195,7 @@
   gap: 8px;
   padding: 8px 12px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--muted);
   font-size: var(--font-size-14);
@@ -208,7 +208,7 @@
 }
 .dialog-count {
   padding: 0 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--surface);
   font-size: var(--font-size-12);
   font-variant-numeric: tabular-nums;
@@ -241,7 +241,7 @@
   min-width: 0;
   min-height: 44px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 9px 10px;
   color: var(--text);
   background: var(--surface);
@@ -308,7 +308,7 @@
   text-align: center;
   color: var(--muted);
   border: 1px dashed var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .dialog-pagination {
   display: flex;
@@ -352,7 +352,7 @@
   ) {
   margin-top: 8px;
   padding: 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   border: 1px solid var(--border);
   background: var(--canvas);
 }
@@ -377,7 +377,7 @@
   .expense-dialog.dialog-shell {
     width: calc(100vw - 16px);
     max-height: var(--dialog-mobile-limit);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
   }
   .expense-dialog.dialog-detail,
   .expense-dialog.dialog-form {
@@ -444,7 +444,7 @@
   .dialog-data-table tr {
     padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-box);
     margin-bottom: 12px;
   }
   .dialog-data-table td {

@@ -114,7 +114,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
             )}
           </p>
           <Link className="expense-primary" href="/budgets">
-            {tr("Chăm sóc các hũ")} <ArrowRight size={17} aria-hidden="true" />
+            {tr("Chăm sóc các hũ")} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <Garden />
@@ -203,7 +203,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
               ].map(({ label, value, hint, Icon }) => (
                 <article key={label} className="metric overview-metric">
                   <span className="metric-icon">
-                    <Icon size={21} aria-hidden="true" />
+                    <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3>{label}</h3>
                   <p className="metric-value">{money(value)}</p>
@@ -226,7 +226,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
                   </h2>
                   <Link href="/budgets" className="text-link">
                     {tr("Xem tất cả")}{" "}
-                    <ArrowRight size={15} aria-hidden="true" />
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
                 {rows.slice(0, 5).map((row) => (
@@ -281,7 +281,7 @@ export function ExpenseOverview({ configured }: { configured: boolean }) {
                 </p>
                 <Link href="/budgets" className="expense-primary">
                   {!configured ? tr("Chuẩn bị không gian") : tr("Mở Chi tiêu")}
-                  <ArrowRight size={17} aria-hidden="true" />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
             </div>

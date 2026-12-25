@@ -190,7 +190,7 @@ export function ExpenseDetails({
             className="expense-secondary"
             onClick={() => onEdit({ mode: "month", row })}
           >
-            <EditActionIcon size={17} aria-hidden="true" />
+            <EditActionIcon size={18} aria-hidden="true" />
             {tr("Sửa kế hoạch tháng này")}
           </button>
         )}

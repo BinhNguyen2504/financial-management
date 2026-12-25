@@ -44,7 +44,7 @@
 .app-shell .main-figures > :first-child {
   flex: 1 1 220px;
   margin-right: 8px;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   background: var(--hero);
 }
 .app-shell .main-figures > :first-child > strong {

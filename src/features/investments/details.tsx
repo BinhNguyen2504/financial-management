@@ -165,7 +165,7 @@ export function InvestmentDetails({
                   onEdit({ type: "create", parentCategoryId: p.id })
                 }
               >
-                <Plus size={17} aria-hidden="true" />
+                <Plus size={18} aria-hidden="true" />
                 {tr("Thêm ví tiền chờ")}
               </button>
             )}
@@ -406,7 +406,7 @@ export function InvestmentTransactionDetails({
               className="expense-secondary"
               onClick={() => onEdit({ type: "revise", transaction: current })}
             >
-              <EditCommandGlyph size={17} aria-hidden="true" />
+              <EditCommandGlyph size={18} aria-hidden="true" />
               {tr("Sửa giao dịch")}
             </button>
             <button
@@ -414,7 +414,7 @@ export function InvestmentTransactionDetails({
               className="expense-secondary action-delete"
               onClick={() => onEdit({ type: "cancel", transaction: current })}
             >
-              <DeleteCommandGlyph size={17} aria-hidden="true" />
+              <DeleteCommandGlyph size={18} aria-hidden="true" />
               {tr("Hủy giao dịch")}
             </button>
           </>

@@ -33,7 +33,7 @@ export function ThemeText({ name }: { name: ThemeCopyKey }) {
 }
 
 export function ThemeIcon({
-  size = 21,
+  size = 20,
   kind = "leaf",
 }: {
   size?: number;

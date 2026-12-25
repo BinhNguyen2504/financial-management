@@ -37,7 +37,7 @@
   line-height: 1.4;
   font-weight: var(--weight-medium);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
@@ -84,7 +84,7 @@
   color: var(--accent);
   font-size: var(--font-size-14);
   line-height: 1.6;
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   overflow-wrap: anywhere;
 }
 .expense-feedback {
@@ -111,7 +111,7 @@
   background: var(--primary-soft);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-box);
   margin-bottom: 18px;
 }
 .expense-notice > button,
@@ -149,7 +149,7 @@
   flex-wrap: wrap;
   padding: 4px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   gap: 4px;
   background: var(--surface-alt);
 }
@@ -157,7 +157,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   color: var(--muted);
   background: transparent;
   font-size: var(--font-size-14);
@@ -190,7 +190,7 @@
 .expense-filter-panel {
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   margin-bottom: 20px;
 }
@@ -207,7 +207,7 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: var(--font-size-16);
 }
@@ -258,7 +258,7 @@
 .expense-table-scroll {
   max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   overflow: hidden;
 }
@@ -368,7 +368,7 @@
   font-weight: var(--weight-medium);
   line-height: 1.4;
   border: 1px solid var(--accent);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -509,7 +509,7 @@ td > .expense-funded-state {
   margin: auto;
   padding: 24px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--text);
   overflow: auto;
@@ -563,7 +563,7 @@ td > .expense-funded-state {
   padding: 16px;
   background: var(--primary-soft);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   display: grid;
   gap: 14px;
 }
@@ -864,7 +864,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 9px 11px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -931,7 +931,7 @@ td > .expense-funded-state {
   margin-top: 8px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--text);
   font-size: var(--font-size-14);
@@ -963,7 +963,7 @@ td > .expense-funded-state {
   padding: 0;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   overflow: hidden;
 }
@@ -994,7 +994,7 @@ td > .expense-funded-state {
 .expense-jar-open:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -3px;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
 }
 .expense-jar-open > svg {
   color: var(--muted);
@@ -1089,7 +1089,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--primary);
   font-variant-numeric: tabular-nums;
@@ -1103,7 +1103,7 @@ td > .expense-funded-state {
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--primary-soft);
 }
 .quick-spend-result {
@@ -1177,7 +1177,7 @@ td > .expense-funded-state {
   min-width: 48px;
   min-height: 48px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   font-size: var(--font-size-20);
 }
@@ -1208,7 +1208,7 @@ td > .expense-funded-state {
   min-height: 48px;
   padding: 8px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   cursor: pointer;
 }
@@ -1375,7 +1375,7 @@ td > .expense-funded-state {
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--primary-soft);
 }
 .record-kinds > :is(span, button) {
@@ -1384,7 +1384,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 4px 6px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--primary);
   font-size: var(--font-size-14);
@@ -1409,7 +1409,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text);
   overflow-wrap: anywhere;
@@ -1471,7 +1471,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   overflow-wrap: anywhere;
 }
@@ -1549,7 +1549,7 @@ td > .expense-funded-state {
   min-height: 44px;
   padding: 9px 12px 9px 38px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -1571,7 +1571,7 @@ td > .expense-funded-state {
   margin: 0;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   list-style: none;
 }

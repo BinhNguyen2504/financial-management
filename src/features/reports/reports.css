@@ -4,7 +4,6 @@
   gap: 24px;
   min-width: 0;
 }
-.reports-heading,
 .reports-chart-heading {
   display: flex;
   align-items: center;
@@ -12,12 +11,8 @@
   flex-wrap: wrap;
   gap: 16px;
 }
-.reports-heading h1 {
-  font-size: 28px;
-}
 .reports-heading p {
   color: var(--muted);
-  margin: 8px 0 0;
 }
 .reports-workspace .panel {
   box-shadow: none;
@@ -27,7 +22,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 20px;
+  padding: var(--card-padding);
 }
 .reports-filters > .period-current {
   align-self: end;
@@ -43,7 +38,7 @@
   min-height: 44px;
   max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   padding: 8px 12px;
@@ -59,7 +54,7 @@
 .reports-tabs button {
   flex: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   min-height: 44px;
   padding: 10px 16px;
   background: transparent;
@@ -95,7 +90,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   overflow: hidden;
   background: var(--surface);
 }
@@ -161,7 +156,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  padding: 24px;
+  padding: var(--card-padding);
 }
 .reports-card-heading {
   display: flex;
@@ -265,7 +260,7 @@
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -333,7 +328,7 @@
   margin-top: 8px;
 }
 .reports-chart {
-  padding: 24px;
+  padding: var(--card-padding);
 }
 .reports-chart h2 {
   font-size: 20px;
@@ -409,7 +404,7 @@
 }
 .panel.reports-table-section {
   min-width: 0;
-  padding: 20px;
+  padding: var(--card-padding);
   box-shadow: none;
 }
 .reports-table-heading {
@@ -431,7 +426,7 @@
 }
 .reports-table-section .column-table-scroll {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .reports-table-section table {
   width: 100%;
@@ -509,13 +504,6 @@
   .reports-metrics,
   .reports-indicators {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .reports-assets,
-  .reports-health,
-  .reports-figures,
-  .reports-chart,
-  .panel.reports-table-section {
-    padding: 16px;
   }
   .reports-heading .expense-actions {
     width: 100%;

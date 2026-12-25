@@ -94,7 +94,7 @@ export function FundLedger({
           className="expense-secondary"
           onClick={() => onEdit({ type: "transaction", fundId })}
         >
-          <Plus size={17} aria-hidden="true" />
+          <Plus size={18} aria-hidden="true" />
           {tr("Ghi giao dịch")}
         </button>
       </div>
@@ -263,7 +263,7 @@ export function FundLedger({
                       aria-label={tr("Hủy giao dịch")}
                       data-tooltip={tr("Hủy giao dịch")}
                     >
-                      <CancelEntryIcon size={17} aria-hidden="true" />
+                      <CancelEntryIcon size={18} aria-hidden="true" />
                     </button>
                   </div>
                 </article>

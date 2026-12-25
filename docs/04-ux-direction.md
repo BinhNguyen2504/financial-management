@@ -22,18 +22,18 @@ Trang ứng dụng kiểm tra Auth phía server; lỗi gián đoạn có retry. 
 
 ## Cấu trúc thông tin
 
-| Khu vực | Câu hỏi mà màn hình trả lời |
-| --- | --- |
-| Tổng quan | Hiện tôi có bao nhiêu, tháng này thế nào, cần làm gì tiếp? |
-| Thu & chi | Tiền vào/ra vì lý do gì? |
-| Ngân sách | Đã dành bao nhiêu, đã dùng bao nhiêu, còn bao nhiêu? |
-| Tài khoản | Tiền đang ở đâu, số dư có khớp thực tế? |
-| Tiết kiệm | Khoản nào đang gửi, khi nào đáo hạn, gốc/lãi ra sao? |
-| Đầu tư | Đang giữ gì, vốn và giá trị hiện tại thế nào? |
-| Quỹ an toàn | Bao nhiêu tiền đã dành cho từng loại biến cố? |
-| Mục tiêu | Đã đi được bao xa và còn thiếu bao nhiêu? |
-| Báo cáo | Điều gì thay đổi theo thời gian và vì sao? |
-| Thiết lập | Danh mục, tài khoản đăng nhập, nhập/xuất và đồng bộ |
+| Khu vực     | Câu hỏi mà màn hình trả lời                                |
+| ----------- | ---------------------------------------------------------- |
+| Tổng quan   | Hiện tôi có bao nhiêu, tháng này thế nào, cần làm gì tiếp? |
+| Thu & chi   | Tiền vào/ra vì lý do gì?                                   |
+| Ngân sách   | Đã dành bao nhiêu, đã dùng bao nhiêu, còn bao nhiêu?       |
+| Tài khoản   | Tiền đang ở đâu, số dư có khớp thực tế?                    |
+| Tiết kiệm   | Khoản nào đang gửi, khi nào đáo hạn, gốc/lãi ra sao?       |
+| Đầu tư      | Đang giữ gì, vốn và giá trị hiện tại thế nào?              |
+| Quỹ an toàn | Bao nhiêu tiền đã dành cho từng loại biến cố?              |
+| Mục tiêu    | Đã đi được bao xa và còn thiếu bao nhiêu?                  |
+| Báo cáo     | Điều gì thay đổi theo thời gian và vì sao?                 |
+| Thiết lập   | Danh mục, tài khoản đăng nhập, nhập/xuất và đồng bộ        |
 
 P0 có sidebar desktop và menu có nhãn trên màn hình nhỏ, mọi trang có URL riêng. Khi bắt đầu tác vụ hàng ngày, đánh giá bottom navigation tối đa 4–5 mục: Tổng quan, Thu chi, Thêm, Kế hoạch, Khác; dùng dữ liệu hành vi thực tế để chốt, không nhét 10 mục vào bottom bar.
 
@@ -109,11 +109,9 @@ Form mua/bán nhập giá trị còn giữ sau giao dịch và nguồn/đích v�
 
 Biểu đồ đường tài sản, cột nạp/rút hoặc kết quả, thanh cơ cấu cùng bảng số liệu thay thế. Giá trị mang tiếp có ngày/cảnh báo cũ, tháng hiện tại tạm tính. Privacy Mode áp dụng cả form, lịch sử, tooltip và trợ năng; xuất file vẫn đầy đủ. Landing bổ sung preview Đầu tư cố định, không đọc API tài chính.
 
-
 ## Bổ sung backup toàn tài khoản — 18/10/2026
 
 Sao lưu và khôi phục tập trung tại Cài đặt, thay các nút JSON rải trong module; CSV báo cáo giữ nguyên. Luồng chọn file → xem trước → xác nhận, checkbox hồ sơ mặc định tắt. Tổng quan chỉ gợi ý tài khoản trống và dẫn đến Cài đặt. Lỗi hồ sơ sau commit tài chính có nút thử lại riêng; xem [đặc tả](features/backup.md).
-
 
 ## Loading trực quan — 18/10/2026
 
@@ -121,11 +119,9 @@ Dùng vòng xoay CSS nhỏ màu theo token và giữ nguyên thông báo tiếng
 
 `LoadingStatus` là vùng `role="status"` với nội dung nguyên câu; vòng xoay trang trí có `aria-hidden`. Chỉ dùng CSS transform, không timer/animation JavaScript; `prefers-reduced-motion: reduce` giữ vòng tĩnh và chữ. Dừng trạng thái tải khi có kết quả hoặc lỗi; thử lại bật trạng thái tải mới.
 
-
 ### Rà soát tải backup và Cài đặt — 18/10/2026
 
 Cài đặt dùng hai thẻ thao tác, ưu tiên nút xuất; chọn file/xem trước/xác nhận chỉ mở khi có thể khôi phục. Lỗi nằm cạnh hành động, URL file được giữ để có liên kết Lưu file JSON, hướng dẫn cài PWA thu gọn. Giữ Zen và token hiện tại; mobile 320px xếp dọc.
-
 
 ### Căn đều thẻ Cài đặt — 18/10/2026
 
@@ -135,16 +131,13 @@ Hai thẻ Sao lưu/Khôi phục trong cùng hàng dùng grid stretch, tự bằn
 
 Điểm và nhãn tháng không dùng chung vùng focus SVG, tránh viền kéo dài từ điểm xuống trục khi bấm chuột. Tab có vòng quanh điểm hoặc viền quanh cột/lát đang đọc. Tooltip theo màu giao diện hiện tại, cho điểm tháng, từng cột nạp/rút, lát donut và hàng chú giải; hỗ trợ hover, chạm, Tab và Escape. Nội dung ghi đúng tháng/chỉ số, giá trị, tỷ trọng và trạng thái tạm tính; số thiếu/tương lai không thay bằng 0. Tooltip che số tiền theo Privacy Mode, vẫn giữ phần trăm; nằm ngoài vùng cuộn SVG để tránh bị cắt trên điện thoại.
 
-
 ## Dialog và dữ liệu dài — 18/10/2026
 
 Tóm tắt số liệu quan trọng trước, tab theo nội dung sau; giữ header và thao tác lưu/đóng tiếp cận được khi cuộn. Bảng desktop chuyển thành thẻ có nhãn trên mobile. Danh sách dài có tìm kiếm, bộ lọc theo ngữ cảnh và 20 dòng/trang. Xem trước có nhãn Trước/Sau, đọc được toàn bộ thay đổi. Dialog con quay lại parent cùng vị trí kể cả khi lưu; không làm người dùng tìm lại nội dung vừa đọc. Xem [quy chuẩn và phạm vi](features/ui-feedback.md#dialog-có-nhiều-dữ-liệu--18102026).
 
-
 ### Quay lại ứng dụng — 19/10/2026
 
 Tổng quan, Chi tiêu và Thu nhập chỉ hiện thông báo tải ở lần mở đầu, khi chưa có dữ liệu hoặc đổi năm Thu nhập. Quay lại tab giữ nguyên nội dung, bộ lọc, vị trí và bản nháp; cập nhật ngầm khi dữ liệu đã tải ít nhất 60 giây. Focus/hiển thị lại tab được gộp; chưa có mạng hoặc trang đang ẩn thì chưa tải tự động. Có mạng trở lại/đổi ngày Việt Nam được kiểm tra sớm hơn, với khoảng cách tối thiểu 5 giây. Không polling định kỳ. Thao tác lưu/thử lại/timer đổi ngày vẫn tải trực tiếp, lỗi mạng giữ dữ liệu cũ và nút thử lại có tiến trình; lỗi xác thực xóa dữ liệu khỏi view và yêu cầu đăng nhập. Tiết kiệm/Đầu tư giữ hành vi tải hiện có, chưa có cơ chế tải lại khi foreground.
-
 
 ## Vườn an toàn — 19/10/2026
 
@@ -168,7 +161,6 @@ Tinh chỉnh Tổng quan 28/10/2026: nút Đọc các chỉ số tháng nằm tr
 
 Các điểm Giải thích nằm cạnh tiêu đề và trong form, không lặp theo mọi dòng. Đóng Help bằng nút, Escape hoặc nền chỉ đóng lớp Help; giữ bản nháp, bộ lọc, scroll và focus của form cha. Ví dụ có nhãn Minh họa, không dùng số thật của tài khoản. Xem [Help](features/help.md).
 
-
 ### Tinh chỉnh Help theo phản hồi — 20/10/2026
 
 Đề mục 01–06 và mục con được đánh số; đường phân cách, khoảng trắng và khối nền làm rõ cấu trúc. Nhấn đậm từ khóa/quy tắc, dùng màu theme cho số liệu minh họa. Các khối tư duy, ví dụ, lưu ý có nhãn và biểu tượng phù hợp. Bảng trượt vào/thu về nhẹ (280/220ms), không đổi kích thước layout; reduced motion bỏ chuyển động. Giữ focus/khóa cuộn đến khi đóng xong và có timeout dự phòng.
@@ -187,7 +179,6 @@ Các luồng tạo, sửa, hủy/ngừng và khôi phục cho biết kết quả
 
 Ưu tiên tên hũ và các số tiền. Phương thức/nhóm dùng icon nhỏ cùng nhãn, không bọc như một nút lớn; biểu tượng thương hiệu tách khỏi wordmark nếu asset có hai phần. Nút tùy chọn cột đặt cạnh tiêu đề ngữ cảnh, mở panel nổi thay vì kéo dài luồng nội dung. Panel có danh sách một cột dễ quét, công tắc, thông tin luôn hiện và reset; giữ vị trí bảng khi mở/đóng. Xem [đặc tả Chi tiêu](features/expenses.md#cột-hiển-thị-và-nhận-diện-phương-thức--21102026).
 
-
 ## Trang chủ khách và thành viên — 22/10/2026
 
 Khách chưa đăng nhập có nhận diện marketing riêng được người dùng chọn: sáng, tinh tế, nền ngà `#FAF9F6`, chữ `#242420`, điểm nhấn cam đồng `#A74425`. Typography lớn, khoảng thở, thẻ tài chính tĩnh và nội dung hướng đến lợi ích; không dùng cây/nước/vàng/lửa. Trình tự lợi ích → preview → khả năng sản phẩm → câu chuyện → FAQ → CTA. Không thêm số người dùng, lời chứng thực hoặc kết quả tài chính chưa có bằng chứng.
@@ -205,7 +196,6 @@ Tab giữ nguyên nhãn trên một hàng và cuộn trong thanh khi thiếu ch�
 ### Cuộn đến nội dung — 27/10/2026
 
 Liên kết đến vị trí khác trong cùng trang và các thao tác trong dialog (mục lục Help, xem trước, phân trang, quay lại vị trí tab và đưa tới ô lỗi) cuộn mượt bằng hành vi trình duyệt. Focus dùng `preventScroll` trước khi cuộn để tránh nhảy đột ngột. `prefers-reduced-motion: reduce` giữ cuộn tức thời. Chuyển route và đóng dialog vẫn giữ quy tắc điều hướng/khôi phục vị trí hiện có.
-
 
 ## Vị trí nút thu gọn menu — 26/10/2026
 
@@ -235,7 +225,6 @@ Bố cục `illustrated-heading` tách vùng chữ/hình/thao tác, áp dụng c
 
 Email thực tế của người dùng trả mã 8 chữ số. Biểu mẫu dùng 8 ô vuông, focus ô đầu sau khi gửi/gửi lại; gõ từng số chuyển ô kế tiếp. Nhập ô cuối hoặc dán/tự điền đầy đủ mã tự xác nhận một lần, có trạng thái đang xử lý. Backspace/Delete giữ vị trí các số khác; mũi tên/Home/End chuyển ô. Lỗi giữ mã để sửa/thử lại, không tự lặp request; nút Đăng nhập vẫn hỗ trợ xác nhận thủ công. Các ô dùng token màu/font hiện có, bố cục một hàng thích ứng 320px. Xem [đặc tả OTP](features/email-otp.md).
 
-
 ## Bộ chọn ngôn ngữ trang chủ — 27/10/2026
 
 Thay thế giới hạn tiếng Việt của trang công khai trong ghi chú cũ: header có select native Tiếng Việt/English cạnh đăng nhập hoặc tài khoản, có focus rõ và thông báo xác nhận theo ngôn ngữ mới. Ở màn hình hẹp, header cho nhóm thao tác xuống hàng, không rút tên ngôn ngữ. Dịch cả landing khách/thành viên, preview, menu/footer, CTA, FAQ và nhãn truy cập; giữ bản sắc marketing/themed, VND, trạng thái tab và che tiền. Dùng chung lựa chọn với Cài đặt và login.
@@ -244,11 +233,9 @@ Thay thế giới hạn tiếng Việt của trang công khai trong ghi chú cũ
 
 Trường không thể thay đổi do quy tắc nghiệp vụ hiển thị là giá trị cố định; áp dụng cho loại phân loại Chi tiêu và loại giao dịch khi sửa Đầu tư. Nút xóa/ngừng giữ màu ngữ nghĩa ở hover/focus. Table dialog dùng căn giữa theo chiều dọc; logo và tên có khoảng cách rõ, tên dài xuống dòng. Mobile bỏ chiều rộng cố định của cột thao tác/ngày, căn nhãn với giá trị và giữ 44px cho nút. Preview Chi tiêu dùng primitive focus/cuộn chung, tách thời gian khỏi tên/chỉ tiêu. Xem [rà soát](features/expense-feedback-2026-10-28.md).
 
-
 ## Tinh chỉnh phản hồi thao tác — 28/10/2026
 
 Scrollbar menu mảnh trên nền trong suốt; menu mobile giới hạn theo chiều cao viewport và cuộn riêng. Chú thích trường bắt buộc chuyển thành “* Bắt buộc” nhỏ, căn phải; dấu sao nhãn dùng màu phụ để dành màu lỗi cho thông tin cần sửa. Toast có icon, tiêu đề ngắn, nội dung chi tiết và cạnh màu theo success/error/warning, cùng bề mặt nhẹ và nút đóng dễ bấm. Thông báo thành công dừng tự đóng trong lúc đọc bằng chuột/bàn phím. Áp dụng cùng token hiện có cho sáng/tối; giữ hướng Zen và bản nháp. Xem [quy chuẩn giao diện](features/ui-feedback.md).
-
 
 ## Bộ chọn kỳ Thu nhập — 28/10/2026
 
@@ -258,7 +245,6 @@ Thu nhập bỏ hai nút tháng trước/sau, dùng trực tiếp select Năm v�
 
 Các editor, workspace, dialog và CSS được tổ chức lại để bảo trì; thiết kế và luồng thao tác hiện tại giữ nguyên. Controller tiếp tục sở hữu draft, filter, preview và trạng thái chưa xác định kết quả lưu; không remount form để đồng bộ dữ liệu hoặc locale. Dialog stack/focus/scroll lock dùng một primitive chung; các phần của stylesheet tương tác giữ nguyên thứ tự và specificity. Quy ước source và cách kiểm hồi quy được ghi trong [hướng dẫn bảo trì](11-source-maintenance.md); các mốc UX trước vẫn là lịch sử độc lập.
 
-
 ## Dialog phân loại Chi tiêu — 28/10/2026
 
 Danh sách hai trường dùng tên bên trái và cặp thao tác bên phải ở mọi độ rộng. Bỏ nhãn “Tên/Thao tác” lặp trên từng thẻ mobile; giữ 44px cho mỗi nút, 8px giữa nút và cho tên dài xuống dòng. Bộ emoji 90 gợi ý có ô nhập emoji riêng và lỗi tại ô; tìm kiếm không xóa biểu tượng đã chọn. Chọn thương hiệu phân nhóm ngân hàng/ví, giữ logo màu gốc. Chi tiết tại [Chi tiêu](features/expenses.md#phân-loại-mobile-emoji-và-thương-hiệu--28102026).
@@ -266,7 +252,6 @@ Danh sách hai trường dùng tên bên trái và cặp thao tác bên phải �
 ## Quy tắc nhất quán — 28/10/2026
 
 Viết cho người dùng phổ thông, ưu tiên dễ đọc và thao tác được. Hai ô Năm/Tháng cùng hàng; dialog mobile tối đa 90% vùng hiển thị, giữ góc bo và cuộn riêng; menu đóng khi chạm ngoài hoặc focus đi ra. Phân cấp chữ bằng vai trò, không thu nhỏ tùy trang để né tràn. Xem [đặc tả và phạm vi](features/usability-consistency-2026-10-28.md).
-
 
 ## Responsive và nội dung phổ thông — 29/10/2026
 
@@ -320,7 +305,6 @@ Select một lựa chọn trong ứng dụng/dialog giữ HTML native nhưng chu
 
 Bộ lọc giao dịch Đầu tư dùng grid 4/2/1 cột theo vùng nội dung 900/560px, các ô cao 46px tại cỡ chữ chuẩn, căn đáy và cách 16px. Tùy chọn hiện giao dịch đã hủy ở hàng phụ cùng mép trái; checkbox 20px, chữ cách 10px và vùng nhãn bấm tối thiểu 44px. Giữ thứ tự DOM/Tab và lọc trực tiếp. Xem [đặc tả và kiểm chứng](features/select-controls-2026-11-02.md).
 
-
 ## Báo cáo chung — 02/11/2026
 
 Bộ lọc tháng/quý/năm dùng chung cho sáu tab Tổng hợp, Thu–chi, Tiết kiệm, Đầu tư, Quỹ an toàn, Mục tiêu; lựa chọn nằm trên URL. Giữ shell/font và năm chủ đề. Hướng Achromatic ledger (seed 1459982955), giữ màu/chữ sản phẩm và sidebar hiện có vì đây là màn hình trong app. Chỉ số nhóm trong một vùng, số căn phải/tabular trong bảng, bảng dài cuộn trong vùng dữ liệu. Dữ liệu thật, nhãn thiếu/tạm tính rõ; không có số tài sản ròng tổng hợp.
@@ -351,7 +335,6 @@ Giữ năm theme và quote đầy đủ, đưa minh họa nhỏ cạnh tên ch�
 
 Sau commit, màn hình dùng view đã xác nhận từ server và giữ kỳ/tab/bộ lọc; response tải cũ không ghi đè kết quả mới. Lỗi ghi chưa rõ kết quả giữ command/nháp để retry. Cài đặt gộp sự kiện trở lại trang; báo cáo chỉ tính khi phần tương ứng cần. Các con số preview cố định, không mô phỏng lưu vào tài khoản. Xem [hành vi và giới hạn](features/performance-2026-11-04.md). Ngoại lệ từ 22/12/2026: dấu **đã bỏ tiền** của hũ hiện ngay khi chạm (tính bằng cùng engine), có trạng thái đang lưu và tự trở về dữ liệu đã lưu nếu lỗi ([chi tiết](features/performance-2026-12-22.md)).
 
-
 ## Nội dung và hướng dẫn tại chỗ — 04/11/2026
 
 Các trang có phần mở rộng giải thích cách bắt đầu và đọc số liệu; Tổng quan nêu rõ việc tiếp theo, tên quỹ và nguồn thu dùng ngôn ngữ gần gũi. Xem [hợp đồng nội dung và đối chiếu tác vụ](features/friendly-content-2026-11-04.md). Không đổi API, schema, dữ liệu hoặc cách tính tiền.
@@ -361,7 +344,6 @@ Các trang có phần mở rộng giải thích cách bắt đầu và đọc s�
 Dùng tiêu đề module thật và thứ tự câu nhắn → tiêu đề → hướng dẫn → kỳ (nếu có) → số liệu. Sidebar minh họa chỉ giữ menu và một câu ngắn; giải thích nghiệp vụ thuộc hướng dẫn tùy mở. Thẻ Tổng quan có hành động Mở sang tab mẫu cùng sổ, nhãn trước số tiền và chú thích sau. Che tiền đặt ở chrome phía trên như ứng dụng thật; không thêm bộ chọn kỳ chung cho Tổng quan. Chi tiết tại [landing](features/landing.md).
 
 Rà cuối 05/11/2026: menu preview lấy thứ tự từ catalog điều hướng của app; tên truy cập nút Mở bao gồm cả hành động và tên sổ trong hai ngôn ngữ.
-
 
 ## Bố cục Mục tiêu — 05/11/2026
 
@@ -375,11 +357,9 @@ Lỗi thiếu schema logo/icon cho phép tiếp tục sửa hoặc đóng qua x�
 
 Nút thêm ví thuộc nhóm tiêu đề; tên ví và số dư dẫn mỗi hàng. Ba thao tác thường dùng chuyển thành icon 44px có tooltip hover/focus; “Thêm thao tác” gom mở đầu, sửa, lưu trữ/khôi phục thành phần mở rộng có nhãn. Escape đóng tooltip/phần mở rộng trước khi đóng dialog; điện thoại xếp thao tác dưới số dư, không ép sáu nút chữ trên một dòng. Giữ Nunito/năm theme và luồng xem trước/xác nhận. Xem [đặc tả Đầu tư](features/investments.md).
 
-
 ## Nguồn danh mục trong Mục tiêu — 05/11/2026
 
 Danh sách nguồn Đầu tư có một dòng cho mỗi danh mục, gồm tài sản và toàn bộ tiền chờ. Ghi chú giải thích hai cơ sở tính, dùng chung Việt/Anh và che tiền. Liên kết cũ được gom cùng dòng, giữ tỷ lệ từng phần; bỏ chọn rồi chọn lại dùng tổng danh mục qua xem trước/xác nhận. Không tự thay tiến độ hoặc snapshot cũ. Preview landing giữ ví dụ Mua xe dùng sổ riêng và số liệu cố định, chỉ cập nhật hướng dẫn nguồn. Xem [quy tắc](features/goals.md).
-
 
 ## Căn hàng các bước khôi phục — 05/11/2026
 
@@ -512,3 +492,25 @@ Chi tiết và giới hạn ở [đợt 9, phần B](features/ux-round-9b.md).
 - **Khối số chính ở cả sáu trang.** Tiết kiệm, Đầu tư, Quỹ và Mục tiêu dùng chung `main-figures`. Trang không có tổng hợp lệ (Mục tiêu) thì nêu một mục quan trọng nhất, không cộng các mục lại.
 - **Ghi nhanh không rời trang.** Việc ghi trong vài giây mở trên trang đang xem; chỉ chuyển trang khi việc đó cần cả trang. Thứ trông như tab thì đổi nội dung tại chỗ, không dẫn sang trang khác.
 - **Một hàng nút trên điện thoại.** Đầu Tiết kiệm, Đầu tư và Quỹ chỉ có việc hay làm nhất và "Thao tác khác", để số chính nằm cao.
+
+## Một bộ cỡ dùng chung — 25/12/2026
+
+Trước đó nút có năm kiểu bo góc, ô nhập ba kiểu, thẻ bảy kiểu, và đệm trong thẻ mỗi trang một khác. Nay mỗi vai trò có một cỡ; biến nằm ở `src/app/globals.css`. Trang giới thiệu cho khách giữ nhận diện riêng.
+
+| Thành phần                               | Quy ước                                                                                 |
+| ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| Nhãn nhỏ                                 | `--radius-small` 6px                                                                    |
+| Nút, ô nhập, tab, mục menu, ô biểu tượng | `--radius-control` 10px                                                                 |
+| Hộp trong thẻ, thông báo, bảng chọn nổi  | `--radius-box` 14px                                                                     |
+| Thẻ, khối số chính, hộp thoại            | `--radius-card` 20px                                                                    |
+| Nút dạng viên                            | `--radius-pill` 22px, nửa chiều cao 44px                                                |
+| Đệm trong thẻ                            | `--card-padding`: 24px, còn 16px từ 700px trở xuống                                     |
+| Khoảng cách giữa các khối                | `--workspace-section-gap`: 24px, còn 16px trên điện thoại; thẻ cùng loại cách nhau 16px |
+| Biểu tượng cạnh chữ trong nút            | 18px                                                                                    |
+| Biểu tượng đứng một mình, trong menu     | 20px; thanh dưới 22px                                                                   |
+| Biểu tượng trong câu, trong nhãn nhỏ     | 16px; 14px                                                                              |
+
+- **Góc trong nhỏ hơn góc ngoài:** nút 10 nằm trong hộp 14, hộp 14 nằm trong thẻ 20.
+- **Một việc một biểu tượng:** Ghi giao dịch luôn có dấu cộng; Phân loại dùng hình thẻ nhãn, không dùng chung với Cài đặt; Báo cáo dùng hình tờ báo cáo thay cho hình ngân hàng.
+- **Mọi trang tài chính có hình ở đầu trang** từ 701px, cùng cỡ 128px. Mục tiêu dùng cảnh con đường, Báo cáo dùng cảnh cân bằng, theo năm chủ đề có sẵn. Điện thoại vẫn không có hình để số liệu nằm cao.
+- Khi thêm giao diện mới, dùng biến ở trên thay vì ghi số px. Ngoại lệ: logo, hình hũ và các thanh tiến độ.

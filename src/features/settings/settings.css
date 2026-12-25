@@ -46,7 +46,7 @@
   min-height: 44px;
 }
 .settings-card {
-  padding: 1.5rem;
+  padding: var(--card-padding);
 }
 .settings-card > p {
   margin: 1rem 0;
@@ -71,7 +71,7 @@
   flex: 0 0 44px;
   height: 44px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   color: var(--primary);
 }
 .settings-actions {
@@ -94,7 +94,7 @@
 }
 .settings-workspace .settings-feedback {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   padding: 1rem;
   margin-top: 1rem;
   overflow-wrap: anywhere;
@@ -170,7 +170,7 @@
   margin-top: 1rem;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .settings-selected-file > span {
   overflow-wrap: anywhere;
@@ -214,7 +214,7 @@
 .backup-counts > div {
   padding: 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .backup-counts dt {
   font-size: var(--font-size-12);
@@ -319,7 +319,7 @@
 .restore-blockers > :is(details, .restore-module-empty) {
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   background: var(--surface);
 }
 .restore-blockers summary,
@@ -342,7 +342,7 @@
 .restore-explanation summary:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .restore-module-name {
   flex: 1 1 5rem;
@@ -517,7 +517,7 @@
   display: grid;
   gap: 6px;
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface-alt);
 }
 .settings-reset-account p,
@@ -587,7 +587,7 @@
   box-sizing: border-box;
   padding: 10px 12px;
   border: 1px solid var(--muted);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -625,7 +625,7 @@
   min-height: 44px;
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   font-size: var(--font-size-14);
   cursor: pointer;
@@ -684,9 +684,6 @@
 @media (max-width: 480px) {
   .settings-workspace {
     gap: 1.5rem;
-  }
-  .settings-card {
-    padding: 1.125rem;
   }
   .settings-section-heading p {
     font-size: var(--font-size-14);
@@ -760,7 +757,7 @@
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   color: var(--text);
   text-decoration: none;
   /* Wraps inside the pill on narrow screens or with enlarged text. */

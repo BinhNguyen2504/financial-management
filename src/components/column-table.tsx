@@ -256,7 +256,7 @@ export function ColumnPicker({
         aria-expanded={open}
         onClick={() => requestAnimationFrame(position)}
       >
-        <Columns3 size={17} aria-hidden="true" />
+        <Columns3 size={18} aria-hidden="true" />
         {tr("Cột hiển thị")}
       </button>
       <div

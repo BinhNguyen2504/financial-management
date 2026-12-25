@@ -82,7 +82,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
               disabled={busy || uncertain}
               onClick={onClose}
             >
-              <X size={17} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
               {tr("Hủy")}
             </button>
             {confirming && (
@@ -99,7 +99,7 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
                 {busy ? (
                   <LoadingSpinner />
                 ) : (
-                  <Save size={17} aria-hidden="true" />
+                  <Save size={18} aria-hidden="true" />
                 )}
                 {busy
                   ? tr("Đang lưu…")
@@ -118,9 +118,9 @@ function ExpenseEditorForm(props: Parameters<typeof useExpenseEditor>[0]) {
                 {busy ? (
                   <LoadingSpinner />
                 ) : direct ? (
-                  <Save size={17} aria-hidden="true" />
+                  <Save size={18} aria-hidden="true" />
                 ) : (
-                  <ScanEye size={17} aria-hidden="true" />
+                  <ScanEye size={18} aria-hidden="true" />
                 )}
                 {busy
                   ? direct

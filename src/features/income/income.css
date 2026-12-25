@@ -14,9 +14,9 @@
 .income-summary article,
 .income-item,
 .income-quarter-grid article {
-  padding: 20px;
+  padding: var(--card-padding);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   min-width: 0;
 }
@@ -53,7 +53,7 @@
 }
 .income-list {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 .income-item {
   display: grid;
@@ -108,7 +108,7 @@
   max-width: 240px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--text);
   background-color: var(--surface);
   font: inherit;
@@ -123,7 +123,7 @@
 .income-table-wrap {
   max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   background: var(--surface);
 }
 .income-table {
@@ -269,7 +269,7 @@
   border: 1px solid var(--border);
   background: var(--surface-alt);
   padding: 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-box);
   font-size: var(--font-size-14);
 }
 .income-preview ul {
@@ -285,7 +285,6 @@
   .income-item:has(.income-receipt) {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding: 16px;
   }
   .income-receipt {
     text-align: left;
@@ -322,8 +321,8 @@
 .income-quarter-grid article,
 .income-chart,
 .income-preview {
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 .income-table-wrap {
-  border-radius: 16px;
+  border-radius: var(--radius-box);
 }

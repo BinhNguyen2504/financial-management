@@ -34,7 +34,7 @@ export function PlannedWorkspace({ item: sourceItem }: { item: Module }) {
       <div className="module-heading illustrated-heading">
         <div className="heading-copy">
           <span className="module-icon">
-            <ModuleIcon name={item.icon} size={27} />
+            <ModuleIcon name={item.icon} size={24} />
           </span>
           <p className="eyebrow">{item.label}</p>
           <div className="status-heading planned-title">

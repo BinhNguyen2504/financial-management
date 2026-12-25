@@ -547,7 +547,7 @@ export function SavingsDetails({
                     onEdit({ type: "transaction", transaction: selectedRow.t })
                   }
                 >
-                  <EditCommandGlyph size={17} aria-hidden="true" />
+                  <EditCommandGlyph size={18} aria-hidden="true" />
                   {tr("Sửa giao dịch")}
                 </button>
                 <button
@@ -557,7 +557,7 @@ export function SavingsDetails({
                     onEdit({ type: "void", transaction: selectedRow.t })
                   }
                 >
-                  <DeleteCommandGlyph size={17} aria-hidden="true" />
+                  <DeleteCommandGlyph size={18} aria-hidden="true" />
                   {tr("Hủy giao dịch")}
                 </button>
               </>

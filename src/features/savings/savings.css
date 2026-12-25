@@ -37,7 +37,7 @@
 .savings-form select {
   min-height: 44px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   padding: 10px 12px;
@@ -65,7 +65,7 @@
   background: transparent;
   color: var(--muted);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 18px;
   min-height: 44px;
   cursor: pointer;
@@ -105,7 +105,7 @@
 }
 .savings-workspace [role="tabpanel"] > .panel,
 .savings-workspace [role="tabpanel"] > .expense-notice {
-  margin-bottom: 24px;
+  margin-bottom: var(--workspace-section-gap);
 }
 .savings-position {
   display: grid;
@@ -283,8 +283,8 @@
 .savings-chart-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: var(--workspace-section-gap);
+  margin-bottom: var(--workspace-section-gap);
 }
 .savings-chart {
   min-width: 0;
@@ -303,7 +303,7 @@
   padding: 12px 14px;
   transform: translateY(calc(-100% - 12px));
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 6px 20px #0002;
@@ -350,7 +350,7 @@
   filter: drop-shadow(0 0 2px var(--text));
 }
 .savings-chart-legend-item {
-  border-radius: 6px;
+  border-radius: var(--radius-small);
 }
 .savings-chart-legend-item[data-active] {
   background: var(--primary-soft);
@@ -446,7 +446,7 @@
 }
 .savings-form fieldset {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   padding: 16px;
   display: grid;
   gap: 14px;
@@ -466,10 +466,10 @@
   min-height: 44px;
 }
 .savings-workspace .savings-history {
-  margin-top: 24px;
+  margin-top: var(--workspace-section-gap);
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
 }
 .savings-history-toggle {
   display: flex;

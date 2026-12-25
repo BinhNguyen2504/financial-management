@@ -27,7 +27,7 @@ h1 span {
   letter-spacing: 0;
 }
 .navigation a {
-  border-radius: 13px;
+  border-radius: var(--radius-control);
   min-height: 48px;
   font-size: var(--font-size-16);
 }
@@ -58,7 +58,7 @@ h1 span {
 .metric,
 .module-card,
 .phase-card {
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--card-shadow);
 }
 .metric h3,
@@ -69,7 +69,7 @@ h1 span {
 .expense-primary,
 .expense-secondary,
 .expense-icon-button {
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 .expense-primary {
   box-shadow: 0 3px 8px var(--primary-shadow);
@@ -94,7 +94,7 @@ button:disabled {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  border-radius: 30px;
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-14);
   white-space: nowrap;
   margin-left: auto;
@@ -106,7 +106,7 @@ button:disabled {
   padding: 14px;
   border: 1px solid var(--border);
   background: var(--primary-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   display: flex;
   gap: 12px;
   align-items: center;
@@ -134,7 +134,7 @@ button:disabled {
   gap: 20px;
   padding: 32px 38px;
   border: 1px solid var(--border);
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   background: var(--primary-soft);
 }
 .welcome-garden h1 {
@@ -181,7 +181,7 @@ button:disabled {
 .metric-icon {
   display: inline-flex;
   padding: 10px;
-  border-radius: 13px;
+  border-radius: var(--radius-control);
   color: var(--primary);
   background: var(--primary-soft);
   margin-bottom: 15px;
@@ -250,7 +250,7 @@ button:disabled {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--primary-soft);
   font-size: var(--font-size-24);
   flex-shrink: 0;
@@ -278,7 +278,7 @@ button:disabled {
   color: var(--muted);
   padding: 28px;
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 .next-chapters {
   border-top: 1px solid var(--border);
@@ -333,7 +333,7 @@ button:disabled {
 .expense-form input,
 .expense-form textarea,
 .expense-form select {
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   min-height: 44px;
 }
 .expense-form input,
@@ -345,20 +345,20 @@ button:disabled {
   font-size: var(--font-size-14);
 }
 .expense-filter-panel {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 16px;
   background: var(--surface-alt);
 }
 .expense-segment {
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   padding: 4px;
 }
 .expense-segment button {
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: var(--font-size-14);
 }
 .expense-table-scroll {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
 }
 .expense-table-scroll tbody tr:nth-child(even) {
   background: color-mix(in srgb, var(--surface-alt) 32%, var(--surface));
@@ -371,10 +371,10 @@ button:disabled {
   gap: 10px;
 }
 .expense-notice {
-  border-radius: 12px;
+  border-radius: var(--radius-box);
 }
 .expense-dialog {
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 .expense-setup {
   max-width: 800px;
@@ -436,7 +436,7 @@ button:disabled {
 }
 .emoji-picker {
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   padding: 14px;
   min-width: 0;
 }
@@ -449,7 +449,7 @@ button:disabled {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   min-height: 44px;
   min-width: 44px;
 }
@@ -529,7 +529,7 @@ button:disabled {
   min-height: 44px;
   padding: 9px 6px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font-size: var(--font-size-14);
@@ -550,7 +550,7 @@ button:disabled {
 .chart-tooltip {
   padding: 12px;
   background: var(--primary-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   color: var(--text);
   font-size: var(--font-size-14);
   overflow-wrap: anywhere;
@@ -612,7 +612,7 @@ button:disabled {
   border: 1px solid var(--border);
   color: var(--muted);
   background: var(--surface);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: var(--font-size-14);
 }
 .chart-months button[aria-pressed="true"] {
@@ -699,7 +699,7 @@ button:disabled {
     grid-template-columns: 1fr;
     padding: 24px;
     gap: 0;
-    border-radius: 24px;
+    border-radius: var(--radius-card);
   }
   .welcome-garden h1 {
     font-size: var(--font-size-32);

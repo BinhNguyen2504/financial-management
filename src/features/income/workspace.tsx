@@ -127,7 +127,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
             <div>
               <div className="status-heading">
                 <h3>
-                  <Sparkles size={17} aria-hidden="true" /> {r.name}
+                  <Sparkles size={18} aria-hidden="true" /> {r.name}
                 </h3>
                 <StatusBadge tone="info" size="compact">
                   {tr("Khoản thu khác")}
@@ -287,7 +287,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                         open({ type: "create", name: tr("Lương") })
                       }
                     >
-                      <Plus size={17} aria-hidden="true" />
+                      <Plus size={18} aria-hidden="true" />
                       {tr("Thêm lương")}
                     </button>
                   )}
@@ -300,7 +300,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                     onClick={() => open({ type: "oneoff" })}
                     disabled={future}
                   >
-                    <Plus size={17} aria-hidden="true" />
+                    <Plus size={18} aria-hidden="true" />
                     {tr("Thêm khoản thu khác")}
                   </button>
                 </div>
@@ -516,9 +516,9 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                               onClick={() => open({ type: "monthly", row: r })}
                             >
                               {r.amount === null ? (
-                                <Plus size={17} aria-hidden="true" />
+                                <Plus size={18} aria-hidden="true" />
                               ) : (
-                                <Pencil size={17} aria-hidden="true" />
+                                <Pencil size={18} aria-hidden="true" />
                               )}
                               {r.amount === null
                                 ? tr("Nhập tiền")
@@ -531,7 +531,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                                 onClick={() => open({ type: "clear", row: r })}
                               >
                                 <DeleteCommandGlyph
-                                  size={17}
+                                  size={18}
                                   aria-hidden="true"
                                 />
                                 {tr("Xóa số thu")}
@@ -626,7 +626,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                                 0: rule.name,
                               })}
                             >
-                              <EditActionIcon size={17} aria-hidden="true" />
+                              <EditActionIcon size={18} aria-hidden="true" />
                               {tr("Sửa")}
                             </button>
                             {(!hasReceipts ||
@@ -651,10 +651,10 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                                 })}
                               >
                                 {hasReceipts ? (
-                                  <Archive size={17} aria-hidden="true" />
+                                  <Archive size={18} aria-hidden="true" />
                                 ) : (
                                   <DeleteCommandGlyph
-                                    size={17}
+                                    size={18}
                                     aria-hidden="true"
                                   />
                                 )}
@@ -773,7 +773,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       className="expense-secondary"
                       onClick={() => void download()}
                     >
-                      <Download size={17} aria-hidden="true" />
+                      <Download size={18} aria-hidden="true" />
                       {tr("Xuất bảng dữ liệu")}
                     </button>
                   </div>

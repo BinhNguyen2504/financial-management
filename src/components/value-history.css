@@ -14,7 +14,7 @@
   margin: 0;
   padding: 12px 12px 8px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--primary);
 }
@@ -72,7 +72,7 @@
   padding: 0;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   overflow: hidden;
 }

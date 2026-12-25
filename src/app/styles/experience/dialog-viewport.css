@@ -24,7 +24,7 @@
     height: auto;
     max-height: var(--dialog-mobile-limit);
     padding: 0;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     overflow: hidden;
   }
   .expense-dialog.dialog-shell.dialog-confirm {

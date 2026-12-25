@@ -26,7 +26,7 @@
   min-height: 40px;
   padding: 7px 10px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--muted);
   font-weight: var(--weight-strong);
@@ -46,7 +46,7 @@
   visibility: hidden;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--text);
   box-shadow:
@@ -97,7 +97,7 @@
   gap: 16px;
   min-height: 44px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   color: var(--text);
   font-weight: var(--weight-medium);
@@ -188,6 +188,6 @@
 .expense-jar-meta .expense-inactive-label {
   padding: 1px 6px;
   border: 1px dashed var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   font-weight: var(--weight-medium);
 }

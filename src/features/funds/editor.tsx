@@ -66,7 +66,7 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
               disabled={busy || uncertain}
               onClick={onClose}
             >
-              <X size={17} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
               {tr("Hủy")}
             </button>
             {mode.type === "configure" && step > 0 && !preview && (
@@ -96,9 +96,9 @@ function Editor(props: Parameters<typeof useFundEditor>[0]) {
                 {busy ? (
                   <LoadingSpinner />
                 ) : preview || direct ? (
-                  <Save size={17} aria-hidden="true" />
+                  <Save size={18} aria-hidden="true" />
                 ) : (
-                  <ScanEye size={17} aria-hidden="true" />
+                  <ScanEye size={18} aria-hidden="true" />
                 )}
                 {preview || uncertain
                   ? tr("Xác nhận lưu")

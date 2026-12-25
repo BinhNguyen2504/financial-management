@@ -51,7 +51,7 @@
   margin-bottom: 16px;
 }
 .app-shell .overview-widget {
-  padding: 18px;
+  padding: var(--card-padding);
   gap: 10px;
 }
 .app-shell .overview-widget header p {
@@ -90,7 +90,7 @@
   min-height: 44px;
   color: var(--muted);
   list-style: none;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 .navigation-planned > summary::-webkit-details-marker {
   display: none;
@@ -227,7 +227,7 @@
   .app-shell .illustrated-heading > .heading-art {
     display: none;
   }
-  .app-shell .illustrated-heading .help-page-title {
+  .app-shell .help-page-title {
     gap: 4px 8px;
   }
   /* The same text opens from the help button beside the title. */
@@ -268,7 +268,7 @@
     max-width: min(290px, calc(100vw - 40px));
     padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius-box);
     background: var(--surface);
     box-shadow: 0 6px 20px #0002;
   }
@@ -305,9 +305,6 @@
   }
   .app-shell .fund-workspace {
     gap: 16px;
-  }
-  .app-shell .fund-card {
-    padding: 16px;
   }
   .app-shell .fund-card .fund-scene {
     max-height: 128px;

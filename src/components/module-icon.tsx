@@ -3,8 +3,8 @@ import {
   Banknote,
   ChartNoAxesCombined,
   CircleHelp,
+  FileChartColumn,
   Gauge,
-  Landmark,
   ListChecks,
   PiggyBank,
   Settings2,
@@ -25,7 +25,7 @@ const icons = {
   investments: ChartNoAxesCombined,
   funds: ShieldCheck,
   goals: Target,
-  reports: Landmark,
+  reports: FileChartColumn,
   settings: Settings2,
 };
 

@@ -24,8 +24,8 @@
 }
 .overview-heading > svg,
 .overview-heading > .garden {
-  width: 88px;
-  height: 72px;
+  width: 128px;
+  height: auto;
   flex: none;
 }
 .overview-widget-grid {
@@ -40,7 +40,7 @@
 }
 .overview-widget {
   min-width: 0;
-  padding: 22px;
+  padding: var(--card-padding);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -115,7 +115,7 @@
 .overview-source-error {
   padding: 12px;
   background: var(--surface-alt);
-  border-radius: 8px;
+  border-radius: var(--radius-box);
   font-size: 14px;
 }
 .overview-source-error button {
@@ -231,7 +231,7 @@
   gap: 12px;
   padding: 12px;
   background: var(--surface-alt);
-  border-radius: 10px;
+  border-radius: var(--radius-box);
 }
 .overview-option > label {
   display: flex;
@@ -315,9 +315,6 @@
     order: 3;
   }
 
-  .overview-widget {
-    padding: 18px;
-  }
   .overview-value {
     flex-wrap: wrap;
     gap: 4px 10px;
@@ -485,7 +482,7 @@
 }
 .overview-widget-grid > [data-widget="expenses"]:first-child .overview-hero {
   padding: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--hero);
   color: var(--on-hero);
 }

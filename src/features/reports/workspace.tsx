@@ -1,4 +1,5 @@
 "use client";
+import { Garden } from "@/components/garden";
 import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
 import { MonthYearSelect } from "@/components/month-year-select";
@@ -217,12 +218,15 @@ function AccountReports({ configured }: { configured: boolean }) {
   }
   return (
     <div className="reports-workspace" onMouseDownCapture={focusPointerControl}>
-      <header className="reports-heading">
-        <div>
+      <header className="reports-heading illustrated-heading">
+        <div className="heading-copy">
           <HelpPageTitle>{t("Báo cáo")}</HelpPageTitle>
           <p>{t("Nhìn lại từng kỳ, hiểu rõ từng sổ.")}</p>
         </div>
-        <div className="expense-actions">
+        <div className="heading-art">
+          <Garden variant="balance" />
+        </div>
+        <div className="expense-actions heading-actions">
           <button
             className="expense-secondary"
             disabled={busy || !configured || selection.invalid}
@@ -232,7 +236,7 @@ function AccountReports({ configured }: { configured: boolean }) {
             {busy ? (
               <LoadingSpinner />
             ) : (
-              <RefreshCw size={17} aria-hidden="true" />
+              <RefreshCw size={18} aria-hidden="true" />
             )}
             {t("Cập nhật báo cáo")}
           </button>
@@ -243,7 +247,7 @@ function AccountReports({ configured }: { configured: boolean }) {
               disabled={!report || busy || !!error || needsLogin}
               onClick={download}
             >
-              <Download size={17} aria-hidden="true" />
+              <Download size={18} aria-hidden="true" />
               {t("Xuất bảng dữ liệu")}
             </button>
           </ActionOptions>

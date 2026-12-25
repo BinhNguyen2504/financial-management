@@ -346,7 +346,7 @@ export function HelpPanel({
                     )}
                     {item.result && (
                       <p className="help-result">
-                        <Check size={17} aria-hidden="true" />
+                        <Check size={18} aria-hidden="true" />
                         <span>
                           <HelpText text={item.result} />
                         </span>

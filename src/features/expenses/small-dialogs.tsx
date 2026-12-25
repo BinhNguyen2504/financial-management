@@ -67,7 +67,7 @@ export function RemovePurchaseDialog({
             {busy ? (
               <LoadingSpinner />
             ) : (
-              <Trash2 size={17} aria-hidden="true" />
+              <Trash2 size={18} aria-hidden="true" />
             )}
             {uncertain ? tr("Xác nhận lại") : tr("Xóa khoản chi")}
           </button>
@@ -161,7 +161,7 @@ export function FixedJarsDialog({ onClose, ...shared }: Shared) {
               {busy ? (
                 <LoadingSpinner />
               ) : (
-                <Save size={17} aria-hidden="true" />
+                <Save size={18} aria-hidden="true" />
               )}
               {uncertain ? tr("Xác nhận lưu") : tr("Lưu")}
             </button>

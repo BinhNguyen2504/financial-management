@@ -80,7 +80,7 @@ function AccountOverview({
           disabled={!configured || !vm.layoutReady}
           onClick={openCustomizer}
         >
-          <SlidersHorizontal size={17} aria-hidden="true" />
+          <SlidersHorizontal size={18} aria-hidden="true" />
           {t("Tùy chỉnh Tổng quan")}
         </button>
         {vm.loading && vm.summary && (
@@ -208,7 +208,7 @@ function AccountOverview({
         disabled={!configured || !vm.layoutReady}
         onClick={openCustomizer}
       >
-        <SlidersHorizontal size={17} aria-hidden="true" />
+        <SlidersHorizontal size={18} aria-hidden="true" />
         {t("Tùy chỉnh Tổng quan")}
       </button>
       <p className="overview-footnote">

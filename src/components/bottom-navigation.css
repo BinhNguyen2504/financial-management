@@ -15,7 +15,7 @@
   min-height: 60px;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   color: var(--text);
   text-decoration: none;
 }
@@ -34,7 +34,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--primary-soft);
   color: var(--primary);
 }
@@ -98,14 +98,14 @@
   .app-shell .mobile-menu > summary:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -3px;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
   }
   .bottom-nav-record > span:first-child {
     display: grid;
     place-items: center;
     width: 44px;
     height: 32px;
-    border-radius: 16px;
+    border-radius: var(--radius-pill);
     background: var(--primary);
     color: var(--on-primary);
   }

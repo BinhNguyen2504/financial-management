@@ -365,7 +365,7 @@ export function ExpenseEditorFields({
                 className="expense-secondary"
                 onClick={() => setClassifying(true)}
               >
-                <Plus size={17} aria-hidden="true" />
+                <Plus size={18} aria-hidden="true" />
                 {tr("Thêm nơi để tiền / nhóm")}
               </button>
               <label>
@@ -574,7 +574,7 @@ export function ExpenseEditorFields({
                 setIconKey("");
               }}
             >
-              <Tag size={17} aria-hidden="true" />
+              <Tag size={18} aria-hidden="true" />
               {tr("Dùng logo")} {suggestedBrand(name)!.name}
             </button>
           )}

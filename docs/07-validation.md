@@ -141,15 +141,15 @@ Các kiểm thử dùng production app, PostgreSQL và Auth double local cô l�
 
 Kết quả trên source local sau khi triển khai `/income`; không kết nối Supabase thật hoặc deploy.
 
-| Kiểm tra | Kết quả |
-| --- | --- |
-| `npm test` | 54 test qua: nghiệp vụ/báo cáo Thu nhập, command/retry, lỗi mạng/response, Auth/origin và hồi quy Chi tiêu |
-| `npm run test:db` | 15 test qua trên PostgreSQL 14 local, nạp cả hai migration: tiền chính xác, preview, concurrency/idempotency, rollback, RLS/FK và lịch sử bất biến |
-| `npm run test:e2e` | 22 test qua: Chromium desktop và cấu hình iPhone 13; API/DB thật local, Auth contract double local |
-| `npm run typecheck` | Qua với TypeScript strict |
-| `npm run build` | Production build thành công bằng Node 22.12.0, có route `/income` và `/api/v1/income` |
-| Production smoke | `/income` hiển thị thiết lập; API trả 503 NOT_CONFIGURED/private no-store; callback giữ đích Thu nhập và từ chối redirect ngoài app; light/dark ở 1440/375/320px không tràn ngang, không có browser exception |
-| Source | `git diff --check` qua |
+| Kiểm tra            | Kết quả                                                                                                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`          | 54 test qua: nghiệp vụ/báo cáo Thu nhập, command/retry, lỗi mạng/response, Auth/origin và hồi quy Chi tiêu                                                                                                    |
+| `npm run test:db`   | 15 test qua trên PostgreSQL 14 local, nạp cả hai migration: tiền chính xác, preview, concurrency/idempotency, rollback, RLS/FK và lịch sử bất biến                                                            |
+| `npm run test:e2e`  | 22 test qua: Chromium desktop và cấu hình iPhone 13; API/DB thật local, Auth contract double local                                                                                                            |
+| `npm run typecheck` | Qua với TypeScript strict                                                                                                                                                                                     |
+| `npm run build`     | Production build thành công bằng Node 22.12.0, có route `/income` và `/api/v1/income`                                                                                                                         |
+| Production smoke    | `/income` hiển thị thiết lập; API trả 503 NOT_CONFIGURED/private no-store; callback giữ đích Thu nhập và từ chối redirect ngoài app; light/dark ở 1440/375/320px không tràn ngang, không có browser exception |
+| Source              | `git diff --check` qua                                                                                                                                                                                        |
 
 Browser Thu nhập kiểm tra thêm/sửa/xóa số tháng và phát sinh, thay thế thay vì cộng trùng, số 0 khác chưa nhập, sửa/ngừng từ tháng giữ lịch sử, bảng và bốn kiểu biểu đồ, lọc/xuất CSV, cuộn bảng trong vùng riêng, viewport 320/375/768/1440, bàn phím/Escape, lỗi mạng giữ form, hai phiên xung đột và mất phản hồi sau commit rồi retry không tăng version/audit. Chuyển tháng 12 sang tháng 1 giữ danh mục và không sao chép tiền; tháng tương lai bị chặn ghi cả ở UI và API.
 
@@ -163,15 +163,15 @@ Chưa chạy migration cloud, email/PKCE thật, Safari/iPhone thật hoặc cà
 
 Người dùng chọn thiết lập Supabase sau. Các kết quả dưới đây là kiểm tra local; chưa gửi email thật, kết nối cloud, chạy CI trên GitHub hoặc deploy production.
 
-| Kiểm tra | Kết quả |
-| --- | --- |
-| `npm test` | 37 test qua: 31 nghiệp vụ/báo cáo, 2 origin, 4 Auth/config và gián đoạn dịch vụ |
-| `npm run test:db` | 9 test qua trên PostgreSQL 14 thật, cluster local riêng: precision, preview không ghi, retry/idempotency, sửa đồng thời, rollback, RLS/FK cùng owner, PostgREST bị chặn, snapshot bất biến |
-| `npm run test:e2e` | 12 test qua, Chromium desktop + cấu hình iPhone 13; Next.js/API/PostgreSQL thật local, Auth contract double local |
-| `npm run check` | Unit, TypeScript strict và production build đều thành công bằng Node 22.12.0 |
-| Production smoke không có credentials | `/budgets` và `/login` hiển thị thiết lập; API trả 503/no-store; callback lỗi quay về đúng origin; không tràn ngang ở 375px; không có browser exception |
-| Service worker production | Cache chỉ có offline.html; mất mạng hiển thị fallback, không cache API/tài chính |
-| Kiểm tra source | `git diff --check` qua; không có dữ liệu hoặc credentials cloud được thêm vào source |
+| Kiểm tra                              | Kết quả                                                                                                                                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`                            | 37 test qua: 31 nghiệp vụ/báo cáo, 2 origin, 4 Auth/config và gián đoạn dịch vụ                                                                                                            |
+| `npm run test:db`                     | 9 test qua trên PostgreSQL 14 thật, cluster local riêng: precision, preview không ghi, retry/idempotency, sửa đồng thời, rollback, RLS/FK cùng owner, PostgREST bị chặn, snapshot bất biến |
+| `npm run test:e2e`                    | 12 test qua, Chromium desktop + cấu hình iPhone 13; Next.js/API/PostgreSQL thật local, Auth contract double local                                                                          |
+| `npm run check`                       | Unit, TypeScript strict và production build đều thành công bằng Node 22.12.0                                                                                                               |
+| Production smoke không có credentials | `/budgets` và `/login` hiển thị thiết lập; API trả 503/no-store; callback lỗi quay về đúng origin; không tràn ngang ở 375px; không có browser exception                                    |
+| Service worker production             | Cache chỉ có offline.html; mất mạng hiển thị fallback, không cache API/tài chính                                                                                                           |
+| Kiểm tra source                       | `git diff --check` qua; không có dữ liệu hoặc credentials cloud được thêm vào source                                                                                                       |
 
 Browser tests bao gồm thêm hũ, nhập số dư, ví dụ 2,3 triệu thực chi đã xác nhận, sử dụng tích lũy, đổi bảng/biểu đồ, light/dark, reduced motion, viewport 320/375/768/1440, lỗi mạng giữ form, mất phản hồi sau khi server commit rồi retry không trùng, Escape khôi phục focus, hai phiên đăng nhập sửa xung đột, token giả/CSRF/truy cập chéo, xem năm đã chốt và backup JSON. Chuyển năm ở UI được kiểm bằng response clock giả lập; công thức chuyển dư và khóa năm còn được kiểm độc lập trong domain và PostgreSQL.
 
@@ -193,38 +193,38 @@ Ngày: 15/10/2026. Kết quả chỉ có giá trị với source local và phạ
 
 ### Kiểm tra trình duyệt P0 đã thực hiện
 
-| Nội dung | Kết quả |
-| --- | --- |
-| 10 route module | HTTP 200, đúng heading và navigation active |
-| URL gốc | Chuyển sang `/overview` |
-| URL không tồn tại | HTTP 404 và nội dung phù hợp |
-| Tổng quan ở 1440×1000, 1024×768, 768×1024, 375×812, 320×700, 812×375 | Không tràn ngang toàn trang |
-| 9 trang module còn lại tại 375×812, cả light/dark | Không tràn ngang toàn trang |
-| Menu mobile | Mở, chuyển sang Mục tiêu, đóng và cập nhật trang hiện tại |
-| Bàn phím | Tab đến skip link, Enter chuyển focus vào main |
-| Theme và motion | Smoke check light/dark và reduced motion |
-| Contrast các token chính | Body, muted/surface, primary/primary-soft, banner đều ≥4,5:1 trong light/dark; chưa phải audit WCAG toàn diện |
-| Manifest và icon | `standalone`, start URL đúng, icon thường/maskable/Apple trả 200 |
-| Service worker | Đăng ký trên bản production; response `sw.js` có no-store |
-| Cache PWA | Cache của app chỉ chứa `/offline.html` |
-| Mất mạng | Điều hướng hiển thị trang dự phòng; bật mạng và chọn thử lại về tổng quan |
-| JavaScript | Không có uncaught browser exception trong lượt kiểm tra |
-| Tài liệu | 9 Markdown gồm README và 8 tài liệu; không phát hiện link nội bộ hỏng hoặc trailing whitespace trong tập đã rà |
+| Nội dung                                                             | Kết quả                                                                                                        |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 10 route module                                                      | HTTP 200, đúng heading và navigation active                                                                    |
+| URL gốc                                                              | Chuyển sang `/overview`                                                                                        |
+| URL không tồn tại                                                    | HTTP 404 và nội dung phù hợp                                                                                   |
+| Tổng quan ở 1440×1000, 1024×768, 768×1024, 375×812, 320×700, 812×375 | Không tràn ngang toàn trang                                                                                    |
+| 9 trang module còn lại tại 375×812, cả light/dark                    | Không tràn ngang toàn trang                                                                                    |
+| Menu mobile                                                          | Mở, chuyển sang Mục tiêu, đóng và cập nhật trang hiện tại                                                      |
+| Bàn phím                                                             | Tab đến skip link, Enter chuyển focus vào main                                                                 |
+| Theme và motion                                                      | Smoke check light/dark và reduced motion                                                                       |
+| Contrast các token chính                                             | Body, muted/surface, primary/primary-soft, banner đều ≥4,5:1 trong light/dark; chưa phải audit WCAG toàn diện  |
+| Manifest và icon                                                     | `standalone`, start URL đúng, icon thường/maskable/Apple trả 200                                               |
+| Service worker                                                       | Đăng ký trên bản production; response `sw.js` có no-store                                                      |
+| Cache PWA                                                            | Cache của app chỉ chứa `/offline.html`                                                                         |
+| Mất mạng                                                             | Điều hướng hiển thị trang dự phòng; bật mạng và chọn thử lại về tổng quan                                      |
+| JavaScript                                                           | Không có uncaught browser exception trong lượt kiểm tra                                                        |
+| Tài liệu                                                             | 9 Markdown gồm README và 8 tài liệu; không phát hiện link nội bộ hỏng hoặc trailing whitespace trong tập đã rà |
 
 Ảnh chụp local (được loại khỏi Git/deploy): [desktop](../artifacts/overview-desktop.png), [mobile](../artifacts/overview-mobile.png), [dark](../artifacts/overview-dark.png). Kiểm tra bằng Chromium desktop với viewport giả lập không thay thế kiểm tra Safari/iPhone hoặc cài đặt PWA trên thiết bị thật.
 
 ### Phạm vi lịch sử P0 (trước module Chi tiêu)
 
-| Nội dung | Trạng thái |
-| --- | --- |
-| Source, tài liệu, shell và PWA nền | Có trong workspace |
-| Cloud Auth/DB và RLS | Chưa triển khai |
-| Thu chi, đầu tư, công thức và đồng bộ | Chưa triển khai |
+| Nội dung                                  | Trạng thái                                            |
+| ----------------------------------------- | ----------------------------------------------------- |
+| Source, tài liệu, shell và PWA nền        | Có trong workspace                                    |
+| Cloud Auth/DB và RLS                      | Chưa triển khai                                       |
+| Thu chi, đầu tư, công thức và đồng bộ     | Chưa triển khai                                       |
 | Unit/integration test nghiệp vụ tài chính | Sẽ xây cùng tính năng, hiện chưa có nghiệp vụ để test |
-| GitHub CI | Có workflow; chưa có bằng chứng chạy từ GitHub |
-| Vercel/Supabase production | Chưa tạo hoặc deploy |
-| PWA cài thực tế trên iPhone/Android | Cần thử trên thiết bị thật sau khi có HTTPS |
-| App iOS | Chỉ có định hướng kiến trúc |
+| GitHub CI                                 | Có workflow; chưa có bằng chứng chạy từ GitHub        |
+| Vercel/Supabase production                | Chưa tạo hoặc deploy                                  |
+| PWA cài thực tế trên iPhone/Android       | Cần thử trên thiết bị thật sau khi có HTTPS           |
+| App iOS                                   | Chỉ có định hướng kiến trúc                           |
 
 Không dùng ảnh Notion làm fixture/seed tài chính; không sao chép ảnh vào public assets. Không có test mock nào được dùng để tuyên bố backend đang online.
 
@@ -238,20 +238,20 @@ Kiến trúc/roadmap được cập nhật cho Flutter/Dart; tài liệu deploy 
 
 Đã triển khai và kiểm chứng local trên source hiện tại, gồm cả module Thu nhập đã có. Cloud thật và deploy vẫn chưa được thực hiện.
 
-| Kiểm tra | Kết quả |
-| --- | --- |
-| Unit (`npm test`) | 62 tests qua, gồm metadata emoji, khóa năm, giữ nguyên tiền và gộp donut chính xác với BigInt/số lớn |
-| PostgreSQL (`npm run test:db`) | 16 tests qua; emoji lưu/đọc lại, idempotency và input tài chính giữ nguyên |
-| Browser (`npm run test:e2e`) | 30 tests qua trên desktop và mobile giả lập, gồm toàn bộ regression Thu nhập/Chi tiêu |
-| Typecheck | Qua `next typegen` và TypeScript strict |
-| Production build | Qua với Next.js 16.4.1, Nunito Latin/tiếng Việt qua next/font |
-| Privacy Mode | Nhớ lựa chọn, không lóe số khi tải lại, che số trong bảng/tooltip/accessibility tree; form hiện riêng và che lại khi blur/visibilitychange |
-| Storage bị chặn | Nút ẩn/hiện tiếp tục hoạt động trong phiên |
-| Emoji | Gợi ý theo tên, chọn khi tạo, đổi qua preview/command, phiên đăng nhập độc lập đọc lại đúng; không đổi tiền |
-| Responsive/a11y | Sáng/tối, reduced motion, viewport 375/768/1440, zoom 200%, thao tác bàn phím; regression Chi tiêu còn kiểm 320px |
-| Contrast token chữ | Các cặp text/surface, muted/canvas, primary/primary-soft, on-primary/primary, accent/accent-soft đều ≥4,5:1 ở sáng/tối; chưa phải audit WCAG toàn diện |
-| Tổng quan | API Chi tiêu thật trong test local; phân biệt đăng nhập, chưa có hũ, lỗi mạng/retry; không dựng số tài sản ròng |
-| Production PWA local | Cache `fm-offline-v2` chỉ có `/offline.html`; mất mạng mở trang Zen, kết nối lại trở về Tổng quan; không có pageerror trong lượt smoke |
+| Kiểm tra                       | Kết quả                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit (`npm test`)              | 62 tests qua, gồm metadata emoji, khóa năm, giữ nguyên tiền và gộp donut chính xác với BigInt/số lớn                                                   |
+| PostgreSQL (`npm run test:db`) | 16 tests qua; emoji lưu/đọc lại, idempotency và input tài chính giữ nguyên                                                                             |
+| Browser (`npm run test:e2e`)   | 30 tests qua trên desktop và mobile giả lập, gồm toàn bộ regression Thu nhập/Chi tiêu                                                                  |
+| Typecheck                      | Qua `next typegen` và TypeScript strict                                                                                                                |
+| Production build               | Qua với Next.js 16.4.1, Nunito Latin/tiếng Việt qua next/font                                                                                          |
+| Privacy Mode                   | Nhớ lựa chọn, không lóe số khi tải lại, che số trong bảng/tooltip/accessibility tree; form hiện riêng và che lại khi blur/visibilitychange             |
+| Storage bị chặn                | Nút ẩn/hiện tiếp tục hoạt động trong phiên                                                                                                             |
+| Emoji                          | Gợi ý theo tên, chọn khi tạo, đổi qua preview/command, phiên đăng nhập độc lập đọc lại đúng; không đổi tiền                                            |
+| Responsive/a11y                | Sáng/tối, reduced motion, viewport 375/768/1440, zoom 200%, thao tác bàn phím; regression Chi tiêu còn kiểm 320px                                      |
+| Contrast token chữ             | Các cặp text/surface, muted/canvas, primary/primary-soft, on-primary/primary, accent/accent-soft đều ≥4,5:1 ở sáng/tối; chưa phải audit WCAG toàn diện |
+| Tổng quan                      | API Chi tiêu thật trong test local; phân biệt đăng nhập, chưa có hũ, lỗi mạng/retry; không dựng số tài sản ròng                                        |
+| Production PWA local           | Cache `fm-offline-v2` chỉ có `/offline.html`; mất mạng mở trang Zen, kết nối lại trở về Tổng quan; không có pageerror trong lượt smoke                 |
 
 Bộ browser dùng PostgreSQL cô lập và Auth double local, không dùng tài khoản/credentials cloud và không gửi email thật. Viewport mobile giả lập không thay thế Safari/iPhone thật. Privacy Mode chỉ thay cách trình bày; backup JSON và CSV vẫn chứa dữ liệu đầy đủ. Bộ cũ đã kiểm chốt năm/backup và CSV qua API.
 
@@ -263,12 +263,12 @@ Bộ browser dùng PostgreSQL cô lập và Auth double local, không dùng tài
 
 Playwright MCP được gọi trực tiếp trên bốn browser profile; đây là giả lập thiết bị bằng trình duyệt, không phải thiết bị vật lý:
 
-| Profile | Viewport | Bố cục sáng/tối trên 7 trang | Tương tác hồ sơ |
-| --- | --- | --- | --- |
-| Firefox desktop | 1024×768, 1440×900, 1920×1080 | 42 tổ hợp qua | 19 bước qua |
-| Android Chromium | 320×700, 412×915, 823×412 | 42 tổ hợp qua | 19 bước qua |
-| iPhone WebKit | 320×700, 393×852, 667×375 | 42 tổ hợp qua | 19 bước qua |
-| iPad WebKit | 834×1194, 1194×834 | 28 tổ hợp qua | 19 bước qua |
+| Profile          | Viewport                      | Bố cục sáng/tối trên 7 trang | Tương tác hồ sơ |
+| ---------------- | ----------------------------- | ---------------------------- | --------------- |
+| Firefox desktop  | 1024×768, 1440×900, 1920×1080 | 42 tổ hợp qua                | 19 bước qua     |
+| Android Chromium | 320×700, 412×915, 823×412     | 42 tổ hợp qua                | 19 bước qua     |
+| iPhone WebKit    | 320×700, 393×852, 667×375     | 42 tổ hợp qua                | 19 bước qua     |
+| iPad WebKit      | 834×1194, 1194×834            | 28 tổ hợp qua                | 19 bước qua     |
 
 Tổng cộng 154 tổ hợp bố cục: `/overview`, `/income`, `/budgets`, `/profile`, `/settings`, `/goals`, `/login`; không phát hiện tràn ngang hoặc pageerror trong lượt cuối. Kiểm tra kích thước/căn hàng bộ chọn tháng, menu avatar nằm trong viewport, Escape đóng menu; bật reduced motion. Rà thêm tên dài ở 320px và zoom 200% trên Firefox desktop 1440px.
 
@@ -277,7 +277,6 @@ Tổng cộng 154 tổ hợp bố cục: `/overview`, `/income`, `/budgets`, `/p
 Regression sau khi sửa: **65 unit, 16 PostgreSQL và 38 browser tests** qua. Typecheck và production build Next.js 16.4.1 cũng qua. Browser gồm cả dữ liệu thực trong PostgreSQL local, báo cáo, Privacy Mode, emoji, xung đột giữa các phiên và auth/CSRF/owner boundaries của Thu nhập/Chi tiêu.
 
 Bằng chứng local (artifacts được loại khỏi Git/deploy): [kết quả MCP](../artifacts/mcp-ui-results.json), [script bố cục](../artifacts/mcp-ui-audit.js), [script tương tác](../artifacts/mcp-profile-journey.js), [hồ sơ desktop](../artifacts/mcp-profile-desktop-final.png), [hồ sơ iPhone](../artifacts/mcp-profile-iphone-final.png). Dùng Auth double và PostgreSQL cô lập; chưa xác minh Supabase cloud hoặc bản deploy.
-
 
 ## Tiết kiệm — 17/10/2026
 
@@ -293,7 +292,6 @@ Triển khai `/savings`, API v1, migration PostgreSQL/RLS, lịch sử liên t�
 
 Bằng chứng local: [desktop](../artifacts/savings-desktop.png), [mobile](../artifacts/savings-mobile.png), [WebKit iPhone](../artifacts/savings-webkit.png), [baseline chưa hydration](../artifacts/prehydration-before/). Các artifact chứa dữ liệu giả; CSV/JSON xuất đầy đủ, Privacy Mode chỉ che giao diện. Chưa áp dụng migration Tiết kiệm trên Supabase cloud, chưa deploy và chưa xác minh iPhone vật lý. Không dùng kết quả local để khẳng định cloud đã sẵn sàng.
 
-
 ## Bộ mẫu Tiết kiệm và reset toàn ứng dụng — 17/10/2026
 
 - Bộ mẫu bổ sung dựa trên `Notion/saving.png`: 6 danh mục, 9 đợt vàng, 46 giao dịch, 3 sổ tiền gửi, 1 sổ sắp đáo hạn và đủ giá để tính tổng (có giá cũ để review cảnh báo). Số lượng/đơn vị/ngày/lãi là dữ liệu minh họa có nhãn. Gốc Techcombank 100 triệu và sáu giá vốn cộng 62,2 triệu tham khảo ảnh.
@@ -307,12 +305,12 @@ Bằng chứng local: [desktop](../artifacts/savings-desktop.png), [mobile](../a
 
 Môi trường: Node 22.12.0, PostgreSQL local cô lập, Next.js 16.4.1. Unit/persistence dùng nghiệp vụ thực và role `expense_api`/RLS; browser dùng production build cùng Auth contract double local. Không dùng kết quả này để khẳng định Supabase cloud hoặc iPhone vật lý đã sẵn sàng.
 
-| Kiểm tra | Kết quả |
-|---|---|
-| `npm run check` | **124/124 unit tests**, typecheck và production build qua |
-| `npm run test:db` | **39/39 tests** trên 7 file qua; có ledger Đầu tư, định giá/revision và seed preview đọc lại qua runtime RLS |
+| Kiểm tra                                                                | Kết quả                                                                                                                  |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run check`                                                         | **124/124 unit tests**, typecheck và production build qua                                                                |
+| `npm run test:db`                                                       | **39/39 tests** trên 7 file qua; có ledger Đầu tư, định giá/revision và seed preview đọc lại qua runtime RLS             |
 | `TEST_WEBKIT=1 npm run test:e2e -- investments.spec.ts landing.spec.ts` | **39/39 browser tests** qua: 13 ca mỗi cấu hình desktop Chromium, Chromium mô phỏng điện thoại và WebKit mô phỏng iPhone |
-| Source | `git diff --check` qua |
+| Source                                                                  | `git diff --check` qua                                                                                                   |
 
 Đã kiểm tra mở đầu, mua cộng phí vào vốn, bán một phần và toàn bộ, mất toàn bộ vốn, vốn 0/ROI không có, tiền chờ không ROI, sửa/hủy/định giá có lịch sử, thứ tự gốc cùng ngày, chặn số dư âm và kiểm lại mốc lưu trữ sau khi sửa quá khứ. Ví dụ bán 30 triệu, vốn bán 25 triệu, phí/thuế 200 nghìn cho tiền ròng 29,8 triệu và lãi đã chốt 4,8 triệu.
 
@@ -335,7 +333,6 @@ Preview review 18/10: đã mở phiên production local riêng bằng `npm run d
 
 Catalog, landing và preview minh họa đã rà soát: dữ liệu public tiếp tục cố định, không lấy bộ tài khoản này. README, hướng dẫn sample và đặc tả module cập nhật trạng thái/cách nạp; không coi chuẩn bị file hoặc kiểm thử local là cloud apply/deploy.
 
-
 ## Backup toàn tài khoản và chuyển sang tài khoản mới — 18/10/2026
 
 - `npm run check` trên Node 22.12.0: **133/133 unit tests**, typecheck và production build qua. Typecheck được chạy lại sau cập nhật test cuối.
@@ -346,7 +343,6 @@ Catalog, landing và preview minh họa đã rà soát: dữ liệu public tiế
 - Bộ browser dùng production build trong thư mục cô lập và Auth double; không có tài khoản/ghi dữ liệu cloud. Không chạy reset, không áp dụng migration mới trên cloud và không deploy. Chưa xác minh thiết bị iPhone thật hoặc giới hạn file của hosting; cần đủ migration bốn module và `202610180002_data_imports.sql`, rồi kiểm `DATA_BACKUP_MAX_BYTES` theo môi trường trước phát hành.
 
 Đã rà soát/cập nhật module catalog, landing copy và preview minh họa, README, đặc tả backup và các tài liệu tính năng/kiến trúc/dữ liệu/UX/triển khai liên quan. Các mốc kiểm chứng cũ được giữ nguyên.
-
 
 ## Hydration và loading trực quan — 18/10/2026
 
@@ -360,7 +356,6 @@ Catalog, landing và preview minh họa đã rà soát: dữ liệu public tiế
 
 Đã rà soát catalog, landing copy và preview: tên/trạng thái module, khả năng tài chính và dữ liệu minh họa cố định phù hợp; không thêm loading giả cho thao tác preview. README, tài liệu UX, đặc tả phản hồi giao diện, landing và troubleshooting cập nhật cùng source; giữ các mốc kiểm chứng trước.
 
-
 ## Sửa lỗi tải backup và UI/UX Cài đặt — 18/10/2026
 
 - Đọc chỉ schema trên database đang cấu hình xác nhận đủ phần Đầu tư nhưng thiếu `data_imports`. Regression ban đầu tái hiện lỗi `SCHEMA_NOT_READY` khi chỉ thiếu bảng biên nhận; sau sửa, export/status không phụ thuộc bảng này, import vẫn trả `IMPORT_NOT_READY`. `npm run test:db`: **52/52 tests** qua, gồm export đủ 28 bảng trong trạng thái thiếu migration import; kiểm tra dữ liệu tài chính thiếu vẫn fail đóng.
@@ -370,7 +365,6 @@ Catalog, landing và preview minh họa đã rà soát: dữ liệu public tiế
 - Playwright MCP Firefox sạch và iPhone WebKit giả lập đều nhận sự kiện download, `failure: null` và liên kết lưu trực tiếp còn dùng được. Đã xem ảnh desktop, iPhone và 320px dark/reduced-motion; không tràn ngang. Ảnh `artifacts/settings-after-desktop.png`, `artifacts/settings-after-iphone.png`, `artifacts/settings-after-320-dark.png`. Không thay cho thiết bị thật.
 - `npm run check` bản cuối: **133/133 unit tests**, typecheck và production build qua. `git diff --check` qua. Đã rà soát/cập nhật README, catalog, landing/preview, đặc tả backup, kiến trúc, UX và deployment; giữ các mốc cũ.
 - Khởi động source hiện tại tại `http://127.0.0.1:3000`; `/settings` trả 307 đến login khi chưa có phiên, giữ nguyên boundary xác thực. Bản preview sao chép cũ không tự nhận thay đổi của source hiện tại.
-
 
 ### Căn đều hai thẻ Cài đặt — 18/10/2026
 
@@ -383,7 +377,6 @@ Trình duyệt Firefox local tái hiện lệch đáy 28,9px ban đầu và 152p
 - `TEST_WEBKIT=1 npm run test:e2e -- savings.spec.ts`: **18/18** qua trên Chrome desktop, Chrome mobile và WebKit mô phỏng iPhone. Thêm **2/2** bài tooltip trên Firefox desktop và WebKit desktop với config tạm trong artifacts, cùng production app local. Không có page errors trong bài tooltip.
 - Bài mới kiểm click/tap, hover từng lát thật theo tọa độ để phát hiện tooltip chặn phần bên dưới, số tiền từng cột, nhóm Khác, Tab/focus ring, Escape cả khi hover, Privacy Mode, đổi phân bố, tháng tương lai và hai nơi Tổng quan/Báo cáo. Kiểm không tràn ngang và tooltip nằm trong viewport ở 320px/844px ngang, light/dark và reduced motion; có ảnh `artifacts/savings-point-tooltip-desktop.png`, `artifacts/savings-allocation-tooltip-firefox.png`, `artifacts/savings-chart-320-mobile.png`.
 - Đã rà/cập nhật catalog, landing copy, preview cố định, README, đặc tả Tiết kiệm và UX; preview public tiếp tục không đọc API tài chính. Toàn bộ kiểm chứng dùng PostgreSQL/Auth double local cô lập, không ghi dữ liệu cloud; chưa deploy hoặc kiểm trên thiết bị vật lý. Giữ nguyên các mốc kiểm chứng trước đó.
-
 
 ## Dialog và khả năng đọc dữ liệu — 19/10/2026
 
@@ -398,7 +391,6 @@ Triển khai bắt đầu ngày 18/10: Thu nhập, Chi tiêu, Tiết kiệm và 
 - Bộ toàn ứng dụng còn kiểm auth/landing, backup, hồ sơ, loading/lỗi mạng, xung đột phiên bản, riêng tư, biểu đồ và tooltip Tiết kiệm. Log gốc: `artifacts/dialog-validation.log`; log chạy lại: `artifacts/dialog-zen-validation.log`.
 - Đã rà soát/cập nhật README, catalog, landing copy, preview minh họa cố định, UX và đặc tả bốn module. Preview không đọc API tài chính. Không thay API/schema/công thức nghiệp vụ; toàn bộ kiểm chứng dùng PostgreSQL/Auth double local cô lập, không ghi/reset cloud, chưa deploy hoặc kiểm trên thiết bị vật lý.
 
-
 ## Cập nhật ngầm khi quay lại ứng dụng — 19/10/2026
 
 Tổng quan, Chi tiêu và Thu nhập giữ nội dung khi đã có dữ liệu; quay lại trong 60 giây từ lần đọc thành công không tạo request mới. Sự kiện focus/visibilitychange/online được gộp, bỏ qua khi còn request hoặc trang ẩn/offline; reconnect/đổi ngày Việt Nam có thể đọc sớm hơn, tối thiểu 5 giây giữa các lần tải tự động. Gợi ý khôi phục dùng cùng chính sách. Lần mở đầu/đổi năm Thu nhập vẫn tải có phản hồi; lưu, retry và timer đổi ngày vẫn đọc server ngay.
@@ -410,7 +402,6 @@ Tổng quan, Chi tiêu và Thu nhập giữ nội dung khi đã có dữ liệu;
 - Lượt đầu có 8 lỗi ở selector mới (tên hũ có emoji trang trí, alert của Next route announcer); đã đổi sang tên truy cập của nút và giới hạn alert trong main, rồi chạy lại toàn bộ trên source cuối. Không dùng kết quả lượt đầu để coi các ca đó đã qua.
 - Đã xem ảnh Chi tiêu desktop sáng/mobile tối khi request ngầm còn chờ; ảnh `background-refresh.png` ở `artifacts/browser/foreground-refresh--budget-f8ca6-ut-loading-or-layout-shifts-{desktop,mobile}/`. Các kiểm loading còn kiểm cả hai theme, reduced motion và xoay ngang.
 - Đã rà soát catalog, copy landing và preview cố định; khả năng tài chính/trạng thái module không đổi. Cập nhật README, kiến trúc, UX và đặc tả Thu nhập/Chi tiêu/phản hồi giao diện/landing. Toàn bộ bằng chứng dùng PostgreSQL và Auth double local cô lập; không ghi cloud, chưa deploy hoặc kiểm thiết bị vật lý.
-
 
 ## Fund — Vườn an toàn tài chính — 19/10/2026
 
@@ -534,7 +525,6 @@ Chưa triển khai cloud/deployment hoặc kiểm chứng Supabase Auth thật/t
 
 Toàn bộ kiểm chứng mới dùng production build, PostgreSQL và Auth contract double local với dữ liệu tổng hợp; mobile là mô phỏng. Không ghi/reset cloud, không deploy hoặc xác minh Auth thật/thiết bị vật lý. Không đổi brand key, schema hay công thức tài chính; đợt tinh chỉnh này không cần migration mới.
 
-
 ## Bổ sung Vàng — Kim ngân — 21/10/2026
 
 Mở rộng chủ đề trình duyệt thành Khu vườn/Dòng nước/Kim ngân, giữ cùng Sáng/Tối/Theo hệ thống. Kim ngân có token sáng/tối, tám cảnh SVG, ba cảnh Quỹ theo tỷ lệ, lời dẫn/icon và offline. Không thay đổi schema/API, cách tính số tiền, backup, logo thương hiệu hay emoji người dùng. Chỉ Lửa ấm/Đất lành còn là định hướng chưa triển khai; ghi nhận Kim ngân trong phần validation trước là lịch sử trước lần bổ sung này.
@@ -567,7 +557,6 @@ Bằng chứng local trên Node 22.12.0, Next.js 16.4.1, PostgreSQL tạm và Au
 
 Đã rà/cập nhật catalog, landing copy, preview minh họa cố định, README, kiến trúc UX và đặc tả Chi tiêu/Thu nhập/Tiết kiệm/Đầu tư/Quỹ/Hồ sơ/backup/phản hồi giao diện. Preview không gọi API tài chính, trạng thái triển khai module và schema/API tài chính không đổi. Kết quả trên là local và trình duyệt mô phỏng; chưa kiểm trên Supabase Auth/cloud thật hoặc thiết bị vật lý. Những lỗi ở hai lượt browser ban đầu là giả định của test đã được sửa và kiểm riêng; không diễn giải các lượt đó thành một lần chạy toàn bộ không lỗi.
 
-
 ## Bổ sung Đỏ — Lửa ấm — 22/10/2026
 
 Thêm `fire` vào danh sách theme dùng chung, bộ chọn bốn thẻ (hai cột desktop/tablet, một cột dưới 561px), token sáng/tối, lời dẫn/icon, tám cảnh SVG và ba cảnh Quỹ. Theme dùng đỏ gạch/san hô, lửa/đèn lồng/than hồng và núi lửa tĩnh cách điệu. Không có hoạt ảnh nền lặp; giữ tỷ lệ Quỹ, mốc tiến độ, giới hạn hình, che tiền, bản nháp, thuật ngữ tài chính, logo, emoji và token cảnh báo/lỗi. Cache offline lên `fm-offline-v5`, vẫn chỉ chứa fallback HTML. Không thêm API, schema, đồng bộ tài khoản hoặc trường backup.
@@ -594,6 +583,7 @@ Phạm vi: landing marketing độc lập theme cho khách tại `/`, giữ land
 - Đã rà/cập nhật catalog, landing hai nhóm, preview, README, kiến trúc, UX, đặc tả landing/theme và ảnh Open Graph. Giữ nguyên lịch sử validation trước đó.
 
 Giới hạn: tất cả là local production build và PostgreSQL/Auth contract double; mobile/WebKit là mô phỏng, không phải thiết bị vật lý hay Supabase Auth/PKCE thật. `/` trả marketing trong HTML ban đầu và khi không có JavaScript; provider có user thì chuyển sang bản thành viên. Không deploy, không ghi dữ liệu cloud.
+
 - Hồi quy đầy đủ trên bản chụp cố định: `visual-themes.spec.ts funds.spec.ts --grep 'theme|identit|preferences|real progress'`: **46 đạt, 2 bỏ qua / 48 ca**, log `artifacts/fire-theme-snapshot-browser.log`. Mỗi engine đi qua tám tổ hợp theme × sáng/tối, 12 workspace, Help, dialog, biểu đồ và settings 320/768/1440px; phục hồi viewport thiết bị ở đầu mỗi tổ hợp. Có tám ca Quỹ Gold/Fire trên bốn cấu hình, kiểm 0/25/50/75%, vượt mục tiêu (hình 100%, số 200%), riêng tư và giảm chuyển động. Đây là hồi quy bản chụp với landing trước refactor; không diễn giải nó thành một lượt 48 ca trên landing marketing cuối.
 - `artifacts/fire-theme-validation-source.json` ghi source, hai public-file overlay và hash kiểm chứng: 11 file triển khai theme/Quỹ/offline không đổi qua các lượt kiểm tra. Tích hợp landing mới được kiểm riêng trong lượt 34 ca ở trên; metadata, token và các nhánh SVG tương ứng đúng lựa chọn.
 - Đo chữ thường trên các bề mặt canvas/surface/surface-alt/primary-soft ≥4.5:1, nút ≥4.5:1, focus ≥3:1; riêng Fire chữ thấp nhất khoảng **4.79:1 sáng / 6.07:1 tối**. So sánh token danger/warning và nền trạng thái giữa bốn theme trong cùng chế độ cho kết quả giữ nguyên. Không chỉ dựa vào màu để mô tả lỗi.
@@ -601,7 +591,6 @@ Giới hạn: tất cả là local production build và PostgreSQL/Auth contract
 - Đã cập nhật/rà catalog, landing thành viên và preview minh họa cố định, README, kiến trúc, UX, themes, Funds, Help, backup và UI feedback; giữ lịch sử và các sửa đổi từ công việc song song. Liên kết tới tài liệu mới/cập nhật hợp lệ, `git diff --check` đạt. Các ảnh lịch sử đã thiếu trong thư mục artifact tạm từ trước vẫn được ghi nhận trong phần validation trước, không tái tạo hoặc thay thế bằng bằng chứng mới.
 
 Giới hạn: trình duyệt local và mô phỏng viewport/color-scheme/motion, PostgreSQL tạm, Auth contract double; chưa xác nhận Supabase Auth/cloud/deployment hoặc thiết bị vật lý. Không chạy lại toàn bộ browser suite của các nghiệp vụ không liên quan.
-
 
 ## Bổ sung Nâu — Đất lành — 22/10/2026
 
@@ -612,7 +601,6 @@ Bằng chứng local với Node 22.12.0 / Next.js 16.4.1:
 - `npm test`: **176/176**, 21 file, log `artifacts/earth-theme-unit.log`. Bao phủ registry năm theme, parser bootstrap/storage, offline cùng copy/màu, tám cảnh địa hình riêng biệt, nền/mái trú tăng dần và đá tiến lên đích. Kiểm giới hạn hình ở 100% với phần trăm vượt mục tiêu hoặc rất lớn dùng chung mọi nhánh SVG.
 - `npm run typecheck`: đạt, log `artifacts/earth-theme-typecheck.log`; `npm run build`: đạt (Turbopack), log `artifacts/earth-theme-build.log`. Browser chạy build production Webpack riêng, PostgreSQL tạm và Auth contract double.
 - Bản chụp source/test đầy đủ `artifacts/earth-theme-validation-gl6lj5r1` dùng đúng public layout/page hiện tại, không có overlay. `artifacts/earth-theme-validation-source.json` ghi hash, phạm vi và source của lượt kiểm tra đầu; bản mã cuối sau sửa Tab được ghi riêng bên dưới.
-
 
 ### Hoàn tất thao tác bàn phím và hồi quy cuối — 22/10/2026
 
@@ -659,7 +647,6 @@ Sửa bốn nhóm lỗi từ phản ánh Thu nhập và áp dụng cho các thà
 
 Môi trường kiểm thử dùng production build, PostgreSQL/Auth double và tài khoản/dữ liệu tổng hợp local riêng. Không ghi/reset dữ liệu cloud. Bằng chứng local không xác nhận triển khai cloud, Supabase Auth/email thật hoặc thiết bị vật lý.
 
-
 ## Vị trí nút thu gọn sidebar — 26/10/2026
 
 Chuyển nút thu gọn/mở rộng từ hàng logo sidebar sang đầu header sticky, trước nhãn “Tài chính cá nhân”. Logo và tên có trọn hàng; nút giữ vùng bấm 44 × 44px, aria-expanded/aria-controls, bàn phím và tùy chọn trình duyệt. AppShell dùng chung áp dụng cho mọi workspace; dưới 960px dùng menu mobile.
@@ -682,7 +669,6 @@ Giới hạn: production/dev snapshot local, PostgreSQL tạm và Auth contract 
 - Rà soát/cập nhật catalog và bản dịch Anh, preview thành viên, README, UX, đặc tả Tiết kiệm/Đầu tư/theme/landing. Copy nghiệp vụ và trạng thái triển khai hiện có vẫn phù hợp; dữ liệu preview giữ cố định và không đọc API tài chính. Giữ toàn bộ lịch sử validation trước đó.
 
 Môi trường: production build Next.js 16.4.1/Node 22.12.0 với PostgreSQL/Auth double và tài khoản thử nghiệm local cô lập. Không ghi/reset dữ liệu cloud, deploy hoặc xác minh Supabase Auth/email thật hay thiết bị vật lý.
-
 
 ## Nút thao tác và góc bo bảng Chi tiêu — 26/10/2026
 
@@ -707,7 +693,6 @@ Môi trường local cô lập, PostgreSQL và Auth double, dữ liệu tổng h
 
 Môi trường: PostgreSQL/Auth contract double, tài khoản và dữ liệu tổng hợp local cô lập, trình duyệt mô phỏng. Không ghi/reset dữ liệu cloud, deploy, xác minh Supabase Auth/email thật hoặc thiết bị vật lý.
 
-
 ## Hoàn tất nút chevron ở mép sidebar — 26/10/2026
 
 Theo lựa chọn sau khi xem phương án header, đặt chevron trái/phải trên đường phân cách bên phải sidebar, ngang tâm logo. Hình tròn 28px dùng nền surface và viền nhẹ, vùng bấm 44 × 44px; hover/focus tăng độ rõ, focus có vòng riêng và reduced motion tắt chuyển màu. Nút nằm ngoài phần tử sidebar cuộn, fixed theo chiều rộng 232/80px. `tabIndex=0` giữ điểm Tab rõ ràng cả trên WebKit; nhãn Việt/Anh, aria-expanded/aria-controls và lựa chọn trình duyệt được giữ. Menu mobile dưới 960px tiếp tục dùng menu riêng.
@@ -720,7 +705,6 @@ Theo lựa chọn sau khi xem phương án header, đặt chevron trái/phải t
 
 Giới hạn: production local, PostgreSQL/Auth contract double và dữ liệu tổng hợp cô lập; viewport/trình duyệt mobile là mô phỏng. Không deploy, ghi dữ liệu cloud hoặc kiểm chứng thiết bị vật lý. Không chạy lại toàn bộ bộ kiểm thử nghiệp vụ.
 
-
 ### Xác minh lại trên workspace hiện tại — 26/10/2026
 
 Sau khi workspace có thêm tiêu đề minh họa và chevron sidebar, đã build lại toàn bộ source hiện tại trong runner cô lập rồi chạy `expense-presentation.spec.ts` cùng ca `monthly balances` của `expenses.spec.ts`: **12/12 qua trong một lượt sạch** trên Chromium desktop/mobile, Firefox desktop và WebKit iPhone mô phỏng. Gồm dùng tiền tích lũy, sáng/tối, responsive, chọn cột và popover/dialog/Escape/focus. Production build và TypeScript qua; log `artifacts/expense-actions-current-next.log`, output `artifacts/expense-actions-current-browser/`, `.last-run.json` passed và không có failedTests.
@@ -728,7 +712,6 @@ Sau khi workspace có thêm tiêu đề minh họa và chevron sidebar, đã bui
 Đã xem ảnh desktop tối của lượt mới, có cả hàng một/hai nút và góc bo tiêu đề bảng. Sáu file source liên quan Chi tiêu/catalog/preview/landing khớp byte với snapshot production mới (`artifacts/expense-actions-current-source.json`). Prettier và `git diff --check` qua; **81 liên kết tài liệu Markdown** trong năm file liên quan không thiếu đích (`artifacts/expense-actions-current-docs.json`). Giữ các bằng chứng trước để phân biệt lượt kiểm chứng. Không phát hiện lỗi cần sửa thêm trong phạm vi ba phản ánh.
 
 Môi trường vẫn là production local với PostgreSQL/Auth double và dữ liệu tổng hợp cô lập; không deploy hoặc ghi dữ liệu cloud, không xác minh thiết bị vật lý.
-
 
 ## SEO landing công khai — 27/10/2026
 
@@ -742,7 +725,6 @@ Môi trường vẫn là production local với PostgreSQL/Auth double và dữ 
 
 Giới hạn: toàn bộ bằng chứng là production local, viewport/trình duyệt mobile mô phỏng. Bộ SEO dùng Auth chưa cấu hình; hồi quy có PostgreSQL/Auth contract double cô lập. Không deploy, ghi dữ liệu cloud, dùng tài khoản Auth thật, kiểm thiết bị vật lý hoặc xác nhận Google đã index/thứ hạng. Hiện chưa có tên miền chính thức; giữ `SEO_INDEXABLE=false`, chỉ bật sau khi đặt `APP_ORIGIN` HTTPS công khai và build/deploy lại theo hướng dẫn deployment. Domain example.com trong bằng chứng chỉ là fixture.
 
-
 ## Đăng nhập bằng mã email — 27/10/2026
 
 - Luồng mới: email → mã 6 chữ số → xác nhận phiên → đích đến hợp lệ. Tách Gửi lại mã/Đổi email, chờ gửi lại 60 giây theo địa chỉ trong biểu mẫu; lỗi mã không đúng/hết hạn/đã dùng, mạng và giới hạn gửi giữ email để thử lại. Ô mã có kiểm định 6 chữ số, giữ số 0 đầu, hỗ trợ dán/autocomplete và focus; giữ khóa trước hydration và chống submit trùng. Callback cũ và chính sách tạo tài khoản giữ nguyên.
@@ -755,11 +737,9 @@ Giới hạn: toàn bộ bằng chứng là production local, viewport/trình du
 
 Giới hạn: PostgreSQL và Auth contract double local cô lập, production build local; thiết bị mobile là mô phỏng. Mẫu `supabase/templates/email-otp.html` dùng Token cho Magic Link/OTP và Confirm sign up; cần áp dụng cấu hình **Email OTP expiration = 1800 giây**, 6 chữ số và khoảng cách gửi tối thiểu 60 giây trên đúng Supabase project theo [hướng dẫn OTP](features/email-otp.md). **Chưa đổi cấu hình cloud, gửi email thật, deploy hoặc kiểm chứng thiết bị vật lý**; thời hạn 30 phút trên cloud chưa được xác nhận.
 
-
 ## Bảng danh mục và giao dịch Tiết kiệm — 27/10/2026
 
 Typecheck đạt; unit 223/223. Production build local (webpack) với PostgreSQL tạm/Auth contract double đạt 28/28 ca Tiết kiệm trên Chromium desktop/mobile, Firefox và WebKit. Kiểm bố cục ba bảng với bộ lọc, dòng trống, tên/ghi chú dài, số tiền lớn, che tiền, lưu cấu hình cột, thao tác và Anh/Việt; thêm 320px, tablet và landscape. Đã sửa tràn chú giải phân bố với số tiền dài ở 320px. Đợt đầu 27/28, đợt cuối sạch 28/28 sau dựng lại. Xem [biên bản và giới hạn bằng chứng](features/savings-ledgers-2026-10-27.md). Không xác nhận deploy, Auth thật hoặc thiết bị vật lý.
-
 
 ## Mã email 8 số, ô vuông và tự xác nhận — 27/10/2026
 
@@ -816,7 +796,6 @@ Mọi phép thử dùng PostgreSQL local riêng, Auth contract double và trình
 
 Kiểm tra liên kết phân biệt tài liệu và ảnh tạo bởi test: liên kết tài liệu hiện tại/mới đều hợp lệ. Tám liên kết ảnh lịch sử dưới `artifacts/browser/` hiện không có file trong checkout local sau các lượt runner dùng thư mục mặc định; giữ nguyên mốc lịch sử, không thay bằng ảnh mới mang nhãn cũ. Các bằng chứng đợt này dùng thư mục riêng nêu trên để tránh ghi đè tiếp.
 
-
 ## Menu, chú thích bắt buộc và toast — 28/10/2026
 
 - Lượt xác nhận cuối: **16/16** trên Chromium desktop/mobile, Firefox desktop và WebKit iPhone mô phỏng, gồm `feedback-polish.spec.ts` và ca `income network retry` trong `income.spec.ts`. Chạy bằng PostgreSQL local tách biệt, Auth contract double và Next production build `--webpack`; log build: `artifacts/feedback-polish-confirmed-next.log`, ảnh: `artifacts/feedback-polish-confirmed/`.
@@ -837,7 +816,6 @@ Bằng chứng chỉ thuộc môi trường local và trình duyệt mô phỏng
 - `npm run typecheck`, Prettier hai file source và `git diff --check` đạt. Không chạy lại unit/database suite hoặc production build cho thay đổi bố cục nhỏ này. Browser dùng Next dev webpack trong bản sao source tách biệt, PostgreSQL local riêng, Auth contract double và dữ liệu tổng hợp; không ghi cloud và chưa có bằng chứng thiết bị vật lý.
 - Skill lint component: 0 FAIL, 2 WARN cho eyebrow Zen có sẵn. Inspector chạy trên bản chụp HTML đã render có đăng nhập, bỏ script, ở 1440/768/390px; bản chụp này có giới hạn font khác origin. Allowance trong `inspection-scoped/report.json` giữ các đặc điểm có sẵn ngoài phạm vi nút: micro-label, emoji, button-fx, icon-chips, tiny-text, palette-cream, rainbow-chart, panel-void, app-title-size; font-fallback là giới hạn bản chụp HTML, không dùng làm bằng chứng font của app thật. Ảnh và số đo app đang chạy là bằng chứng chính cho thay đổi; không diễn giải inspector có allowance thành đánh giá toàn ứng dụng.
 - Rà `src/features/catalog.ts`, copy landing và `product-preview.tsx`: vị trí nút trong app không đổi mô tả, trạng thái Tổng quan `partial`, tab preview hoặc số liệu minh họa cố định; không cần đổi nội dung quảng bá. README, hướng UX và đặc tả Help được cập nhật cùng thay đổi.
-
 
 ## Bộ chọn kỳ Thu nhập — 28/10/2026
 
@@ -893,7 +871,6 @@ Tài liệu đã rà/đồng bộ: catalog và trạng thái module, landing cop
 
 Môi trường: production build local, PostgreSQL riêng, Auth double và browser/device profiles mô phỏng. Không chứng minh cloud deployment, Auth/PKCE thật hoặc thiết bị vật lý. Chưa thử bàn phím/thanh địa chỉ/vùng an toàn và chế độ màn hình chính trên iOS/Android thật; viewport 390×360 chỉ kiểm tra vùng hiển thị thấp.
 
-
 ## Responsive landing và phần mở rộng toàn ứng dụng — 29/10/2026
 
 Phạm vi và hành vi: [đặc tả responsive/disclosure](features/responsive-disclosures-2026-10-29.md). Giữ các kết quả có ngày trước đó.
@@ -915,7 +892,6 @@ Tài liệu đã rà/đồng bộ: catalog, hai landing và preview, README, ki�
 Môi trường: production local, PostgreSQL riêng, Auth double và browser/device profiles mô phỏng. Không ghi cloud và không chứng minh deployment, Supabase Auth/PKCE thật hoặc thiết bị vật lý. Chưa thử bàn phím, thanh địa chỉ thu/phóng, vùng an toàn và cảm giác cuộn lồng trên iOS/Android thật.
 
 Bốn liên kết ảnh Zen trong các mục validation lịch sử không còn file tương ứng trong output cache `artifacts/browser/` sau lượt chạy này. Giữ nguyên ghi nhận có ngày; không thay bằng ảnh mới rồi coi đó là bằng chứng của lượt cũ. Các liên kết tài liệu source vừa bổ sung đều trỏ tới file hiện có.
-
 
 ### Đối chiếu thay đổi workspace trong lúc kiểm thử
 
@@ -988,13 +964,13 @@ Môi trường: Node 22.12.0, production build Next.js 16.4.1, PostgreSQL 14.2 c
 
 Đối chiếu reader/DTO trước tối ưu với projection mới trên cùng dữ liệu mẫu năm module và cùng bố cục. Warm cả hai đường đọc rồi chạy xen kẽ **12 mẫu mỗi đường**. Số câu lệnh gồm transaction và thiết lập owner; byte DB là kích thước JSON tuần tự hóa các hàng trả về cho ứng dụng, không phải số hàng DB đã quét. JSON response gồm bố cục và số liệu. Thời gian chỉ đo service đọc DB và tính số liệu, **không gồm HTTP/Auth**.
 
-| Chỉ số local | Trước | Sau |
-| --- | ---: | ---: |
-| Câu lệnh DB | 69 | 31 |
-| Byte dữ liệu trả từ DB | 240.751 | 117.333 |
-| Byte JSON bố cục + số liệu | 4.672 | 823 |
-| Thời gian trung vị | 12,98 ms | 4,93 ms |
-| p95 trong mẫu local | 15,32 ms | 6,12 ms |
+| Chỉ số local               |    Trước |     Sau |
+| -------------------------- | -------: | ------: |
+| Câu lệnh DB                |       69 |      31 |
+| Byte dữ liệu trả từ DB     |  240.751 | 117.333 |
+| Byte JSON bố cục + số liệu |    4.672 |     823 |
+| Thời gian trung vị         | 12,98 ms | 4,93 ms |
+| p95 trong mẫu local        | 15,32 ms | 6,12 ms |
 
 Mức giảm tương ứng khoảng 55% số câu lệnh, 51% byte DB và 82% byte response. Đây là benchmark mẫu local, không phải cam kết độ trễ cloud. Danh sách hũ/phân bổ/đáo hạn chỉ tính và trả khi bật widget; các revision cần tính đúng số dư vẫn được đọc.
 
@@ -1131,7 +1107,6 @@ Các lượt thăm dò trước đó có lỗi selector label/URL Hồ sơ, gi�
 
 Đã rà/cập nhật catalog, hai landing qua nội dung chung, Help preview vi/en, README, đặc tả Đầu tư, UX và kiến trúc. Preview giữ số liệu minh họa cố định. Các runner tạo PostgreSQL/Auth double riêng và production build tách biệt; không thay API/schema/migration, không ghi/reset cloud hoặc deploy. Bằng chứng WebKit local không đại diện Safari/thiết bị vật lý, Supabase Auth thật hoặc gửi email thật.
 
-
 ## Báo cáo chung — 02/11/2026
 
 Đã triển khai `/reports` và hai GET API `/api/v1/reports`, `/api/v1/reports/details`, không thêm migration hoặc ghi tài chính. Tab Tổng hợp/Thu–chi/Tiết kiệm/Đầu tư/Quỹ an toàn dùng kỳ tháng/quý/năm; Mục tiêu luôn là tiến độ hiện tại. Năm cũ Chi tiêu đọc snapshot nếu đã chốt. So sánh kỳ chưa kết thúc với cả kỳ trước có nhãn rõ; không cộng các sổ thành tài sản ròng.
@@ -1193,7 +1168,6 @@ Thay chuỗi Iowan/Palatino/Book Antiqua/Georgia theo hệ điều hành bằng 
 
 Lượt bổ sung sau đó chỉ đổi cách chụp ảnh trong test: cuộn tức thời về đầu trang trước full-page screenshot để header cố định không nằm giữa ảnh WebKit. Hai ca hình học/nội dung chạy lại **8/8** trên bốn cấu hình; log `artifacts/settings-restore-screenshot-browser.log`, snapshot `artifacts/browser-app-0G8rZE`. Lint/format của test qua. Lượt này đồng thời nhận source sắp xếp lại các section Cài đặt từ công việc khác; giữ nguyên thay đổi đó. **11/11** file Cài đặt/copy khớp snapshot mới tại thời điểm đối chiếu, hash trong `artifacts/settings-restore-review/final-source-comparison.json`. Trang ảnh trước/sau giữ cặp ảnh của lượt 28 ca; ảnh kiểm chứng WebKit mới lưu riêng `verification-webkit-390.png`. Đây là focused rerun, không thay thế suite backup/reset hoặc kiểm chứng tích hợp các thay đổi đồng thời khác.
 
-
 ## Tối ưu tải dữ liệu và phản hồi sau lưu — 04/11/2026
 
 Đã triển khai theo [đặc tả hiệu năng](features/performance-2026-11-04.md): cookie API tự xác thực/refresh tại handler; sáu sổ dùng projection, GET/preview đọc snapshot không lấy advisory write lock; command tùy chọn `return=view` trả view/generation sau commit mà không lưu vào receipt. Workspace bỏ GET tải lại trong luồng lưu thông thường, chặn response đọc cũ và giữ ngữ cảnh. Báo cáo tải chi tiết theo metric, giữ vector version toàn bộ nguồn; Tiết kiệm/Đầu tư memoize và chỉ tính báo cáo khi cần. Cài đặt dùng foreground controller chung. `FINANCIAL_TIMING` mặc định tắt, bật để đo các pha/count mà không log dữ liệu tài chính.
@@ -1211,7 +1185,6 @@ Các lượt thăm dò được giữ riêng: lần browser đầu **11/12**, ca
 Menu chung được kiểm tại 320/390px ở Tiết kiệm, Đầu tư và Báo cáo; giữ Escape, focus và thao tác tải lại. Đã xem ảnh sau sửa `artifacts/performance/menu-after-320.png` và đối chiếu ảnh lỗi trước; bounds tại 320px là x=20, width=280, tại 390px là x=20, width=290 (`menu-review.json`). Áp dụng checklist viewport/touch/focus của ui-ux-pro-max, giữ token/theme hiện có.
 
 Đã rà/cập nhật catalog, copy vi/en hai landing, Help preview cố định, README, kiến trúc, UX, deployment và các tài liệu module liên quan. Giữ lịch sử kiểm chứng cũ và các thay đổi workspace có trước. Các bằng chứng trên là production build **local**, PostgreSQL cô lập và Supabase Auth contract double; không chứng minh Supabase Auth/RLS cloud, tốc độ hosting hoặc thiết bị vật lý. Không ghi/migrate/reset cloud hay deploy trong đợt triển khai này.
-
 
 ## Giữ mạch thao tác và bố cục làm việc — 04/11/2026
 
@@ -1242,7 +1215,6 @@ Email đích có khối riêng; phạm vi xóa/số bản ghi/thông tin giữ l
 - Log cuối: `artifacts/reset-dialog-verified.log`, `artifacts/reset-dialog-verified-build.log`; ảnh trong `artifacts/reset-dialog-verified/`. `artifacts/reset-dialog-source-manifest.json` ghi hash của hai bộ browser và xác nhận năm file sản phẩm khớp snapshot đã build. Các lượt trước phát hiện kỳ vọng bản dịch cũ modules/sections và khoảng cuộn cắt input trên Chromium landscape; đã đối chiếu ảnh/trace rồi sửa và chạy lại đủ ma trận, không bỏ assertion.
 
 Đã cập nhật README, backup, UX và Help Việt/Anh; đối chiếu catalog, cả hai landing và preview cố định, giữ copy năng lực/dữ liệu minh họa vì phạm vi chức năng không đổi. Chi tiết ở [đặc tả dialog](features/settings-reset-dialog-2026-11-04.md). Kiểm chứng dùng PostgreSQL cô lập/Auth double/production snapshot, không ghi/reset tài khoản thật, không migrate/deploy và không chứng minh Auth/RLS cloud hay thiết bị vật lý. Các thay đổi khác trong workspace được giữ nguyên.
-
 
 ## Khoảng cách workspace — 04/11/2026
 
@@ -1304,7 +1276,6 @@ Các log `goals-layout-browsers.log` và `goals-layout-final.log` thuộc lượ
 
 Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot và giả lập thiết bị; không chứng minh Auth/RLS cloud, gửi email thật, triển khai Vercel hoặc thiết bị vật lý. Không chạy import/reset/migration cloud hay đổi dữ liệu review của tài khoản.
 
-
 ## Căn giữa nút trạng thái Chi tiêu trống — 05/11/2026
 
 - CSS căn giữa lưới và hàng hành động bên trong `.expense-empty`, gồm thêm hũ và đặt lại bộ lọc. Không thay đổi nghiệp vụ/dữ liệu.
@@ -1328,7 +1299,6 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Lượt browser trước có lỗi fixture: dùng label selector thay vì accessible role của select, emoji mẫu rỗng, kiểm tra version trước khi form lưu đóng, và thao tác với filter/tab khi popover mobile chưa được đóng hoặc bộ lọc chưa mở. Đã sửa fixture theo giao diện thật, giữ nguyên nghiệp vụ; kết quả cuối 32/32 thay thế các lượt trước, không gộp lượt lỗi thành toàn bộ xanh.
 - Đã rà và cập nhật catalog, nội dung landing/preview, README, tài liệu tính năng, kiến trúc, UX, triển khai và troubleshooting. [SQL bàn giao](operations/label-visuals-repair.sql) do chủ website chạy trên đúng project Supabase theo [hướng dẫn](features/feedback-2026-11-05.md). Không chạy migration online, deploy, kiểm chứng Auth/RLS cloud hoặc thiết bị vật lý; đây là kiểm chứng local cho nhóm phản hồi này.
 
-
 ## Căn hàng ba bước khôi phục — 05/11/2026
 
 - Chỉ sửa `src/features/settings/settings.css`: override margin của thanh bước, không sửa CSS danh sách chung hoặc logic tài chính. CSS trong snapshot `artifacts/browser-app-hZOTOZ/` khớp source sau sửa (`cmp`).
@@ -1346,7 +1316,6 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - TypeScript, ESLint/Prettier các file source/test thay đổi, architecture **328 files / 0 violations**, lint app của design-taste **0 FAIL / 0 WARN**, `git diff --check` qua. Lượt đầu phát hiện test nhấn Escape thừa/selector tên nút đóng sai và con trỏ còn hover khi đổi viewport; đã sửa điều khiển test, giữ nghiệp vụ. Chỉ log cuối 10/10 là kết quả xác nhận.
 - README, đặc tả Đầu tư, UX và kiến trúc đã cập nhật; catalog, landing copy, Help và preview đã rà, giữ nguyên phạm vi/trạng thái và dữ liệu minh họa cố định. Không migration/SQL hoặc ghi cloud. Chưa deploy, kiểm chứng Supabase Auth cloud hoặc thiết bị vật lý; bản online cần redeploy.
 
-
 ## Một nguồn cho toàn bộ danh mục Đầu tư trong Mục tiêu — 05/11/2026
 
 - Nguồn mới gom tài sản và toàn bộ ví thuộc danh mục thành một dòng: giá trị hiện tại = giá trị tài sản + tiền chờ; vốn hiện còn = giá vốn còn lại + tiền chờ. Tỷ lệ chỉ áp một lần. Liên kết cũ tiếp tục tính theo phần đã lưu, giữ snapshot hoàn thành, thứ tự snapshot lịch sử và khả năng replay; đổi sang tổng danh mục qua chọn lại/xem trước/xác nhận.
@@ -1355,6 +1324,7 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Đã xem ảnh nguồn và chi tiết trên desktop/mobile: `artifacts/goal-portfolio-source-{desktop,mobile}.png`, `artifacts/goal-portfolio-{desktop,mobile}.png`. So sánh 14 file source liên quan với snapshot production `artifacts/browser-app-jIp55S/` không khác; manifest `artifacts/goal-portfolio-source-manifest.json`.
 - Lint, Prettier, architecture **329 source files / 0 violations**, typecheck và `git diff --check` đạt. Production build Turbopack ngoài sandbox đạt (`artifacts/goal-portfolio-build.log`); snapshot webpack cuối cũng biên dịch/TypeScript/sinh trang đạt. Lượt `npm run check` đầu bị kẹt ở build trong sandbox, không tính là full gate hoàn tất. Lượt browser đầu 17/18 do ENOENT khi ghi trace chung thư mục với lượt khác; chỉ dùng lượt cuối 45/45 với output riêng làm bằng chứng.
 - Đã cập nhật catalog, landing copy/bản dịch, hướng dẫn Help, README, đặc tả Goals/Đầu tư, kiến trúc và UX. Preview Mua xe vẫn dùng số cố định của sổ riêng, không gọi API tài chính. Không migration/SQL, reset hoặc chuyển dữ liệu tài khoản. Local cần khởi động lại; online cần redeploy source cùng phiên bản. Chỉ kiểm chứng PostgreSQL cô lập/Auth double và trình duyệt local; chưa deploy, kiểm Supabase Auth/RLS cloud hoặc thiết bị vật lý.
+
 ## Phân tách bảng Báo cáo — 05/11/2026
 
 - `/reports` bỏ card bao toàn bộ bảng; mỗi bảng dùng card riêng, tên/đơn vị cùng hàng, header nền theo theme và chữ đậm. Cùng component áp dụng cho dialog đối chiếu. Sửa căn phải cột số bị quy tắc phân loại cột dùng chung ghi đè; giữ sắp xếp, cột đã lưu, phân trang và chế độ che tiền.
@@ -1460,6 +1430,14 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - CI GitHub, job `browser` mới (ubuntu-latest, Google Chrome hệ thống, Chromium desktop + mô phỏng iPhone 13, PostgreSQL tạm, Auth double, `TZ=Asia/Ho_Chi_Minh`), lượt đầu trên nhánh `ux-round-6`: **600 qua, 5 lỗi, 7 bỏ qua** (46,8 phút). 5 lỗi do đợt này: nhãn biểu đồ landing mượn khóa dịch "THỰC NHẬN THEO THÁNG" đã đổi (4 ca `landing-language`) và mục lục Cài đặt tràn ngang ở 320px/200% cỡ chữ (1 ca `settings-restore-layout`). Đã sửa; chạy lại hai spec trên máy: **18/18**. Lượt CI thứ hai trên commit `b9f5ab4` (run 50586296109): job `check` qua (gồm `npm run test:db`), job `browser` **605 qua, 0 lỗi, 7 bỏ qua** (55,4 phút).
 - Rà soát độc lập (invariant-reviewer): không vi phạm bất biến (BigInt, lớp, pageAccess, landing cố định); đã sửa các điểm nêu ra (eyebrow viết hoa còn sót, kiểm thử so tháng trước, focus sau "Về kỳ hiện tại", lưới ba thẻ Đầu tư trên tablet, tài liệu).
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
+
+## Một bộ cỡ dùng chung — 25/12/2026
+
+- Thay đổi: bo góc, đệm thẻ, khoảng cách và biểu tượng theo vai trò; hình ở đầu trang Mục tiêu và Báo cáo ([quy ước](04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026)). Không đổi cách tính, dữ liệu, API hay migration.
+- Trên cloud (Node 22, Linux): lint, architecture (**389 source files / 0 violations**), format, typecheck, **601/601 unit** và build qua.
+- Đo trên dữ liệu mẫu, 10 trang và form Ghi, 1280px và mô phỏng iPhone 13, trước và sau: nút từ năm kiểu bo góc còn một (cộng nút dạng viên), ô nhập từ ba còn một, hộp và thẻ từ bảy còn hai. Đã xem ảnh nền sáng, nền tối, chủ đề Dòng nước; không trang nào cuộn ngang ở 320 và 768px.
+- Browser (Chromium máy tính và mô phỏng iPhone 13): 27 spec về bố cục, hộp thoại, chủ đề và các trang tài chính. `illustrated-headings` nay kiểm thêm Mục tiêu và Báo cáo qua năm chủ đề, sáng và tối. Bộ đầy đủ chạy trong CI.
+- Giới hạn: chưa kiểm Safari hay thiết bị thật.
 
 ## Trang Dữ liệu của bạn và xóa tài khoản — 25/12/2026
 

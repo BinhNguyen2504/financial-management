@@ -37,7 +37,7 @@ import {
   Pencil,
   Plus,
   Receipt,
-  Settings2,
+  Tags,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -230,7 +230,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         disabled={saving}
         onClick={() => fundedToggle.toggle(row)}
       >
-        {saving ? <LoadingSpinner /> : <PiggyBank size={17} aria-hidden />}
+        {saving ? <LoadingSpinner /> : <PiggyBank size={18} aria-hidden />}
         {text}
       </button>
     );
@@ -270,7 +270,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         {fundedToggle.isPending(row) ? (
           <LoadingSpinner />
         ) : (
-          <Receipt size={17} aria-hidden="true" />
+          <Receipt size={18} aria-hidden="true" />
         )}
         {tr("Vừa chi")}
       </button>
@@ -296,7 +296,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
   const listActions = (
     <>
       <button className="expense-secondary" onClick={() => setLabelsOpen(true)}>
-        <Settings2 size={17} /> {tr("Phân loại")}
+        <Tags size={18} /> {tr("Phân loại")}
       </button>
       {!readonly && (
         <button
@@ -968,7 +968,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                                           openEditor({ mode: "month", row })
                                         }
                                       >
-                                        <Pencil size={17} aria-hidden="true" />
+                                        <Pencil size={18} aria-hidden="true" />
                                       </button>
                                     )}
                                   </div>
@@ -1020,7 +1020,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                               className="expense-primary"
                               onClick={() => openEditor({ mode: "create" })}
                             >
-                              <Plus size={17} aria-hidden="true" />
+                              <Plus size={18} aria-hidden="true" />
                               {tr("Thêm hũ chi tiêu")}
                             </button>
                           )

@@ -87,7 +87,7 @@ function IncomeEditorForm({
               onClick={onClose}
               disabled={busy || uncertain}
             >
-              <X size={17} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
               {tr("Hủy")}
             </button>
             <button
@@ -99,11 +99,11 @@ function IncomeEditorForm({
               {busy ? (
                 <LoadingSpinner />
               ) : deleting ? (
-                <Trash2 size={17} aria-hidden="true" />
+                <Trash2 size={18} aria-hidden="true" />
               ) : needsPreview && !preview ? (
-                <ScanEye size={17} aria-hidden="true" />
+                <ScanEye size={18} aria-hidden="true" />
               ) : (
-                <Save size={17} aria-hidden="true" />
+                <Save size={18} aria-hidden="true" />
               )}
               {busy
                 ? tr("Đang xử lý…")

@@ -18,7 +18,7 @@
   min-width: 44px;
   padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -65,7 +65,7 @@
   width: min(640px, 100vw);
   height: 100dvh;
   max-height: 100dvh;
-  border-radius: 22px 0 0 22px;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
 }
 .expense-dialog.dialog-help[open] {
   animation: help-slide-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -142,7 +142,7 @@
   padding: 16px;
   background: var(--canvas);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
 }
 .help-content .help-eyebrow {
   color: var(--muted);
@@ -160,7 +160,7 @@
   align-items: baseline;
   gap: 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -201,7 +201,7 @@
   width: 38px;
   height: 38px;
   flex: none;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--primary-soft);
   color: var(--primary);
   font-size: var(--font-size-14);
@@ -238,7 +238,7 @@
 .help-section-examples .help-section-copy,
 .help-section-pitfalls .help-section-copy {
   padding: 16px 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   border-left: 3px solid var(--primary);
   background: var(--primary-soft);
 }
@@ -276,7 +276,7 @@
   display: flex;
   gap: 9px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--canvas);
   font-size: var(--font-size-16);
 }
@@ -290,7 +290,7 @@
 @media (max-width: 767px) {
   .expense-dialog.dialog-help {
     width: calc(100vw - 32px);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
   }
   .dialog-help > .expense-dialog-heading,
   .dialog-help .dialog-body {
@@ -336,7 +336,7 @@
   min-height: 48px;
   padding: 10px 48px 10px 42px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -358,7 +358,7 @@
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -412,7 +412,7 @@
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -455,7 +455,7 @@
   margin: 8px 0 20px;
   padding: 12px 16px;
   border: 1px dashed var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--canvas);
 }
 .help-content .help-other-page p {

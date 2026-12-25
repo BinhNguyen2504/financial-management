@@ -66,7 +66,7 @@ export function WalletActions({
                 edit({ type: "transaction", kind, categoryId: id })
               }
             >
-              <Icon size={17} aria-hidden="true" />
+              <Icon size={18} aria-hidden="true" />
               {tr(label)}
             </button>
           ))}
@@ -77,7 +77,7 @@ export function WalletActions({
           aria-controls={moreId}
           onClick={() => setExpanded(!expanded)}
         >
-          <Ellipsis size={17} aria-hidden="true" />
+          <Ellipsis size={18} aria-hidden="true" />
           {tr("Thêm thao tác")}
         </button>
       </div>
@@ -90,7 +90,7 @@ export function WalletActions({
               edit({ type: "transaction", kind: "openingCash", categoryId: id })
             }
           >
-            <History size={17} aria-hidden="true" />
+            <History size={18} aria-hidden="true" />
             {tr("Số dư ví mở đầu")}
           </button>
         )}
@@ -99,7 +99,7 @@ export function WalletActions({
           className="expense-secondary"
           onClick={() => edit({ type: "configure", categoryId: id })}
         >
-          <Pencil size={17} aria-hidden="true" />
+          <Pencil size={18} aria-hidden="true" />
           {tr("Sửa")}
         </button>
         {portfolioActive && (
@@ -111,9 +111,9 @@ export function WalletActions({
             }
           >
             {active ? (
-              <Archive size={17} aria-hidden="true" />
+              <Archive size={18} aria-hidden="true" />
             ) : (
-              <ArchiveRestore size={17} aria-hidden="true" />
+              <ArchiveRestore size={18} aria-hidden="true" />
             )}
             {active ? tr("Xóa / lưu trữ") : tr("Khôi phục")}
           </button>

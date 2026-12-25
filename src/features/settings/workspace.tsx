@@ -206,7 +206,7 @@ export function SettingsWorkspace() {
             {prepared && (
               <div className="settings-feedback settings-download-ready">
                 <p role="status">
-                  <Check size={17} aria-hidden="true" />
+                  <Check size={18} aria-hidden="true" />
                   {tr("Bản sao lưu đã sẵn sàng.")}
                 </p>
                 <p>{tr("Nếu trình duyệt chưa tải, chọn liên kết bên dưới.")}</p>
@@ -215,7 +215,7 @@ export function SettingsWorkspace() {
                   href={prepared.url}
                   download={prepared.name}
                 >
-                  <FileJson size={17} aria-hidden="true" />
+                  <FileJson size={18} aria-hidden="true" />
                   {tr("Tải bản sao lưu")}
                 </a>
                 <small className="settings-file-name">
@@ -299,7 +299,7 @@ export function SettingsWorkspace() {
                     disabled={!canSelect}
                     onClick={chooseFile}
                   >
-                    <Upload size={17} aria-hidden="true" />
+                    <Upload size={18} aria-hidden="true" />
                     {fileName ? tr("Chọn file khác") : tr("Nhập bản sao lưu")}
                   </button>
                 </div>
@@ -316,7 +316,7 @@ export function SettingsWorkspace() {
             )}
             {fileName && !complete && (
               <div className="settings-selected-file">
-                <FileJson size={19} aria-hidden="true" />
+                <FileJson size={18} aria-hidden="true" />
                 <span>{fileName}</span>
                 <button
                   className="expense-secondary settings-icon-button"
@@ -325,7 +325,7 @@ export function SettingsWorkspace() {
                   disabled={!!busy}
                   onClick={clearFile}
                 >
-                  <X size={17} aria-hidden="true" />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -406,7 +406,7 @@ export function SettingsWorkspace() {
                   {busy === "import" ? (
                     <LoadingSpinner />
                   ) : (
-                    <Upload size={17} aria-hidden="true" />
+                    <Upload size={18} aria-hidden="true" />
                   )}
                   {busy === "import"
                     ? tr("Đang khôi phục…")

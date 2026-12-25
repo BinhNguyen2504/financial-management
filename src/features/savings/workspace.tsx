@@ -146,7 +146,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
       onClick={() => setEditor({ type: "create" })}
       disabled={loading}
     >
-      {!categories.length && <Plus size={17} aria-hidden="true" />}
+      {!categories.length && <Plus size={18} aria-hidden="true" />}
       {tr("Thêm khoản tiết kiệm")}
     </button>
   );
@@ -238,7 +238,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                     onClick={() => setEditor({ type: "transaction" })}
                     disabled={loading}
                   >
-                    <Plus size={17} aria-hidden="true" />
+                    <Plus size={18} aria-hidden="true" />
                     {tr("Ghi giao dịch")}
                   </button>
                 ) : (
@@ -362,7 +362,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                         className="expense-primary"
                         onClick={() => setEditor({ type: "create" })}
                       >
-                        <Plus size={17} aria-hidden="true" />
+                        <Plus size={18} aria-hidden="true" />
                         {tr("Thêm khoản tiết kiệm đầu tiên")}
                       </button>
                     </EmptyState>

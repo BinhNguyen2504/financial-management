@@ -1,4 +1,5 @@
 "use client";
+import { Garden } from "@/components/garden";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
@@ -88,21 +89,26 @@ function Workspace({
       className="goals-workspace expenses-workspace"
       onMouseDownCapture={focusPointerControl}
     >
-      <header className="goal-heading">
-        <div>
+      <header className="goal-heading illustrated-heading">
+        <div className="heading-copy">
           <HelpPageTitle>{tr("Mục tiêu")}</HelpPageTitle>
           <p>{tr("Biết bạn đã chuẩn bị được bao nhiêu cho điều muốn đạt.")}</p>
         </div>
+        <div className="heading-art">
+          <Garden variant="path" />
+        </div>
         {/* An empty page offers one way to start: the button in its card. */}
         {!(view && !all.length) && (
-          <button
-            className="expense-primary"
-            disabled={!view}
-            onClick={() => setEditor(newGoal())}
-          >
-            <Plus size={18} aria-hidden="true" />
-            {tr("Tạo mục tiêu")}
-          </button>
+          <div className="expense-actions heading-actions">
+            <button
+              className="expense-primary"
+              disabled={!view}
+              onClick={() => setEditor(newGoal())}
+            >
+              <Plus size={18} aria-hidden="true" />
+              {tr("Tạo mục tiêu")}
+            </button>
+          </div>
         )}
       </header>
       <PageGuide pageId="goals" hasData={view ? all.length > 0 : undefined} />
@@ -258,7 +264,7 @@ function Workspace({
                         })
                       }
                     >
-                      <ArrowDownUp size={17} aria-hidden="true" />
+                      <ArrowDownUp size={18} aria-hidden="true" />
                       {tr("Sắp xếp ưu tiên")}
                     </button>
                   </div>

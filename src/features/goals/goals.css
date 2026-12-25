@@ -3,7 +3,6 @@
   gap: 24px;
   min-width: 0;
 }
-.goal-heading,
 .goal-card-top,
 .goal-actions,
 .goal-source {
@@ -12,28 +11,22 @@
   gap: 12px;
   align-items: center;
 }
-.goal-heading h1 {
-  font-size: var(--font-size-28, 28px);
-}
 .goal-heading p,
 .goal-card > p,
 .goal-note {
   color: var(--muted);
 }
-.goal-heading p {
-  margin: 8px 0 0;
-}
-/* Two equal columns use the entire available canvas: 2 * ((W - 20) / 2) + 20 = W. */
+/* Two equal columns use the entire available canvas: 2 * ((W - 16) / 2) + 16 = W. */
 .goal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 .goal-card {
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--surface);
-  padding: 22px;
+  padding: var(--card-padding);
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -129,9 +122,9 @@
 .goal-toolbar {
   display: grid;
   gap: 16px;
-  padding: 20px;
+  padding: var(--card-padding);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   min-width: 0;
 }
@@ -183,7 +176,7 @@
   min-width: 0;
   min-height: 46px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 10px 12px;
   background: var(--surface);
   color: var(--text);
@@ -198,7 +191,7 @@
   min-width: 0;
   border: 1px solid var(--border);
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   display: grid;
   gap: 14px;
   align-content: start;
@@ -265,7 +258,7 @@
   font-weight: 600;
 }
 .goal-empty {
-  padding: 28px;
+  padding: var(--card-padding);
 }
 .goal-empty h2 {
   font-size: var(--font-size-24);
@@ -279,27 +272,19 @@
   .goal-form {
     grid-template-columns: minmax(0, 1fr);
   }
-  .goal-heading {
-    align-items: start;
-    flex-direction: column;
+  /* "Tạo mục tiêu" does not fit beside the title and its guide button. */
+  .app-shell .goals-workspace > .goal-heading.illustrated-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "actions";
   }
-  .goal-heading p {
-    display: none;
-  }
-  .goal-heading > button {
-    width: 100%;
-  }
-  .goal-card {
-    padding: 18px;
+  .app-shell .goal-heading > .heading-actions {
+    justify-content: flex-start;
   }
   .goal-filters {
     grid-template-columns: minmax(0, 1fr) 46px;
   }
   .goal-search {
     grid-column: 1/-1;
-  }
-  .goal-toolbar {
-    padding: 16px;
   }
   .goal-toolbar-bottom {
     align-items: flex-start;
@@ -343,9 +328,9 @@
   display: grid;
   gap: 12px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--canvas);
-  padding: 24px;
+  padding: var(--card-padding);
   min-width: 0;
 }
 .goal-progress-summary .goal-summary-label {
@@ -371,7 +356,7 @@
   min-width: 0;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   display: grid;
   gap: 16px;
 }
@@ -599,9 +584,6 @@
   .goal-detail-columns {
     grid-template-columns: minmax(0, 1fr);
   }
-  .goal-progress-summary {
-    padding: 20px;
-  }
   .goal-section {
     padding: 16px;
   }
@@ -638,7 +620,7 @@
 .goal-progress-unavailable {
   display: block;
   height: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-box);
   background: var(--primary-soft);
   margin-block: 4px;
 }

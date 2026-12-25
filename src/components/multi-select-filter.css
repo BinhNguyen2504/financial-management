@@ -22,7 +22,7 @@
   min-height: 44px;
   padding: 9px 11px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -67,7 +67,7 @@
   visibility: hidden;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-box);
   background: var(--surface);
   color: var(--text);
   box-shadow:
@@ -98,7 +98,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--text);
   font-size: var(--font-size-14);
   font-weight: var(--weight-regular, 400);
@@ -142,7 +142,7 @@
   min-height: 40px;
   padding: 7px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--primary);
   font: inherit;

@@ -110,7 +110,7 @@ export function HelpButton({
       onMouseDown={focusPointerControl}
       onClick={() => openHelp(pageId, sectionId)}
     >
-      <CircleHelp size={17} aria-hidden="true" />
+      <CircleHelp size={18} aria-hidden="true" />
       <span>{label}</span>
     </button>
   );
@@ -131,7 +131,7 @@ export function PageHelpButton() {
       onMouseDown={focusPointerControl}
       onClick={() => openHelp(page.id)}
     >
-      <BookOpen size={17} aria-hidden="true" />
+      <BookOpen size={18} aria-hidden="true" />
       <span>{tr("Hướng dẫn")}</span>
     </button>
   );
