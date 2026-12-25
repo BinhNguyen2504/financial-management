@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/shared/clock";
 import type { GoalView } from "../../src/domain/goals/engine";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 const clock = vietnamClock();
 async function login(page: Page) {
   await page.goto("/login?next=/goals");
@@ -12,7 +13,7 @@ async function login(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/goals$/);
   await expect(
     page

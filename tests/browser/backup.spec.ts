@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { backupTables, type FullBackup } from "../../src/domain/backup/format";
 import { vietnamClock } from "../../src/domain/expenses/engine";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 const origin = () => process.env.TEST_BASE_URL!;
 test("backup remains available without import readiness and errors stay beside export", async ({
   page,
@@ -125,7 +126,7 @@ async function login(page: Page, next = "/settings") {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(new RegExp(`${next}$`));
 }
 async function command(page: Page, feature: string, action: unknown) {

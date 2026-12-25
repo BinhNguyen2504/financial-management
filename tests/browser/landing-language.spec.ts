@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 const picker = (page: Page) => page.getByRole("combobox", { name: /Language/ });
 const tabs = [
@@ -101,7 +102,7 @@ async function login(page: Page) {
   const statusResponse = page.waitForResponse(
     (response) => new URL(response.url()).pathname === "/api/v1/data/status",
   );
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/settings$/);
   const response = await statusResponse;
   expect(response.ok()).toBe(true);

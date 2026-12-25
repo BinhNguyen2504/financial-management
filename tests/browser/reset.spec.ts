@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function login(page: Page, email = `${randomUUID()}@example.test`) {
   await page.goto("/login?next=%2Fsettings");
@@ -10,7 +11,7 @@ async function login(page: Page, email = `${randomUUID()}@example.test`) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.locator("#backup-file")).toBeEnabled();
 }

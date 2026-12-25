@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { jarNames } from "./helpers/save-form";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 const month = vietnamClock().today.slice(0, 7);
 async function seed(page: Page, count = 3) {
@@ -12,7 +13,7 @@ async function seed(page: Page, count = 3) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/budgets$/);
   await expect(
     page.getByRole("button", { name: "Chọn tháng bắt đầu", exact: true }),

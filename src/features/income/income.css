@@ -1,3 +1,8 @@
+/* The month and its badge share one line with the arrow. */
+summary:has(> .income-missing-month) {
+  display: flex;
+  align-items: center;
+}
 .income-missing-month {
   display: inline-flex;
   vertical-align: middle;

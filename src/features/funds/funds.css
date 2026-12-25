@@ -632,23 +632,16 @@
 }
 .fund-history summary {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) minmax(0, auto);
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) 18px;
   align-items: center;
   gap: 12px;
   min-height: 68px;
   padding: 12px 0;
   cursor: pointer;
-  list-style: none;
 }
-.fund-history summary::-webkit-details-marker {
-  display: none;
-}
-.fund-history-chevron {
-  color: var(--muted);
-  transition: transform 160ms ease;
-}
-.fund-history details[open] > summary .fund-history-chevron {
-  transform: rotate(90deg);
+.fund-history summary::after {
+  grid-column: 3;
+  margin-left: 0;
 }
 .fund-history-summary {
   display: grid;
@@ -670,7 +663,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  padding: 4px 0 16px 30px;
+  padding: 4px 0 16px;
   overflow-wrap: anywhere;
 }
 .fund-history-snapshot {
@@ -848,16 +841,18 @@
     gap: 12px;
   }
   .fund-history summary {
-    grid-template-columns: 18px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 18px;
     gap: 8px;
   }
+  .fund-history summary::after {
+    grid-area: 1 / 2;
+  }
   .fund-history-amount {
-    grid-column: 2;
+    grid-column: 1;
     text-align: left;
   }
   .fund-history-content {
     grid-template-columns: 1fr;
-    padding-left: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, History } from "lucide-react";
+import { History } from "lucide-react";
 import { AnimatedDetails } from "@/components/animated-details";
 import type { SavingsBook } from "@/domain/savings/types";
 import { formatTime } from "@/i18n/format";
@@ -23,11 +23,6 @@ export function SavingsHistory({ audit }: { audit: SavingsBook["audit"] }) {
             {tr("Toàn bộ sổ Tiết kiệm · Mới nhất trước")}
           </span>
         </span>
-        <ChevronDown
-          className="savings-history-chevron"
-          size={18}
-          aria-hidden="true"
-        />
       </summary>
       <div className="savings-history-content">
         {audit.length === 0 ? (

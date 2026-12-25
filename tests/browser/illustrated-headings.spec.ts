@@ -19,6 +19,7 @@ import {
   buildFundReviewData,
   buildFundReviewSQL,
 } from "../../scripts/lib/fund-review-data";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("financial headings balance illustrations, copy and controls across themes and viewport sizes", async ({
   page,
@@ -39,7 +40,7 @@ test("financial headings balance illustrations, copy and controls across themes 
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL((url) => url.pathname === "/settings");
   await expect(
     page.getByRole("radio", { name: "Khu vườn — Xanh lục", exact: true }),

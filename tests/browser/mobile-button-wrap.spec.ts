@@ -13,6 +13,7 @@ import {
   addInvestmentReviewData,
   buildInvestmentCloudReviewSQL,
 } from "../../scripts/lib/investment-cloud-review.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 /** Visible button labels that break onto a second line, or an icon pushed
  * above its label in a row button. The bottom bar stacks icon over label on
@@ -73,7 +74,7 @@ test("phone buttons keep their labels on one line at 390 and 360px", async ({
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   // Not a pattern: "/login?next=/overview" would match its end.
   await expect(page).toHaveURL((url) => url.pathname === "/overview");
   const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 });

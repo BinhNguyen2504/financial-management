@@ -310,3 +310,12 @@
     max-height: 128px;
   }
 }
+/* On the narrowest phones the filter card's own edge took the room that
+   "Tháng 12" and "2026" need between the arrows. */
+@media (max-width: 359px) {
+  .app-shell .reports-filters {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}

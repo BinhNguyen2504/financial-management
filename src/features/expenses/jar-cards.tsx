@@ -1,5 +1,5 @@
 "use client";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { JarVessel } from "@/components/jar-vessel";
 import { useMoney } from "@/components/privacy";
@@ -102,7 +102,6 @@ export function JarCards({
         <details className="expense-jar-rest">
           <summary>
             <span>{tr("Các hũ khác ({0})", { 0: rest.length })}</span>
-            <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <ul>{rest.map(card)}</ul>
         </details>

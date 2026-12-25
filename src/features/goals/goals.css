@@ -477,14 +477,8 @@
   gap: 12px;
   font-size: var(--font-size-14);
 }
-.goal-history-item > summary::before {
-  content: "+";
-  flex: none;
-  font-weight: var(--weight-strong);
-  color: var(--muted);
-}
-.goal-history-item[open] > summary::before {
-  content: "−";
+.goal-history-item > summary::after {
+  margin-left: auto;
 }
 .goal-history-item > :not(summary) {
   margin-top: 12px;

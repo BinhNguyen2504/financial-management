@@ -17,6 +17,7 @@ import {
   addSavingsReviewData,
   buildSavingsReviewSQL,
 } from "../../scripts/lib/savings-review-data.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function login(page: Page, seed = false) {
   let ownerId = "";
@@ -32,7 +33,7 @@ async function login(page: Page, seed = false) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(
     page.getByRole("heading", { name: "Cài đặt", exact: true }),
   ).toBeVisible();

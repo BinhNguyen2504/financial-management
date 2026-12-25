@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 10:39 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 11:45 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -12,6 +12,7 @@ Cập nhật: 25/12/2026, 10:39 (giờ Việt Nam).
 - **Đầu trang trên điện thoại (25/12/2026):** Đầu tư và Quỹ còn một hàng nút; Tiết kiệm đã gọn từ trước. [Chi tiết](features/ux-round-9b.md)
 - **Trang Dữ liệu của bạn (25/12/2026):** `/privacy` nói dữ liệu lưu ở đâu, ai xem được, cách xóa; chủ dự án xóa hẳn tài khoản theo [các bước này](operations/delete-account.md). [Chi tiết](features/landing.md)
 - **Một bộ cỡ dùng chung (25/12/2026):** bo góc, đệm thẻ, khoảng cách và biểu tượng theo vai trò; Mục tiêu và Báo cáo có hình ở đầu trang. [Quy ước](04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026)
+- **Mũi tên mở/đóng và Báo cáo ở 320px (25/12/2026):** một kiểu mũi tên cho mọi phần mở tại chỗ; ô tháng và năm không còn bị cắt. [Quy ước](04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026)
 - **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **Cấu hình Claude cho Opus 5.6 (25/12/2026):** `CLAUDE.md` có mục mức kiểm tra; skill `check` và `ui-verify` chạy được cả trên cloud (không có `nvm`) và chỉ kiểm phần bị ảnh hưởng; sáu skill thiết kế không dùng đã ẩn khỏi Claude. Xem [cấu hình cho agent](11-source-maintenance.md).
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
@@ -25,11 +26,7 @@ Cập nhật: 25/12/2026, 10:39 (giờ Việt Nam).
 
 ## Việc tiếp theo
 
-Không còn việc nào đã duyệt mà chưa làm. Các ý chưa duyệt:
-
-1. Khoảng 25 spec trình duyệt còn gọi dữ liệu trước khi đăng nhập xong, nên CI đôi khi có thể báo đỏ nhầm.
-2. Mũi tên mở/đóng có hai kiểu: tam giác của trình duyệt và hình chữ V.
-3. Ở màn hình 320px, ô tháng và năm trong Báo cáo bị cắt chữ.
+Không còn việc nào đã duyệt mà chưa làm. Ý chưa duyệt: nút tự xóa tài khoản trong Cài đặt, thay cho việc chủ dự án chạy SQL khi có người yêu cầu; nên làm trước khi mời nhiều người dùng thử.
 
 ## Nhánh đang mở
 

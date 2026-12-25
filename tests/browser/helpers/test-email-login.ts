@@ -32,8 +32,13 @@ export async function completeTestEmailLogin(page: Page, email: string) {
   const result = await response;
   expect(result.ok(), await result.text()).toBe(true);
   authOrigins.set(app.origin, new URL(result.url()).origin);
+  await enterTestLoginCode(page);
+}
+
+/** Types the code and waits until the sign-in page is gone. "/login?next=/budgets"
+ * also ends in "/budgets": a spec that only checks the end of the address could
+ * call the API before the session exists. */
+export async function enterTestLoginCode(page: Page) {
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  // "/login?next=/budgets" also ends in "/budgets": a caller that only checks the
-  // end of the address could go on before the session exists.
   await page.waitForURL((url) => url.pathname !== "/login");
 }

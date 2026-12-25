@@ -9,6 +9,7 @@ import {
   addSavingsReviewData,
   buildSavingsReviewSQL,
 } from "../../scripts/lib/savings-review-data.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("imported review data renders across budgets, income, savings, overview and privacy", async ({
   page,
@@ -28,7 +29,7 @@ test("imported review data renders across budgets, income, savings, overview and
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/budgets$/);
   await expect(
     page.getByRole("button", { name: "Chọn tháng bắt đầu", exact: true }),

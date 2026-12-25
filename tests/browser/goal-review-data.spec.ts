@@ -25,6 +25,7 @@ import {
 import { postgresGoalRepository } from "../../src/server/goal-repository";
 import { readGoalView } from "../../src/application/goals";
 import { vietnamClock } from "../../src/domain/shared/clock";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("Goal review sample renders statuses, transaction pages and retained completion balance", async ({
   page,
@@ -45,7 +46,7 @@ test("Goal review sample renders statuses, transaction pages and retained comple
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/goals$/);
   await expect(
     page

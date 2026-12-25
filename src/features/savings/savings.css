@@ -480,9 +480,6 @@
   list-style: none;
   color: var(--muted);
 }
-.savings-history-toggle::-webkit-details-marker {
-  display: none;
-}
 .savings-history-toggle:hover {
   background: var(--surface-alt);
 }
@@ -518,12 +515,6 @@
 .savings-history-scope {
   font-size: var(--font-size-12);
   line-height: 1.6;
-}
-.savings-history-chevron {
-  transition: transform 180ms ease;
-}
-.savings-history[open]:not([data-closing]) .savings-history-chevron {
-  transform: rotate(180deg);
 }
 .savings-history-content {
   padding: 0 18px 18px;

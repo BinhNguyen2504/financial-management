@@ -7,7 +7,6 @@ import { fundIds, type FundTransaction } from "@/domain/funds/schema";
 import type { FundView } from "@/domain/funds/types";
 import { formatMonth } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
-import { ChevronRight } from "lucide-react";
 import { displayTime, fundNames, transactionNames } from "./content";
 
 function TransactionSnapshot({
@@ -85,11 +84,6 @@ export function FundHistory({ view }: { view: FundView }) {
         return (
           <AnimatedDetails key={a.version}>
             <summary>
-              <ChevronRight
-                className="fund-history-chevron"
-                size={18}
-                aria-hidden="true"
-              />
               <span className="fund-history-summary">
                 <strong>{title}</strong>
                 <span className="fund-note">

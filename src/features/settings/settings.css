@@ -258,13 +258,7 @@
   min-height: 64px;
 }
 .settings-install summary::after {
-  content: "+";
   margin-left: auto;
-  font-size: var(--font-size-24);
-  color: var(--muted);
-}
-.settings-install[open] summary::after {
-  content: "−";
 }
 .settings-install summary small {
   display: block;
@@ -335,9 +329,6 @@
 .restore-blockers summary {
   cursor: pointer;
 }
-.restore-blockers summary::-webkit-details-marker {
-  display: none;
-}
 .restore-blockers summary:focus-visible,
 .restore-explanation summary:focus-visible {
   outline: 3px solid var(--primary);
@@ -368,8 +359,9 @@
 .restore-module-state svg {
   flex: none;
 }
-.restore-blockers details[open] > summary .restore-module-state svg {
-  transform: rotate(90deg);
+.restore-blockers summary::after,
+.restore-explanation summary::after {
+  margin-left: 0;
 }
 .restore-module-body {
   display: grid;
@@ -422,9 +414,6 @@
 .restore-explanation summary span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.restore-explanation[open] > summary svg {
-  transform: rotate(90deg);
 }
 .restore-explanation[open] > p {
   margin-top: 8px;

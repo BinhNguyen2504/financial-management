@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { modules } from "../../src/features/catalog";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function requestCode(page: Page, next = "/overview") {
   const email = `${randomUUID()}@example.test`;
@@ -18,7 +19,7 @@ async function requestCode(page: Page, next = "/overview") {
 }
 async function login(page: Page, next = "/overview") {
   const identity = await requestCode(page, next);
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(new RegExp(`${next}$`));
   return identity;
 }
@@ -152,7 +153,7 @@ test("new user login defaults to overview and unsafe destinations remain inside 
     "Mã không đúng, đã hết hạn hoặc đã được sử dụng",
   );
   await expect(page.getByLabel("Email", { exact: true })).not.toBeEmpty();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/overview$/);
   await page.goto("/login?next=https://evil.test");
   await expect(page).toHaveURL(/\/overview$/);

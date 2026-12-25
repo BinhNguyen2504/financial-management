@@ -6,6 +6,7 @@ import {
   buildReviewData,
   buildReviewSQL,
 } from "../../scripts/lib/review-data.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 /** Signs in a fresh account and loads the 18-jar review dataset into it. */
 async function reviewAccount(page: Page) {
@@ -22,7 +23,7 @@ async function reviewAccount(page: Page) {
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   // The sign-in address also ends in the page it returns to.
   await expect(page).toHaveURL((url) => url.pathname === "/budgets");
   const admin = postgres(process.env.TEST_DATABASE_ADMIN_URL!, { max: 1 });
@@ -45,7 +46,6 @@ test("a long phone jar list folds the jars that need nothing today", async ({
   const hidden = await rest.locator(".expense-jar-card").count();
   expect(hidden).toBeGreaterThan(6);
   await expect(rest.locator("summary")).toHaveText(`Các hũ khác (${hidden})`);
-  await expect(rest.locator("summary svg")).toBeVisible();
   await cards.screenshot({ path: info.outputPath("budgets-folded.png") });
   await expect(rest.locator(".expense-jar-open").first()).toBeHidden();
   await rest.locator("summary").click();

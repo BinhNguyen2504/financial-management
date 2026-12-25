@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import { paymentBrands } from "../../src/domain/expenses/label-visuals";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 const today = vietnamClock().today,
   month = today.slice(0, 7),
@@ -14,7 +15,7 @@ async function login(page: Page, path = "/income") {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(page.locator(".privacy-toggle")).toBeEnabled();
 }

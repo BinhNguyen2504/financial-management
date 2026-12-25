@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { incomeClock } from "../../src/domain/income/engine";
 import type { IncomeView } from "../../src/domain/income/types";
 import type { IncomeAction } from "../../src/domain/income/schema";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 const today = incomeClock().today,
   year = Number(today.slice(0, 4)),
   history = year - 1;
@@ -20,7 +21,7 @@ async function login(page: Page, address = email()) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/income$/);
   await expect(
     page.getByRole("button", { name: "Nhập thu nhập", exact: true }),

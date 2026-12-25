@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Check, ChevronRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { LoadingSpinner } from "@/components/loading";
 import { useI18n } from "@/i18n/provider";
 import type { DataStatus } from "./api";
@@ -58,7 +58,6 @@ export function RestoreStatus({
                         </span>
                         <span className="restore-module-state">
                           <span>{tr("Có dữ liệu")}</span>
-                          <ChevronRight size={16} aria-hidden="true" />
                         </span>
                       </summary>
                       <div className="restore-module-body">
@@ -111,7 +110,6 @@ export function RestoreStatus({
           )}
           <details className="restore-explanation">
             <summary>
-              <ChevronRight size={16} aria-hidden="true" />
               <span>{tr("Vì sao tài khoản vẫn có dữ liệu?")}</span>
             </summary>
             <p>

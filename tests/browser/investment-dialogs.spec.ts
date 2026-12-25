@@ -12,6 +12,7 @@ import {
   buildSavingsReviewSQL,
 } from "../../scripts/lib/savings-review-data.mjs";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 const today = investmentClock().today;
 const discardTitle = "Đóng cửa sổ và bỏ nội dung chưa lưu?";
@@ -34,7 +35,7 @@ async function setup(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL((url) => url.pathname === "/investments");
   const ids = { asset: randomUUID(), cash: randomUUID(), other: randomUUID() };
   for (const [key, id] of Object.entries(ids)) {

@@ -3,6 +3,7 @@ import { test, expect, type Page, type Locator } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { helpPages } from "../../src/features/help/registry";
 import { vietnamClock } from "../../src/domain/expenses/engine";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function login(page: Page, path = "/income") {
   await page.goto(`/login?next=${path}`);
@@ -12,7 +13,7 @@ async function login(page: Page, path = "/income") {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(page.locator(".privacy-toggle")).toBeEnabled();
 }

@@ -18,6 +18,7 @@ import {
   buildFundReviewData,
   buildFundReviewSQL,
 } from "../../scripts/lib/fund-review-data";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("synthetic Fund review renders garden, pagination, archived locations, history and privacy", async ({
   page,
@@ -37,7 +38,7 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(
     page.getByRole("button", { name: "Bắt đầu xây quỹ" }),
   ).toBeVisible();

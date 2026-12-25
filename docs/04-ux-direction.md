@@ -513,4 +513,6 @@ Trước đó nút có năm kiểu bo góc, ô nhập ba kiểu, thẻ bảy ki�
 - **Góc trong nhỏ hơn góc ngoài:** nút 10 nằm trong hộp 14, hộp 14 nằm trong thẻ 20.
 - **Một việc một biểu tượng:** Ghi giao dịch luôn có dấu cộng; Phân loại dùng hình thẻ nhãn, không dùng chung với Cài đặt; Báo cáo dùng hình tờ báo cáo thay cho hình ngân hàng.
 - **Mọi trang tài chính có hình ở đầu trang** từ 701px, cùng cỡ 128px. Mục tiêu dùng cảnh con đường, Báo cáo dùng cảnh cân bằng, theo năm chủ đề có sẵn. Điện thoại vẫn không có hình để số liệu nằm cao.
+- **Một kiểu mũi tên mở/đóng:** mọi phần bấm để mở ngay tại chỗ có một hình chữ V 18px sau chữ (dòng chiếm cả hàng thì nằm cuối hàng), chỉ xuống khi đóng và chỉ lên khi mở, giống ô chọn. Chữ V chỉ sang phải chỉ dùng cho "đi tới chi tiết". Quy tắc nằm ở `src/components/animated-details.css`; không thêm mũi tên riêng, dấu +/− hay tam giác của trình duyệt. Câu hỏi thường gặp ở trang giới thiệu giữ dấu cộng.
+- **Báo cáo ở màn hình dưới 360px:** bộ lọc kỳ bỏ khung thẻ để "Tháng 12" và năm hiện đủ giữa hai nút mũi tên.
 - Khi thêm giao diện mới, dùng biến ở trên thay vì ghi số px. Ngoại lệ: logo, hình hũ và các thanh tiến độ.

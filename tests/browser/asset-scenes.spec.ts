@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("asset illustrations differ across modules and themes in light, dark and compact layouts", async ({
   page,
@@ -30,7 +31,7 @@ test("asset illustrations differ across modules and themes in light, dark and co
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/settings$/);
   await expect(
     page.getByRole("radio", { name: "Khu vườn — Xanh lục", exact: true }),

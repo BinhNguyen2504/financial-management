@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { investmentClock } from "../../src/domain/investments/engine";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 const today = investmentClock().today;
 
@@ -12,7 +13,7 @@ async function setup(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL((url) => url.pathname === "/investments");
   const response = await page.request.post("/api/v1/investments/commands", {
     headers: { origin: process.env.TEST_BASE_URL! },

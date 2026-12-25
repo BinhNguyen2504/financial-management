@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
 import type { FundView } from "../../src/domain/funds/types";
 import { chooseFundMonths } from "./helpers/fund-months";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 const clock = vietnamClock(),
   month = clock.today.slice(0, 7),
   stamp = new Date(Date.now() - 86400000).toISOString();
@@ -16,7 +17,7 @@ async function login(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL((url) => url.pathname === "/funds");
   await expect(
     page.getByRole("button", { name: "Bắt đầu xây quỹ" }),

@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { savingsClock } from "../../src/domain/savings/engine";
 import type { SavingsView } from "../../src/domain/savings/types";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("savings history keeps its full scope, keyboard disclosure and long reasons readable", async ({
   page,
@@ -398,7 +399,7 @@ async function login(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/savings$/);
   await expect(
     page.getByRole("button", { name: "Thêm khoản tiết kiệm", exact: true }),

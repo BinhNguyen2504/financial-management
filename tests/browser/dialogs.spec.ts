@@ -16,6 +16,7 @@ import {
   buildInvestmentReviewData,
   buildInvestmentReviewSQL,
 } from "../../scripts/lib/investment-review-data.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function login(page: Page, next = "savings") {
   let ownerId = "";
@@ -31,7 +32,7 @@ async function login(page: Page, next = "savings") {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(new RegExp(`/${next}$`));
   await expect(page.locator("main h1")).toBeVisible();
   if (next === "investments" || next === "savings")

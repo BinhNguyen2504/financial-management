@@ -10,6 +10,7 @@ import {
   addSavingsReviewData,
   buildSavingsReviewSQL,
 } from "../../scripts/lib/savings-review-data.mjs";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function review(page: Page) {
   await page.goto("/login?next=/budgets");
@@ -25,7 +26,7 @@ async function review(page: Page) {
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/budgets$/);
   await expect(
     page.getByRole("button", { name: "Chọn tháng bắt đầu", exact: true }),

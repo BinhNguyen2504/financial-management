@@ -5,6 +5,7 @@ import { investmentClock } from "../../src/domain/investments/engine";
 import type { InvestmentView } from "../../src/domain/investments/types";
 import { buildInvestmentReviewData } from "../../scripts/lib/investment-review-data.mjs";
 import { readFile } from "node:fs/promises";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 const today = investmentClock().today,
   start = `${Number(today.slice(0, 4)) - 1}-12-01`;
 async function login(page: Page) {
@@ -15,7 +16,7 @@ async function login(page: Page) {
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL((url) => url.pathname === "/investments");
   await expect(
     page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),

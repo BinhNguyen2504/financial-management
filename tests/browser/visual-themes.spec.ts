@@ -22,6 +22,7 @@ import {
   visualThemes,
   type VisualTheme,
 } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 // Default runs every identity; targeted additions may select the workspace matrix.
 // Preference, contrast, thumbnail and system-mode checks still cover all themes.
 const requestedMatrix =
@@ -53,7 +54,7 @@ async function login(page: Page, seed = false) {
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/settings$/);
   await expect(
     page.getByRole("radio", { name: "Khu vườn — Xanh lục", exact: true }),

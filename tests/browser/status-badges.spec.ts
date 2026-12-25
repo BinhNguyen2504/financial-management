@@ -14,6 +14,7 @@ import {
   buildInvestmentCloudReviewSQL,
 } from "../../scripts/lib/investment-cloud-review.mjs";
 import { visualThemeKeys } from "../../src/components/visual-theme";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 async function loginWithSamples(page: Page) {
   await page.addInitScript(() => {
@@ -35,7 +36,7 @@ async function loginWithSamples(page: Page) {
     ownerId = (await response.json()).user.id;
     await route.fulfill({ response });
   });
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await expect(page).toHaveURL(/\/savings$/);
   await expect(
     page.getByRole("button", { name: "Thêm khoản tiết kiệm", exact: true }),

@@ -616,6 +616,8 @@ td > .expense-funded-state {
   padding: 16px;
 }
 .expense-archive-summary summary {
+  display: flex;
+  align-items: center;
   min-height: 44px;
   padding: 10px 0;
   font-size: var(--font-size-16);
@@ -936,27 +938,10 @@ td > .expense-funded-state {
   color: var(--text);
   font-size: var(--font-size-14);
   font-weight: var(--weight-medium);
-  list-style: none;
   cursor: pointer;
-}
-.expense-jar-rest > summary::-webkit-details-marker {
-  display: none;
-}
-.expense-jar-rest > summary > svg {
-  flex: none;
-  color: var(--muted);
-  transition: transform 0.2s ease;
 }
 .expense-jar-rest[open] > summary {
   margin-bottom: 8px;
-}
-.expense-jar-rest[open] > summary > svg {
-  transform: rotate(180deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .expense-jar-rest > summary > svg {
-    transition: none;
-  }
 }
 .expense-mobile-cards ul {
   margin: 0;

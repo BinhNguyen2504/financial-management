@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
+import { enterTestLoginCode } from "./helpers/test-email-login";
 
 test("English gold units keep canonical values and decimal drafts survive language changes", async ({
   page,
@@ -12,7 +13,7 @@ test("English gold units keep canonical values and decimal drafts survive langua
   await page
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
-  await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
+  await enterTestLoginCode(page);
   await page.getByRole("radio", { name: "English", exact: true }).check();
   const settings = await context.newPage();
   await settings.goto("/settings");

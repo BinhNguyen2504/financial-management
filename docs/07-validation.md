@@ -1431,6 +1431,16 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Rà soát độc lập (invariant-reviewer): không vi phạm bất biến (BigInt, lớp, pageAccess, landing cố định); đã sửa các điểm nêu ra (eyebrow viết hoa còn sót, kiểm thử so tháng trước, focus sau "Về kỳ hiện tại", lưới ba thẻ Đầu tư trên tablet, tài liệu).
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
+## Kiểm thử chờ đăng nhập xong, một kiểu mũi tên, Báo cáo ở 320px — 25/12/2026
+
+- **Kiểm thử:** 36 spec tự nhập mã đăng nhập nay dùng chung `enterTestLoginCode`, chỉ đi tiếp khi đã rời `/login`. Trước đó nhiều spec chỉ kiểm đuôi địa chỉ, mà `/login?next=/budgets` cũng khớp. `auth-otp` giữ nguyên vì kiểm chính biểu mẫu đăng nhập.
+- **Mũi tên mở/đóng:** bốn kiểu (tam giác của trình duyệt, chữ V sang phải, chữ V xuống, dấu +/−) còn một. Trang giới thiệu cho khách chỉ đổi ở phần Hướng dẫn trong preview.
+- **Báo cáo ở 320px:** "Tháng 12" cần 69px nhưng chỉ có 56px, năm cần 38px nhưng chỉ có 30px; nay có 72px và 40px. Từ 360px trở lên không đổi.
+- Trên cloud (Node 22, Linux): lint, architecture **389 source files / 0 violations**, format, typecheck, **601/601 unit**, build.
+- Browser Chromium desktop + mô phỏng iPhone, production build cô lập, Auth double: 40 spec đã sửa và liên quan **400 qua / 5 bỏ qua có chủ đích**. Spec mới `disclosures` lỗi một ca ở bản đầu vì bấm vào dòng hướng dẫn chỉ hiện lúc trang đang tải; sửa ca kiểm thử, chạy lại **4/4**.
+- Đã xem ảnh ở 320, 390 và 1280px. Chưa xem dòng "Tổng kết năm" của năm cũ vì dữ liệu mẫu chỉ có năm nay.
+- Giới hạn: chưa kiểm Safari, Firefox hay iPhone thật.
+
 ## Một bộ cỡ dùng chung — 25/12/2026
 
 - Thay đổi: bo góc, đệm thẻ, khoảng cách và biểu tượng theo vai trò; hình ở đầu trang Mục tiêu và Báo cáo ([quy ước](04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026)). Không đổi cách tính, dữ liệu, API hay migration.

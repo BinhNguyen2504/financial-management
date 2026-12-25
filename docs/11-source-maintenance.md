@@ -76,6 +76,8 @@ Chi tiết lượt kiểm tra nằm trong [validation](07-validation.md). Artifa
 
 Baseline browser phát hiện ba ca nhiều phiên xin lại OTP trong cooldown của Auth double. Fixture dùng chung mới chỉ mở lại quyền gửi trên double local cho các ca này; bộ auth-otp tiếp tục kiểm giới hạn gửi lại. Assertions về session, conflict, dữ liệu và tiền được giữ.
 
+Spec mới đăng nhập bằng `completeTestEmailLogin`, hoặc `enterTestLoginCode` khi tự gửi mã (`tests/browser/helpers/test-email-login.ts`). Hai hàm này chờ rời hẳn trang đăng nhập. Chỉ kiểm đuôi địa chỉ thì chưa đủ: `/login?next=/budgets` cũng kết thúc bằng `/budgets`, nên spec có thể gọi API khi chưa có phiên.
+
 Baseline cũng ghi nhận chuỗi lỗi giả lập “Mạng kiểm thử tạm gián đoạn” hiển thị thành “Tạng kiểm thử tạm gián đoạn” trong bộ dịch hiện tại. Hành vi dịch này được giữ ngoài phạm vi refactor; fixture foreground refresh dùng thông báo “Kết nối kiểm thử tạm gián đoạn” để kiểm đúng mục tiêu lỗi tải/bảo toàn draft. Không coi thay fixture là đã sửa vấn đề dịch thông báo tùy ý.
 
 ## Cập nhật trải nghiệm — 28/10/2026
