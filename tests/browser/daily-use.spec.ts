@@ -313,13 +313,10 @@ test("phones get a bottom bar, with the menu in its last place", async ({
 
   await record.click();
   await dialog.getByRole("button", { name: "Vừa nhận tiền" }).click();
-  await expect(page).toHaveURL(/\/income$/);
   await expect(dialog).toContainText("khoản thu");
-  await dialog.getByRole("button", { name: "Hủy", exact: true }).click();
-  await record.click();
   await dialog.getByRole("button", { name: "Để dành" }).click();
-  await expect(page).toHaveURL(/\/savings$/);
-  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("khoản tiết kiệm");
+  await expect(page).toHaveURL(/\/funds$/);
 });
 
 test("the main number comes first and the quote closes the page", async ({

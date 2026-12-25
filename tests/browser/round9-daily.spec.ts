@@ -140,15 +140,119 @@ test("Ghi opens over the page being read, which stays and shows the new figures"
   await page.goBack();
   await expect(dialog(page)).toHaveCount(0);
   await expect(page).toHaveURL(/\/savings$/);
+});
 
-  // Another kind of record has its own page, and Back returns from it.
+test("Ghi records income and savings over the page being read", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "The bar is for phones.");
+  await start(page);
+  for (const name of ["Lương", "Thưởng"])
+    await command(page, "income", {
+      type: "createCategory",
+      id: randomUUID(),
+      start: month,
+      name,
+      description: "",
+      receiveDay: 1,
+    });
+  for (const [name, kind, unit] of [
+    ["Ví tiết kiệm", "cash", null],
+    ["Vàng cất tủ", "gold", "chỉ"],
+  ])
+    await command(page, "savings", {
+      type: "createCategory",
+      id: randomUUID(),
+      name,
+      kind,
+      unit,
+      description: "",
+      start: month,
+    });
+  const incomeOf = async (name: string) =>
+    (await (await page.request.get("/api/v1/income")).json()).rows.find(
+      (row: { name: string; month: string }) =>
+        row.name === name && row.month === month,
+    ).amount;
+  await page.goto("/savings");
+  await expect(page.locator(".main-figures")).toBeVisible();
+  const record = page.locator(".bottom-nav").getByRole("link", { name: "Ghi" });
+  const kind = (name: string) =>
+    dialog(page)
+      .getByRole("navigation", { name: "Bạn muốn ghi gì?" })
+      .getByRole("button", { name });
+  const source = (name: string) =>
+    dialog(page)
+      .getByRole("group", { name: "Khoản nào vừa về?" })
+      .getByRole("button", { name });
+  const received = dialog(page).getByLabel("Số tiền thực nhận (VND)");
+
+  // Two sources are waiting, so the form asks which one before any number.
   await record.click();
-  await dialog(page).getByRole("button", { name: "Vừa nhận tiền" }).click();
-  await page.waitForURL((url) => url.pathname === "/income");
-  await dialog(page).getByRole("button", { name: "Hủy", exact: true }).click();
+  await kind("Vừa nhận tiền").click();
+  await expect(source("Lương")).toBeVisible();
+  await expect(received).toHaveCount(0);
+  await source("Lương").click();
+  await received.fill("12000000");
+  // Another source is another entry: nothing typed is lost without asking.
+  await source("Thưởng").click();
+  await page.getByRole("button", { name: "Tiếp tục nhập" }).click();
+  await expect(source("Lương")).toHaveAttribute("aria-pressed", "true");
+  await expect(received).toHaveValue("12000000");
+  // A change made elsewhere is a conflict that keeps what was typed.
+  await command(page, "income", {
+    type: "upsertOneOff",
+    id: randomUUID(),
+    month,
+    name: "Bán đồ cũ",
+    description: "",
+    amount: "100000",
+  });
+  await save(page).click();
+  await dialog(page)
+    .getByRole("button", { name: "Tải dữ liệu mới, giữ nội dung nhập" })
+    .click();
+  await expect(save(page)).toBeEnabled();
+  await save(page).click();
   await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/savings$/);
+  expect(await incomeOf("Lương")).toBe("12000000");
+
+  // One is left: it is chosen already.
+  await record.click();
+  await kind("Vừa nhận tiền").click();
+  await expect(source("Thưởng")).toHaveAttribute("aria-pressed", "true");
+  await expect(source("Lương")).toHaveCount(0);
+  await expect(received).toBeVisible();
+
+  // A failed read is told in the form, which can still change kind.
+  await page.route("**/api/v1/savings", (route) => route.abort());
+  await kind("Để dành").click();
+  await expect(dialog(page).getByRole("alert")).toBeVisible();
+  await expect(kind("Vừa chi")).toBeEnabled();
+  await page.unroute("**/api/v1/savings");
+  await dialog(page).getByRole("button", { name: "Thử lại" }).click();
+  // Only adding money: no gold and no choice of entry kind.
+  const put = dialog(page).getByLabel(/^Số tiền/);
+  await expect(put).toBeVisible();
+  await expect(dialog(page).locator("option", { hasText: "Vàng" })).toHaveCount(
+    0,
+  );
+  await expect(dialog(page).getByLabel("Loại giao dịch")).toHaveCount(0);
+  await put.fill("2500000");
+  await save(page).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/savings$/);
+  // Savings itself reads its figures again.
+  await expect(page.locator(".main-figures")).toContainText("2.500.000");
+
+  // Back closes the form, whichever kind it shows, and not the page.
+  await record.click();
+  await kind("Để dành").click();
+  await expect(put).toBeVisible();
   await page.goBack();
-  await page.waitForURL((url) => url.pathname === "/savings");
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/savings$/);
 });
 
 test("Ghi says when it cannot open, and never opens over a page reached meanwhile", async ({
@@ -398,19 +502,30 @@ test("fixed jars are left out of what each day may cost", async ({
   await page.screenshot({ path: info.outputPath("overview.png") });
 });
 
-test("Ghi without a jar still offers income and savings", async ({ page }) => {
+test("Ghi without a jar still records income, and leads to the first jar", async ({
+  page,
+}) => {
   await page.goto("/login?next=/overview");
   await completeTestEmailLogin(page, `${randomUUID()}@example.test`);
   await page.waitForURL((url) => url.pathname === "/overview");
   await page.goto("/budgets?add=record");
-  await expect(dialog(page).getByRole("link")).toHaveCount(3);
   await dialog(page)
-    .getByRole("link", { name: /Vừa nhận tiền/ })
+    .getByRole("button", { name: /^Vừa nhận tiền/ })
     .click();
-  await page.waitForURL((url) => url.pathname === "/income");
+  await dialog(page).getByLabel("Tên", { exact: true }).fill("Bán đồ cũ");
+  await dialog(page).getByLabel("Số tiền thực nhận (VND)").fill("300000");
+  await save(page).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/budgets$/);
+  await page.goto("/budgets?add=record");
+  await dialog(page)
+    .getByRole("button", { name: /^Vừa chi/ })
+    .click();
+  await expect(dialog(page)).toContainText("Tháng bắt đầu");
+  await expect(page).toHaveURL(/\/budgets$/);
 });
 
-test("switching to income asks before losing a typed amount, and Back returns", async ({
+test("switching to income asks before losing a typed amount, and stays on the page", async ({
   page,
 }) => {
   await start(page);
@@ -421,12 +536,14 @@ test("switching to income asks before losing a typed amount, and Back returns", 
     .getByRole("dialog", { name: "Bỏ thay đổi?" })
     .getByRole("button", { name: "Bỏ thay đổi", exact: true })
     .click();
-  await page.waitForURL((url) => url.pathname === "/income");
-  await expect(dialog(page)).toContainText("khoản thu");
+  await expect(
+    dialog(page).getByLabel("Số tiền thực nhận (VND)"),
+  ).toBeVisible();
+  await dialog(page).getByRole("button", { name: "Vừa chi" }).click();
+  await expect(amount(page)).toHaveValue("");
   await dialog(page).getByRole("button", { name: "Hủy", exact: true }).click();
   await expect(dialog(page)).toHaveCount(0);
-  await page.goBack();
-  await page.waitForURL((url) => url.pathname === "/budgets");
+  await expect(page).toHaveURL(/\/budgets$/);
 });
 
 test("transaction forms show the amount without scrolling on a short phone", async ({
@@ -451,6 +568,18 @@ test("transaction forms show the amount without scrolling on a short phone", asy
   expect(box.y + box.height).toBeLessThanOrEqual(
     (await footer.boundingBox())!.y,
   );
+  // The same holds for the kinds chosen inside Ghi.
+  await page.goto("/budgets?add=record");
+  for (const [name, label] of [
+    ["Vừa nhận tiền", /^Số tiền thực nhận/],
+    ["Để dành", /^Số tiền/],
+  ] as const) {
+    await dialog(page).getByRole("button", { name }).click();
+    const typed = (await dialog(page).getByLabel(label).boundingBox())!;
+    expect(typed.y + typed.height, name).toBeLessThanOrEqual(
+      (await footer.boundingBox())!.y,
+    );
+  }
   await page.goto("/budgets?add=record");
   await expect(save(page)).toBeVisible();
   for (const width of [390, 360]) {
@@ -480,17 +609,32 @@ test("the new screens have no accessibility violations in light and dark", async
 }, info) => {
   await start(page);
   await spend(page, "Ăn uống", "45000", "Cơm trưa");
+  await command(page, "income", {
+    type: "createCategory",
+    id: randomUUID(),
+    start: month,
+    name: "Lương",
+    description: "",
+    receiveDay: 1,
+  });
   const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     for (const [name, path] of [
       ["spend", "/budgets?add=record"],
+      ["income", "/budgets?add=record"],
+      ["deposit", "/budgets?add=record"],
       ["fixed", "/budgets?add=fixed"],
       ["list", "/budgets"],
     ]) {
       await page.goto(path);
       if (name === "list") await openList(page);
       else await expect(dialog(page)).toBeVisible();
+      const kind = { income: "Vừa nhận tiền", deposit: "Để dành" }[name];
+      if (kind) {
+        await dialog(page).getByRole("button", { name: kind }).click();
+        await expect(save(page)).toBeVisible();
+      }
       await page.evaluate(axe);
       const found = await page.evaluate(async () => {
         const { violations } = await (

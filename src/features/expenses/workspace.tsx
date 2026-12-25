@@ -18,8 +18,6 @@ import { JarVessel } from "@/components/jar-vessel";
 import { MoneyFigure } from "@/components/privacy";
 import { focusPointerControl } from "@/components/pointer-focus";
 
-import { Modal } from "@/components/modal";
-import { RecordChoices } from "@/components/record-choices";
 import { useAddRequest } from "@/components/use-add-request";
 import {
   fundingDue,
@@ -51,6 +49,7 @@ import { spendableJars } from "./use-quick-spend";
 import { JarProgress } from "./jar-progress";
 import { PurchaseList, type PurchaseActions } from "./purchase-list";
 import { QuickSpendDialog } from "./quick-spend-dialog";
+import { RecordForms } from "./record-dialog";
 import { FixedJarsDialog, RemovePurchaseDialog } from "./small-dialogs";
 import { monthName } from "./format";
 import { JarClassification } from "./label-visual";
@@ -187,11 +186,9 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
     else if (spendableJars(view).length) setQuick({});
     else openEditor({ mode: "create" });
   });
-  // "Ghi" on the phone bar. Someone without a jar may still have income or
-  // savings to record, so they choose first.
+  // "Ghi" on the phone bar.
   useAddRequest("record", !!view, () => {
-    if (view && spendableJars(view).length) setQuick({ switchable: true });
-    else setAsking({ kind: "record" });
+    setAsking({ kind: "record" });
   });
   useAddRequest("fixed", !!view, () => {
     if (view?.book) setAsking({ kind: "fixed" });
@@ -1060,14 +1057,15 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           onReload={reload}
         />
       )}
-      {asking?.kind === "record" && (
-        <Modal
-          title={tr("Bạn muốn ghi gì?")}
-          size="confirm"
+      {asking?.kind === "record" && savedView && (
+        <RecordForms
+          view={savedView}
+          settling={fundedToggle.saving}
           onClose={() => setAsking(null)}
-        >
-          <RecordChoices onChoose={() => setAsking(null)} />
-        </Modal>
+          onSaved={saved}
+          onView={acceptView}
+          onReload={reload}
+        />
       )}
       {asking?.kind === "fixed" && savedView && (
         <FixedJarsDialog

@@ -104,7 +104,6 @@ export function useQuickSpend({
   const [entry, setEntry] = useState<QuickEntry>(initialEntry);
   const [value, setValue] = useState("");
   const [note, setNote] = useState("");
-  const leaveTo = useRef<string | null>(null);
   /** Purchases saved while the form stayed open. */
   const [entered, setEntered] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -351,13 +350,10 @@ export function useQuickSpend({
       setBusy(false);
     }
   }
-  const { close, discardConfirmation } = useDiscardChanges(
+  const { close, leave, discardConfirmation } = useDiscardChanges(
     value !== "" || note !== "",
     busy || uncertain,
-    () => {
-      onClose();
-      if (leaveTo.current) router.push(leaveTo.current);
-    },
+    onClose,
     formId,
   );
   return {
@@ -415,15 +411,8 @@ export function useQuickSpend({
     fieldErrors,
     submit,
     refresh,
-    close: () => {
-      leaveTo.current = null;
-      close();
-    },
-    /** Another kind of record: leaves this form like closing it. */
-    leave: (href: string) => {
-      leaveTo.current = href;
-      close();
-    },
+    close,
+    leave,
     discardConfirmation,
   };
 }

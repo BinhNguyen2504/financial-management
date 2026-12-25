@@ -93,6 +93,8 @@ export type EditorMode =
       transaction?: SavingsTransaction;
       categoryId?: string;
       kind?: SavingsTransaction["kind"];
+      /** Only add money, to one of these categories. */
+      addsTo?: string[];
     }
   | { type: "void"; transaction: SavingsTransaction }
   | { type: "price"; categoryId?: string }

@@ -12,8 +12,11 @@ import { type useIncomeEditor } from "./use-income-editor";
 
 export function IncomeEditorFields({
   controller,
+  amountFirst = false,
 }: {
   controller: ReturnType<typeof useIncomeEditor>;
+  /** Opened from "Ghi": what arrived comes before its details. */
+  amountFirst?: boolean;
 }) {
   const {
     fieldErrors,
@@ -63,9 +66,74 @@ export function IncomeEditorFields({
       />
     </label>
   );
+  const monthField = (
+    <MonthYearSelect
+      label={
+        mode.type === "create"
+          ? tr("Tháng bắt đầu")
+          : needsPreview
+            ? tr("Tháng hiệu lực")
+            : tr("Tháng")
+      }
+      id={mode.type === "create" ? "income-field-start" : "income-field-month"}
+      invalid={!!(fieldErrors.month || fieldErrors.start)}
+      describedBy={
+        fieldErrors.start
+          ? "income-error-start"
+          : fieldErrors.month
+            ? "income-error-month"
+            : undefined
+      }
+      required
+      min={"category" in mode ? mode.category.start : "2000-01"}
+      max={hasAmount ? today.slice(0, 7) : "2099-12"}
+      value={period}
+      disabled={busy || mode.type === "monthly"}
+      onChange={setPeriod}
+    >
+      {fieldError("month")}
+      {fieldError("start")}
+    </MonthYearSelect>
+  );
+  const amountField = hasAmount && (
+    <label>
+      {tr("Số tiền thực nhận (VND)")}
+      <span className="required-mark" aria-hidden="true">
+        *
+      </span>
+      {hidden ? (
+        <input
+          aria-label={tr("Số tiền thực nhận (VND)")}
+          id="income-field-amount"
+          value="••••••"
+          readOnly
+          autoComplete="off"
+        />
+      ) : (
+        <LocalizedInput
+          aria-label={tr("Số tiền thực nhận (VND)")}
+          id="income-field-amount"
+          required
+          inputMode="numeric"
+          maxLength={40}
+          value={amount}
+          disabled={busy}
+          aria-invalid={!!fieldErrors.amount}
+          aria-describedby={`income-hint-amount${fieldErrors.amount ? " income-error-amount" : ""}`}
+          numberKind="integer"
+          onValueChange={setAmount}
+          onBlur={() => setAmount(normalizeInteger(amount))}
+        />
+      )}
+      <MoneyHint id="income-hint-amount" value={amount} />
+      {fieldError("amount")}
+    </label>
+  );
   return (
     <fieldset className="dialog-form-section" disabled={busy || uncertain}>
-      <legend>{tr("Thông tin thu nhập")}</legend>
+      <legend className={amountFirst ? "sr-only" : undefined}>
+        {tr("Thông tin thu nhập")}
+      </legend>
       {initialRow && (
         <p>
           <strong>{initialRow.name}</strong> ·{" "}
@@ -135,6 +203,7 @@ export function IncomeEditorFields({
               </span>
             </label>
           )}
+          {amountFirst && amountField}
           {mode.type !== "create" && descriptionField}
           {hasReceiveDay && (
             <label>
@@ -165,71 +234,8 @@ export function IncomeEditorFields({
               </span>
             </label>
           )}
-          <MonthYearSelect
-            label={
-              mode.type === "create"
-                ? tr("Tháng bắt đầu")
-                : needsPreview
-                  ? tr("Tháng hiệu lực")
-                  : tr("Tháng")
-            }
-            id={
-              mode.type === "create"
-                ? "income-field-start"
-                : "income-field-month"
-            }
-            invalid={!!(fieldErrors.month || fieldErrors.start)}
-            describedBy={
-              fieldErrors.start
-                ? "income-error-start"
-                : fieldErrors.month
-                  ? "income-error-month"
-                  : undefined
-            }
-            required
-            min={"category" in mode ? mode.category.start : "2000-01"}
-            max={hasAmount ? today.slice(0, 7) : "2099-12"}
-            value={period}
-            disabled={busy || mode.type === "monthly"}
-            onChange={setPeriod}
-          >
-            {fieldError("month")}
-            {fieldError("start")}
-          </MonthYearSelect>
-          {hasAmount && (
-            <label>
-              {tr("Số tiền thực nhận (VND)")}
-              <span className="required-mark" aria-hidden="true">
-                *
-              </span>
-              {hidden ? (
-                <input
-                  aria-label={tr("Số tiền thực nhận (VND)")}
-                  id="income-field-amount"
-                  value="••••••"
-                  readOnly
-                  autoComplete="off"
-                />
-              ) : (
-                <LocalizedInput
-                  aria-label={tr("Số tiền thực nhận (VND)")}
-                  id="income-field-amount"
-                  required
-                  inputMode="numeric"
-                  maxLength={40}
-                  value={amount}
-                  disabled={busy}
-                  aria-invalid={!!fieldErrors.amount}
-                  aria-describedby={`income-hint-amount${fieldErrors.amount ? " income-error-amount" : ""}`}
-                  numberKind="integer"
-                  onValueChange={setAmount}
-                  onBlur={() => setAmount(normalizeInteger(amount))}
-                />
-              )}
-              <MoneyHint id="income-hint-amount" value={amount} />
-              {fieldError("amount")}
-            </label>
-          )}
+          {!amountFirst && monthField}
+          {!amountFirst && amountField}
           {mode.type === "create" && descriptionField}
           {mode.type === "monthly" && (
             <label>
@@ -242,6 +248,7 @@ export function IncomeEditorFields({
               />
             </label>
           )}
+          {amountFirst && monthField}
           {mode.type === "stop" && (
             <p className="expense-notice">
               {tr("Ngừng “")}

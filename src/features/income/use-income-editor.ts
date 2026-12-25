@@ -246,7 +246,7 @@ export function useIncomeEditor({
     receiveDay,
   });
   const [originalCloseDraft] = useState(closeDraft);
-  const { close, discardConfirmation } = useDiscardChanges(
+  const { close, leave, discardConfirmation } = useDiscardChanges(
     closeDraft !== originalCloseDraft,
     busy || uncertain,
     onClose,
@@ -273,6 +273,7 @@ export function useIncomeEditor({
     localizedTitles,
     mode,
     onClose: close,
+    leave,
     discardConfirmation,
     busy,
     uncertain,

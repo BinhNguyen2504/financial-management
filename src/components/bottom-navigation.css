@@ -8,7 +8,7 @@
   padding: 0;
   list-style: none;
 }
-.sheet-choices a {
+.sheet-choices > li > :is(a, button) {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -19,7 +19,13 @@
   color: var(--text);
   text-decoration: none;
 }
-.sheet-choices a:is(:hover, :active) {
+.sheet-choices > li > button {
+  width: 100%;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+}
+.sheet-choices > li > :is(a, button):is(:hover, :active) {
   background: var(--primary-soft);
 }
 .sheet-choices .sheet-icon {

@@ -9,6 +9,7 @@ import { LoadingSpinner } from "@/components/loading";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
 
 import { Modal as ExpenseModal } from "@/components/modal";
+import { recordTitle, type RecordFrame } from "@/components/record-choices";
 import { HelpButton } from "@/features/help/provider";
 
 import { Save, ScanEye, Trash2, X } from "lucide-react";
@@ -22,7 +23,13 @@ export function IncomeEditor(props: Parameters<typeof IncomeEditorForm>[0]) {
     </PrivacyScope>
   );
 }
-function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
+function IncomeEditorForm({
+  frame,
+  ...props
+}: Parameters<typeof useIncomeEditor>[0] & {
+  /** Opened from "Ghi" instead of the Income page. */
+  frame?: RecordFrame;
+}) {
   const controller = useIncomeEditor(props);
   const {
     fieldErrors,
@@ -30,6 +37,7 @@ function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
     localizedTitles,
     mode,
     onClose,
+    leave,
     discardConfirmation,
     busy,
     uncertain,
@@ -48,13 +56,28 @@ function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
     reloadAfterConflict,
   } = controller;
 
+  const help = (
+    <HelpButton
+      pageId="income"
+      sectionId={
+        mode.type === "oneoff" || mode.type === "deleteOneOff"
+          ? "oneoff"
+          : mode.type === "monthly" || mode.type === "clear"
+            ? "monthly-amount"
+            : "fixed"
+      }
+      label={tr("Hiểu khoản thu đang nhập")}
+    />
+  );
+
   return (
     <>
       <ExpenseModal
-        title={localizedTitles[mode.type]}
+        title={frame ? tr(recordTitle(frame.kind)) : localizedTitles[mode.type]}
         onClose={onClose}
         busy={busy || uncertain}
-        size={deleting ? "confirm" : "form"}
+        size={deleting || frame ? "confirm" : "form"}
+        startInField={!deleting}
         footer={
           <>
             <button
@@ -102,7 +125,15 @@ function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
           onSubmit={submit}
           onChange={changed}
         >
-          {!deleting && <RequiredFieldsNote />}
+          {frame?.header(leave, busy || uncertain)}
+          {frame ? (
+            <div className="form-tools">
+              {help}
+              <RequiredFieldsNote />
+            </div>
+          ) : (
+            !deleting && <RequiredFieldsNote />
+          )}
           {uncertain && (
             <p role="status" className="expense-notice">
               {tr(
@@ -111,17 +142,7 @@ function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
             </p>
           )}
           <PrivacyReveal />
-          <HelpButton
-            pageId="income"
-            sectionId={
-              mode.type === "oneoff" || mode.type === "deleteOneOff"
-                ? "oneoff"
-                : mode.type === "monthly" || mode.type === "clear"
-                  ? "monthly-amount"
-                  : "fixed"
-            }
-            label={tr("Hiểu khoản thu đang nhập")}
-          />
+          {!frame && help}
           {error && (
             <div
               ref={errorRef}
@@ -151,7 +172,7 @@ function IncomeEditorForm(props: Parameters<typeof useIncomeEditor>[0]) {
               {tr("Tải dữ liệu mới, giữ nội dung nhập")}
             </button>
           )}
-          <IncomeEditorFields controller={controller} />
+          <IncomeEditorFields controller={controller} amountFirst={!!frame} />
           <IncomeEditorPreview controller={controller} />
         </form>
       </ExpenseModal>

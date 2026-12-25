@@ -84,3 +84,14 @@ Giới hạn: bốn trang và nút Ghi mới chưa kiểm trên iPhone thật, S
 ### Bổ sung 25/12/2026: đầu trang gọn trên điện thoại
 
 Cùng môi trường cloud ở trên: lint, architecture (**384 source files / 0 violations**), format, typecheck, **601/601 unit** và build qua. Đã chạy 18 spec trình duyệt có dùng các nút này, ở cấu hình máy tính và mô phỏng iPhone 13; ca hỏng ở lượt đầu đều qua khi chạy lại sau khi sửa kiểm thử (một ca còn theo cách bố trí cũ, các ca khác gọi dữ liệu trước khi đăng nhập xong). `layout-guard` có ca mới: ở 390 và 360px, ba trang chỉ có một hàng nút và số chính nằm trọn trong màn hình đầu. Chưa kiểm trên iPhone thật hay Safari.
+
+### Bổ sung 25/12/2026: ba mục trong form Ghi
+
+[Mô tả thay đổi](ux-round-9.md#ba-mục-trong-form-ghi--25122026). Trên cloud (Node 22, Linux, Chromium máy tính và mô phỏng iPhone 13, PostgreSQL tạm, Auth double):
+
+- lint, architecture (**387 source files / 0 violations**), format, typecheck, **601/601 unit** và build qua.
+- `round9-daily`: **28 qua / 4 bỏ qua**; `daily-use`, `keep-draft`, `expenses`: **42 qua**; `income`, `savings`, `localized-gold`, `fund-savings-link`: **48 qua**; `dialogs`, `foreground-refresh`, `localization`, `first-steps`, `interface-feedback`: **44 qua**; `layout-guard`, `mobile-button-wrap`, `select-controls`: **22 qua**.
+- Ca mới, mở Ghi trên trang Tiết kiệm ở điện thoại: hai nguồn chưa ghi thì phải chọn; đổi nguồn khi đã gõ thì hỏi trước; dữ liệu đổi ở nơi khác thì báo xung đột và giữ số đang nhập; mất mạng rồi thử lại; Để dành không có vàng và không có ô loại giao dịch; số trên trang tự cập nhật; Back chỉ đóng form.
+- Ô số tiền của cả hai mục nằm trong màn hình 390×664; axe không có lỗi ở nền sáng và tối.
+
+Giới hạn: chưa kiểm trên iPhone thật, Safari, Firefox hay trình đọc màn hình.

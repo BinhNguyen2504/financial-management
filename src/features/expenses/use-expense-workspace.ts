@@ -96,7 +96,6 @@ export function useExpenseWorkspace({ configured }: { configured: boolean }) {
   const [quick, setQuick] = useState<{
     jarId?: string;
     entry?: QuickEntry;
-    switchable?: boolean;
   } | null>(null);
   /** Small dialogs of this page that are not editors. */
   const [asking, setAsking] = useState<

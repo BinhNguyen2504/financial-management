@@ -60,6 +60,20 @@ Trước đây nút Ghi là liên kết tới Chi tiêu, vì form nằm trong tr
 
 - Chạm Ghi ở trang nào thì form mở trên trang đó. Lưu, hủy hoặc bấm Back đều ở lại trang, giữ vị trí cuộn. Ở Chi tiêu, nút hoạt động như cũ.
 - Sau khi lưu hoặc hoàn tác, trang bên dưới tự đọc lại số mới (Tổng quan, Thu nhập, Quỹ, Mục tiêu, Báo cáo).
-- **Vừa nhận tiền** và **Để dành** vẫn mở trang của chúng, vì form nằm ở đó; Back đưa về trang trước. Chưa có hũ dùng được thì hiện ba lựa chọn như trước.
+- **Vừa nhận tiền** và **Để dành** cũng nhập ngay trong form này; xem [mục dưới](#ba-mục-trong-form-ghi--25122026). Chưa có hũ dùng được thì hiện ba lựa chọn trước; chỉ **Vừa chi** đưa sang Chi tiêu để tạo hũ đầu tiên.
 - Trong lúc tải, nút hiện vòng quay. Không tải được thì báo lỗi kèm nút **Thử lại**; đã sang trang khác thì form không mở nữa.
 - Mã: `features/expenses/use-record-form.tsx` (nút, tải form khi cần) và `record-dialog.tsx`; `announceDataChange` trong `lib/foreground-refresh.ts` báo cho trang bên dưới. Dùng cùng lệnh, kiểm phiên bản và chống ghi trùng với form ở Chi tiêu; không thêm endpoint.
+
+## Ba mục trong form Ghi — 25/12/2026
+
+Ba mục ở đầu form trông như tab, nhưng hai mục sau từng đóng form và mở trang khác; bấm Hủy thì người dùng ở lại trang đó. Nay cả ba đổi nội dung ngay trong form, lưu hay hủy đều ở lại trang đang xem.
+
+- **Vừa nhận tiền:** các nguồn thu chưa ghi tháng này hiện thành nút, nguồn đến hạn đứng trước, cuối cùng là **Khoản thu khác**. Đúng một nguồn đến hạn thì được chọn sẵn; từ hai nguồn thì người dùng chọn trước khi nhập số, để tiền không vào nhầm tên; không nguồn nào đến hạn thì chọn sẵn Khoản thu khác. Ô số tiền nằm trước mô tả, tháng và ghi chú.
+- **Để dành:** chỉ góp thêm tiền, vào khoản tiền mặt hoặc mở sổ tiền gửi mới; loại giao dịch theo khoản đã chọn nên không có ô chọn loại. Rút, chuyển, lãi và vàng ở trang Tiết kiệm. Chưa có khoản nào thì là form tạo khoản tiết kiệm; chỉ có vàng hoặc khoản đã lưu trữ thì là form giao dịch đầy đủ.
+- **Đổi mục hoặc đổi nguồn khi đã gõ** vẫn hỏi "Bỏ thay đổi?". Đang lưu thì không đổi được.
+- Dữ liệu Thu nhập và Tiết kiệm chỉ được đọc khi chọn mục đó. Không tải được thì báo lỗi trong form kèm **Thử lại**; các mục khác vẫn bấm được.
+- Lưu xong, trang bên dưới tự đọc lại số mới; trang Tiết kiệm nay cũng vậy.
+- Địa chỉ `/income?add=income` và `/savings?add=deposit` vẫn dùng được. Không đổi cách tính, dữ liệu, API hay migration.
+- Mã: `RecordForms` trong `features/expenses/record-dialog.tsx` giữ mục đang chọn; `features/income/record-income.tsx` và `features/savings/record-deposit.tsx` dùng lại form của trang qua `frame` (`components/record-choices.tsx`). Kiểu dáng form Tiết kiệm nằm ở `features/savings/editor.css` để dùng được ngoài trang Tiết kiệm.
+
+Kiểm chứng nằm ở [phần B](ux-round-9b.md#bổ-sung-25122026-ba-mục-trong-form-ghi).

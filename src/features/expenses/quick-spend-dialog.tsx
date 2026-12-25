@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { LoadingSpinner } from "@/components/loading";
 import { JarVessel } from "@/components/jar-vessel";
 import { Modal } from "@/components/modal";
-import { records } from "@/components/record-choices";
+import type { RecordFrame } from "@/components/record-choices";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
 import { jarEmoji } from "@/domain/expenses/emoji";
 import type { ExpenseRow } from "@/domain/expenses/types";
@@ -14,8 +14,8 @@ import { useQuickSpend } from "./use-quick-spend";
 const steps = ["20000", "50000", "100000"];
 
 type Props = Parameters<typeof useQuickSpend>[0] & {
-  /** Opened as "record something": the other kinds are one tap away. */
-  switchable?: boolean;
+  /** Opened from "Ghi": the other kinds are one tap away. */
+  frame?: RecordFrame;
 };
 
 export function QuickSpendDialog(props: Props) {
@@ -25,7 +25,7 @@ export function QuickSpendDialog(props: Props) {
     </PrivacyScope>
   );
 }
-function QuickSpendForm({ switchable, ...props }: Props) {
+function QuickSpendForm({ frame, ...props }: Props) {
   const {
     tr,
     money,
@@ -147,26 +147,7 @@ function QuickSpendForm({ switchable, ...props }: Props) {
           noValidate
           onSubmit={submit}
         >
-          {switchable && (
-            <nav className="record-kinds" aria-label={tr("Bạn muốn ghi gì?")}>
-              {records.map((item, index) =>
-                index === 0 ? (
-                  <span key={item.href} aria-current="true">
-                    {tr(item.title)}
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    key={item.href}
-                    disabled={busy || uncertain}
-                    onClick={() => leave(item.href)}
-                  >
-                    {tr(item.title)}
-                  </button>
-                ),
-              )}
-            </nav>
-          )}
+          {frame?.header(leave, busy || uncertain)}
           <PrivacyReveal />
           <fieldset
             className="quick-spend-fields"

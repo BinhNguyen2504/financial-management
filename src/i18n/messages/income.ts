@@ -9,6 +9,7 @@ export const income = {
 
   "Cố định": "Regular",
   "Khoản thu khác": "One-off income",
+  "Khoản nào vừa về?": "What just came in?",
   "Bảng thu nhập · VND": "Income table · VND",
   "Bấm ô — được đánh dấu để nhập khoản còn thiếu. 0 ₫ xác nhận không có thu nhập.":
     "Click a cell marked — to enter a missing amount. 0 ₫ confirms no income.",

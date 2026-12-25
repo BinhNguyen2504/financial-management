@@ -4,29 +4,35 @@ import { useState } from "react";
 import { Modal } from "./modal";
 import { useI18n } from "@/i18n/provider";
 
-/** State comparison includes optional fields; the DOM check also catches invalid numeric drafts. */
+/**
+ * `leave` asks the same question as closing, then does something else instead.
+ * State comparison includes optional fields; the DOM check also catches invalid numeric drafts.
+ */
 export function useDiscardChanges(
   dirty: boolean,
   blocked: boolean,
   onClose: () => void,
   scopeId: string,
 ) {
-  const [confirming, setConfirming] = useState(false);
-  function close() {
+  const [confirming, setConfirming] = useState<{ next?: () => void } | null>(
+    null,
+  );
+  function ask(next?: () => void) {
     if (blocked) return;
     const invalid = document
       .getElementById(scopeId)
       ?.querySelector('[data-number-invalid="true"]');
-    if (dirty || invalid) setConfirming(true);
-    else onClose();
+    if (dirty || invalid) setConfirming({ next });
+    else (next ?? onClose)();
   }
   return {
-    close,
+    close: () => ask(),
+    leave: (next: () => void) => ask(next),
     discardConfirmation: confirming ? (
       <DiscardConfirmation
-        onContinue={() => setConfirming(false)}
+        onContinue={() => setConfirming(null)}
         onDiscard={() => {
-          if (!blocked) onClose();
+          if (!blocked) (confirming.next ?? onClose)();
         }}
       />
     ) : null,

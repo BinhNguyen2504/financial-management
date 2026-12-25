@@ -167,6 +167,8 @@ Danh mục tiền mặt hoặc tiền gửi có thể được gắn vào một 
 
 Tạo khoản tiết kiệm, ghi **Số tiền đang có** và **Góp thêm tiền** trong tháng hiện tại lưu ngay; tháng cũ, rút, chuyển, sổ tiền gửi và vàng giữ bước xem trước. Nếu giao dịch làm Quỹ an toàn giảm, server trả `FUND_IMPACT_CONFIRMATION_REQUIRED` và form chuyển sang xem trước để xác nhận như trước. Cách gọi: "danh mục" → **khoản tiết kiệm**, "Nạp tiền từ ngoài" → Góp thêm tiền, "Vốn nạp ròng tháng" → Đã góp thêm tháng này, "Kết quả tháng" → Tiền lãi/lỗ tháng này. Khi đã có khoản tiết kiệm, nút Thêm khoản tiết kiệm nằm trong Thao tác khác. Đầu tư dùng **khoản đầu tư** và lưu ngay khi tạo/góp tháng hiện tại. Không đổi dữ liệu, sao lưu hay định dạng số CSV.
 
+Từ 25/12/2026, **Để dành** trong nút Ghi mở form góp tiền ngay trên trang đang xem; rút, chuyển và vàng vẫn ở trang này. [Chi tiết](ux-round-9.md#ba-mục-trong-form-ghi--25122026).
+
 ## Số tiền đang có khi tạo và trang trống — 18/12/2026
 
 - Form tạo khoản tiền mặt có ô **Hiện đang có bao nhiêu?** (không bắt buộc). Số này được lưu cùng lệnh tạo thành giao dịch "Số tiền đang có" (`openingCash`) ngày 1 của tháng bắt đầu, nên không tính là tiền góp thêm của tháng. Sổ tiền gửi và vàng vẫn ghi số mở đầu trong form giao dịch; khi khoản chưa có giao dịch nào, form chọn sẵn loại mở đầu.

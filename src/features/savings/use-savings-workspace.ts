@@ -9,6 +9,7 @@ import { activeTransactions, endOfMonth } from "@/domain/savings/engine";
 import { buildReport, type ReportFilter } from "@/domain/savings/reports";
 
 import type { SavingsView } from "@/domain/savings/types";
+import { subscribeToDataChange } from "@/lib/foreground-refresh";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SavingsAPIError, downloadSavings, savingsJSON } from "./api";
@@ -90,6 +91,10 @@ export function useSavingsWorkspace({
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve the configured and unconfigured initial-load lifecycle.
     if (configured) void load().catch(() => {});
     else setLoading(false);
+  }, [configured, load]);
+  useEffect(() => {
+    if (configured)
+      return subscribeToDataChange(() => void load().catch(() => {}));
   }, [configured, load]);
   function acceptView(next: SavingsView) {
     request.current++;

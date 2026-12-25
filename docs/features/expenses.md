@@ -248,4 +248,4 @@ Trang có thẻ **Khoản chi**; Vừa chi có ghi chú, gõ tắt và Lưu và 
 
 ## Ghi từ mọi trang — 25/12/2026
 
-Trên điện thoại, nút **Ghi** mở form Vừa chi ngay trên trang đang xem thay vì chuyển sang Chi tiêu; lưu xong vẫn ở trang đó và số liệu tự cập nhật. Chi tiết ở [đợt 9, phần A](ux-round-9.md#ghi-ngay-trên-trang-đang-xem--25122026).
+Trên điện thoại, nút **Ghi** mở form Vừa chi ngay trên trang đang xem thay vì chuyển sang Chi tiêu; lưu xong vẫn ở trang đó và số liệu tự cập nhật. Vừa nhận tiền và Để dành cũng nhập ngay trong form này. Chi tiết ở [đợt 9, phần A](ux-round-9.md#ghi-ngay-trên-trang-đang-xem--25122026).

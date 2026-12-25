@@ -322,7 +322,7 @@ Hai lệnh hiện có nhận thêm trường tùy chọn, không thêm endpoint 
 - `overview/layout.ts` thêm widget `goals`; `summary.ts` có `left`, `watch` và `goalSummary`. `server/overview-data-repository.ts` đọc sổ Mục tiêu khi cần và dùng chung sổ Đầu tư/Quỹ trong một request. Bố cục đã lưu không bị viết lại.
 - Lưu ngay: editor Chi tiêu, Tiết kiệm, Đầu tư, Mục tiêu và Quỹ có cờ `direct` (thuần client, cùng endpoint lệnh). Tiết kiệm quay về xem trước khi server trả `FUND_IMPACT_CONFIRMATION_REQUIRED`.
 - `components/bottom-navigation.tsx` và `use-add-request.ts` (đọc `?add=spend|income|deposit` một lần rồi xóa khỏi URL); không chạm `pageAccess`.
-- Từ 25/12/2026, `features/expenses/use-record-form.tsx` tải form và sổ Chi tiêu khi bấm Ghi rồi mở `record-dialog.tsx` trên trang hiện tại. Lưu xong phát `announceDataChange`; các trang dùng `useForegroundRefresh` đọc lại từ server.
+- Từ 25/12/2026, `features/expenses/use-record-form.tsx` tải form và sổ Chi tiêu khi bấm Ghi rồi mở `record-dialog.tsx` trên trang hiện tại. Lưu xong phát `announceDataChange`; các trang dùng `useForegroundRefresh` đọc lại từ server; Tiết kiệm nghe riêng bằng `subscribeToDataChange`. `RecordForms` tải `income/record-income.tsx` hoặc `savings/record-deposit.tsx` khi chọn mục đó, dùng cùng editor và lệnh với trang của chúng.
 
 ## Đợt 3 cho người mới — 18/12/2026
 

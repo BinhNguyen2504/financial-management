@@ -30,7 +30,8 @@ import { fieldErrorsFromIssues } from "@/lib/field-errors";
 import { comparable, normalizedMoneyFields } from "@/lib/form-values";
 
 import { useId, useRef, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { safeReturnPath } from "@/lib/auth-return";
 import { ZodError } from "zod";
 import { SavingsAPIError, savingsJSON } from "./api";
 import {
@@ -60,6 +61,7 @@ export function useSavingsEditor({
   onReload(): Promise<unknown>;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const generation = useRef(generationOf(view)).current;
   const { t: tr, locale, config: localize } = useI18n("savings");
   const localizedTitles = localize(titles);
@@ -172,6 +174,8 @@ export function useSavingsEditor({
       return next;
     });
   };
+  // "Để dành" only adds money, so what it can go into decides the entry kind.
+  const addsTo = mode.type === "transaction" ? mode.addsTo : undefined;
   const categories = view.book?.categories ?? [];
   const names = (c: SavingsCategory) =>
     (ruleAt(c, f.date.slice(0, 7)) ?? c.rules[0]).name;
@@ -235,7 +239,7 @@ export function useSavingsEditor({
   function changeCategory(id: string) {
     set("categoryId", id);
     const asset = categories.find((c) => c.id === id)?.kind;
-    if (asset && !recorded.has(id))
+    if (asset && !addsTo && !recorded.has(id))
       set("transactionKind", openingTransactionKinds[asset]);
     else if (asset && asset !== assetOfTransaction(txKind))
       set("transactionKind", defaultTransactionKinds[asset]);
@@ -349,7 +353,9 @@ export function useSavingsEditor({
       }
     } catch (e) {
       if (e instanceof SavingsAPIError && e.status === 401) {
-        router.replace("/login?next=%2Fsavings");
+        router.replace(
+          `/login?next=${encodeURIComponent(safeReturnPath(pathname))}`,
+        );
         return;
       }
       const unknownWrite =
@@ -406,7 +412,7 @@ export function useSavingsEditor({
   }
   const sensitive = mode.type === "transaction" || mode.type === "price";
   const formId = useId();
-  const { close, discardConfirmation } = useDiscardChanges(
+  const { close, leave, discardConfirmation } = useDiscardChanges(
     draft !== originalDraft || !!f.reason || !!saleQuantity,
     busy || uncertain,
     onClose,
@@ -436,11 +442,13 @@ export function useSavingsEditor({
     view,
     tr,
     categories,
+    addsTo,
     setAllocations,
     old,
     mode,
     localizedTitles,
     onClose: close,
+    leave,
     discardConfirmation,
     uncertain,
     formId,

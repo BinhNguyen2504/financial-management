@@ -1,4 +1,5 @@
 "use client";
+import "./editor.css";
 import { SavingsEditorFields } from "./editor-fields";
 import { SavingsEditorPreview } from "./editor-preview";
 
@@ -10,6 +11,7 @@ import { LoadingSpinner } from "@/components/loading";
 import { PrivacyReveal, PrivacyScope } from "@/components/privacy";
 
 import { Modal as ExpenseModal } from "@/components/modal";
+import { recordTitle, type RecordFrame } from "@/components/record-choices";
 import { HelpButton } from "@/features/help/provider";
 
 import { Save, ScanEye, X } from "lucide-react";
@@ -25,7 +27,13 @@ export function SavingsEditor(props: Parameters<typeof EditorForm>[0]) {
     </PrivacyScope>
   );
 }
-function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
+function EditorForm({
+  frame,
+  ...props
+}: Parameters<typeof useSavingsEditor>[0] & {
+  /** Opened from "Ghi" instead of the Savings page. */
+  frame?: RecordFrame;
+}) {
   const controller = useSavingsEditor(props);
   const {
     fieldErrors,
@@ -36,6 +44,7 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
     mode,
     localizedTitles,
     onClose,
+    leave,
     discardConfirmation,
     uncertain,
     formId,
@@ -75,13 +84,24 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
     <>
       <ExpenseModal
         title={
-          old && mode.type === "transaction"
-            ? tr("Sửa giao dịch có lịch sử")
-            : localizedTitles[mode.type]
+          frame
+            ? tr(recordTitle(frame.kind))
+            : old && mode.type === "transaction"
+              ? tr("Sửa giao dịch có lịch sử")
+              : localizedTitles[mode.type]
         }
         onClose={onClose}
         busy={busy || uncertain}
-        size={mode.type === "void" ? (preview ? "review" : "confirm") : "form"}
+        size={
+          mode.type === "void"
+            ? preview
+              ? "review"
+              : "confirm"
+            : frame
+              ? "confirm"
+              : "form"
+        }
+        startInField={mode.type !== "void"}
         footer={
           <>
             <button
@@ -129,6 +149,7 @@ function EditorForm(props: Parameters<typeof useSavingsEditor>[0]) {
           noValidate
           onSubmit={submit}
         >
+          {frame?.header(leave, busy || uncertain)}
           {tools}
           {uncertain && (
             <p role="status" className="expense-notice">

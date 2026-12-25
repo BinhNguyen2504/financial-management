@@ -59,6 +59,12 @@ export function announceDataChange() {
   window.dispatchEvent(new Event(DATA_CHANGED));
 }
 
+/** For a page that keeps its own loading and only follows such saves. */
+export function subscribeToDataChange(reload: () => void) {
+  window.addEventListener(DATA_CHANGED, reload);
+  return () => window.removeEventListener(DATA_CHANGED, reload);
+}
+
 export function subscribeToForegroundRefresh(
   controller: Pick<
     ReturnType<typeof createRefreshController>,

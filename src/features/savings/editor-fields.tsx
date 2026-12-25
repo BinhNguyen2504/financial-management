@@ -26,6 +26,7 @@ export function SavingsEditorFields({
     view,
     tr,
     categories,
+    addsTo,
     setAllocations,
     uncertain,
     mode,
@@ -323,7 +324,10 @@ export function SavingsEditorFields({
             tr("Khoản tiết kiệm"),
             <>
               <option value="">{tr("Chọn khoản tiết kiệm")}</option>
-              {categories.map((c) => (
+              {(addsTo
+                ? categories.filter((c) => addsTo.includes(c.id))
+                : categories
+              ).map((c) => (
                 <option key={c.id} value={c.id}>
                   {names(c)}
                 </option>
@@ -331,17 +335,18 @@ export function SavingsEditorFields({
             </>,
             changeCategory,
           )}
-          {select(
-            "transactionKind",
-            tr("Loại giao dịch"),
-            transactionKinds.map((k) => (
-              <option key={k} value={k}>
-                {localizedTransactionNames[k]}
-              </option>
-            )),
-            changeTransactionKind,
-            localizedTransactionHints[txKind],
-          )}
+          {!addsTo &&
+            select(
+              "transactionKind",
+              tr("Loại giao dịch"),
+              transactionKinds.map((k) => (
+                <option key={k} value={k}>
+                  {localizedTransactionNames[k]}
+                </option>
+              )),
+              changeTransactionKind,
+              localizedTransactionHints[txKind],
+            )}
           {hasAmount &&
             input(
               "amount",
