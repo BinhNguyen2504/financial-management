@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 14:05 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 15:00 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -21,7 +21,7 @@ Cập nhật: 25/12/2026, 14:05 (giờ Việt Nam).
 
 ## Đang chờ chủ dự án
 
-- Duyệt [bản dựng thử landing và các trang còn lại](design/ux-2026-12-25/other-pages.html); chưa viết mã đợt 2 trước khi có câu trả lời.
+- Duyệt [bản dựng thử landing và các trang còn lại](design/ux-2026-12-25/other-pages.html); chưa viết mã đợt 2 trước khi có câu trả lời. Yêu cầu của chủ dự án: đẹp hơn nhưng không mất tính năng hay điều đã tốt; mỗi trang mới phải đạt [danh sách này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
@@ -41,7 +41,7 @@ Hai trang Tài khoản và Thu & chi vẫn hiện là "Sắp có" trong app; ch�
 
 ## Nhánh đang mở
 
-`claude/upbeat-wozniak-ffb5yn` chứa UX đợt 10 và bản dựng thử các trang còn lại, đã kiểm xong. Nếu `main` chưa có `src/domain/expenses/month-figures.ts` thì đợt 10 chưa lên `main`: gộp nhánh này bằng fast-forward rồi theo dõi CI. Nếu đã có thì nhánh này không còn việc gì.
+Không có. UX đợt 10 và các bản dựng thử đã ở `main`.
 
 ## Cách làm việc đã thống nhất
 
