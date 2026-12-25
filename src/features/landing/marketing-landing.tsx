@@ -412,6 +412,19 @@ export function MarketingLanding() {
             </div>
           </AnimatedDetails>
           <AnimatedDetails>
+            <summary>{tr("Dữ liệu lưu ở đâu, ai xem được?")}</summary>
+            <div className="marketing-answer">
+              <p>
+                {tr(
+                  "Dữ liệu nằm trong cơ sở dữ liệu ở Singapore. Người dùng khác không xem được; người vận hành có quyền quản trị nên về kỹ thuật có thể xem.",
+                )}{" "}
+                <Link href="/privacy">
+                  {tr("Đọc đầy đủ và cách xóa tài khoản")}
+                </Link>
+              </p>
+            </div>
+          </AnimatedDetails>
+          <AnimatedDetails>
             <summary>{tr("Tôi có thể tự giữ bản sao dữ liệu không?")}</summary>
             <div className="marketing-answer">
               <p>

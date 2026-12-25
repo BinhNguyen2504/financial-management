@@ -249,3 +249,15 @@ Giữ nhận diện landing; chỉ nâng các chữ trong hình minh họa đang
 ## Hình hũ trong tab Chi tiêu — 23/12/2026
 
 Tab Chi tiêu của bản xem trước vẽ hai hũ minh họa bằng hình hũ có mực như ứng dụng, thay thanh mức dùng. Mực khớp số cố định (đã dùng 65% và 56%); bấm ẩn số tiền thì mực cũng ẩn. Các tab khác giữ nguyên.
+
+## Trang Dữ liệu của bạn (`/privacy`) — 25/12/2026
+
+Trang công khai, đọc được trước khi đăng nhập, bằng tiếng Việt và tiếng Anh: ứng dụng lưu gì, nằm ở đâu, ai xem được, cách xóa. Mở từ cuối trang công khai, trang đăng nhập, phần hỏi đáp của hai bản landing và Cài đặt; Hướng dẫn Cài đặt có mục Xóa hẳn tài khoản. Trang không đọc API tài chính, đặt `noindex` và không nằm trong sitemap.
+
+Mọi câu phải đúng với bản đang chạy. Khi đổi một trong các điều sau thì sửa trang và ngày cập nhật trong cùng thay đổi:
+
+- nhà cung cấp hoặc vùng máy chủ (Supabase, Vercel, `sin1` trong `vercel.json`);
+- thông tin mới được thu thập, công cụ đo lường, dịch vụ bên ngoài, dữ liệu mới giữ trên thiết bị;
+- cách xóa. Hiện chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](../operations/delete-account.md).
+
+Trang nói thẳng rằng người vận hành về kỹ thuật xem được dữ liệu. Không đổi câu này thành lời hứa mạnh hơn nếu chưa có mã hóa đầu cuối. Trang chưa có địa chỉ liên hệ công khai; chủ dự án quyết định có thêm hay không.

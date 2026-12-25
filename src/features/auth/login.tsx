@@ -49,6 +49,9 @@ export function Login({
             "Dữ liệu tài chính của bạn được lưu riêng và đồng bộ giữa các thiết bị.",
           )}
         </p>
+        <Link href="/privacy" className="landing-text-link">
+          {tr("Dữ liệu lưu ở đâu, ai xem được?")}
+        </Link>
         {!configured ? (
           <p className="expense-notice">
             {tr("Đăng nhập hiện chưa sẵn sàng. Vui lòng thử lại sau.")}

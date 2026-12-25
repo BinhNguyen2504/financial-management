@@ -106,6 +106,54 @@ export const landing = {
   "Bắt đầu sử dụng như thế nào?": "How do I get started?",
   "Đăng nhập bằng mã 8 chữ số gửi qua email. Mã dùng một lần, có hiệu lực 30 phút. Chọn một mục bạn muốn quản lý trước; nút Hướng dẫn cạnh tiêu đề giúp bạn tìm hiểu thuật ngữ và từng thao tác.":
     "Sign in with an 8-digit code sent to your email. The code is single-use and valid for 30 minutes. Choose a section to manage first; Help beside the page title explains the terms and each step.",
+  "Dữ liệu của bạn": "Your data",
+  "Dữ liệu lưu ở đâu, ai xem được?": "Where is my data and who can see it?",
+  "Dữ liệu nằm trong cơ sở dữ liệu ở Singapore. Người dùng khác không xem được; người vận hành có quyền quản trị nên về kỹ thuật có thể xem.":
+    "Your data is in a database in Singapore. Other users cannot see it; the operator administers the database, so could technically read it.",
+  "Đọc đầy đủ và cách xóa tài khoản":
+    "Read it in full, and how to delete your account",
+  "Ứng dụng lưu gì, lưu ở đâu, ai xem được và cách xóa. Cập nhật ngày 25/12/2026.":
+    "What the app keeps, where, who can see it and how to delete it. Updated 25/12/2026.",
+  "Ứng dụng lưu gì": "What the app keeps",
+  "Email bạn dùng để đăng nhập.": "The email you sign in with.",
+  "Họ tên, ngày sinh và giới tính, chỉ khi bạn tự điền trong Thông tin cá nhân.":
+    "Your name, date of birth and gender, only if you fill them in under Personal information.",
+  "Những gì bạn nhập về thu nhập, chi tiêu, tiết kiệm, đầu tư, quỹ và mục tiêu, kèm ghi chú và lịch sử thay đổi.":
+    "What you enter about income, spending, savings, investments, funds and goals, with notes and the history of changes.",
+  "Ứng dụng không kết nối ngân hàng, không có quảng cáo và không gắn công cụ theo dõi hành vi.":
+    "The app does not connect to your bank, shows no ads and has no behaviour tracking.",
+  "Dữ liệu nằm ở đâu": "Where it is kept",
+  "Trong cơ sở dữ liệu do Supabase vận hành. Trang web chạy trên Vercel. Máy chủ xử lý và cơ sở dữ liệu đặt ở Singapore.":
+    "In a database run by Supabase. The website runs on Vercel. The processing server and the database are in Singapore.",
+  "Trên thiết bị của bạn, trình duyệt chỉ giữ phiên đăng nhập, ngôn ngữ, giao diện, lựa chọn che số tiền và cách bạn đang xem trang.":
+    "On your device, the browser only keeps your sign-in session, language, appearance, whether amounts are hidden and how you are viewing a page.",
+  "Bản sao lưu bạn tải về nằm ở nơi bạn cất. File không có mật khẩu, ai mở được file đều đọc được số tiền.":
+    "A backup you download stays where you put it. The file has no password: anyone who can open it can read the amounts.",
+  "Supabase và Vercel có thể giữ nhật ký kỹ thuật, ví dụ địa chỉ IP, theo quy định riêng của họ.":
+    "Supabase and Vercel may keep technical logs, such as IP addresses, under their own policies.",
+  "Ai xem được": "Who can see it",
+  Bạn: "You",
+  "xem được sau khi nhập mã gửi tới email. Ai mở được hộp thư của bạn cũng đăng nhập được, nên hãy giữ hộp thư an toàn.":
+    "can, after entering the code sent to your email. Anyone who can open your mailbox can sign in too, so keep it safe.",
+  "Người dùng khác": "Other users",
+  "không xem được. Mỗi lần đọc hay ghi, hệ thống đều kiểm đúng tài khoản đang đăng nhập.":
+    "cannot. Every read and write is checked against the account that is signed in.",
+  "Người vận hành, Bình Nguyễn,": "The operator, Bình Nguyễn,",
+  "có quyền quản trị cơ sở dữ liệu nên về kỹ thuật có thể xem dữ liệu của bạn. Ứng dụng chưa có cách mã hóa để người vận hành không đọc được.":
+    "administers the database, so could technically read your data. The app has no encryption yet that would keep it from the operator.",
+  "Cách xóa": "How to delete it",
+  "Xóa một khoản": "Delete one entry",
+  "Xóa ngay ở trang có khoản đó. Số liệu được tính lại; lịch sử thay đổi vẫn ghi rằng khoản này từng có.":
+    "Delete it on its own page. Figures are recalculated; the history still shows that the entry existed.",
+  "Xóa toàn bộ dữ liệu tài chính": "Delete all financial data",
+  "Vào Cài đặt, chọn Làm trống dữ liệu tài chính. Bạn chọn xóa hết hoặc từng trang, và tải bản sao lưu trước khi xóa. Lịch sử của phần đó cũng bị xóa. Email và thông tin cá nhân được giữ lại.":
+    "In Settings, choose Clear financial data. You choose everything or single pages, and download a backup first. The history of that part is deleted too. Your email and personal information stay.",
+  "Mở Cài đặt": "Open Settings",
+  "Xóa hẳn tài khoản": "Delete your account",
+  "Hiện chưa có nút tự xóa tài khoản. Hãy nhắn Bình Nguyễn, hoặc người đã giới thiệu ứng dụng cho bạn, và cho biết email bạn dùng để đăng nhập. Người vận hành sẽ hỏi lại qua email đó trước khi xóa.":
+    "There is no button for this yet. Message Bình Nguyễn, or whoever introduced you to the app, with the email you sign in with. The operator will check with you at that email before deleting.",
+  "Khi xóa, email, thông tin cá nhân, toàn bộ dữ liệu và lịch sử đều mất và không lấy lại được. Bản sao lưu bạn đã tải về vẫn là của bạn. Bản sao lưu phía Supabase, nếu có, tự hết hạn theo lịch của họ.":
+    "Your email, personal information, all data and history are then gone for good. Backups you downloaded remain yours. Backups on Supabase’s side, if any, expire on their schedule.",
   "Tôi có thể tự giữ bản sao dữ liệu không?":
     "Can I keep my own copy of my data?",
   "Có. Trong Cài đặt, tải bản sao lưu và khôi phục vào tài khoản trống. Xem trạng thái từng mục và mở chi tiết dữ liệu khi cần; bạn có thể làm trống tài khoản sau khi tải bản sao lưu và xác nhận xóa. File không có mật khẩu; hãy giữ ở nơi an toàn.":

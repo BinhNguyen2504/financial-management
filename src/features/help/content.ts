@@ -818,6 +818,11 @@ export const articles: HelpArticles = {
         "Hộp thoại có hai bước: tạo bản sao lưu, rồi kiểm tra và xác nhận. Chọn làm trống toàn bộ tài khoản hoặc chỉ một số trang (Mục tiêu đi kèm Tiết kiệm, Đầu tư và Quỹ an toàn). Kiểm tra email tài khoản, lưu file JSON và đánh dấu đã kiểm tra file; nhập đúng **XÓA TOÀN BỘ** (cả tài khoản) hoặc **XÓA DỮ LIỆU** (một số trang) trước khi xóa. File sao lưu luôn đầy đủ. Tạo file không có nghĩa là bạn đã lưu file.",
       ),
       term(
+        "delete-account",
+        "Xóa hẳn tài khoản",
+        "Làm trống dữ liệu vẫn giữ email và hồ sơ. Chưa có nút tự xóa tài khoản: mở **Dữ liệu của bạn** trong Cài đặt để đọc cách yêu cầu, cùng nơi lưu dữ liệu và ai xem được.",
+      ),
+      term(
         "profile-restore",
         "Khôi phục hồ sơ tùy chọn",
         "Có thể nhập lại họ tên, ngày sinh và giới tính nếu chọn. Mặc định tắt; không thay email, token hoặc tài khoản đăng nhập.",

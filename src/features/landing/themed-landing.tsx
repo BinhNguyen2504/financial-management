@@ -13,6 +13,7 @@ import {
   moduleStatusLabels,
   pageHelpSummary,
 } from "@/features/catalog";
+import Link from "next/link";
 import { StartLink } from "@/features/landing/account-actions";
 import { ProductPreview } from "@/features/landing/product-preview";
 import {
@@ -311,6 +312,17 @@ export function ThemedLanding() {
               {tr(
                 "Bạn có thể dùng trên điện thoại và máy tính, hoặc thêm ứng dụng vào màn hình chính nếu trình duyệt hỗ trợ. Cần có mạng để nhập và lưu dữ liệu. Sau khi lưu, số liệu cập nhật trong kỳ đang xem.",
               )}
+            </p>
+          </AnimatedDetails>
+          <AnimatedDetails>
+            <summary>{tr("Dữ liệu lưu ở đâu, ai xem được?")}</summary>
+            <p>
+              {tr(
+                "Dữ liệu nằm trong cơ sở dữ liệu ở Singapore. Người dùng khác không xem được; người vận hành có quyền quản trị nên về kỹ thuật có thể xem.",
+              )}{" "}
+              <Link href="/privacy">
+                {tr("Đọc đầy đủ và cách xóa tài khoản")}
+              </Link>
             </p>
           </AnimatedDetails>
           <AnimatedDetails>

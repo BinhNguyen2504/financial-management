@@ -10,6 +10,7 @@ Cập nhật: 25/12/2026, 09:00 (giờ Việt Nam).
 - **UX đợt 9, phần B** (khối số chính, hình hũ vơi dần): chủ dự án đã xem Tổng quan, Chi tiêu và form Ghi trên iPhone và đồng ý. Ngày 25/12/2026 làm tiếp Tiết kiệm, Đầu tư, Quỹ và Mục tiêu. [Chi tiết](features/ux-round-9b.md)
 - **Nút Ghi mở form ngay trên trang đang xem**, không chuyển sang Chi tiêu; Vừa nhận tiền và Để dành cũng nhập ngay trong form đó (yêu cầu của chủ dự án, 25/12/2026). [Chi tiết](features/ux-round-9.md)
 - **Đầu trang trên điện thoại (25/12/2026):** Đầu tư và Quỹ còn một hàng nút; Tiết kiệm đã gọn từ trước. [Chi tiết](features/ux-round-9b.md)
+- **Trang Dữ liệu của bạn (25/12/2026):** `/privacy` nói dữ liệu lưu ở đâu, ai xem được, cách xóa; chủ dự án xóa hẳn tài khoản theo [các bước này](operations/delete-account.md). [Chi tiết](features/landing.md)
 - **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **Cấu hình Claude cho Opus 5.6 (25/12/2026):** `CLAUDE.md` có mục mức kiểm tra; skill `check` và `ui-verify` chạy được cả trên cloud (không có `nvm`) và chỉ kiểm phần bị ảnh hưởng; sáu skill thiết kế không dùng đã ẩn khỏi Claude. Xem [cấu hình cho agent](11-source-maintenance.md).
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
@@ -17,12 +18,12 @@ Cập nhật: 25/12/2026, 09:00 (giờ Việt Nam).
 ## Đang chờ chủ dự án
 
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
+- Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
 ## Việc tiếp theo
 
 1. Đã duyệt 25/12/2026: thống nhất biểu tượng, tranh minh họa, bo góc và khoảng cách.
-2. Đã duyệt 25/12/2026, làm trước mục 1: trang nói rõ dữ liệu lưu ở đâu, ai xem được, cách xóa tài khoản.
 
 ## Nhánh đang mở
 

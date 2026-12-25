@@ -30,7 +30,7 @@ export function PublicChrome({
             <AppLogo size={26} />
           </span>
           <span>
-            Financial<span className="public-brand-sub">Manager</span>
+            Financial <span className="public-brand-sub">Manager</span>
           </span>
         </Link>
         <nav aria-label={tr("Điều hướng giới thiệu")} className="public-nav">
@@ -63,6 +63,7 @@ export function PublicChrome({
         <div>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Keep the existing native fragment navigation and its full-page public-shell behavior. */}
           <a href="/#dang-phat-trien">{tr("Đang phát triển")}</a>
+          <Link href="/privacy">{tr("Dữ liệu của bạn")}</Link>
           <Link href="/overview" prefetch={false}>
             {tr("Mở không gian của bạn")}{" "}
             <ArrowUpRight size={15} aria-hidden="true" />

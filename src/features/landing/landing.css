@@ -845,6 +845,10 @@
   font-size: var(--font-size-32);
   letter-spacing: -1px;
 }
+.public-login .auth-panel > .landing-text-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .public-login .expense-form {
   margin-top: 25px;
 }

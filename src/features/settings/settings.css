@@ -699,7 +699,7 @@
   }
 }
 /* Planned modules, named once instead of sitting in the menu. */
-.settings-coming h2 {
+:is(.settings-coming, .settings-privacy) h2 {
   margin: 0 0 12px;
   font-size: var(--font-size-18);
 }
@@ -714,7 +714,15 @@
   display: grid;
   gap: 2px;
 }
-.settings-coming a {
+.settings-privacy p {
+  margin: 0;
+}
+.settings-privacy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+:is(.settings-coming, .settings-privacy) a {
   width: fit-content;
   font-weight: var(--weight-strong);
 }

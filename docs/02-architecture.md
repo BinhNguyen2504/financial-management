@@ -4,7 +4,7 @@
 
 ## Trang công khai và kiểm soát truy cập
 
-- Root layout giữ font, token, user provider và PWA. Route group `(public)` chứa `/` và `/login`; `(app)` giữ URL hiện có với sidebar, Privacy Mode và metadata noindex.
+- Root layout giữ font, token, user provider và PWA. Route group `(public)` chứa `/`, `/login` và `/privacy` (từ 25/12/2026); `(app)` giữ URL hiện có với sidebar, Privacy Mode và metadata noindex.
 - Mỗi page ứng dụng await `pageAccess()` trước khi render. `pageSession()` xác minh qua Supabase `getUser`, chỉ cache trong một lượt render; không dựa vào cookie claim hoặc layout để cấp quyền.
 - Proxy refresh cookie cho trang và API, đặt private/no-store. Chỉ request API có Authorization mới bỏ qua refresh cookie; API tự xác minh Bearer và owner/RLS.
 - Phiên thiếu/hết hạn chuyển `/login?next=...`; whitelist route dùng chung với catalog, mặc định `/overview`. Auth gián đoạn hiện retry, không coi là logout. `/` luôn công khai.

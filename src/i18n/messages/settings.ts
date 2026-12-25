@@ -32,6 +32,9 @@ export const settings = {
   "Khôi phục chưa được bật trên hệ thống này. Bạn vẫn có thể tải bản sao lưu; hãy thử kiểm tra lại sau.":
     "Restore is not enabled on this system yet. You can still download a backup; check again later.",
   "Làm trống dữ liệu tài chính": "Clear financial data",
+  "Dữ liệu lưu ở đâu, ai xem được và cách xóa hẳn tài khoản.":
+    "Where your data is kept, who can see it and how to delete your account.",
+  "Đọc về dữ liệu của bạn": "Read about your data",
   "Xóa toàn bộ dữ liệu tài chính để bắt đầu lại hoặc nhập bản sao lưu vào tài khoản hiện tại. Bạn phải lưu bản sao lưu trước khi xóa.":
     "Clear all financial data to start again or import a backup into this account. Save a backup before clearing.",
   "Làm trống dữ liệu chưa được bật trên hệ thống này. Bạn vẫn có thể tải bản sao lưu.":

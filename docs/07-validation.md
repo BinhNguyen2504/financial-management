@@ -1461,6 +1461,13 @@ Giới hạn: browser dùng PostgreSQL local, Auth double, production snapshot v
 - Rà soát độc lập (invariant-reviewer): không vi phạm bất biến (BigInt, lớp, pageAccess, landing cố định); đã sửa các điểm nêu ra (eyebrow viết hoa còn sót, kiểm thử so tháng trước, focus sau "Về kỳ hiện tại", lưới ba thẻ Đầu tư trên tablet, tài liệu).
 - Giới hạn: chưa kiểm Firefox/WebKit, thiết bị thật, screen reader thủ công hoặc Supabase cloud; chưa deploy. Ảnh chụp trong bản đánh giá UX vẫn là trạng thái 19/12.
 
+## Trang Dữ liệu của bạn và xóa tài khoản — 25/12/2026
+
+- Thay đổi: trang công khai `/privacy` ([mô tả](features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026)) và tệp SQL để chủ dự án xóa hẳn một tài khoản ([các bước](operations/delete-account.md)). Không đổi API, schema hay dữ liệu.
+- Trên cloud (Node 22, Linux, PostgreSQL tạm, Auth double): lint, architecture (**389 source files / 0 violations**), format, typecheck, **601/601 unit** và build qua; `test:db` **138/138**, gồm ba ca mới: xóa đúng một tài khoản rồi xóa được người dùng, tài khoản khác giữ nguyên và lịch sử vẫn khóa; điền thiếu, sai email hoặc thiếu bảng thì không xóa gì; vai trò bị RLS che thì từ chối.
+- Browser (Chromium máy tính và mô phỏng iPhone 13): `privacy` (mới), `landing-language`, `workspace-spacing`, `landing`, `landing-refinement`, `help`, `auth-otp`, `settings-restore-layout`, `workspace-comfort`, `seo`, `reset` qua. axe không có lỗi ở nền sáng và tối; ca này tìm ra logo đầu trang công khai đọc dính hai từ, đã sửa.
+- Giới hạn: tệp SQL chưa chạy trên Supabase thật; vùng đặt database lấy theo ghi nhận 22/12/2026, không kiểm lại được từ phiên cloud. Chưa kiểm Safari hay thiết bị thật.
+
 ## Đợt 9: khối số chính ở bốn trang còn lại và Ghi ngay trên trang — 25/12/2026
 
 Bằng chứng và giới hạn nằm trong [tài liệu phần B](features/ux-round-9b.md#bổ-sung-25122026-bốn-trang-còn-lại-và-nút-ghi).

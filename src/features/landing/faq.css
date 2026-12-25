@@ -33,6 +33,10 @@
   margin: 0;
   max-width: none;
 }
+.public-shell .faq-list details p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .public-shell .faq-list > details {
   padding-inline: 16px;
   margin-bottom: 8px;

@@ -179,3 +179,7 @@ Mỗi phần tử `rules` của `income_categories` có thêm `receiveDay` (1–
 ## Liên kết Quỹ – Tiết kiệm — 26/11/2026
 
 Backup giữ V3; dữ liệu nơi giữ của Quỹ có thể thêm `savings` và `linkHistory`. File không có liên kết giữ nguyên định dạng cũ. Source cũ hơn không nhận file có liên kết. Khôi phục không yêu cầu danh mục được gắn còn tồn tại, vì làm trống riêng Tiết kiệm có thể để lại liên kết; phần đó tính 0.
+
+## Xóa hẳn tài khoản — 25/12/2026
+
+Làm trống dữ liệu giữ lại tài khoản, hồ sơ, bố cục Tổng quan và nhật ký nhập/làm trống. Bốn bảng `overview_layouts`, `data_imports`, `data_resets`, `data_generations` vẫn tham chiếu `auth.users`, nên chỉ xóa người dùng trong Supabase sẽ bị từ chối. Chủ dự án dùng [tệp SQL và các bước](../operations/delete-account.md); ứng dụng chưa có nút tự xóa. Bảng mới có `owner_id` phải được thêm vào tệp này.

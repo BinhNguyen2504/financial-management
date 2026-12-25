@@ -303,6 +303,8 @@ Nút Điều kiện khôi phục nằm cùng hàng tiêu đề và cách mô t�
 
 Mỗi sổ đọc bằng projection gọn, GET/preview dùng snapshot nhất quán. Sáu module cập nhật từ view được server xác nhận sau lưu, giữ kỳ và bộ lọc; Báo cáo tải chi tiết theo số liệu được chọn. Có timing opt-in cho API, mặc định tắt. Không cần migration/package mới. Xem [hợp đồng, số đo và giới hạn](docs/features/performance-2026-11-04.md); kết quả local không phải cam kết tốc độ online.
 
+Từ 25/12/2026, trang công khai [Dữ liệu của bạn](docs/features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026) (`/privacy`) nói rõ dữ liệu lưu ở đâu, ai xem được và cách xóa. Chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](docs/operations/delete-account.md).
+
 Từ 22/12/2026, `vercel.json` đặt function ở Singapore (`sin1`) cùng vùng với database, và bỏ tiền vào hũ hiện kết quả ngay trong lúc lưu. Xem [nguyên nhân, số đo và cách kiểm tra](docs/features/performance-2026-12-22.md).
 
 

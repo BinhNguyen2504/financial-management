@@ -470,6 +470,14 @@ export function SettingsWorkspace() {
         <InstallGuide />
       </AnimatedDetails>
       <ComingSoon />
+      <section
+        className="panel settings-privacy"
+        aria-labelledby="privacy-heading"
+      >
+        <h2 id="privacy-heading">{tr("Dữ liệu của bạn")}</h2>
+        <p>{tr("Dữ liệu lưu ở đâu, ai xem được và cách xóa hẳn tài khoản.")}</p>
+        <Link href="/privacy">{tr("Đọc về dữ liệu của bạn")}</Link>
+      </section>
       {user && (
         <ResetData
           key={user.id}
