@@ -155,6 +155,32 @@ test("with a full account, buttons keep apart and nothing is cut off or pushes t
   }
 });
 
+test("a jar's bar and its share stay on one line inside the row", async ({
+  page,
+}) => {
+  await openReviewAccount(page);
+  await page.goto("/budgets");
+  await showAllJars(page);
+  const bars = page.locator(".jar-progress:visible");
+  expect(await bars.count()).toBeGreaterThan(3);
+  const wrong = await bars.evaluateAll((items) =>
+    items.flatMap((item) => {
+      const track = item.querySelector(".jar-track")!.getBoundingClientRect();
+      const share = item
+        .querySelector(":scope > span:last-child")!
+        .getBoundingClientRect();
+      const row = item.closest("li, tr")!.getBoundingClientRect();
+      const fine =
+        track.height <= 10 &&
+        share.left >= track.right &&
+        share.top < track.bottom &&
+        share.bottom <= row.bottom;
+      return fine ? [] : [item.textContent];
+    }),
+  );
+  expect(wrong).toEqual([]);
+});
+
 test("the main number of a page stays readable in every theme, light and dark", async ({
   page,
 }) => {

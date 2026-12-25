@@ -381,17 +381,6 @@ button:disabled {
 .expense-setup h2 {
   margin: 0;
 }
-.jar-progress {
-  display: block;
-  margin-top: 8px;
-  max-width: 230px;
-  color: var(--muted);
-  font-size: var(--font-size-12);
-  font-weight: var(--weight-regular);
-}
-.jar-progress.is-over {
-  color: var(--accent);
-}
 .jar-growth {
   display: block;
   margin-top: 9px;

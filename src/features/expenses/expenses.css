@@ -957,8 +957,15 @@ td > .expense-funded-state {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--weight-regular);
+}
+.jar-progress.is-over {
+  color: var(--accent);
 }
 .jar-track {
+  display: block;
   flex: 1 1 60px;
   max-width: 180px;
   height: 8px;

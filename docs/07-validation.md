@@ -1,5 +1,12 @@
 # Xác minh
 
+## Thanh tiến độ của hũ lệch hàng trên bản đang chạy — 25/12/2026
+
+- Chủ dự án thấy trên iPhone: thanh tiến độ dày lên và "100%" rơi khỏi hàng ở Chi tiêu.
+- Nguyên nhân: `zen.css` và `expenses.css` cùng đặt kiểu cho `.jar-progress` với độ ưu tiên bằng nhau, nên tệp tải sau thắng. Bộ kiểm thử trình duyệt build bằng webpack, còn bản đang chạy build bằng Turbopack và xếp CSS theo thứ tự khác; vì vậy bộ kiểm thử không thấy lỗi.
+- Sửa: chỉ còn một nơi đặt kiểu cho thanh này. Thêm ca kiểm vị trí của thanh và số phần trăm trong `layout-guard.spec.ts`; trên build Turbopack, ca này hỏng với CSS cũ và qua với CSS mới, cả máy tính lẫn mô phỏng iPhone.
+- Môi trường: Claude cloud, Node 22, PostgreSQL tạm, Chromium. Chưa thử lại trên iPhone thật.
+
 ## Chi tiêu mới và khung hộp thoại — 25/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
