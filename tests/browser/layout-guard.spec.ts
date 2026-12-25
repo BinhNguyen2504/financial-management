@@ -128,7 +128,7 @@ test("with a full account, buttons keep apart and nothing is cut off or pushes t
         // Money that does not fit its box is the costliest thing to cut off.
         const cut = [
           ...document.querySelectorAll<HTMLElement>(
-            "main :is(button, h1, h2, h3, dt, dd, .metric p, .main-figures *)",
+            "main :is(button, h1, h2, h3, dt, dd, .metric p, .main-figures *, .page-hero-notes p, .page-row *)",
           ),
         ]
           .filter(visible)
@@ -190,8 +190,9 @@ test("the main number of a page stays readable in every theme, light and dark", 
   for (const [path, main] of [
     ["/overview", ".jar-vessel:visible"],
     ["/budgets", ".jar-vessel:visible"],
-    ["/savings", ".main-figures > :first-child"],
-    ["/investments", ".main-figures > :first-child"],
+    ["/income", ".page-hero"],
+    ["/savings", ".page-hero"],
+    ["/investments", ".page-hero"],
     ["/funds", ".main-figures > :first-child"],
     ["/goals", ".main-figures > :first-child"],
   ] as const) {
@@ -223,7 +224,7 @@ test("the main number of a page stays readable in every theme, light and dark", 
   }
 });
 
-test("on phones one row of buttons stands between the title and the main number", async ({
+test("on phones one row of buttons and the main number are in view without scrolling", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "Phones only.");
@@ -235,7 +236,7 @@ test("on phones one row of buttons stands between the title and the main number"
   ]) {
     await page.goto(path);
     const more = page.getByRole("button", { name: "Thao tác khác" });
-    const figures = page.locator(".main-figures");
+    const figures = page.locator(".main-figures, .page-hero");
     await expect(figures).toBeVisible();
     for (const width of [390, 360]) {
       await page.setViewportSize({ width, height: 664 });
@@ -243,12 +244,14 @@ test("on phones one row of buttons stands between the title and the main number"
         .getByRole("button", { name: "Ghi giao dịch", exact: true })
         .first();
       const row = (await record.boundingBox())!;
+      const bar = (await page.locator(".bottom-nav").boundingBox())!;
+      // Recording is in reach before any scrolling.
+      expect(row.y + row.height, `${path} ${width}`).toBeLessThan(bar.y);
       expect((await more.boundingBox())!.y, `${path} ${width}`).toBe(row.y);
       const option = page.getByRole("button", { name: inMenu, exact: true });
       await expect(option).toBeHidden();
       // The whole main number is in view without scrolling.
       const hero = (await figures.locator("> *").first().boundingBox())!;
-      const bar = (await page.locator(".bottom-nav").boundingBox())!;
       expect(hero.y + hero.height, `${path} ${width}`).toBeLessThan(bar.y);
       await more.click();
       await expect(option).toBeVisible();

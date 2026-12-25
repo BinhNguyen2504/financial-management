@@ -69,7 +69,6 @@ Các mục dưới đây ghi nhận cách triển khai/kiểm thử cũ; ngữ n
 
 Lần kiểm tra tài khoản mục tiêu: đã có Tiết kiệm trên cloud, chưa có schema Đầu tư; runtime không có quyền tạo bảng. Đã lưu backup các module trước và chuẩn bị file 01-enable-and-seed.sql, **chưa nạp Đầu tư cloud**. Xem [hướng dẫn dữ liệu review](../10-sample-data.md#bộ-review-đầu-tư-cùng-tài-khoản-và-reset-28-bảng--18102026).
 
-
 ## Giao diện chi tiết — 18/10/2026
 
 Chi tiết danh mục ưu tiên giá trị/vốn/lãi lỗ, lịch sử có lọc và phân trang. Chi tiết giao dịch ưu tiên phiên bản hiện hành, ảnh hưởng Trước/Sau, tách tab lịch sử sửa/hủy. Mở form không đóng parent; lưu thành công cập nhật và quay về đúng nơi. Preview dùng nhãn Trước/Sau và footer luôn tiếp cận được. Xem [quy chuẩn dialog](ui-feedback.md).
@@ -110,7 +109,6 @@ Giữ bộ năm cảnh Đầu tư riêng, dùng bố cục tiêu đề chung tha
 
 Đã đối chiếu nội dung, cỡ chữ, dialog/menu và bộ chọn kỳ với [quy tắc dùng chung](usability-consistency-2026-10-28.md). Giữ quy tắc nghiệp vụ, lịch sử và giới hạn chức năng; kết quả kiểm chứng ghi riêng theo môi trường.
 
-
 ## Responsive và nội dung phổ thông — 29/10/2026
 
 Thông tin danh mục và ghi chú dài dùng thành phần mở rộng chung. Lời nhắc lưu chưa xác nhận được rút gọn, vẫn nói rõ nội dung tạm giữ nguyên; logic khóa/retry không đổi. Xem [quy tắc và kiểm chứng](responsive-disclosures-2026-10-29.md).
@@ -136,7 +134,6 @@ CSS workspace loại checkbox/radio và hàng tùy chọn cột khỏi kiểu fo
 ### Tối ưu tải dữ liệu — 04/11/2026
 
 Đối chiếu [hợp đồng dùng chung](performance-2026-11-04.md): đọc snapshot/projection, phản hồi view sau commit cho sáu sổ, chi tiết Báo cáo theo metric và foreground chống tải lặp ở Cài đặt. Giữ quy tắc tiền, lịch sử, phiên bản và owner/RLS; không thêm migration hoặc suy ra trạng thái cloud.
-
 
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
@@ -197,3 +194,14 @@ Nạp tiền, Rút tiền, Chuyển ví và Thêm thao tác ở từng ví hiệ
 ## Một hàng nút trên điện thoại — 25/12/2026
 
 Trên điện thoại, đầu trang còn **Ghi giao dịch** và **Thao tác khác**. Menu này chứa Thêm khoản đầu tư, Xem tài sản tại ngày khác và Tải lại. Chọn xem ngày khác thì dòng chọn ngày hiện ra, mở sẵn. Khi chưa có khoản nào, nút chính là **Thêm khoản đầu tư** ở mọi cỡ màn hình, vì chưa có gì để ghi giao dịch ([đợt 9, phần B](ux-round-9b.md#đầu-trang-gọn-trên-điện-thoại--25122026)).
+
+## Giao diện mới — 25/12/2026
+
+Trang dùng chung phần đầu với Tổng quan và Chi tiêu ([quy ước](../04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026)).
+
+- **Đang có trong Đầu tư** là số chính, kèm phần tiền chờ chưa dùng để mua.
+- Thẻ trắng đặt **Vốn đang đầu tư** cạnh **Giá trị tài sản đã mua** và **Lãi/lỗ phần đang giữ**. Vốn và giá trị trước đây phải mở mới thấy, nay hiện sẵn.
+- Từ 1100px trở xuống, mỗi khoản là một hàng: tổng giá trị, lãi/lỗ kèm tỷ lệ, vốn, tiền chờ và ngày định giá. Chạm vào hàng để mở chi tiết; nút **Giao dịch** ghi ngay. Giá trị tài sản đã mua của từng khoản xem trong chi tiết. Màn hình rộng hơn vẫn dùng bảng đủ cột.
+- Xem tài sản tại ngày khác vẫn nằm trong **Thao tác khác** trên điện thoại.
+
+Không đổi cách tính, dữ liệu, API hay CSV.

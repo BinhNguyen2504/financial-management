@@ -284,7 +284,7 @@ try {
   if (!interactive) {
     // Production has no Fast Refresh: compiling another route must not reload a draft.
     const code = await runNode(
-      ["node_modules/next/dist/bin/next", "build", testApp, "--webpack"],
+      ["node_modules/next/dist/bin/next", "build", testApp],
       { env: environment, stdio: ["ignore", "pipe", "pipe"] },
       signal,
       (build) => {

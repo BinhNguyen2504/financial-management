@@ -30,9 +30,6 @@
   gap: 16px;
   margin-bottom: 24px;
 }
-.investment-toolbar > .expense-actions {
-  margin-left: auto;
-}
 .investment-date {
   min-width: 0;
   font-size: var(--font-size-14);
@@ -45,8 +42,11 @@
   color: var(--text);
   font-weight: var(--weight-medium);
 }
-.investment-toolbar .investment-date-ask {
-  display: none;
+/* On wide screens the date line itself is in view. */
+@media (min-width: 701px) {
+  .app-shell .page-actions .investment-date-ask {
+    display: none;
+  }
 }
 .investment-date[open] > summary {
   color: var(--primary);
@@ -136,29 +136,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.investment-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 12px;
-  margin: 0 0 24px;
-}
-.investment-tabs button {
-  font: inherit;
-  background: transparent;
-  color: var(--muted);
-  border: 0;
-  border-radius: var(--radius-control);
-  padding: 12px 18px;
-  min-height: 44px;
-  cursor: pointer;
-}
-.investment-tabs [aria-selected="true"] {
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-weight: var(--weight-strong);
-}
 .investment-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -181,41 +158,7 @@
   margin-top: 8px;
   line-height: 1.6;
 }
-/* Cost and bought value stay one tap away under the three main numbers. */
-.investment-metrics-more {
-  margin: -4px 0 20px;
-  color: var(--muted);
-  font-size: var(--font-size-14);
-}
-.investment-metrics-more > summary {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 10px 0;
-  width: fit-content;
-  color: var(--text);
-  font-weight: var(--weight-medium);
-}
-.investment-metrics-more dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 12px;
-  margin: 4px 0 10px;
-}
-.investment-metrics-more dl > div {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-box);
-}
-.investment-metrics-more dd {
-  margin: 6px 0 0;
-  color: var(--text);
-  font-size: var(--text-metric-compact);
-  font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.investment-workspace [role="tabpanel"] > .panel,
-.investment-workspace [role="tabpanel"] > .investment-card-grid {
+.investment-workspace [role="tabpanel"] > .panel {
   margin: var(--workspace-section-gap) 0;
 }
 .investment-workspace h2 {
@@ -298,38 +241,20 @@
 .investment-activity strong {
   font-variant-numeric: tabular-nums;
 }
-.investment-card .investment-position-actions > button {
-  flex: 1 1 8rem;
-}
-.investment-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.investment-card-value {
-  display: block;
-  font-size: var(--font-size-24);
-  margin: 14px 0;
-  overflow-wrap: anywhere;
-}
-.investment-card dl,
 .investment-details dl {
   display: grid;
   gap: 12px;
   margin: 20px 0;
 }
-.investment-card dl > div,
 .investment-details dl > div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
-.investment-card dt,
 .investment-details dt {
   color: var(--muted);
   font-size: var(--font-size-14);
 }
-.investment-card dd,
 .investment-details dd {
   margin: 0;
   text-align: right;
@@ -521,9 +446,6 @@
   .investment-heading {
     margin-bottom: 20px;
   }
-  .investment-toolbar > .expense-actions {
-    margin-left: 0;
-  }
   .investment-toolbar label,
   .investment-date {
     width: 100%;
@@ -538,16 +460,6 @@
   .investment-metrics strong {
     font-size: var(--text-metric-compact);
   }
-  .investment-tabs {
-    gap: 2px;
-  }
-  .investment-tabs button {
-    padding: 10px 11px;
-    font-size: var(--font-size-14);
-  }
-  .investment-card-grid {
-    grid-template-columns: 1fr;
-  }
   .investment-wallet,
   .investment-activity {
     align-items: flex-start;
@@ -558,9 +470,6 @@
   }
   .investment-fields {
     grid-template-columns: 1fr;
-  }
-  .investment-card .expense-actions {
-    margin-top: 16px;
   }
 }
 
@@ -806,5 +715,69 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/* One investment: the row opens it, the line under it records a trade. */
+.app-shell .investment-mobile.page-rows {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .app-shell .investment-mobile.page-rows {
+    display: grid;
+  }
+}
+.investment-card-foot {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-inline-start: 56px;
+}
+.investment-card-foot > dl {
+  flex: 1 1 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.investment-card-foot dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  min-width: 0;
+}
+.investment-card-foot dt {
+  color: var(--muted);
+}
+.investment-card-foot dd {
+  margin: 0;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+/* Above the area of the row's arrow. */
+.investment-card-foot > button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+.app-shell .investment-card-foot > button.page-row-do {
+  gap: 6px;
+  padding-inline: 11px;
+}
+@container (max-width: 279px) {
+  .investment-card-foot {
+    flex-wrap: wrap;
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 700px) {
+  .page-top :is(.investment-date, .investment-date > summary),
+  .app-shell .page-top .investment-date label {
+    color: var(--on-hero);
   }
 }

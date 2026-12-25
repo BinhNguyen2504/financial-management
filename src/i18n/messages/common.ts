@@ -26,8 +26,6 @@ export const common = {
     "See how much you have prepared for what you want to achieve.",
   "Biết tháng này bạn đã nhận bao nhiêu và nguồn thu nào chưa được ghi.":
     "See how much you received this month and which sources still need an entry.",
-  "Chưa nhập: bạn chưa ghi số thực nhận. Nhập 0 ₫ nếu tháng này không nhận tiền từ nguồn đó.":
-    "Not entered means the actual receipt is missing. Enter 0 \u20ab if this source paid nothing this month.",
   "Biết tháng này còn bao nhiêu trong các hũ, cùng tiền đã thu và các khoản tích lũy.":
     "See how much is left in this month's jars, with income and savings alongside.",
   "Chọn các thẻ thông tin bạn muốn theo dõi":

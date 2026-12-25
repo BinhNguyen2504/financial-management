@@ -126,9 +126,6 @@
   .income-filters {
     gap: 16px;
   }
-  .income-item > .expense-actions {
-    min-width: 0;
-  }
   .dialog-data-table .is-date {
     width: auto;
   }

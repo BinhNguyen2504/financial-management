@@ -227,7 +227,7 @@ const data = {
     title: "Nhìn rõ những khoản đang đầu tư.",
     subtitle:
       "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của khoản đầu tư.",
-    label: "Tài sản trong Đầu tư",
+    label: "Đang có trong Đầu tư",
     value: "11000000",
     secondary: "Khoản đầu tư và ví",
     secondaryValue: "1 khoản đầu tư · 1 ví",
@@ -248,7 +248,7 @@ const data = {
     title: "Những điều đang lớn lên.",
     subtitle:
       "Đối chiếu giao dịch theo tháng, kỳ báo cáo và lịch sử thay đổi theo dòng thời gian.",
-    label: "Tài sản trong Tiết kiệm",
+    label: "Đang có trong Tiết kiệm",
     value: "85000000",
     secondary: "Khoản tiết kiệm đang theo dõi",
     secondaryValue: "2 khoản tiết kiệm",

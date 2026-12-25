@@ -57,7 +57,7 @@ test("a new account goes from salary to a first jar without any setup", async ({
   // Salary and this month's amount are one save.
   await steps.getByRole("link", { name: "Ghi thu nhập", exact: true }).click();
   await expect(page).toHaveURL(/\/income$/);
-  await expect(page.locator(".income-summary")).toContainText(
+  await expect(page.locator(".income-month")).toContainText(
     "Bạn chưa thêm nguồn thu đều đặn nào",
   );
   await expect(page.locator("main")).not.toContainText("Đã ghi nhận đủ");

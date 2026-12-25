@@ -64,9 +64,9 @@ test("Income shows last month under the total", async ({ page }, info) => {
   );
   await reviewAccount(page);
   await page.goto("/income");
-  const line = page.locator(".income-summary .income-previous");
+  const line = page.locator(".income-month .page-hero-notes > p").last();
   await expect(line).toContainText(/^Cả tháng \d{1,2}\/\d{4}: /);
-  await page.locator(".income-summary").screenshot({
+  await page.locator(".income-month").screenshot({
     path: info.outputPath("income-previous.png"),
   });
   await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();

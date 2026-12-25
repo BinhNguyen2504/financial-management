@@ -163,7 +163,7 @@
   font-size: var(--font-size-14);
   font-weight: var(--weight-medium);
 }
-.expense-segment button[aria-pressed="true"] {
+.expense-segment button:is([aria-pressed="true"], [aria-selected="true"]) {
   border-color: var(--border);
   background: var(--surface);
   color: var(--primary);
@@ -1426,27 +1426,6 @@ td > .expense-funded-state {
 @media (max-width: 700px) {
   .app-shell .expense-page-heading > .heading-actions {
     display: none;
-  }
-  .app-shell .page-top .expense-page-heading {
-    display: block;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-  }
-  .page-top .expense-page-heading :is(.eyebrow, .lead, .heading-art) {
-    display: none;
-  }
-  .page-top .help-page-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .app-shell .page-top .expense-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin: 10px 0 0;
   }
   .app-shell .expense-section-heading {
     margin: 26px 0 0;

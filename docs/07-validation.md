@@ -1,5 +1,14 @@
 # Xác minh
 
+## Thu nhập, Tiết kiệm, Đầu tư mới — 25/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (404 tệp, 0 vi phạm), định dạng, 622 kiểm thử đơn vị, typecheck và build đều đạt.
+- Runner trình duyệt và SEO nay build bằng Turbopack như bản đang chạy. Bộ trình duyệt đầy đủ trên bản trước thay đổi này (commit `31fb4a1`), build kiểu mới: 701 ca qua, 15 bỏ qua, không ca nào hỏng.
+- Bản mới: chạy các spec chạm tới ba trang. Phần lớn ca hỏng do còn trỏ vào khối cũ, đã cập nhật, không xóa ca nào. Hai lỗi thật tìm ra và đã sửa: bản tiếng Anh của Đầu tư tràn ngang 21px ở 375–390px; hàng nút xuống hai dòng ở 360px. CI chạy trọn bộ trước khi lên `main`.
+- So chức năng bản cũ và bản mới bằng máy: [bảng so](audits/2026-12-25-feature-parity.md#thu-nhập-tiết-kiệm-đầu-tư--đã-viết-mã-25122026).
+- Giới hạn: chưa thử iPhone thật, Safari hay người dùng thật; chưa mở bản đang chạy.
+
 ## Thanh tiến độ của hũ lệch hàng trên bản đang chạy — 25/12/2026
 
 - Chủ dự án thấy trên iPhone: thanh tiến độ dày lên và "100%" rơi khỏi hàng ở Chi tiêu.

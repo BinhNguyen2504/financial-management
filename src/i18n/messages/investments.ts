@@ -118,7 +118,6 @@ export const investments = {
   Nạp: "Deposit",
   "Đã chốt": "Realised",
   "ROI chưa chốt": "Unrealised ROI",
-  "Số dư theo giao dịch": "Balance from transactions",
   "Định giá {0}{1}": "Valuation {0}{1}",
   "chưa có": "none yet",
   " · từ kỳ trước": " · from previous period",
@@ -133,16 +132,9 @@ export const investments = {
   "Đăng nhập lại": "Sign in again",
   "Chưa tải được dữ liệu đầu tư. Hãy thử lại; nội dung đang nhập được giữ.":
     "Could not load investments. Try again; your draft is preserved.",
-  "Tài sản trong Đầu tư": "Assets in Investments",
   "Vốn còn giữ": "Capital retained",
   "Xem tài sản tại ngày khác": "See assets on another date",
   "Đang xem tài sản ngày {0}": "Showing assets on {0}",
-  "Tài sản đã mua và tiền chờ": "Assets bought and investment cash",
-  "So với số vốn đã bỏ ra để mua": "Compared with the money you paid to buy",
-  "Tiền trong ví, chưa dùng để mua": "Cash in wallets, not used to buy yet",
-  "Xem vốn và giá trị phần đang giữ": "See cost and value of what you hold",
-  "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tính vào lãi/lỗ.":
-    "Gain/loss = value of assets bought − cost invested. Investment cash is not part of gain/loss.",
   "Tiền chờ": "Investment cash",
   "Lãi/lỗ đã chốt": "Realised profit/loss",
   "Lãi/lỗ chưa chốt": "Unrealised profit/loss",
@@ -358,4 +350,13 @@ export const investments = {
   "Khoản đầu tư mới có một ví tiền chờ mặc định. Tiền đang chờ trong ví được ghi riêng tại ngày bắt đầu.":
     "A new portfolio comes with a default cash wallet. Cash waiting in the wallet is recorded separately on the start date.",
   "Đã thêm khoản đầu tư {0}.": "Added the portfolio {0}.",
+  "Tóm tắt đầu tư": "Investments summary",
+  "Đang có trong Đầu tư": "Held in Investments",
+  "Gồm {0} tiền chờ, chưa dùng để mua.":
+    "Includes {0} of cash not invested yet.",
+  "Tiền đã bỏ ra để mua": "What you paid for them",
+  "Theo lần định giá gần nhất": "At the latest valuation",
+  "Giá trị trừ vốn, không tính tiền chờ": "Value minus cost, cash left out",
+  "Chi tiết {0}": "Details {0}",
+  Vốn: "Cost",
 } as const;

@@ -1,7 +1,9 @@
 "use client";
 import type { CSSProperties, ReactNode } from "react";
 import { JarVessel } from "@/components/jar-vessel";
+import { ModuleIcon } from "@/components/module-icon";
 import { MoneyFigure, useMoneyHidden } from "@/components/privacy";
+import type { ModuleIcon as IconName } from "@/features/catalog";
 import "./page-hero.css";
 
 /** Roughly how wide the amount is, in ems, so that it fills its line and fits. */
@@ -22,15 +24,24 @@ export const breaks = (value: string | null) =>
 export function PageHero({
   label,
   value,
+  missing,
   level,
+  icon,
+  notes = [],
   reason,
   className = "",
   children,
 }: {
   label: string;
-  value: string;
+  value: string | null;
+  /** What to say while there is no number. */
+  missing?: string;
   /** 0–100, from `jarLevel`; without it no jar is drawn. */
   level?: number;
+  /** Stands where the jar would, for money that is not in a jar. */
+  icon?: IconName;
+  /** Short lines under the number, the most needed first. */
+  notes?: ReactNode[];
   /** "Vì sao ra số này?" */
   reason?: ReactNode;
   className?: string;
@@ -42,21 +53,36 @@ export function PageHero({
     <div
       className={`page-hero ${className}`.trim()}
       // From 100 million up, a phone needs the whole width.
-      data-long={(!hidden && value.length > 8) || undefined}
+      data-long={(!hidden && value !== null && value.length > 8) || undefined}
       style={
-        { "--figure-em": hidden ? 5 : figureWidth(value) } as CSSProperties
+        {
+          "--figure-em": hidden || value === null ? 5 : figureWidth(value),
+        } as CSSProperties
       }
     >
       <dl>
         <div className="page-hero-main">
           <dt>{label}</dt>
-          <dd data-breaks={breaks(value)}>
-            <MoneyFigure value={value} />
+          <dd
+            data-breaks={breaks(value)}
+            data-missing={value === null || undefined}
+          >
+            {value === null ? missing : <MoneyFigure value={value} />}
           </dd>
         </div>
         {children}
       </dl>
       {level !== undefined && <JarVessel size="large" level={level} />}
+      {icon && (
+        <span className="page-hero-icon">
+          <ModuleIcon name={icon} size={30} />
+        </span>
+      )}
+      {notes.some(Boolean) && (
+        <div className="page-hero-notes">
+          {notes.map((note, index) => note && <p key={index}>{note}</p>)}
+        </div>
+      )}
       {reason}
     </div>
   );

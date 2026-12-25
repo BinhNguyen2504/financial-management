@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState } from "react";
-import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
 import { useUser } from "@/features/profile/user-provider";
@@ -9,24 +8,19 @@ import { ActionOptions } from "@/components/action-options";
 import { ScrollTabs } from "@/components/scroll-tabs";
 import { formatDate } from "@/i18n/format";
 
-import { ColumnTable } from "@/components/column-table";
-import { Garden } from "@/components/garden";
 import { AssetScene } from "@/components/asset-scene";
 import { LoadingStatus } from "@/components/loading";
 import { focusPointerControl } from "@/components/pointer-focus";
 
 import { ruleAt } from "@/domain/investments/engine";
 
-import type { Position, PortfolioPosition } from "@/domain/investments/types";
-import { HelpButton, HelpPageTitle } from "@/features/help/provider";
+import { HelpPageTitle } from "@/features/help/provider";
 import {
   Archive,
   ArchiveRestore,
   Ban,
-  CirclePlus,
   Plus,
   History,
-  Info,
   Pencil as EditCommandGlyph,
 } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
@@ -35,15 +29,11 @@ import Link from "next/link";
 import { activityStyles } from "./activity-style";
 import { InvestmentDetails, InvestmentTransactionDetails } from "./details";
 import { InvestmentEditor } from "./editor";
+import { InvestmentPortfolio } from "./portfolio-panel";
 
 import { transactionNames } from "./editor-config";
-import { formatROI } from "./format";
-import { ProfitLoss } from "@/components/profit-loss";
-import { AnimatedDetails } from "@/components/animated-details";
 import { InvestmentReports } from "./report-panel";
 import { useInvestmentWorkspace } from "./use-investment-workspace";
-import { MoneyFigure } from "@/components/privacy";
-import "@/components/main-figures.css";
 
 export function InvestmentWorkspace(
   props: Parameters<typeof useInvestmentWorkspace>[0],
@@ -65,7 +55,6 @@ function AccountInvestment(
     setDetails,
     tr,
     open,
-    display,
     money,
     locale,
     configured,
@@ -82,10 +71,6 @@ function AccountInvestment(
     tab,
     setTab,
     state,
-    sum,
-    investments,
-    wallets,
-    unrealized,
     categories,
     from,
     setFrom,
@@ -112,99 +97,6 @@ function AccountInvestment(
     setEditor,
     hidden,
   } = controller;
-  /** Both the table and the cards show words; the table's are shorter and
-   * its accessible names add the position ("Chi tiết Bitcoin"). */
-  function positionActions(p: Position, compact: boolean) {
-    const actions = [
-      {
-        label: tr("Chi tiết"),
-        hint: tr("Chi tiết"),
-        Icon: Info,
-        run: () => setDetails(p.id),
-      },
-      ...(p.active
-        ? [
-            {
-              label: tr("Giao dịch"),
-              hint: tr("Ghi giao dịch"),
-              Icon: CirclePlus,
-              run: () =>
-                open({ type: "transaction", kind: "buy", categoryId: p.id }),
-            },
-          ]
-        : []),
-    ];
-    return (
-      <div className="expense-actions investment-position-actions">
-        {actions.map(({ label, hint, Icon, run }) => (
-          <button
-            type="button"
-            key={label}
-            className={
-              compact ? "expense-secondary is-compact" : "expense-secondary"
-            }
-            aria-label={compact ? `${label} ${p.name}` : undefined}
-            title={compact ? hint : undefined}
-            onClick={run}
-          >
-            <Icon size={compact ? 16 : 18} aria-hidden="true" />
-            {compact ? (
-              label
-            ) : (
-              <>
-                {label} <span className="sr-only">{p.name}</span>
-              </>
-            )}
-          </button>
-        ))}
-      </div>
-    );
-  }
-  function positionCard(p: PortfolioPosition) {
-    return (
-      <article className="panel investment-card" key={p.id}>
-        <h3>
-          <span aria-hidden="true">{p.emoji}</span> {p.name}
-        </h3>
-        <strong className="investment-card-value">{display(p.total)}</strong>
-        <dl>
-          <div>
-            <dt>{tr("Giá trị tài sản đã mua")}</dt>
-            <dd>{display(p.value)}</dd>
-          </div>
-          <div>
-            <dt>{tr("Vốn đang đầu tư")}</dt>
-            <dd>{money(p.cost)}</dd>
-          </div>
-          <div>
-            <dt>{tr("Lãi/lỗ phần đang giữ")}</dt>
-            <dd>
-              <ProfitLoss value={p.unrealized} missing={tr("Thiếu định giá")} />
-            </dd>
-          </div>
-          <div>
-            <dt>{tr("Tiền chờ")}</dt>
-            <dd>{money(p.cash)}</dd>
-          </div>
-          <div>
-            <dt>{tr("Tỷ lệ lãi/lỗ")}</dt>
-            <dd>{formatROI(p.roi, locale)}</dd>
-          </div>
-        </dl>
-        <p className="expense-muted">
-          {p.kind === "cash"
-            ? tr("Số dư theo giao dịch")
-            : tr("Định giá {0}{1}", {
-                0: p.valueDate
-                  ? formatDate(p.valueDate, locale)
-                  : tr("chưa có"),
-                1: p.stale ? tr(" · từ kỳ trước") : "",
-              })}
-        </p>
-        {positionActions(p, false)}
-      </article>
-    );
-  }
   function journalRow({ t, cancelled }: (typeof visible)[number]) {
     const effect = state!.effects.find((e) => e.id === t.id);
     const { Icon, tone } = activityStyles[t.kind];
@@ -274,37 +166,120 @@ function AccountInvestment(
       {tr("Thêm khoản đầu tư")}
     </button>
   );
+  const actions = (
+    <>
+      {/* As in Savings: the first step stays in view until there is
+                  something to record against, then moves into the options. */}
+      {empty ? (
+        createButton
+      ) : (
+        <button
+          className="expense-primary"
+          disabled={!view || loading}
+          onClick={() => open({ type: "transaction" })}
+        >
+          <Plus size={18} aria-hidden="true" />
+          {tr("Ghi giao dịch")}
+        </button>
+      )}
+      <ActionOptions>
+        {!empty && createButton}
+        {!dateAsked && date === initialToday && (
+          <button
+            className="expense-secondary investment-date-ask"
+            onClick={() => {
+              setDateAsked(true);
+              requestAnimationFrame(() => {
+                const line = dateLine.current;
+                if (!line) return;
+                line.open = true;
+                line.querySelector("input")?.focus();
+              });
+            }}
+          >
+            {tr("Xem tài sản tại ngày khác")}
+          </button>
+        )}
+        <button
+          className="expense-secondary"
+          disabled={loading}
+          onClick={() => void load().catch(() => {})}
+        >
+          {tr("Tải lại")}
+        </button>
+      </ActionOptions>
+    </>
+  );
+  // They stand under the figures; without those, on their own.
+  const summarised = !!view && tab === "portfolio" && !empty;
   return (
     <div
       className="investment-workspace"
       onMouseDownCapture={focusPointerControl}
     >
-      <header className="investment-heading illustrated-heading">
-        <div className="heading-copy">
-          <p className="eyebrow">{tr("Vốn và giá trị hiện tại")}</p>
-          <HelpPageTitle>{tr("Đầu tư")}</HelpPageTitle>
-          <p className="lead">
-            {tr(
-              "Theo dõi từng khoản đầu tư, giữ rõ dòng tiền và những thay đổi theo thời gian.",
+      <div className="page-top" data-joined={summarised && !error && !notice}>
+        <header className="investment-heading illustrated-heading">
+          <div className="heading-copy">
+            <p className="eyebrow">{tr("Vốn và giá trị hiện tại")}</p>
+            <HelpPageTitle>{tr("Đầu tư")}</HelpPageTitle>
+            <p className="lead">
+              {tr(
+                "Theo dõi từng khoản đầu tư, giữ rõ dòng tiền và những thay đổi theo thời gian.",
+              )}
+            </p>
+          </div>
+          <div className="heading-art">
+            <AssetScene kind="investments" />
+          </div>
+        </header>
+        <PageGuide
+          pageId="investments"
+          hasData={view ? categories.length > 0 : undefined}
+        />
+        {loading && view && (
+          <LoadingStatus>{tr("Đang tải khoản đầu tư…")}</LoadingStatus>
+        )}
+        {configured && (
+          <div className="expense-toolbar investment-toolbar page-toolbar">
+            {view && (
+              <ScrollTabs
+                role="tablist"
+                aria-label={tr("Đầu tư")}
+                className="expense-segment page-tabs"
+              >
+                {localizedTabs.map(([id, label], i) => (
+                  <button
+                    key={id}
+                    role="tab"
+                    id={`investment-tab-${id}`}
+                    aria-selected={tab === id}
+                    aria-controls={`investment-panel-${id}`}
+                    tabIndex={tab === id ? 0 : -1}
+                    onClick={() => setTab(id)}
+                    onKeyDown={(e) => {
+                      let next = i;
+                      if (e.key === "ArrowRight")
+                        next = (i + 1) % localizedTabs.length;
+                      else if (e.key === "ArrowLeft")
+                        next =
+                          (i + localizedTabs.length - 1) % localizedTabs.length;
+                      else if (e.key === "Home") next = 0;
+                      else if (e.key === "End") next = localizedTabs.length - 1;
+                      else return;
+                      e.preventDefault();
+                      setTab(localizedTabs[next][0]);
+                      document
+                        .getElementById(
+                          `investment-tab-${localizedTabs[next][0]}`,
+                        )
+                        ?.focus({ preventScroll: true });
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </ScrollTabs>
             )}
-          </p>
-        </div>
-        <div className="heading-art">
-          <AssetScene kind="investments" />
-        </div>
-      </header>
-      <PageGuide
-        pageId="investments"
-        hasData={view ? categories.length > 0 : undefined}
-      />
-      {!configured ? (
-        <section className="panel">
-          <h2>{tr("Đầu tư chưa sẵn sàng")}</h2>
-          <p>{tr("Tính năng này chưa sẵn sàng. Bạn có thể thử lại sau.")}</p>
-        </section>
-      ) : (
-        <>
-          <div className="investment-toolbar">
             {/* Looking back is an advanced view: one quiet line until used,
                 and it says so plainly while a past date is shown. */}
             <details
@@ -343,49 +318,21 @@ function AccountInvestment(
                 )}
               </div>
             </details>
-            <div className="expense-actions">
-              {/* As in Savings: the first step stays in view until there is
-                  something to record against, then moves into the options. */}
-              {empty ? (
-                createButton
-              ) : (
-                <button
-                  className="expense-primary"
-                  disabled={!view || loading}
-                  onClick={() => open({ type: "transaction" })}
-                >
-                  <Plus size={18} aria-hidden="true" />
-                  {tr("Ghi giao dịch")}
-                </button>
-              )}
-              <ActionOptions>
-                {!empty && createButton}
-                {!dateAsked && date === initialToday && (
-                  <button
-                    className="expense-secondary investment-date-ask"
-                    onClick={() => {
-                      setDateAsked(true);
-                      requestAnimationFrame(() => {
-                        const line = dateLine.current;
-                        if (!line) return;
-                        line.open = true;
-                        line.querySelector("input")?.focus();
-                      });
-                    }}
-                  >
-                    {tr("Xem tài sản tại ngày khác")}
-                  </button>
-                )}
-                <button
-                  className="expense-secondary"
-                  disabled={loading}
-                  onClick={() => void load().catch(() => {})}
-                >
-                  {tr("Tải lại")}
-                </button>
-              </ActionOptions>
-            </div>
           </div>
+        )}
+      </div>
+      {!configured ? (
+        <section className="panel">
+          <h2>{tr("Đầu tư chưa sẵn sàng")}</h2>
+          <p>{tr("Tính năng này chưa sẵn sàng. Bạn có thể thử lại sau.")}</p>
+        </section>
+      ) : (
+        <>
+          {!summarised && (
+            <div className="expense-actions page-actions is-apart">
+              {actions}
+            </div>
+          )}
           <ViewControls
             count={
               tab === "reports"
@@ -433,204 +380,21 @@ function AccountInvestment(
               {tr(notice)}
             </p>
           )}
-          {loading && (
+          {loading && !view && (
             <LoadingStatus>{tr("Đang tải khoản đầu tư…")}</LoadingStatus>
           )}
           {view && (
             <>
-              <ScrollTabs
-                role="tablist"
-                aria-label={tr("Đầu tư")}
-                className="investment-tabs page-tabs"
-              >
-                {localizedTabs.map(([id, label], i) => (
-                  <button
-                    key={id}
-                    role="tab"
-                    id={`investment-tab-${id}`}
-                    aria-selected={tab === id}
-                    aria-controls={`investment-panel-${id}`}
-                    tabIndex={tab === id ? 0 : -1}
-                    onClick={() => setTab(id)}
-                    onKeyDown={(e) => {
-                      let next = i;
-                      if (e.key === "ArrowRight")
-                        next = (i + 1) % localizedTabs.length;
-                      else if (e.key === "ArrowLeft")
-                        next =
-                          (i + localizedTabs.length - 1) % localizedTabs.length;
-                      else if (e.key === "Home") next = 0;
-                      else if (e.key === "End") next = localizedTabs.length - 1;
-                      else return;
-                      e.preventDefault();
-                      setTab(localizedTabs[next][0]);
-                      document
-                        .getElementById(
-                          `investment-tab-${localizedTabs[next][0]}`,
-                        )
-                        ?.focus({ preventScroll: true });
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </ScrollTabs>
               <div
                 role="tabpanel"
                 id={`investment-panel-${tab}`}
                 aria-labelledby={`investment-tab-${tab}`}
               >
                 {tab === "portfolio" && (
-                  <>
-                    {/* Three answers first: how much, gain or loss, cash not
-                        yet invested. Cost and bought value open on request. */}
-                    <div className="investment-metrics investment-summary main-figures">
-                      <article className="metric">
-                        <span>{tr("Tài sản trong Đầu tư")}</span>
-                        <strong>
-                          {state!.total === null ? (
-                            display(null)
-                          ) : (
-                            <MoneyFigure value={state!.total} />
-                          )}
-                        </strong>
-                        <p>{tr("Tài sản đã mua và tiền chờ")}</p>
-                      </article>
-                      <article className="metric">
-                        <span>{tr("Lãi/lỗ phần đang giữ")}</span>
-                        <strong>
-                          <ProfitLoss
-                            value={unrealized}
-                            missing={tr("Thiếu định giá")}
-                          />
-                        </strong>
-                        <p>{tr("So với số vốn đã bỏ ra để mua")}</p>
-                      </article>
-                      <article className="metric">
-                        <span>{tr("Tiền chờ")}</span>
-                        <strong>
-                          {display(sum(wallets.map((p) => p.cash)))}
-                        </strong>
-                        <p>{tr("Tiền trong ví, chưa dùng để mua")}</p>
-                      </article>
-                    </div>
-                    <AnimatedDetails className="investment-metrics-more">
-                      <summary>
-                        {tr("Xem vốn và giá trị phần đang giữ")}
-                      </summary>
-                      <dl>
-                        <div>
-                          <dt>{tr("Vốn đang đầu tư")}</dt>
-                          <dd>
-                            {display(sum(investments.map((p) => p.cost)))}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{tr("Giá trị tài sản đã mua")}</dt>
-                          <dd>
-                            {display(
-                              investments.some((p) => p.value === null)
-                                ? null
-                                : sum(investments.map((p) => p.value)),
-                            )}
-                          </dd>
-                        </div>
-                      </dl>
-                      <p className="expense-muted">
-                        {tr(
-                          "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tính vào lãi/lỗ.",
-                        )}
-                      </p>
-                    </AnimatedDetails>
-                    {!categories.length ? (
-                      <section className="panel investment-empty">
-                        <Garden variant="sprout" />
-                        <EmptyState
-                          title={tr("Bắt đầu từ những gì bạn đang có")}
-                          description={tr(
-                            "Tạo khoản đầu tư với ví tiền chờ riêng. Nạp tiền vào ví rồi ghi mua, hoặc nhập tài sản mở đầu nếu đã có.",
-                          )}
-                        >
-                          <button
-                            className="expense-primary"
-                            onClick={() => open({ type: "create" })}
-                          >
-                            {tr("Tạo khoản đầu tư đầu tiên")}
-                          </button>
-                        </EmptyState>
-                      </section>
-                    ) : (
-                      <>
-                        <section className="panel investment-desktop">
-                          <h2>{tr("Khoản đầu tư")}</h2>
-                          <HelpButton
-                            pageId="investments"
-                            sectionId="profit"
-                            label={tr("Hiểu kết quả đầu tư")}
-                          />
-                          <div className="investment-table-scroll">
-                            <ColumnTable
-                              tableId="investments-workspace-1"
-                              className="investment-table"
-                            >
-                              <thead>
-                                <tr>
-                                  <th>{tr("Khoản đầu tư")}</th>
-                                  <th>{tr("Vốn đang đầu tư")}</th>
-                                  <th>{tr("Giá trị tài sản đã mua")}</th>
-                                  <th>{tr("Tiền chờ")}</th>
-                                  <th>{tr("Tổng giá trị hiện tại")}</th>
-                                  <th>{tr("Lãi/lỗ / Tỷ lệ")}</th>
-                                  <th>{tr("Định giá")}</th>
-                                  <th>{tr("Thao tác")}</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {investments
-                                  .filter((p) => p.active)
-                                  .map((p) => (
-                                    <tr key={p.id}>
-                                      <th scope="row">
-                                        {p.emoji} {p.name}
-                                      </th>
-                                      <td>{money(p.cost)}</td>
-                                      <td>{display(p.value)}</td>
-                                      <td>{money(p.cash)}</td>
-                                      <td>{display(p.total)}</td>
-                                      <td>
-                                        <ProfitLoss
-                                          value={p.unrealized}
-                                          percent={
-                                            p.roi === null
-                                              ? undefined
-                                              : formatROI(p.roi, locale)
-                                          }
-                                          missing={tr("Thiếu định giá")}
-                                        />
-                                      </td>
-                                      <td>
-                                        {p.valueDate
-                                          ? formatDate(p.valueDate, locale)
-                                          : tr("Chưa có")}
-                                        {p.stale && (
-                                          <small>{tr("Từ kỳ trước")}</small>
-                                        )}
-                                      </td>
-                                      <td>{positionActions(p, true)}</td>
-                                    </tr>
-                                  ))}
-                              </tbody>
-                            </ColumnTable>
-                          </div>
-                        </section>
-                        <div className="investment-mobile investment-card-grid">
-                          {investments
-                            .filter((p) => p.active)
-                            .map(positionCard)}
-                        </div>
-                      </>
-                    )}
-                  </>
+                  <InvestmentPortfolio
+                    controller={controller}
+                    actions={actions}
+                  />
                 )}
                 {tab === "transactions" && (
                   <>

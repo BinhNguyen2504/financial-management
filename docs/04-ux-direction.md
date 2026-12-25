@@ -535,6 +535,14 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Form nhập liệu vẫn dùng hai ô Năm và Tháng**, vì ở đó người dùng điền chứ không lật xem.
 - Chi tiêu và hộp thoại đã theo cùng kiểu, xem mục dưới. Các trang khác làm tiếp theo thứ tự trong [bàn giao](HANDOFF.md).
 
+## Thu nhập, Tiết kiệm, Đầu tư mới — 25/12/2026
+
+- **Bốn phần theo thứ tự:** số chính trên nền đậm, thẻ trắng với các số giải thích, việc cần làm, rồi danh sách. Các mảnh dùng chung ở `components/page-hero.tsx` và `components/page-parts.tsx`.
+- **Nút ghi thấy ngay khi mở trang.** Trên điện thoại, hàng nút mở đầu thẻ trắng; màn hình rộng đặt hàng nút dưới hai khối số. `layout-guard.spec.ts` kiểm nút không nằm dưới thanh điều hướng ở chiều cao 664px.
+- **Chạm cả hàng để mở.** Một hàng chỉ có một nút mở phủ hết hàng, nên bàn phím và trình đọc màn hình gặp một nút có tên. Việc làm thường xuyên có nút riêng trên hàng.
+- **Việc còn thiếu đứng trước:** nguồn thu chưa nhập, sổ gần đến hạn, giá vàng đã cũ.
+- **Một kiểu tab** cho mọi trang; `Hướng dẫn` trên điện thoại là nút tròn hình cuốn sách.
+
 ## Chi tiêu mới và khung hộp thoại — 25/12/2026
 
 - **Phần đầu dùng chung** ở `components/page-hero.tsx`: một số chính, chiếc hũ, phần giải thích và thẻ trắng chứa các số phụ. Tổng quan và Chi tiêu dùng cùng một thành phần; trang mới dùng lại, không vẽ riêng. `.page-top` nối tiêu đề, tháng và tab vào nền đậm trên điện thoại.

@@ -251,7 +251,7 @@ test("grid workspaces and inner panel headings have one source of spacing", asyn
     ).toBe(true);
     if (route === "income") {
       const size = await page
-        .locator(".income-summary h2")
+        .locator(".income-month .figure-rows dt")
         .first()
         .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       expect(size).toBeLessThanOrEqual(16);
@@ -262,12 +262,7 @@ test("grid workspaces and inner panel headings have one source of spacing", asyn
     }
     const pairs =
       route === "investments"
-        ? [
-            [
-              ".investment-desktop > .help-context",
-              ".investment-desktop > .investment-table-scroll",
-            ],
-          ]
+        ? [[".investment-summary", ".investment-summary ~ .page-card"]]
         : route === "reports"
           ? [[".reports-chart-heading", ".reports-chart > p"]]
           : route === "savings"

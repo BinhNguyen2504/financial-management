@@ -47,7 +47,7 @@ test("everything that opens in place uses the same arrow", async ({
   };
   // By name: the guide line of a page still loading is there for a moment only.
   for (const [path, names] of [
-    ["investments", ["Xem vốn và giá trị phần đang giữ"]],
+    ["savings", ["Xem bảng diễn biến"]],
     ["reports", ["Cách tính", "điều cần lưu ý", "Bảng chi tiết"]],
     ["settings", ["Có dữ liệu", "Vì sao tài khoản", "Cài lên màn hình chính"]],
   ] as const) {

@@ -32,13 +32,13 @@ Sửa/ngừng danh mục bắt buộc xem trước: phạm vi tháng hiệu lự
 
 Mọi endpoint xác thực cookie hoặc Bearer; chủ sở hữu chỉ lấy từ Auth đã kiểm chứng. Response có `Cache-Control: private, no-store`. Cookie mutation phải đúng origin. Không cho browser/PostgREST ghi trực tiếp.
 
-| Endpoint | Hợp đồng |
-| --- | --- |
-| `GET /api/v1/income?year=2026` | `{book, rows, year, today}`; book null khi chưa có dữ liệu |
-| `GET /api/v1/income/reports?year=2026&from=1&to=12&kind=all` | Báo cáo từ hàm tổng hợp chung; thêm categoryId để lọc danh mục |
-| `GET /api/v1/income/reports?...&format=csv` | Xuất CSV đúng bộ lọc |
-| `POST /api/v1/income/preview` | Kiểm tra command và xem ảnh hưởng, không ghi dữ liệu/version/audit |
-| `POST /api/v1/income/commands` | Lưu transaction, audit, kết quả chống retry trùng |
+| Endpoint                                                     | Hợp đồng                                                           |
+| ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `GET /api/v1/income?year=2026`                               | `{book, rows, year, today}`; book null khi chưa có dữ liệu         |
+| `GET /api/v1/income/reports?year=2026&from=1&to=12&kind=all` | Báo cáo từ hàm tổng hợp chung; thêm categoryId để lọc danh mục     |
+| `GET /api/v1/income/reports?...&format=csv`                  | Xuất CSV đúng bộ lọc                                               |
+| `POST /api/v1/income/preview`                                | Kiểm tra command và xem ảnh hưởng, không ghi dữ liệu/version/audit |
+| `POST /api/v1/income/commands`                               | Lưu transaction, audit, kết quả chống retry trùng                  |
 
 Command: `{id: UUID, expectedVersion: number, action}`. Các action: createCategory (có `receiveDay` tùy chọn), configureCategory (có `receiveDay` tùy chọn), stopCategory, deleteCategory, setMonthly, clearMonthly, upsertOneOff, deleteOneOff. Schema TypeScript/Zod trong `src/domain/income/schema.ts` là hợp đồng chi tiết. Phiên bản sổ ban đầu bằng 0; command đầu tự tạo sổ, không cần thao tác khởi tạo riêng.
 
@@ -50,11 +50,9 @@ Command: `{id: UUID, expectedVersion: number, action}`. Các action: createCateg
 
 Chạy npm test, npm run test:db, npm run test:e2e, npm run typecheck, npm run build với Node 22. Runner DB/e2e nạp tất cả migration theo thứ tự vào cluster PostgreSQL local riêng. Browser dùng Auth contract double local, không phải xác nhận Supabase production. Chưa bao gồm deploy, dự báo, khóa năm, import hoặc ghi offline.
 
-
 ## Giao diện chi tiết — 18/10/2026
 
 Chi tiết thu phát sinh có tổng kỳ, số khoản, tìm kiếm và 20 dòng/trang. Sửa/xóa qua dialog con quay lại danh sách đã cập nhật, giữ bộ lọc. Xem trước đổi cấu hình hiển thị đầy đủ thay đổi có nhãn Trước/Sau và phân trang, thay cho giới hạn 24 dòng. Xem [quy chuẩn dialog](ui-feedback.md).
-
 
 ## Cập nhật khi quay lại — 19/10/2026
 
@@ -84,10 +82,9 @@ Bộ chọn kỳ hiển thị mũi tên hai đầu, tab một hàng cuộn ngang
 
 Giữ cảnh thu hoạch theo năm theme, chuyển sang bố cục tiêu đề chung với khung hình lớn 240–320px trên desktop/tablet, 216px ở hàng riêng trên điện thoại. Chữ có đủ chiều ngang, Help và lời nhắc hàng ngày giữ chức năng hiện có. Xem [chủ đề giao diện](themes.md).
 
-
 ## Chọn năm/tháng trực tiếp — 28/10/2026
 
-*Từ 25/12/2026 thay bằng [bộ chọn tháng chung](../04-ux-direction.md#tổng-quan-mới-và-bộ-chọn-tháng--25122026).* Bỏ nút tháng trước/sau, giữ hai select Năm và Tháng cùng hàng như Chi tiêu, kể cả ở 320px. Chọn năm trong 2000–2099 tải đúng dữ liệu năm; chọn tháng vẫn giữ tab và bộ lọc báo cáo. Bàn phím Tab đi từ Năm đến Tháng; tháng tương lai tiếp tục chỉ xem, chưa ghi thực nhận. Quy tắc này thay thế phần mũi tên trong mục bố cục 23/10, không đổi dữ liệu hay API.
+_Từ 25/12/2026 thay bằng [bộ chọn tháng chung](../04-ux-direction.md#tổng-quan-mới-và-bộ-chọn-tháng--25122026)._ Bỏ nút tháng trước/sau, giữ hai select Năm và Tháng cùng hàng như Chi tiêu, kể cả ở 320px. Chọn năm trong 2000–2099 tải đúng dữ liệu năm; chọn tháng vẫn giữ tab và bộ lọc báo cáo. Bàn phím Tab đi từ Năm đến Tháng; tháng tương lai tiếp tục chỉ xem, chưa ghi thực nhận. Quy tắc này thay thế phần mũi tên trong mục bố cục 23/10, không đổi dữ liệu hay API.
 
 ## Tổ chức source — 28/10/2026
 
@@ -101,7 +98,6 @@ Editor và workspace Thu nhập tách điều phối state khỏi hiển thị; 
 
 Điều kiện Xóa/Ngừng kiểm tra toàn bộ sổ, không giới hạn năm đang xem. Sau khi xóa số thu cuối cùng, thao tác chuyển sang Xóa; danh mục đã ngừng hoặc chưa bắt đầu cũng xóa được khi không còn số thu. Server kiểm tra lại trong transaction và giữ version conflict/idempotency. Xem [đặc tả thay đổi và tag dùng chung](income-tags-2026-10-28.md).
 
-
 ## Responsive và nội dung phổ thông — 29/10/2026
 
 Nhóm khoản thu thiếu mở/đóng bằng thành phần chung, giữ trạng thái mở mặc định khi chỉ có một tháng. Thông báo chưa xác nhận lưu được rút gọn, cơ chế giữ bản nháp và tránh trùng giữ nguyên. Xem [quy tắc và kiểm chứng](responsive-disclosures-2026-10-29.md).
@@ -113,7 +109,6 @@ Nhóm khoản thu thiếu mở/đóng bằng thành phần chung, giữ trạng 
 ### Tối ưu tải dữ liệu — 04/11/2026
 
 Đối chiếu [hợp đồng dùng chung](performance-2026-11-04.md): đọc snapshot/projection, phản hồi view sau commit cho sáu sổ, chi tiết Báo cáo theo metric và foreground chống tải lặp ở Cài đặt. Giữ quy tắc tiền, lịch sử, phiên bản và owner/RLS; không thêm migration hoặc suy ra trạng thái cloud.
-
 
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
@@ -127,7 +122,7 @@ Mỗi nguồn thu đều đặn có **ngày nhận trong tháng** (`receiveDay`,
 - **Hiệu lực:** đổi ngày qua Sửa danh mục (có xem trước, hiện “Nhận ngày N” trước/sau) và áp dụng từ tháng hiệu lực trở đi; tháng trước giữ ngày cũ, còn cấu hình đã đặt ở tháng muộn hơn giữ ngày riêng của nó (như tên và mô tả). Sửa tên/mô tả không kèm ngày giữ ngày hiện có; Ngừng giữ ngày.
 - **Đến ngày:** `isIncomeDue` (domain) dùng chung cho trang Thu nhập, Báo cáo (cột “chưa nhập”, CSV) và widget Tổng quan. Tháng quá khứ luôn đến hạn; tháng hiện tại đến hạn khi ngày hôm nay (Asia/Ho_Chi_Minh) ≥ ngày nhận; ngày 29–31 ở tháng ngắn tính là ngày cuối tháng; tháng tương lai không đến hạn.
 - **Không chặn nhập:** trước ngày nhận app không nhắc nhưng vẫn cho ghi số thực nhận (phòng tiền về sớm). Tháng tương lai vẫn chỉ xem.
-- **Ba trạng thái trên tab Tháng:** *Chưa đến ngày nhận* (nhãn thông tin, viền nét đứt, không tính vào “thiếu”), *Chưa nhập* (nhãn cam, viền cam, khi đã đến ngày) và đã ghi số tiền (viền xanh lá). Mỗi dòng ghi “Nhận ngày N hằng tháng”; tab Nguồn thu đều đặn cũng hiện ngày. Câu tóm tắt nêu số khoản chưa đến ngày nhận.
+- **Ba trạng thái trên tab Tháng:** _Chưa đến ngày nhận_ (nhãn thông tin, viền nét đứt, không tính vào “thiếu”), _Chưa nhập_ (nhãn cam, viền cam, khi đã đến ngày) và đã ghi số tiền (viền xanh lá). Mỗi dòng ghi “Nhận ngày N hằng tháng”; tab Nguồn thu đều đặn cũng hiện ngày. Câu tóm tắt nêu số khoản chưa đến ngày nhận.
 - **Backup:** `receiveDay` là trường tùy chọn, không có giá trị mặc định trong schema backup (jsonb được so sánh nguyên văn sau khôi phục). Backup cũ khôi phục bình thường; `schemaVersion` giữ 3. Bản sao lưu xuất sau khi đặt ngày không đọc được bằng bản code cũ.
 
 ## Chống trùng tên, thao tác danh mục và ô thiếu trong bảng — 25/11/2026
@@ -152,3 +147,14 @@ Từ 25/12/2026, **Vừa nhận tiền** mở ngay trong form Ghi, chọn nguồ
 ## So với tháng trước — 20/12/2026
 
 Dưới "Tổng đã ghi nhận" có dòng tham chiếu tháng trước: tháng đang chạy ghi "Cả tháng …: số tiền"; tháng đã qua ghi thêm "tháng này nhiều hơn/ít hơn x%" (BigInt, làm tròn nửa lên; tháng trước bằng 0 hoặc bằng nhau thì chỉ ghi số). Ẩn với tháng tương lai, khi tháng trước chưa có số đã nhận, và ở tháng 1 (sổ theo năm không có tháng 12 năm trước). Chế độ ẩn số giữ chữ, giấu số.
+
+## Giao diện mới — 25/12/2026
+
+Trang dùng chung phần đầu với Tổng quan và Chi tiêu ([quy ước](../04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026)).
+
+- **Đã nhận trong tháng** là số chính. Mực trong hũ là số nguồn thu đã nhập trên số nguồn đã đến ngày nhận. Bên dưới là câu tình trạng và số của tháng trước.
+- Thẻ trắng tách **Từ nguồn đều đặn** và **Từ khoản thu khác**.
+- **Nguồn chưa nhập đứng đầu danh sách**, có nút **Nhập tiền** ngay trên hàng. Nguồn đã nhập có nút sửa và xóa. Danh sách nhắc riêng trước đây lặp lại các hàng này nên bỏ khỏi tab tháng; tab Báo cáo vẫn giữ.
+- Thêm nguồn thu nằm cuối danh sách nguồn thu. **Thêm khoản thu khác** có ở cả ba tab.
+
+Không đổi cách tính, dữ liệu, API hay CSV.

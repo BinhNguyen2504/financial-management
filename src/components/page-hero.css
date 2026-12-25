@@ -48,6 +48,35 @@
   line-height: 1.2;
   white-space: nowrap;
 }
+.page-hero .page-hero-main dd[data-missing] {
+  font-size: var(--font-size-24);
+  letter-spacing: 0;
+  white-space: normal;
+}
+.page-hero > .page-hero-notes {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--on-hero);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.page-hero-notes > p {
+  margin: 0;
+}
+.page-hero-notes > p + p {
+  margin-top: 2px;
+  color: var(--on-hero-soft);
+  font-size: var(--font-size-14);
+}
+.page-hero > .page-hero-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
+}
 .page-hero .page-hero-more {
   margin-top: 6px;
 }
@@ -83,7 +112,7 @@
   }
 }
 @container (max-width: 479px) {
-  .page-hero[data-long] > .jar-vessel {
+  .page-hero[data-long] > :is(.jar-vessel, .page-hero-icon) {
     display: none;
   }
   .page-hero[data-long] .page-hero-main dd {
@@ -219,6 +248,46 @@
     border-radius: 0 0 30px 30px;
     background: var(--hero);
     color: var(--on-hero);
+  }
+  .app-shell .page-top .illustrated-heading.illustrated-heading {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .app-shell .page-top .help-page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  /* The month, the date and the tabs, one under the other. */
+  .app-shell .page-top .page-toolbar.page-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 10px 0 0;
+  }
+  .page-top .month-year-legend {
+    color: var(--on-hero);
+  }
+  /* Reading again shows beside the title and moves nothing. */
+  .page-top {
+    position: relative;
+  }
+  .page-top > .loading-status {
+    position: absolute;
+    top: 20px;
+    right: calc(var(--gutter) + 56px);
+    margin: 0;
+    padding: 0;
+  }
+  .page-top > .loading-status > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .app-shell .page-top .help-trigger {
     width: 44px;

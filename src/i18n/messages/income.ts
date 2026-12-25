@@ -89,7 +89,6 @@ export const income = {
   "Báo cáo": "Reports",
   "Nguồn thu đều đặn": "Regular categories",
   "Tóm tắt thu nhập tháng": "Monthly income summary",
-  "Tổng đã ghi nhận ·": "Recorded total ·",
   "Cả {0}: {1}": "All of {0}: {1}",
   "{0}: {1}": "{0}: {1}",
   "{0}: {1} · tháng này nhiều hơn {2}%": "{0}: {1} · this month {2}% more",
@@ -98,7 +97,6 @@ export const income = {
     "For your records only: it does not add to an account or a jar.",
   "Chưa nhập nghĩa là chưa ghi nhận thu nhập. Nhập 0 ₫ để xác nhận tháng này không có thu nhập từ danh mục này.":
     "Not entered means no receipt has been recorded. Enter 0 ₫ to confirm no income from this category this month.",
-  "Nguồn thu đều đặn ·": "Regular categories ·",
   "Nguồn thu đều đặn là gì?": "What is a regular category?",
   "Chưa có danh mục hoạt động trong tháng này. Thêm danh mục để nhập thu nhập định kỳ.":
     "No active categories this month. Add a category to record regular income.",
@@ -109,7 +107,6 @@ export const income = {
   "Sửa số thu": "Edit receipt",
   "Xóa số thu {0}": "Delete receipt {0}",
   "Xóa số thu": "Delete receipt",
-  "Khoản thu khác ·": "One-off income ·",
   "Khoản thu khác là gì?": "What is one-off income?",
   "Cấu hình tại": "Configuration at",
   "Chưa có nguồn thu đều đặn.": "No regular categories yet.",
@@ -241,4 +238,9 @@ export const income = {
   " · {0} nguồn thu chưa nhập": " · {0} categories not entered",
   "Đã thêm nguồn thu {0}.": "Added the income source {0}.",
   "Đã ghi khoản thu {0}.": "Recorded income of {0}.",
+  "Đã nhận trong tháng": "Received this month",
+  "Từ nguồn đều đặn": "From regular sources",
+  "Từ khoản thu khác": "From other income",
+  "Tháng này không nhận tiền từ nguồn nào thì nhập 0 ₫.":
+    "If a source paid nothing this month, enter ₫0.",
 } as const;

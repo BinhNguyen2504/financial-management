@@ -51,7 +51,7 @@ test("asset illustrations differ across modules and themes in light, dark and co
     await page.waitForLoadState("networkidle");
     const heading = page.locator(
       kind === "savings"
-        ? ".savings-workspace > .expense-page-heading"
+        ? ".savings-workspace .expense-page-heading"
         : ".investment-heading",
     );
     const scene = heading.locator(`.asset-scene[data-scene="${kind}"]`);

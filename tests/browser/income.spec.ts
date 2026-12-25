@@ -394,7 +394,7 @@ test("income rollover shows empty next-year months and future is read-only", asy
   await page.reload();
   await selectViewedYear(page, String(history));
   await selectViewedMonth(page, "12");
-  await expect(page.locator(".income-summary")).toContainText("100 ₫");
+  await expect(page.locator(".income-month")).toContainText("100 ₫");
   await selectViewedYear(page, String(year));
   await selectViewedMonth(page, "1");
   await expectViewedPeriod(page, new RegExp(`^${String(year)}-`));
@@ -692,15 +692,28 @@ test("fixed income is only reminded from its receive day and shows three states"
     await expect(row("Thu cuối tháng")).toHaveClass(/is-missing/);
     await expect(row("Thu cuối tháng")).toContainText("Chưa nhập");
   }
+  // What still waits stands first, whenever it was added.
+  await expect(page.locator(".income-item").first()).toHaveClass(/is-missing/);
+  await expect(page.locator(".income-month")).toContainText(
+    `${lateIsUpcoming ? 1 : 2} nguồn thu chưa nhập`,
+  );
+  await page.getByRole("button", { name: "Báo cáo", exact: true }).click();
   await expect(page.locator(".data-warning")).toContainText(
     `Còn ${lateIsUpcoming ? 1 : 2} khoản thu cố định chưa nhập`,
   );
   await expect(
-    page.getByRole("button", { name: /^Nhập Thu đã đến ngày · / }),
+    page
+      .locator(".income-missing-list")
+      .getByRole("button", { name: /^Nhập Thu đã đến ngày · / }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: /^Nhập Thu cuối tháng · / }),
+    page
+      .locator(".income-missing-list")
+      .getByRole("button", { name: /^Nhập Thu cuối tháng · / }),
   ).toHaveCount(lateIsUpcoming ? 0 : 1);
+  await page
+    .getByRole("button", { name: "Nhập thu nhập", exact: true })
+    .click();
   // Entering early is allowed; the row becomes filled.
   await record(page, "Thu cuối tháng", "1000000");
   await expect(row("Thu cuối tháng")).toHaveClass(/is-filled/);

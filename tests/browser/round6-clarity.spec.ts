@@ -16,20 +16,37 @@ async function login(page: Page, path: string) {
   await expect(page.locator(".privacy-toggle")).toBeEnabled();
 }
 
-test("Investments opens with three numbers; cost, value and past dates wait one tap away", async ({
+test("Investments opens with its total, then cost, value and gain; past dates wait one tap away", async ({
   page,
 }, info) => {
   await login(page, "/investments");
-  const cards = page.locator(".investment-summary > .metric");
-  await expect(cards).toHaveCount(3);
-  await expect(cards.nth(0)).toContainText("Tài sản trong Đầu tư");
-  await expect(cards.nth(1)).toContainText("Lãi/lỗ phần đang giữ");
-  await expect(cards.nth(2)).toContainText("Tiền chờ");
-  const more = page.locator(".investment-metrics-more");
-  await expect(more.locator("dl")).toBeHidden();
-  await more.locator("summary").click();
-  await expect(more).toContainText("Vốn đang đầu tư");
-  await expect(more).toContainText("Giá trị tài sản đã mua");
+  const created = await page.request.post("/api/v1/investments/commands", {
+    headers: { origin: process.env.TEST_BASE_URL! },
+    data: {
+      id: randomUUID(),
+      expectedVersion: 0,
+      action: {
+        type: "createCategory",
+        id: randomUUID(),
+        walletId: randomUUID(),
+        kind: "investment",
+        name: "Quỹ mẫu",
+        start: "2026-01-01",
+      },
+    },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  await page.reload();
+  const summary = page.locator(".investment-summary");
+  await expect(summary.locator(".page-hero")).toContainText(
+    "Đang có trong Đầu tư",
+  );
+  await expect(summary.locator(".page-hero")).toContainText("tiền chờ");
+  const rows = summary.locator(".figure-rows > div");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toContainText("Vốn đang đầu tư");
+  await expect(rows.nth(1)).toContainText("Giá trị tài sản đã mua");
+  await expect(rows.nth(2)).toContainText("Lãi/lỗ phần đang giữ");
 
   const date = page.locator(".investment-date");
   await expect(date.locator("summary")).toHaveText("Xem tài sản tại ngày khác");

@@ -15,7 +15,6 @@ Tên, mô tả, emoji và trạng thái danh mục có tháng hiệu lực. Lưu
 
 Lịch sử thay đổi dưới tab Giao dịch là của **toàn bộ sổ Tiết kiệm**, không giới hạn theo tháng hoặc bộ lọc giao dịch. Bố cục ngày 05/11/2026 dùng dòng thời gian có thể thu gọn: nội dung thay đổi là dòng chính, thời gian ghi nhận theo giờ Việt Nam và lần ghi là thông tin phụ; lý do sửa/hủy hoặc mở lại tháng nằm riêng và giữ xuống dòng. Các lần ghi mới nhất đứng trước, phân biệt sửa với hủy giao dịch. Không có thay đổi vẫn hiện thông báo; desktop căn thời gian bên phải, mobile xếp dọc. Dùng Nunito và màu theo năm theme hiện có.
 
-
 ## Quy tắc tính
 
 - Tiền VND nguyên dạng chuỗi, tối đa 24 chữ số cho từng đầu vào. Số lượng vàng tối đa 18 chữ số nguyên và 6 chữ số lẻ; tính bằng BigInt với scale 1.000.000. Giá VND/đơn vị là số nguyên. Giá trị giao dịch/định giá làm tròn nửa lên đến đồng.
@@ -43,12 +42,12 @@ Privacy Mode che tiền, giá và lượng vàng trong bảng/form/tooltip/nhãn
 
 `GET /api/v1/savings?month=YYYY-MM` hoặc `asOf=YYYY-MM-DD` trả book, trạng thái tại ngày không vượt hôm nay, các tháng đã chốt và sổ đã/sắp đến hạn trong 7 ngày tính tại hôm nay.
 
-| Endpoint | Hợp đồng |
-|---|---|
-| `POST /api/v1/savings/preview` | Kiểm tra command và trả trạng thái trước/sau, không ghi |
-| `POST /api/v1/savings/commands` | Ghi nguyên tử, version và idempotency |
-| `GET /api/v1/savings/reports` | `from`, `to`, `categoryId`, `kind`, `transactionKind`; thêm `format=csv` để tải CSV |
-| `GET /api/v1/savings/backup` | JSON `schemaVersion: 1`, toàn bộ book, revision, giá, audit và lịch sử chốt |
+| Endpoint                        | Hợp đồng                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `POST /api/v1/savings/preview`  | Kiểm tra command và trả trạng thái trước/sau, không ghi                             |
+| `POST /api/v1/savings/commands` | Ghi nguyên tử, version và idempotency                                               |
+| `GET /api/v1/savings/reports`   | `from`, `to`, `categoryId`, `kind`, `transactionKind`; thêm `format=csv` để tải CSV |
+| `GET /api/v1/savings/backup`    | JSON `schemaVersion: 1`, toàn bộ book, revision, giá, audit và lịch sử chốt         |
 
 Command `{id: UUID, expectedVersion: number, action}`. Action: createCategory, configureCategory, archiveCategory, restoreCategory, postTransaction, reviseTransaction, setPrice, closeMonth, reopenMonth. Schema ở `src/domain/savings/schema.ts` là hợp đồng nguồn. Tiền, giá, lượng là chuỗi decimal; API không nhận owner do client cung cấp. `postTransaction.transaction.id` định danh giao dịch/sổ/lô; revision giữ ID gốc.
 
@@ -70,7 +69,6 @@ Cloud cần kiểm riêng: đăng nhập thật từ `/savings`, lưu/đọc l�
 
 Trong lúc chuẩn bị bộ mẫu Đầu tư cho cùng tài khoản, đọc qua runtime RLS xác nhận schema Tiết kiệm đã tồn tại, có 6 danh mục, 46 revisions giao dịch, 10 giá và 1 allocation thuộc bộ review cũ. Mốc này bổ sung cho trạng thái chưa áp dụng cloud ở các ghi nhận ngày 17/10; không xác nhận thời điểm migration thực tế, Auth/PKCE hoặc thiết bị thật. Dữ liệu được giữ nguyên, có backup trước khi chuẩn bị phần Đầu tư.
 
-
 ## Giao diện chi tiết — 18/10/2026
 
 Chi tiết tiền/ví ưu tiên số dư và lịch sử có tiền, chiều biến động, nguồn/đích. Vàng tách Đợt vàng/Giao dịch, tiền gửi tách Sổ tiền gửi/Giao dịch; có lọc hiện tại/tất cả và 20 dòng/trang. Lịch sử cùng ngày chốt số dư đang xem; xem/sửa/hủy giao dịch qua dialog con giữ vị trí. Lãi tái tục và giá vốn vàng được ghi đúng nhãn, không suy dấu thu/chi từ effect.net. Xem [quy chuẩn dialog](ui-feedback.md).
@@ -91,11 +89,11 @@ Dialog Ghi giao dịch cùng các form giá/phí/thuế đọc giá trị VND d�
 
 Dialog Ghi giao dịch (và sửa giao dịch) đặt **Danh mục** phía trên **Loại giao dịch**. Danh mục liệt kê mọi khoản tiết kiệm; loại giao dịch chỉ gồm các loại hợp lệ với loại tài sản đã chọn:
 
-| Loại tài sản | Loại giao dịch | Mặc định khi chuyển sang |
-|---|---|---|
-| Tiền / ví | Số dư tiền mở đầu, nạp từ ngoài, rút ra ngoài, chuyển nội bộ, phí từ ví | Nạp tiền từ ngoài |
-| Tiền gửi | Sổ mở đầu, mở sổ, rút gốc/tất toán, nhận lãi, tái tục | Mở sổ tiền gửi |
-| Vàng | Vàng mở đầu, mua vàng, bán vàng | Mua vàng |
+| Loại tài sản | Loại giao dịch                                                          | Mặc định khi chuyển sang |
+| ------------ | ----------------------------------------------------------------------- | ------------------------ |
+| Tiền / ví    | Số dư tiền mở đầu, nạp từ ngoài, rút ra ngoài, chuyển nội bộ, phí từ ví | Nạp tiền từ ngoài        |
+| Tiền gửi     | Sổ mở đầu, mở sổ, rút gốc/tất toán, nhận lãi, tái tục                   | Mở sổ tiền gửi           |
+| Vàng         | Vàng mở đầu, mua vàng, bán vàng                                         | Mua vàng                 |
 
 Ngay dưới select loại giao dịch có một câu giải thích ngắn theo loại đang chọn, vi/en, liên kết với select bằng `aria-describedby`. Câu giải thích thay cho khung ghi chú riêng của các giao dịch mở đầu. Đổi sang danh mục cùng loại tài sản giữ nguyên loại giao dịch; đổi danh mục hoặc loại giao dịch đều xóa ví, sổ và đợt bán đã chọn, giữ các ô số tiền, ngày và ghi chú. Không đổi quy tắc tính, schema, API hoặc dữ liệu.
 
@@ -133,7 +131,6 @@ Tiết kiệm tách model/replay khỏi xử lý command; editor tách action/co
 
 Đã đối chiếu nội dung, cỡ chữ, dialog/menu và bộ chọn kỳ với [quy tắc dùng chung](usability-consistency-2026-10-28.md). Giữ quy tắc nghiệp vụ, lịch sử và giới hạn chức năng; kết quả kiểm chứng ghi riêng theo môi trường.
 
-
 ## Responsive và nội dung phổ thông — 29/10/2026
 
 Bảng diễn biến, hướng dẫn và ghi chú dài dùng thành phần mở rộng chung. Thông báo lưu chưa xác nhận nói rõ bước tiếp theo; request identity, bản nháp và lịch sử giữ nguyên. Xem [quy tắc và kiểm chứng](responsive-disclosures-2026-10-29.md).
@@ -145,7 +142,6 @@ Bảng diễn biến, hướng dẫn và ghi chú dài dùng thành phần mở 
 ### Tối ưu tải dữ liệu — 04/11/2026
 
 Đối chiếu [hợp đồng dùng chung](performance-2026-11-04.md): đọc snapshot/projection, phản hồi view sau commit cho sáu sổ, chi tiết Báo cáo theo metric và foreground chống tải lặp ở Cài đặt. Giữ quy tắc tiền, lịch sử, phiên bản và owner/RLS; không thêm migration hoặc suy ra trạng thái cloud.
-
 
 ## Nội dung cho người dùng phổ thông — 04/11/2026
 
@@ -188,3 +184,15 @@ Thẻ **Biến động tháng** ghi Tăng/Giảm/Không đổi, dấu +/− và 
 ## Khối số chính — 25/12/2026
 
 "Tài sản tiết kiệm" là khối nền đậm ở đầu thẻ Tổng quan; ba số còn lại bỏ thẻ, trên điện thoại thành từng hàng. Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).
+
+## Giao diện mới — 25/12/2026
+
+Trang dùng chung phần đầu với Tổng quan và Chi tiêu ([quy ước](../04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026)).
+
+- **Đang có trong Tiết kiệm** là số chính, kèm ngày tính. Khi thiếu giá vàng, trang ghi phần đã định giá được.
+- Thẻ trắng có Biến động tháng, Đã góp thêm tháng này và Lãi/lỗ tháng này, mỗi số một câu giải thích.
+- **Sổ sắp đến hạn** là tờ lịch theo ngày: hiện mọi sổ còn tiền gốc, sổ đến hạn gần nhất trước, chạm vào để mở khoản chứa sổ. Sổ trong 7 ngày tới hoặc đã qua hạn có màu nhắc và số ngày. Quá bốn sổ thì phần sau mở bằng **Xem thêm**, trừ các sổ trong 7 ngày luôn hiện. Khi xem tháng cũ, thẻ chỉ hiện sổ cần nhắc như trước.
+- Giá vàng cũ có thẻ nhắc với nút **Nhập giá**.
+- Mỗi khoản là một hàng, chạm cả hàng để mở chi tiết.
+
+Không đổi cách tính, dữ liệu, API hay CSV.

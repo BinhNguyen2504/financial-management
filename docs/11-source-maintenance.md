@@ -50,6 +50,8 @@ TEST_FIREFOX=1 TEST_WEBKIT=1 npm run test:e2e
 
 Phần kết thúc của các runner nằm trong `scripts/lib/test-run.mjs`: nhận Ctrl+C, yêu cầu dừng hoặc terminal bị đóng, chờ tiến trình con thoát hẳn, rồi xóa đúng thư mục mà lượt đó đã tạo. Runner mới tạo thư mục trong `artifacts/` nên dùng lại các hàm này. Nếu tiến trình bị `kill -9` hoặc máy tắt đột ngột thì không dọn được; xóa tay `artifacts/browser-app-*` và `artifacts/expense-postgres-*` khi không có lượt test nào đang chạy. PostgreSQL không khởi động được thì thư mục của nó được giữ để đọc `postgres.log`.
 
+Từ 25/12/2026, runner trình duyệt và SEO build bằng Turbopack như bản đang chạy (trước đó dùng `--webpack`). Hai bộ build xếp tệp CSS theo thứ tự khác nhau, nên hai quy tắc cùng độ ưu tiên ở hai tệp có thể cho kết quả khác nhau. Đặt kiểu của một class ở một nơi; cần ghi đè thì tăng độ ưu tiên (`.app-shell …`), không dựa vào thứ tự tải.
+
 Khi đổi giao diện: ở bản chưa sửa chạy `npm run test:visual -- --update-snapshots`, sửa xong chạy `npm run test:visual` rồi xem từng ảnh `-diff` trong `artifacts/browser`. `tests/browser/layout-guard.spec.ts` (chạy trong CI) đo khoảng cách nút, chữ bị cắt và độ tương phản trên tài khoản đủ dữ liệu; dùng `openReviewAccount` cho kiểm thử bố cục mới, vì tài khoản trống không có phần lớn nút và dòng.
 
 Kiểm tra kiến trúc dùng TypeScript Compiler API để resolve alias, re-export và dynamic import. Type import được phân biệt với runtime; domain/application vẫn phải tuân thủ chiều phụ thuộc khi chỉ nhập type. Runtime cycle và client kéo server/Node code bị chặn. Guard page được tìm trong default page function, không chấp nhận await trong callback lồng nhau làm bằng chứng bảo vệ trang.

@@ -149,7 +149,7 @@ export function MarketingLanding() {
               <Layers3 size={24} />
             </span>
             <div>
-              <span>{tr("Tài sản trong Tiết kiệm")}</span>
+              <span>{tr("Đang có trong Tiết kiệm")}</span>
               <strong>{formatMoney("85000000", locale)}</strong>
               <small>{tr("Từng bước, thêm vững vàng.")}</small>
             </div>

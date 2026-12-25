@@ -1,5 +1,7 @@
 # Financial Manager
 
+Thu nhập, Tiết kiệm và Đầu tư mới 25/12/2026: mỗi trang mở đầu bằng một số chính; nguồn thu chưa nhập đứng đầu danh sách; Tiết kiệm có lịch sổ đến hạn; Đầu tư đặt vốn cạnh giá trị hiện tại. Xem [Thu nhập](docs/features/income.md#giao-diện-mới--25122026), [Tiết kiệm](docs/features/savings.md#giao-diện-mới--25122026) và [Đầu tư](docs/features/investments.md#giao-diện-mới--25122026). Không có migration.
+
 Chi tiêu mới và khung hộp thoại chung 25/12/2026: số **Còn tiêu được** cùng chiếc hũ mở đầu trang Chi tiêu; mỗi hũ là một dòng có hình hũ, số còn lại và nút **Vừa chi** hoặc **Bỏ tiền vào**; trên điện thoại mọi form trượt lên từ mép dưới. Xem [Chi tiêu](docs/features/expenses.md#giao-diện-mới--25122026) và [quy ước hộp thoại](docs/04-ux-direction.md#chi-tiêu-mới-và-khung-hộp-thoại--25122026). Không có migration.
 
 Tổng quan mới 25/12/2026: số **Còn tiêu được** và chiếc hũ mở đầu trang cùng ngày, âm lịch và giờ; bốn sổ gom vào một thẻ bấm được cả hàng; thanh so phần đã chi với phần tháng đã qua. Chi tiêu, Thu nhập, Tiết kiệm và Báo cáo dùng bộ chọn tháng gọn, vẫn tới được mọi tháng và năm. Xem [Tổng quan](docs/features/overview.md#giao-diện-mới--25122026). Không có migration.

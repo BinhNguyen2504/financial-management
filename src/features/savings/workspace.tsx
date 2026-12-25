@@ -1,7 +1,5 @@
 "use client";
 import { EmptyState } from "@/components/empty-state";
-import { ProfitLoss } from "@/components/profit-loss";
-import { ValueChange } from "@/components/value-history";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
 import { useUser } from "@/features/profile/user-provider";
@@ -10,7 +8,6 @@ import { ActionOptions } from "@/components/action-options";
 import { StatusBadge } from "@/components/status-badge";
 import { PeriodPicker } from "@/components/period-picker";
 import { ScrollTabs } from "@/components/scroll-tabs";
-import { formatDate } from "@/i18n/format";
 
 import { Garden } from "@/components/garden";
 import { AssetScene } from "@/components/asset-scene";
@@ -19,9 +16,7 @@ import { focusPointerControl } from "@/components/pointer-focus";
 
 import { endOfMonth, ruleAt } from "@/domain/savings/engine";
 import { type ReportFilter } from "@/domain/savings/reports";
-import type { CategoryPosition } from "@/domain/savings/types";
-import { HelpButton, HelpPageTitle } from "@/features/help/provider";
-import { formatDecimal } from "@/i18n/format";
+import { HelpPageTitle } from "@/features/help/provider";
 import { Download, Plus, RefreshCw } from "lucide-react";
 import { useAddRequest } from "@/components/use-add-request";
 import Link from "next/link";
@@ -31,11 +26,10 @@ import { SavingsCategoryTable, SavingsTransactionTable } from "./ledger-tables";
 import { SavingsEditor } from "./editor";
 import { SavingsHistory } from "./history";
 
+import { SavingsOverview } from "./overview-panel";
 import { kindNames, transactionNames } from "./editor-config";
 import { SavingsReports } from "./report-panel";
 import { useSavingsWorkspace } from "./use-savings-workspace";
-import { MoneyFigure } from "@/components/privacy";
-import "@/components/main-figures.css";
 
 export function SavingsWorkspace(
   props: Parameters<typeof useSavingsWorkspace>[0],
@@ -48,10 +42,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
   const {
     localize,
     tr,
-    display,
-    hidden,
     locale,
-    money,
     setDetails,
     configured,
     error,
@@ -68,7 +59,6 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
     tab,
     setTab,
     monthly,
-    overviewReport,
     activityCategory,
     setActivityCategory,
     activityKind,
@@ -91,56 +81,6 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
       setEditor({ type: "transaction", kind: "deposit" });
     else setEditor({ type: "transaction" });
   });
-  function position(p: CategoryPosition) {
-    return (
-      <>
-        <div>
-          <h3>
-            <span aria-hidden="true">{p.emoji}</span> {p.name}
-          </h3>
-          <p className="expense-muted">
-            {localize(kindNames)[p.kind]}
-            {!p.active ? tr(" · đã lưu trữ") : ""}
-          </p>
-        </div>
-        <strong className="savings-value">{display(p.value)}</strong>
-        <div className="savings-position-meta">
-          {p.kind === "gold" ? (
-            <>
-              <span>
-                {hidden ? "••••••" : formatDecimal(p.quantity, locale)}{" "}
-                {tr(p.unit ?? "")}
-              </span>
-              <span>
-                {tr("Giá vốn")} {money(p.cost)}
-              </span>
-              <span>
-                <ProfitLoss value={p.unrealized} missing={display(null)} />
-              </span>
-              <span>
-                {tr("Giá")}{" "}
-                {p.priceDate ? formatDate(p.priceDate, locale) : tr("chưa có")}
-                {p.stale ? tr(" · cần cập nhật") : ""}
-              </span>
-            </>
-          ) : (
-            <span>
-              {p.kind === "deposit"
-                ? tr("Gốc đang gửi")
-                : tr("Số dư theo giao dịch")}
-            </span>
-          )}
-        </div>
-        <button
-          className="expense-secondary"
-          onClick={() => setDetails(p.id)}
-          aria-label={tr("Chi tiết {0}", { 0: p.name })}
-        >
-          {tr("Chi tiết")}
-        </button>
-      </>
-    );
-  }
   const createButton = (
     <button
       className={categories.length ? "expense-secondary" : "expense-primary"}
@@ -151,24 +91,153 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
       {tr("Thêm khoản tiết kiệm")}
     </button>
   );
+  const actions = (
+    <>
+      {/* The first step stays in view until there is something to
+                    record against; after that it moves into the options. */}
+      {categories.length ? (
+        <button
+          className="expense-primary"
+          onClick={() => setEditor({ type: "transaction" })}
+          disabled={loading}
+        >
+          <Plus size={18} aria-hidden="true" />
+          {tr("Ghi giao dịch")}
+        </button>
+      ) : (
+        createButton
+      )}
+      <ActionOptions>
+        {categories.length > 0 && createButton}
+        <button
+          className="expense-secondary"
+          onClick={() => void load().catch(() => {})}
+          disabled={loading}
+        >
+          <RefreshCw size={16} aria-hidden="true" />
+          {tr("Tải lại")}
+        </button>
+        <button
+          className="expense-secondary"
+          onClick={() =>
+            setEditor({
+              type: view?.closed.includes(month) ? "reopen" : "close",
+            })
+          }
+        >
+          {view?.closed.includes(month) ? tr("Mở lại tháng") : tr("Chốt tháng")}
+        </button>
+        <button
+          className="expense-secondary"
+          onClick={() => setEditor({ type: "price" })}
+          disabled={!categories.some((c) => c.kind === "gold")}
+        >
+          {tr("Cập nhật giá vàng")}
+        </button>
+      </ActionOptions>
+    </>
+  );
+  // They stand under the figures; without those, on their own.
+  const summarised = tab === "overview" && !!monthly && categories.length > 0;
   return (
     <div className="savings-workspace" onMouseDownCapture={focusPointerControl}>
-      <div className="expense-page-heading illustrated-heading">
-        <div className="heading-copy">
-          <p className="eyebrow">{tr("Tích lũy có lịch sử")}</p>
-          <HelpPageTitle>{tr("Tiết kiệm")}</HelpPageTitle>
-          <p className="lead">
-            {tr("Tiền, sổ tiết kiệm và vàng — từng bước vun đắp theo tháng.")}
-          </p>
+      <div className="page-top" data-joined={!!view && summarised && !error}>
+        <div className="expense-page-heading illustrated-heading">
+          <div className="heading-copy">
+            <p className="eyebrow">{tr("Tích lũy có lịch sử")}</p>
+            <HelpPageTitle>{tr("Tiết kiệm")}</HelpPageTitle>
+            <p className="lead">
+              {tr("Tiền, sổ tiết kiệm và vàng — từng bước vun đắp theo tháng.")}
+            </p>
+          </div>
+          <div className="heading-art">
+            <AssetScene kind="savings" />
+          </div>
         </div>
-        <div className="heading-art">
-          <AssetScene kind="savings" />
-        </div>
+        <PageGuide
+          pageId="savings"
+          hasData={view ? categories.length > 0 : undefined}
+        />
+        {loading && view && (
+          <LoadingStatus>{tr("Đang cập nhật sổ tiết kiệm…")}</LoadingStatus>
+        )}
+        {view && (
+          <div className="expense-toolbar savings-toolbar page-toolbar">
+            <PeriodPicker
+              label={tr("Tháng đang xem")}
+              labelAccessory={
+                <StatusBadge
+                  size="compact"
+                  tone={view.closed.includes(month) ? "success" : "warning"}
+                >
+                  {view.closed.includes(month)
+                    ? tr("Đã chốt")
+                    : month === today.slice(0, 7)
+                      ? tr("Tạm tính")
+                      : tr("Chưa chốt")}
+                </StatusBadge>
+              }
+              value={month}
+              min={categories.map((c) => c.start).sort()[0]}
+              max={today.slice(0, 7)}
+              onChange={setMonth}
+            >
+              {month !== today.slice(0, 7) && (
+                <CurrentPeriodButton
+                  onClick={() => setMonth(today.slice(0, 7))}
+                />
+              )}
+            </PeriodPicker>
+            <ScrollTabs
+              className="expense-segment page-tabs"
+              role="tablist"
+              aria-label={tr("Tiết kiệm")}
+            >
+              {Object.entries({
+                overview: tr("Tổng quan"),
+                transactions: tr("Giao dịch"),
+                reports: tr("Báo cáo"),
+                categories: tr("Khoản tiết kiệm"),
+              }).map(([id, label], i) => (
+                <button
+                  id={`savings-tab-${id}`}
+                  key={id}
+                  role="tab"
+                  aria-selected={tab === id}
+                  aria-controls="savings-tabpanel"
+                  tabIndex={tab === id ? 0 : -1}
+                  onClick={() => setTab(id)}
+                  onKeyDown={(e) => {
+                    const ids = [
+                      "overview",
+                      "transactions",
+                      "reports",
+                      "categories",
+                    ];
+                    if (
+                      ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
+                    ) {
+                      e.preventDefault();
+                      const next =
+                        e.key === "Home"
+                          ? 0
+                          : e.key === "End"
+                            ? 3
+                            : (i + (e.key === "ArrowRight" ? 1 : 3)) % 4;
+                      setTab(ids[next]);
+                      document
+                        .getElementById(`savings-tab-${ids[next]}`)
+                        ?.focus({ preventScroll: true });
+                    }
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </ScrollTabs>
+          </div>
+        )}
       </div>
-      <PageGuide
-        pageId="savings"
-        hasData={view ? categories.length > 0 : undefined}
-      />
       {!configured ? (
         <section className="panel">
           <h2>{tr("Tiết kiệm chưa sẵn sàng")}</h2>
@@ -193,88 +262,16 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
               )}
             </div>
           )}
-          {loading && (
-            <LoadingStatus>
-              {view
-                ? tr("Đang cập nhật sổ tiết kiệm…")
-                : tr("Đang mở sổ tiết kiệm…")}
-            </LoadingStatus>
+          {loading && !view && (
+            <LoadingStatus>{tr("Đang mở sổ tiết kiệm…")}</LoadingStatus>
           )}
           {view && (
             <>
-              <div className="savings-toolbar">
-                <PeriodPicker
-                  label={tr("Tháng đang xem")}
-                  labelAccessory={
-                    <StatusBadge
-                      size="compact"
-                      tone={view.closed.includes(month) ? "success" : "warning"}
-                    >
-                      {view.closed.includes(month)
-                        ? tr("Đã chốt")
-                        : month === today.slice(0, 7)
-                          ? tr("Tạm tính")
-                          : tr("Chưa chốt")}
-                    </StatusBadge>
-                  }
-                  value={month}
-                  min={categories.map((c) => c.start).sort()[0]}
-                  max={today.slice(0, 7)}
-                  onChange={setMonth}
-                >
-                  {month !== today.slice(0, 7) && (
-                    <CurrentPeriodButton
-                      onClick={() => setMonth(today.slice(0, 7))}
-                    />
-                  )}
-                </PeriodPicker>
-              </div>
-              <div className="expense-actions savings-main-actions">
-                {/* The first step stays in view until there is something to
-                    record against; after that it moves into the options. */}
-                {categories.length ? (
-                  <button
-                    className="expense-primary"
-                    onClick={() => setEditor({ type: "transaction" })}
-                    disabled={loading}
-                  >
-                    <Plus size={18} aria-hidden="true" />
-                    {tr("Ghi giao dịch")}
-                  </button>
-                ) : (
-                  createButton
-                )}
-                <ActionOptions>
-                  {categories.length > 0 && createButton}
-                  <button
-                    className="expense-secondary"
-                    onClick={() => void load().catch(() => {})}
-                    disabled={loading}
-                  >
-                    <RefreshCw size={16} aria-hidden="true" />
-                    {tr("Tải lại")}
-                  </button>
-                  <button
-                    className="expense-secondary"
-                    onClick={() =>
-                      setEditor({
-                        type: view.closed.includes(month) ? "reopen" : "close",
-                      })
-                    }
-                  >
-                    {view.closed.includes(month)
-                      ? tr("Mở lại tháng")
-                      : tr("Chốt tháng")}
-                  </button>
-                  <button
-                    className="expense-secondary"
-                    onClick={() => setEditor({ type: "price" })}
-                    disabled={!categories.some((c) => c.kind === "gold")}
-                  >
-                    {tr("Cập nhật giá vàng")}
-                  </button>
-                </ActionOptions>
-              </div>
+              {!summarised && (
+                <div className="expense-actions page-actions is-apart">
+                  {actions}
+                </div>
+              )}
               <ViewControls
                 count={
                   tab === "reports"
@@ -293,55 +290,6 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                   setFilter({ from: `${today.slice(0, 4)}-01-01`, to: today });
                 }}
               />
-              <ScrollTabs
-                className="savings-tabs page-tabs"
-                role="tablist"
-                aria-label={tr("Tiết kiệm")}
-              >
-                {Object.entries({
-                  overview: tr("Tổng quan"),
-                  transactions: tr("Giao dịch"),
-                  reports: tr("Báo cáo"),
-                  categories: tr("Khoản tiết kiệm"),
-                }).map(([id, label], i) => (
-                  <button
-                    id={`savings-tab-${id}`}
-                    key={id}
-                    role="tab"
-                    aria-selected={tab === id}
-                    aria-controls="savings-tabpanel"
-                    tabIndex={tab === id ? 0 : -1}
-                    onClick={() => setTab(id)}
-                    onKeyDown={(e) => {
-                      const ids = [
-                        "overview",
-                        "transactions",
-                        "reports",
-                        "categories",
-                      ];
-                      if (
-                        ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
-                          e.key,
-                        )
-                      ) {
-                        e.preventDefault();
-                        const next =
-                          e.key === "Home"
-                            ? 0
-                            : e.key === "End"
-                              ? 3
-                              : (i + (e.key === "ArrowRight" ? 1 : 3)) % 4;
-                        setTab(ids[next]);
-                        document
-                          .getElementById(`savings-tab-${ids[next]}`)
-                          ?.focus({ preventScroll: true });
-                      }
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </ScrollTabs>
               <div
                 role="tabpanel"
                 id="savings-tabpanel"
@@ -368,116 +316,8 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                     </EmptyState>
                   </div>
                 )}
-                {tab === "overview" && monthly && categories.length > 0 && (
-                  <>
-                    <div className="savings-metrics main-figures">
-                      <article className="metric">
-                        <h2>
-                          {tr("Tài sản tiết kiệm ·")}{" "}
-                          {formatDate(view.state.asOf!, locale)}
-                        </h2>
-                        <strong>
-                          {view.state.total === null ? (
-                            display(null)
-                          ) : (
-                            <MoneyFigure value={view.state.total} />
-                          )}
-                        </strong>
-                        {view.state.total === null && (
-                          <p>
-                            {tr("Đã định giá")} {money(view.state.knownValue)}
-                          </p>
-                        )}
-                      </article>
-                      <article className="metric">
-                        <h2>{tr("Biến động tháng")}</h2>
-                        <strong>
-                          {monthly.before.total === null ||
-                          monthly.after.total === null ? (
-                            tr("Thiếu dữ liệu")
-                          ) : (
-                            <ValueChange
-                              value={(
-                                BigInt(monthly.after.total) -
-                                BigInt(monthly.before.total)
-                              ).toString()}
-                            />
-                          )}
-                        </strong>
-                        <p>{tr("Gồm cả tiền góp thêm và rút ra")}</p>
-                      </article>
-                      <article className="metric">
-                        <h2>{tr("Đã góp thêm tháng này")}</h2>
-                        <strong>{money(monthly.activity.external)}</strong>
-                        <p>{tr("Không gồm chuyển nội bộ / mở đầu")}</p>
-                      </article>
-                      <article className="metric">
-                        <h2>{tr("Tiền lãi/lỗ tháng này")}</h2>
-                        <strong>
-                          <ProfitLoss
-                            value={monthly.result}
-                            missing={display(null)}
-                          />
-                        </strong>
-                        <p>{tr("Đã loại vốn mở đầu và nạp/rút")}</p>
-                      </article>
-                    </div>
-                    {view.due.length > 0 && (
-                      <section className="panel savings-alert">
-                        <h2>
-                          {tr("Sổ đã đến hạn / sắp đến hạn trong 7 ngày")}
-                        </h2>
-                        {view.due.map((c) => (
-                          <p key={c.id}>
-                            {c.name} · {formatDate(c.maturity!, locale)} ·{" "}
-                            {money(c.principal)}
-                          </p>
-                        ))}
-                      </section>
-                    )}
-                    {view.state.positions.some((p) => p.stale) && (
-                      <p className="expense-notice">
-                        {tr("Cần cập nhật giá:")}{" "}
-                        {view.state.positions
-                          .filter((p) => p.stale)
-                          .map((p) => p.name)
-                          .join(", ")}
-                        {tr(". Giá cũ đang được mang tiếp đến")}{" "}
-                        {formatDate(view.state.asOf!, locale)}.
-                      </p>
-                    )}
-                    <section className="panel">
-                      <div className="expense-section-heading">
-                        <h2>{tr("Các khoản đang tích lũy")}</h2>
-                        <HelpButton
-                          pageId="savings"
-                          sectionId="valuation"
-                          label={tr("Vốn và lãi/lỗ")}
-                        />
-                        <span className="expense-muted">
-                          {tr("Mỗi tài sản được tính một lần")}
-                        </span>
-                      </div>
-                      <div className="savings-positions">
-                        {view.state.positions
-                          .filter((p) => p.active || p.value !== "0")
-                          .map((p) => (
-                            <article className="savings-position" key={p.id}>
-                              {position(p)}
-                            </article>
-                          ))}
-                      </div>
-                    </section>
-                    <SavingsReports
-                      report={overviewReport ?? monthly}
-                      compact
-                    />
-                    <p className="expense-muted">
-                      {tr(
-                        "Xem tab Báo cáo để đọc bảng số liệu và xuất dữ liệu.",
-                      )}
-                    </p>
-                  </>
+                {summarised && (
+                  <SavingsOverview controller={controller} actions={actions} />
                 )}
                 {tab === "transactions" && (
                   <section className="panel">

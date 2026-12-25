@@ -17,7 +17,6 @@ summary:has(> .income-missing-month) {
   margin: 24px 0;
 }
 .income-summary article,
-.income-item,
 .income-quarter-grid article {
   padding: var(--card-padding);
   border: 1px solid var(--border);
@@ -29,13 +28,6 @@ summary:has(> .income-missing-month) {
 .income-summary h3 {
   font-size: var(--font-size-14);
   color: var(--muted);
-}
-.income-summary .income-previous {
-  display: block;
-  margin: -4px 0 8px;
-  color: var(--muted);
-  font-size: var(--font-size-12);
-  line-height: 1.4;
 }
 .income-summary strong {
   display: block;
@@ -55,52 +47,6 @@ summary:has(> .income-missing-month) {
 .income-workspace,
 .income-table {
   font-variant-numeric: tabular-nums;
-}
-.income-list {
-  display: grid;
-  gap: 16px;
-}
-.income-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px 24px;
-}
-.income-item:has(.income-receipt) {
-  grid-template-columns: minmax(0, 1fr) minmax(140px, 0.65fr) auto;
-}
-/* Red waits for the confirmation; in every row it would drown real warnings. */
-.app-shell .income-item button.action-delete:not(:hover, :focus-visible) {
-  border-color: var(--border);
-  background: transparent;
-  color: var(--muted);
-}
-.income-item > .expense-actions {
-  justify-content: flex-end;
-  min-width: 196px;
-}
-.income-item .expense-muted {
-  margin-top: 4px;
-  line-height: 1.55;
-}
-.income-receipt {
-  text-align: right;
-}
-.income-receipt .expense-muted {
-  max-width: 30ch;
-  margin-left: auto;
-}
-.income-item > div {
-  min-width: 0;
-}
-.income-item h3 {
-  overflow-wrap: anywhere;
-}
-.income-amount {
-  font-size: var(--font-size-20);
-  font-weight: var(--weight-medium);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 .income-select {
   display: grid;
@@ -286,22 +232,6 @@ summary:has(> .income-missing-month) {
   .income-summary {
     grid-template-columns: 1fr;
   }
-  .income-item,
-  .income-item:has(.income-receipt) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  .income-receipt {
-    text-align: left;
-  }
-  .income-receipt .expense-muted {
-    margin-left: 0;
-    max-width: none;
-  }
-  .income-item > .expense-actions {
-    justify-content: flex-start;
-    min-width: 0;
-  }
   .income-quarter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -322,12 +252,14 @@ summary:has(> .income-missing-month) {
 }
 
 .income-summary article,
-.income-item,
 .income-quarter-grid article,
 .income-chart,
 .income-preview {
   border-radius: var(--radius-card);
 }
-.income-table-wrap {
-  border-radius: var(--radius-box);
+.income-zero-note {
+  margin-top: 12px;
+}
+.income-item.is-inactive :is(h3, .income-amount) {
+  color: var(--muted);
 }

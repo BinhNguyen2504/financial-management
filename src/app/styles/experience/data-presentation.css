@@ -140,9 +140,3 @@
 .income-missing-cell {
   position: relative;
 }
-
-.income-item h3:has(svg) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}

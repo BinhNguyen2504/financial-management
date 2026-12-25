@@ -229,13 +229,6 @@
   .app-shell .investment-date[data-idle="true"] {
     display: none;
   }
-  .app-shell .investment-toolbar .investment-date-ask {
-    display: flex;
-  }
-  .app-shell .savings-main-actions {
-    margin-bottom: 12px;
-    gap: 8px;
-  }
   .app-shell .savings-toolbar {
     margin-bottom: 10px;
   }

@@ -240,10 +240,10 @@ test("working screens show key figures on a phone and keep settings and navigati
       .poll(() => pending.size === 0 && Date.now() - lastActivity >= 600)
       .toBe(true);
   const metrics: Record<string, string> = {
-    income: ".income-summary",
+    income: ".income-month",
     budgets: ".expense-metrics",
-    savings: ".savings-metrics",
-    investments: ".investment-metrics",
+    savings: ".savings-summary",
+    investments: ".investment-summary",
     funds: ".fund-health",
     // The summary opens with its one-sentence answer (or what is missing).
     reports: ".reports-conclusion, .reports-empty, .reports-asset-total",

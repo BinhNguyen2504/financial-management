@@ -455,7 +455,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
         </div>
         <PageGuide pageId="budgets" hasData={view ? !!view.book : undefined} />
         {view?.book && (
-          <div className="expense-toolbar">
+          <div className="expense-toolbar page-toolbar">
             <div className="expense-filters">
               <PeriodPicker
                 min={view.book!.start}

@@ -418,7 +418,7 @@ test("status placement follows the category, selected period and report date wit
                 const header = row.querySelector(".status-heading")!;
                 const title = header.querySelector("h3")!;
                 const badge = header.querySelector(".status-badge")!;
-                const date = row.querySelector(".expense-muted")!;
+                const date = row.querySelector(".page-row-text > p")!;
                 const actions = row.querySelector(".expense-actions")!;
                 return {
                   valid:

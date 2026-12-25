@@ -83,11 +83,11 @@ test("imported review data renders across budgets, income, savings, overview and
         sum + BigInt(r.amount ?? "0"),
       0n,
     );
-  await expect(page.locator(".income-summary")).toContainText(
+  await expect(page.locator(".income-month")).toContainText(
     new Intl.NumberFormat("vi-VN").format(expected),
   );
   await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
-  await expect(page.locator(".income-summary")).not.toContainText(
+  await expect(page.locator(".income-month")).not.toContainText(
     new Intl.NumberFormat("vi-VN").format(expected),
   );
   await page.getByRole("button", { name: "Hiện số tiền", exact: true }).click();

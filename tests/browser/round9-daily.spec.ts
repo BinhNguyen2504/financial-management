@@ -175,7 +175,7 @@ test("Ghi records income and savings over the page being read", async ({
         row.name === name && row.month === month,
     ).amount;
   await page.goto("/savings");
-  await expect(page.locator(".main-figures")).toBeVisible();
+  await expect(page.locator(".savings-summary")).toBeVisible();
   const record = page.locator(".bottom-nav").getByRole("link", { name: "Ghi" });
   const kind = (name: string) =>
     dialog(page)
@@ -244,7 +244,7 @@ test("Ghi records income and savings over the page being read", async ({
   await expect(dialog(page)).toHaveCount(0);
   await expect(page).toHaveURL(/\/savings$/);
   // Savings itself reads its figures again.
-  await expect(page.locator(".main-figures")).toContainText("2.500.000");
+  await expect(page.locator(".savings-summary")).toContainText("2.500.000");
 
   // Back closes the form, whichever kind it shows, and not the page.
   await record.click();

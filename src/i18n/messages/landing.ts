@@ -50,7 +50,6 @@ export const landing = {
   "Chăm sóc bản thân": "Self-care",
   "Số còn trong hũ": "Left in jars",
   "Thu nhập tháng 06": "June income",
-  "Tài sản trong Tiết kiệm": "Savings assets",
   "Từng bước, thêm vững vàng.": "One step at a time, a stronger foundation.",
   "DỮ LIỆU MINH HỌA · KHÔNG PHẢI TÀI KHOẢN THẬT":
     "ILLUSTRATIVE DATA · NOT A REAL ACCOUNT",

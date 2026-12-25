@@ -106,11 +106,7 @@ for (const entry of cases.filter(
     console.log(
       `SEO ${entry.name}: building isolated production app (log: ${logPath})`,
     );
-    await run(
-      ["node_modules/next/dist/bin/next", "build", app, "--webpack"],
-      env,
-      log,
-    );
+    await run(["node_modules/next/dist/bin/next", "build", app], env, log);
     web = spawn(
       process.execPath,
       [
