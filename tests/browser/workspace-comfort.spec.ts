@@ -1,3 +1,4 @@
+import { expectViewedPeriod, selectViewedMonth } from "./helpers/month-year";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
@@ -140,17 +141,17 @@ test("periods tabs and filters survive navigation and reset without crossing acc
     Number(today.slice(5, 7)) === 1 ? 2 : Number(today.slice(5, 7)) - 1;
   for (const route of ["income", "budgets", "savings"]) {
     await go(page, route);
-    const selects = page
-      .locator("main .month-year-field")
-      .getByRole("combobox", { name: /(Tháng|Month)$/ });
-    await selects.last().selectOption(String(alternate));
+    await selectViewedMonth(page, alternate);
     await go(page, "overview");
     await go(page, route);
-    await expect(selects.last()).toHaveValue(String(alternate));
+    await expectViewedPeriod(
+      page,
+      `${today.slice(0, 4)}-${String(alternate).padStart(2, "0")}`,
+    );
     await page
       .getByRole("button", { name: "Về kỳ hiện tại", exact: true })
       .click();
-    await expect(selects.last()).toHaveValue(String(Number(today.slice(5, 7))));
+    await expectViewedPeriod(page, today.slice(0, 7));
   }
   await go(page, "budgets");
   const filters = page.locator(".filter-options");
@@ -184,10 +185,7 @@ test("periods tabs and filters survive navigation and reset without crossing acc
     .click();
   await expect(kindTrigger).toContainText("Tất cả");
   await go(page, "income");
-  await page
-    .locator('main .month-year-field select[id$="-month"]')
-    .last()
-    .selectOption(String(alternate));
+  await selectViewedMonth(page, alternate);
   await page
     .getByRole("button", { name: "Nguồn thu đều đặn", exact: true })
     .click();
@@ -200,12 +198,7 @@ test("periods tabs and filters survive navigation and reset without crossing acc
   await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await login(page, false);
-  await expect(
-    page
-      .locator("main .month-year-field")
-      .getByRole("combobox", { name: /(Tháng|Month)$/ })
-      .last(),
-  ).toHaveValue(String(Number(today.slice(5, 7))));
+  await expectViewedPeriod(page, today.slice(0, 7));
   await expect(
     page.getByRole("button", { name: "Nhập thu nhập", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -321,6 +314,7 @@ test("report URL wins over remembered context and explanations remain available"
   await expect(page.locator(".reports-tabs button.active")).toHaveText(
     "Tiết kiệm",
   );
+  // A report on a whole year keeps its own year select.
   await expect(
     page.getByRole("combobox", { name: "Năm", exact: true }),
   ).toHaveValue("2025");

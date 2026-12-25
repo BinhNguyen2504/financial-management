@@ -4,16 +4,8 @@ import { usePathname } from "next/navigation";
 import { QuoteCard } from "@/features/quotes/card";
 import { useQuote } from "@/features/quotes/provider";
 
-export function DailyNote({
-  showLabel = true,
-  showDate = false,
-}: {
-  showLabel?: boolean;
-  showDate?: boolean;
-}) {
-  return (
-    <QuoteCard quote={useQuote()} showLabel={showLabel} showDate={showDate} />
-  );
+export function DailyNote({ showLabel = true }: { showLabel?: boolean }) {
+  return <QuoteCard quote={useQuote()} showLabel={showLabel} />;
 }
 
 export function PageQuote() {

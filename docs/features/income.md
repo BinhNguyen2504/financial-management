@@ -87,7 +87,7 @@ Giữ cảnh thu hoạch theo năm theme, chuyển sang bố cục tiêu đề c
 
 ## Chọn năm/tháng trực tiếp — 28/10/2026
 
-Bỏ nút tháng trước/sau, giữ hai select Năm và Tháng cùng hàng như Chi tiêu, kể cả ở 320px. Chọn năm trong 2000–2099 tải đúng dữ liệu năm; chọn tháng vẫn giữ tab và bộ lọc báo cáo. Bàn phím Tab đi từ Năm đến Tháng; tháng tương lai tiếp tục chỉ xem, chưa ghi thực nhận. Quy tắc này thay thế phần mũi tên trong mục bố cục 23/10, không đổi dữ liệu hay API.
+*Từ 25/12/2026 thay bằng [bộ chọn tháng chung](../04-ux-direction.md#tổng-quan-mới-và-bộ-chọn-tháng--25122026).* Bỏ nút tháng trước/sau, giữ hai select Năm và Tháng cùng hàng như Chi tiêu, kể cả ở 320px. Chọn năm trong 2000–2099 tải đúng dữ liệu năm; chọn tháng vẫn giữ tab và bộ lọc báo cáo. Bàn phím Tab đi từ Năm đến Tháng; tháng tương lai tiếp tục chỉ xem, chưa ghi thực nhận. Quy tắc này thay thế phần mũi tên trong mục bố cục 23/10, không đổi dữ liệu hay API.
 
 ## Tổ chức source — 28/10/2026
 

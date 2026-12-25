@@ -490,6 +490,12 @@ test("fixed jars are left out of what each day may cost", async ({
     .first();
   await expect(card).toContainText("có thể cao hơn thực tế");
   await expect(daily).toContainText(share(9_000_000));
+  // Offered at once under "Cần chú ý", and again beside the sum it changes.
+  const offer = page
+    .locator('[data-widget="attention"]')
+    .getByRole("link", { name: /^Chọn hũ cố định/ });
+  await expect(offer).toHaveAttribute("href", "/budgets?add=fixed");
+  await card.getByText("Vì sao ra số này?").click();
   await card.getByRole("link", { name: "Chọn hũ cố định" }).click();
   await dialog(page)
     .getByRole("checkbox", { name: /Tiền nhà/ })
@@ -498,6 +504,7 @@ test("fixed jars are left out of what each day may cost", async ({
   await expect(dialog(page)).toHaveCount(0);
   await page.goto("/overview");
   await expect(card).toContainText("không gồm 1 hũ cố định");
+  await expect(offer).toHaveCount(0);
   await expect(daily).toContainText(share(6_000_000));
   await page.screenshot({ path: info.outputPath("overview.png") });
 });

@@ -64,6 +64,7 @@ Lấy từ các lệnh máy chủ nhận và các phần đang có trên màn h�
 ## Giới hạn
 
 - Mới dựng hai trang trên điện thoại. Máy tính, hộp thoại, form, bốn chủ đề còn lại và các trang khác chưa dựng.
+- Từ chiều 25/12/2026: Tổng quan đã có trong app, đủ điện thoại, máy tính và năm chủ đề; thẻ khác đứng đầu hoặc tắt thẻ Chi tiêu thì phần đầu còn ngày giờ và tiêu đề.
 - Phần đầu xanh dựa vào thẻ Chi tiêu đứng đầu. Khi người dùng xếp thẻ khác lên trước hoặc tắt thẻ này thì phải có cách hiện khác.
 - So sánh cho biết còn đủ, không cho biết người dùng thấy dễ hơn. Điều đó cần người dùng thật.
 - Chưa thử iPhone thật, Safari hay trình đọc màn hình.

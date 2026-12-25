@@ -90,7 +90,7 @@ describe("Vietnamese lunar calendar", () => {
 
 describe("quote card date line", () => {
   it("reads solar, lunar and Vietnam time in both languages", async () => {
-    const { dateLineParts } = await import("@/features/quotes/date-line");
+    const { dateLineParts } = await import("@/features/overview/date-line");
     const moment = vietnamMoment(new Date("2026-12-19T13:05:00Z"));
     expect(dateLineParts(moment, "vi")).toEqual({
       solar: "Thứ Bảy, 19/12/2026",

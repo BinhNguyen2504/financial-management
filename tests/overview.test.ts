@@ -44,15 +44,15 @@ function empty(): OverviewData {
   };
 }
 describe("overview contracts and financial summaries", () => {
-  it("opens with spending, warnings and goals by default and rejects duplicate, unknown and excessive selections", () => {
+  it("opens with spending, warnings, the four books and goals by default and rejects duplicate, unknown and excessive selections", () => {
     expect(defaultLayout().widgets).toEqual([
       "expenses",
       "attention",
       "income",
-      "goals",
       "savings",
       "investments",
       "funds",
+      "goals",
     ]);
     const { revision, ...layout } = defaultLayout();
     expect(revision).toBe(0);

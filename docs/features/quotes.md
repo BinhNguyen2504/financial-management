@@ -12,6 +12,8 @@ Mỗi trang trong không gian ứng dụng có một lời nhắn. Kho gồm **2
 
 ## Hiển thị
 
+Từ 25/12/2026, lời nhắn ở Tổng quan đứng **cuối trang trên mọi màn hình**; ngày, âm lịch và giờ chuyển lên đầu trang Tổng quan, không còn nằm trong lời nhắn. Các đoạn dưới giữ lại lịch sử.
+
 Dải quote nằm trước nội dung chính. Riêng Tổng quan (trên điện thoại ≤700px, từ 20/12/2026, lời nhắn hiển thị sau các thẻ; chỉ đổi thứ tự hiển thị), widget `peace` đã bật trong bố cục đang xem sẽ chứa câu đó; nếu widget tắt thì hiện đầu trang. Không sửa schema, mặc định, thứ tự hay bố cục tài khoản để đặt quote. Xem thử/Hủy chỉ chuyển vị trí, không lấy câu mới. Chờ biết bố cục trước khi hiện; lỗi đọc cấu hình hiện quote ở đầu trang, thử lại thành công có thể đưa về widget mà vẫn giữ câu.
 
 Chữ Noto Serif nghiêng có vai trò riêng, tải kèm ứng dụng qua next/font với bộ latin/vietnamese và bản italic 400 thật. Khoảng chữ tự nhiên, line-height 1.65 để dấu tiếng Việt có khoảng thở; không tổng hợp chữ nghiêng. Dấu ngoặc kép SVG trang trí và nền tint phẳng theo theme. Màu chữ dùng token; không có emoji, gradient, ticker, timer hoặc animation tự chạy. Text xuống dòng đầy đủ, không cắt chữ. Nhãn của dải được lược trong widget vì header đã có cùng tên. SSR/client đầu dùng cùng khung chờ; chọn câu sau mount, không random trong render. Không tự nhận focus hoặc dùng live region.

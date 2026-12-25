@@ -2,7 +2,7 @@
 import { Garden } from "@/components/garden";
 import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
-import { MonthYearSelect } from "@/components/month-year-select";
+import { PeriodPicker } from "@/components/period-picker";
 import { CurrentPeriodButton } from "@/components/view-controls";
 import { ActionOptions } from "@/components/action-options";
 import Link from "next/link";
@@ -272,8 +272,7 @@ function AccountReports({ configured }: { configured: boolean }) {
         </label>
         {query.period === "month" ? (
           // Same one-line "◂ month year ▸" as Budgets and Income.
-          <MonthYearSelect
-            stepper
+          <PeriodPicker
             value={`${query.year}-${String(query.month).padStart(2, "0")}`}
             onChange={(period) =>
               change({

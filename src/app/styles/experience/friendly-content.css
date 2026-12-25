@@ -61,13 +61,6 @@
   }
 }
 @media (max-width: 600px) {
-  .overview-heading {
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .overview-widget {
-    gap: 12px;
-  }
   .page-guide {
     margin-bottom: 12px;
   }

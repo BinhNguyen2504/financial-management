@@ -13,6 +13,9 @@ import { vietnamClock } from "@/domain/shared/clock";
 import { Customize } from "./customize";
 import { usePreference } from "@/components/ui-preferences";
 import { StartSteps, startState } from "./start-steps";
+import { overviewSegments } from "@/domain/overview/segments";
+import { OverviewBooks } from "./books";
+import { DateLine } from "./date-line";
 import { OverviewWidget } from "./widgets";
 import { useOverview } from "./use-overview";
 import "./overview.css";
@@ -33,7 +36,7 @@ function AccountOverview({
   configured: boolean;
   accountId: string;
 }) {
-  const { t } = useI18n("overview"),
+  const { t, locale } = useI18n("overview"),
     vm = useOverview(configured);
   const expenses = vm.sources.expenses;
   // A per-browser convenience; it never hides or changes recorded data.
@@ -62,17 +65,36 @@ function AccountOverview({
       customizeTrigger()?.focus({ preventScroll: true }),
     );
   }
+  const segments = overviewSegments(vm.layout?.widgets ?? []);
+  // One title for the books, even when the user's order keeps them apart.
+  const titledBooks = segments.find(
+    (segment) => Array.isArray(segment) && segment.length > 1,
+  );
+  const shared = {
+    sources: vm.sources,
+    staleSources: vm.staleSources,
+    loading: vm.loading,
+    today: vm.summary?.today ?? vietnamClock().today,
+    jarIds: vm.layout?.jarIds ?? [],
+    widgets: vm.layout?.widgets ?? [],
+    onRetry: () => void vm.reload().catch(() => {}),
+  };
+  // On a phone the main number continues the green heading, unless something
+  // that has to be read first stands between them.
+  const joined =
+    configured &&
+    !start &&
+    !vm.error &&
+    !vm.draft &&
+    segments[0] === "expenses" &&
+    expenses?.status === "ready" &&
+    !expenses.data.empty &&
+    !!expenses.data.total;
   return (
-    <div className="zen-overview overview-workspace">
-      {(!configured || vm.layout || !vm.loading) &&
-        !vm.layout?.widgets.includes("peace") && <DailyNote showDate />}
+    <div className="zen-overview overview-workspace" data-joined={joined}>
       <header className="overview-heading">
-        <div>
-          <HelpPageTitle>{t("Tổng quan")}</HelpPageTitle>
-          <p>
-            {t("Theo dõi tiền đã thu, đã chi và các khoản bạn đang tích lũy.")}
-          </p>
-        </div>
+        <DateLine locale={locale} />
+        <HelpPageTitle>{t("Tổng quan")}</HelpPageTitle>
         <Garden variant="jar" />
         <button
           ref={customizeTop}
@@ -188,19 +210,18 @@ function AccountOverview({
         {/* Until the first jar exists every card is empty, so the steps stand alone. */}
         {configured &&
           (!start || start.hasJars) &&
-          vm.layout?.widgets.map((id) => (
-            <OverviewWidget
-              key={id}
-              id={id}
-              sources={vm.sources}
-              staleSources={vm.staleSources}
-              loading={vm.loading}
-              today={vm.summary?.today ?? vietnamClock().today}
-              jarIds={vm.layout!.jarIds}
-              widgets={vm.layout!.widgets}
-              onRetry={() => void vm.reload().catch(() => {})}
-            />
-          ))}
+          segments.map((segment) =>
+            Array.isArray(segment) ? (
+              <OverviewBooks
+                key={segment[0]}
+                ids={segment}
+                titled={segment === titledBooks}
+                {...shared}
+              />
+            ) : (
+              <OverviewWidget key={segment} id={segment} {...shared} />
+            ),
+          )}
       </div>
       <button
         ref={customizeEnd}
@@ -211,11 +232,8 @@ function AccountOverview({
         <SlidersHorizontal size={18} aria-hidden="true" />
         {t("Tùy chỉnh Tổng quan")}
       </button>
-      <p className="overview-footnote">
-        {t(
-          "Các sổ có thể theo dõi cùng một khoản tiền. Vì vậy, các số ở đây được trình bày riêng, không cộng thành tổng tài sản.",
-        )}
-      </p>
+      {(!configured || vm.layout || !vm.loading) &&
+        !vm.layout?.widgets.includes("peace") && <DailyNote />}
       {vm.draft && vm.customizing && (
         <Customize
           layout={vm.draft}

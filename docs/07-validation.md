@@ -1,5 +1,14 @@
 # Xác minh
 
+## Tổng quan mới và bộ chọn tháng — 25/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc, định dạng, kiểu dữ liệu, **622/622** unit và build đều qua.
+- Trình duyệt, chạy đủ bộ chia ba phần: 688 ca qua, 13 bỏ qua, 9 hỏng (năm ca, phần lớn ở cả hai cỡ màn hình). Sau khi sửa, chạy lại các ca đó cùng các spec liên quan: đều qua. Không xóa ca nào; các ca tìm hai ô Năm/Tháng cũ được đổi sang bộ chọn mới.
+- Lỗi thật của giao diện mới do bộ này bắt được và đã sửa: số tiền rất dài ở Các sổ của bạn đẩy trang cuộn ngang; chữ "Tháng 12" chạm mép ở Báo cáo 320px.
+- Xem bằng mắt: Tổng quan ở 320, 390, 820, 1440px, sáng, tối, năm chủ đề, tiếng Anh, che tiền, tài khoản mới, lỗi nguồn, đổi thứ tự thẻ; bộ chọn tháng ở bốn trang.
+- Giới hạn: chưa thử iPhone thật, Safari, trình đọc màn hình hay người dùng thật; chưa mở bản đang chạy trên cloud.
+
 ## Báo cáo: chú thích trong card, tài sản đã ghi nhận và sức khỏe tài chính — 28/11/2026
 
 - Thay đổi theo phản hồi trang Báo cáo: chú thích chuyển vào trong card; tab Tổng hợp thêm Tài sản đã ghi nhận, bốn chỉ số sức khỏe và thu gọn sáu bảng ([đặc tả](features/reports.md#tổng-hợp-tài-sản-đã-ghi-nhận-và-sức-khỏe-tài-chính--28112026)). Sửa kèm: số trong thẻ chỉ số Báo cáo bị quy tắc cỡ chữ nút dùng chung thu nhỏ, nay về cỡ 18–26px ở mọi tab. Không migration, không đổi repository.

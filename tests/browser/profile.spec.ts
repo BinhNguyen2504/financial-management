@@ -1,3 +1,10 @@
+import {
+  expectViewedPeriod,
+  openPeriod,
+  selectViewedMonth,
+  selectViewedYear,
+  viewedPeriod,
+} from "./helpers/month-year";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
@@ -175,60 +182,97 @@ test("remote logout failure still exits financial screens when Auth clears the l
   await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveCount(0);
 });
 
-test("period selects align beside month arrows and offer a short year list", async ({
+test("the viewed month sits on one line with its arrows and opens every month and year", async ({
   page,
 }, info) => {
   await login(page);
   await page.goto("/income");
-  const period = page.locator(".income-workspace .month-year-field");
-  const year = period.getByRole("combobox", { name: "Năm", exact: true });
-  const month = period.getByRole("combobox", { name: "Tháng", exact: true });
-  await expect(year).toBeVisible();
+  const period = viewedPeriod(page);
+  const trigger = period.locator(".period-trigger");
+  await expect(trigger).toBeVisible();
   await expect(
     period.getByRole("button", { name: /^Tháng (trước|sau)$/ }),
   ).toHaveCount(2);
   for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    const controls = await period.locator("select").evaluateAll((elements) =>
+    const controls = await period.locator("button").evaluateAll((elements) =>
       elements.map((el) => {
         const r = el.getBoundingClientRect();
         return { bottom: r.bottom, height: r.height, width: r.width };
       }),
     );
-    expect(controls).toHaveLength(2);
-    expect(
-      Math.abs(controls[0].bottom - controls[1].bottom),
-    ).toBeLessThanOrEqual(1);
+    expect(controls).toHaveLength(3);
+    for (const control of controls)
+      expect(Math.abs(control.bottom - controls[0].bottom)).toBeLessThanOrEqual(
+        1,
+      );
     expect(controls.every((r) => r.height >= 44 && r.width >= 44)).toBe(true);
+    // The open panel stays inside the screen at every width.
+    const box = (await (await openPeriod(page)).boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(period.getByRole("dialog")).toHaveCount(0);
+    await expect(trigger).toBeFocused();
   }
-  // The viewed period reads as it is spoken: month, then year.
-  await month.focus();
-  await page.keyboard.press("Tab");
-  await expect(year).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await expect(month).toBeFocused();
+  // Keyboard: the month in use takes the focus, arrows move between months.
+  await page.keyboard.press("Enter");
+  const panel = period.getByRole("dialog");
+  await expect(panel.locator('[aria-pressed="true"]')).toBeFocused();
+  await expect(panel.locator(".period-months button")).toHaveCount(12);
+  await page.keyboard.press("Escape");
+  await selectViewedMonth(page, 5);
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expectViewedPeriod(page, /-09$/);
+  // Pressing elsewhere closes the panel and changes nothing.
+  await openPeriod(page);
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(panel).toHaveCount(0);
+  await expectViewedPeriod(page, /-09$/);
+  // Choosing a year turns the panel only; the page waits for the month.
+  const other = await openPeriod(page);
+  await other
+    .getByRole("combobox", { name: "Năm", exact: true })
+    .selectOption(String(new Date().getFullYear() - 1));
+  await expect(other).toBeVisible();
+  await expect(other.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expectViewedPeriod(
+    page,
+    new RegExp(`^${new Date().getFullYear()}-09$`),
+  );
   // Ten years back for older records, up to next year; not a whole century.
   const now = new Date().getFullYear();
   const first = String(now - 10),
     last = String(now + 1);
   expect(
-    await year
+    await (
+      await openPeriod(page)
+    )
       .locator("option")
       .evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value)),
   ).toEqual(Array.from({ length: 12 }, (_, i) => String(now - 10 + i)));
-  await year.selectOption(first);
-  await month.selectOption("1");
-  await expect(year).toHaveValue(first);
-  await expect(month).toHaveValue("1");
-  await year.selectOption(last);
-  await month.selectOption("12");
-  await expect(year).toHaveValue(last);
-  await expect(month).toHaveValue("12");
+  await selectViewedYear(page, first);
+  await selectViewedMonth(page, 1);
+  await expectViewedPeriod(page, `${first}-01`);
+  await expect(
+    period.getByRole("button", { name: "Tháng trước", exact: true }),
+  ).toBeDisabled();
+  await selectViewedYear(page, last);
+  await selectViewedMonth(page, 12);
+  await expectViewedPeriod(page, `${last}-12`);
+  await expect(
+    period.getByRole("button", { name: "Tháng sau", exact: true }),
+  ).toBeDisabled();
   for (const [width, theme] of [
     [1440, "light"],
     [375, "dark"],

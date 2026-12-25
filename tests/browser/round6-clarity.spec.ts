@@ -51,9 +51,9 @@ test("Investments opens with three numbers; cost, value and past dates wait one 
   await expect(date.locator("summary")).toBeFocused();
 });
 
-test("Overview puts the first card before the quote on phones only", async ({
+test("Overview opens with its first card and closes with the quote", async ({
   page,
-}, info) => {
+}) => {
   await login(page, "/overview");
   const card = page.locator(".overview-widget-grid > *").first();
   const note = page.locator(".overview-workspace > .daily-note");
@@ -61,8 +61,11 @@ test("Overview puts the first card before the quote on phones only", async ({
   await expect(note).toBeVisible();
   const cardY = (await card.boundingBox())!.y;
   const noteY = (await note.boundingBox())!.y;
-  if (info.project.name === "mobile") expect(noteY).toBeGreaterThan(cardY);
-  else expect(noteY).toBeLessThan(cardY);
+  expect(noteY).toBeGreaterThan(cardY);
+  // The date, the hour and the lunar date stand above every card.
+  const today = page.locator(".overview-heading .today-line");
+  await expect(today).toBeVisible();
+  expect((await today.boundingBox())!.y).toBeLessThan(cardY);
 });
 
 test("Settings names its parts up front and jumps to each", async ({
@@ -88,8 +91,7 @@ test("Settings names its parts up front and jumps to each", async ({
 test("Reports steps through months on one line", async ({ page }) => {
   await login(page, "/reports");
   const filters = page.locator(".reports-filters");
-  const month = filters.getByRole("combobox", { name: "Tháng", exact: true });
-  // Arrows, month and year share one line, and no select cuts its value.
+  // Arrows and month share one line, and no select cuts its value.
   const prev = (await filters
     .getByRole("button", { name: "Tháng trước", exact: true })
     .boundingBox())!;
@@ -101,11 +103,12 @@ test("Reports steps through months on one line", async ({ page }) => {
     expect(
       await select.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
     ).toBe(true);
-  const before = await month.inputValue();
+  const shown = filters.locator(".period-trigger time");
+  const before = (await shown.getAttribute("datetime"))!;
   await filters
     .getByRole("button", { name: "Tháng trước", exact: true })
     .click();
-  await expect(month).not.toHaveValue(before);
+  await expect(shown).not.toHaveAttribute("datetime", before);
   await filters
     .getByRole("combobox", { name: "Kỳ báo cáo", exact: true })
     .selectOption("quarter");

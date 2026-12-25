@@ -1,6 +1,6 @@
 /* Working screens retain their themes and illustrations while keeping the job in view. */
 .app-shell main > .daily-note,
-.overview-workspace > .daily-note {
+.app-shell .overview-workspace > .daily-note {
   padding: 12px 18px;
   margin-bottom: 16px;
   grid-template-columns: 24px minmax(0, 1fr);
@@ -16,7 +16,8 @@
   font-size: var(--font-size-18);
 }
 /* On working pages the quote closes the page instead of opening it. */
-.app-shell main > .daily-note {
+.app-shell main > .daily-note,
+.app-shell .overview-workspace > .daily-note {
   margin-block: 32px 0;
 }
 .app-shell .illustrated-heading.illustrated-heading {
@@ -46,22 +47,6 @@
   width: 100%;
   max-width: none;
   background: none;
-}
-.app-shell .overview-heading {
-  margin-bottom: 16px;
-}
-.app-shell .overview-widget {
-  padding: var(--card-padding);
-  gap: 10px;
-}
-.app-shell .overview-widget header p {
-  margin-top: 2px;
-}
-.app-shell .overview-value-main {
-  margin-bottom: 0;
-}
-.app-shell .overview-value-main dd {
-  margin-top: 2px;
 }
 .navigation-group {
   display: grid;
@@ -294,7 +279,7 @@
     width: 100%;
     min-width: 0;
   }
-  /* The month stepper needs its own row: arrows, month and year in one line.
+  /* The month picker needs its own row: arrows and month in one line.
      The period kind then has half the row, so "Tháng" is never cut. */
   .app-shell .reports-filters:has(> .month-year-field) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

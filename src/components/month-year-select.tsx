@@ -1,16 +1,16 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { useI18n } from "@/i18n/provider";
-import { monthInYear } from "@/lib/month-period";
+import { monthInYear, periodRange } from "@/lib/month-period";
 import "./month-year-select.css";
 
+/** Month and year as two form fields. A page's viewed period uses PeriodPicker. */
 export function MonthYearSelect({
   value,
   onChange,
-  min,
-  max,
+  min: earliest,
+  max: latest,
   label,
   labelAccessory,
   id,
@@ -22,7 +22,6 @@ export function MonthYearSelect({
   yearLabel,
   children,
   monthDisabled,
-  stepper = false,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -39,52 +38,14 @@ export function MonthYearSelect({
   yearLabel?: (year: number) => string;
   children?: ReactNode;
   monthDisabled?: (period: string) => boolean;
-  /** One line with previous/next arrows, for choosing the period being viewed. */
-  stepper?: boolean;
 }) {
   const { t: tr, locale } = useI18n();
   const generated = useId();
   const controlId = id ?? generated;
   const year = value.slice(0, 4);
   const month = value.slice(5, 7);
-  // Without bounds, a short list around today instead of a whole century:
-  // ten years back for older records, and next year for planning.
-  const thisYear = new Date().getFullYear();
-  min ??= `${thisYear - 10}-01`;
-  max ??= `${thisYear + 1}-12`;
-  const firstYear = Math.min(Number(min.slice(0, 4)), Number(year));
-  const lastYear = Math.max(
-    Math.min(Number(max.slice(0, 4)), thisYear + 1),
-    Number(year),
-  );
-  const years = Array.from(
-    { length: Math.max(0, lastYear - firstYear + 1) },
-    (_, i) => firstYear + i,
-  );
-  const shifted = (delta: number) => {
-    const index = Number(year) * 12 + Number(month) - 1 + delta;
-    return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
-  };
-  const step = (delta: number) => {
-    const period = shifted(delta);
-    return (
-      <button
-        type="button"
-        className="month-year-step"
-        aria-label={delta < 0 ? tr("Tháng trước") : tr("Tháng sau")}
-        disabled={
-          disabled || period < min || period > max || monthDisabled?.(period)
-        }
-        onClick={() => onChange(period)}
-      >
-        {delta < 0 ? (
-          <ChevronLeft size={20} aria-hidden="true" />
-        ) : (
-          <ChevronRight size={20} aria-hidden="true" />
-        )}
-      </button>
-    );
-  };
+  const { min, max, years } = periodRange(value, earliest, latest);
+  const firstYear = years[0];
   const accessible = (part: string) => (label ? `${label} · ${part}` : part);
   const yearField = (
     <label htmlFor={controlId}>
@@ -149,8 +110,7 @@ export function MonthYearSelect({
               {locale === "vi"
                 ? `${tr("Tháng")} ${Number(item)}`
                 : new Intl.DateTimeFormat("en-GB", {
-                    // The one-line viewer keeps "Sep" beside the year.
-                    month: stepper ? "short" : "long",
+                    month: "long",
                     timeZone: "UTC",
                   }).format(new Date(Date.UTC(2020, Number(item) - 1, 1)))}
             </option>
@@ -161,7 +121,7 @@ export function MonthYearSelect({
   );
   return (
     <div
-      className={`month-year-field${stepper ? " is-stepper" : ""}`}
+      className="month-year-field"
       role="group"
       aria-label={label ?? tr("Chọn tháng và năm")}
     >
@@ -181,19 +141,8 @@ export function MonthYearSelect({
         </div>
       )}
       <div className="month-year-controls">
-        {stepper && step(-1)}
-        {stepper ? (
-          <>
-            {monthField}
-            {yearField}
-          </>
-        ) : (
-          <>
-            {yearField}
-            {monthField}
-          </>
-        )}
-        {stepper && step(1)}
+        {yearField}
+        {monthField}
       </div>
       {name && (
         <input type="hidden" name={name} value={value} disabled={disabled} />

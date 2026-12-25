@@ -1,8 +1,8 @@
 import { goals } from "./goals";
 import { reports } from "./reports";
 export const help = {
-  "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở đầu trang. Lượt đọc lưu theo tab, ngoài backup tài chính.":
-    "A moment of calm offers 200 notes in Vietnamese and English, each up to 35 words. A new note appears on page navigation or reload; changing language only changes its translation. Enable the card to place it in the Overview grid, or disable it to show it at the top. Reading progress stays in this tab, outside financial backups.",
+  "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở cuối trang. Lượt đọc lưu theo tab, ngoài backup tài chính.":
+    "A moment of calm offers 200 notes in Vietnamese and English, each up to 35 words. A new note appears on page navigation or reload; changing language only changes its translation. Enable the card to place it in the Overview grid, or disable it to show it at the end of the page. Reading progress stays in this tab, outside financial backups.",
   ...reports,
   "Lãi/lỗ phần đang giữ": "Gain/loss on current holdings",
   "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tham gia phép tính này. Bán hết thì vốn, giá trị tài sản và lãi/lỗ bằng 0; tiền bán vẫn trong ví. Mua lại theo dõi phần mua mới.":
@@ -839,12 +839,12 @@ export const help = {
     "Own locations can be banks or cash, shared by funds but with **separate balances per fund**; opening balances differ from new deposits. You can also **link one Savings cash or deposit category to exactly one fund**: the fund follows the category's current balance and changes with Savings transactions. Funds do not sync with Investments or Expenses.",
   "Để dùng tiền đã ghi ở Tiết kiệm, chọn Loại nguồn là Khoản tiết kiệm, chọn khoản tiết kiệm và quỹ được gắn.":
     "To use money recorded in Savings, set Source type to Savings category, then choose the category and its fund.",
-  "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.":
-    "Shows how much is left in this month's jars, then summarises Income, Goals, Savings, Investments and the Safety fund. Seven cards are on by default; you can choose from 11 kinds.",
+  "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.":
+    "Shows how much is left in this month's jars, then summarises Income, Savings, Investments, the Safety fund and Goals. Seven cards are on by default; you can choose from 11 kinds.",
   "Phần tiền còn lại theo những gì bạn đã ghi ở các hũ chi tháng này; **không phải số dư tài khoản ngân hàng** và không phải tổng tài sản.":
     "What is left according to what you recorded in this month's spending jars; **not a bank balance** and not your total assets.",
-  "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.":
-    "Read Left to spend on the first card; select How is this worked out to see each part of the sum. Needs attention names each jar that is over or nearly empty, with the amount; choose View to open the right page.",
+  "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; bấm vào dòng đó để mở đúng trang.":
+    "Read Left to spend on the first card; select How is this worked out to see each part of the sum. Needs attention names each jar that is over or nearly empty, with the amount; press that line to open the right page.",
   "Chọn Lưu. Nếu hũ bắt đầu từ một tháng đã qua, ứng dụng cho xem trước các tháng chịu ảnh hưởng rồi mới hỏi Xác nhận lưu.":
     "Choose Save. If the jar starts in a past month, the app first shows the months affected and then asks you to confirm.",
   "Chọn tháng, mở hũ rồi chọn Sửa kế hoạch tháng này (nút bút chì trên máy tính).":
@@ -903,8 +903,8 @@ export const help = {
     "Know how much you can still spend each day",
   "Khi muốn tiêu vừa đủ đến cuối tháng.":
     "When you want the money to last until the month ends.",
-  "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.":
-    "On the Spending card of the Overview, choose Choose regular bill jars and tick jars such as rent, power or internet.",
+  "Ở thẻ Cần chú ý của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.":
+    "Under Needs attention on the Overview, choose Choose regular bill jars and tick jars such as rent, power or internet.",
   "Đọc số Còn được tiêu mỗi ngày: tiền còn tiêu được trong các hũ không cố định, chia đều cho số ngày đến hết tháng.":
     "Read Can still spend per day: the money left to spend in jars that are not regular bills, shared evenly over the days until the month ends.",
   "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.":

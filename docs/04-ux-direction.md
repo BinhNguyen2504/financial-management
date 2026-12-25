@@ -526,3 +526,11 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Không bao giờ nhốt người dùng trong form.** Chỉ khóa nút đóng trong lúc đang gửi. Chưa rõ kết quả thì cho đóng và nhắc kiểm tra lại, vẫn giữ nguyên lệnh để không ghi hai lần.
 - **Lời báo về lần lưu nằm ngay trên hàng nút**, không nằm trong phần cuộn và không chỉ là thông báo nổi.
 - **Đổi giao diện không được làm mất gì.** Mọi chức năng và thông tin quan trọng phải còn, việc hằng ngày không thêm chạm. Chữ thừa, chỗ lặp và mục ít dùng được bỏ, gộp hay dời, kèm lý do. [Điều kiện](audits/2026-12-25-feature-parity.md)
+
+## Tổng quan mới và bộ chọn tháng — 25/12/2026
+
+- **Một số lớn trên nền đậm.** Đầu trang trả lời một câu hỏi: còn tiêu được bao nhiêu. Phần giải thích mở tại chỗ.
+- **Dòng bấm được cả hàng.** Biểu tượng, tên, số tiền bên phải và mũi tên; không có nút "Mở" riêng.
+- **Bộ chọn tháng** (`components/period-picker.tsx`) dùng chung cho Chi tiêu, Thu nhập, Tiết kiệm và Báo cáo: `‹ Tháng 12/2026 ›`. Hai mũi tên lùi hoặc tới một tháng. Bấm tên tháng thì mở bảng 12 tháng và danh sách năm, nên đi tới tháng xa vẫn nhanh. Chọn năm chỉ lật bảng sang năm đó; bấm tháng thì trang mới chuyển. Tháng ngoài phạm vi bị khóa; phím mũi tên đi giữa các tháng, Escape hoặc bấm ra ngoài để đóng. "Về kỳ hiện tại" giữ nguyên. Báo cáo theo quý và năm giữ ô chọn cũ.
+- **Form nhập liệu vẫn dùng hai ô Năm và Tháng**, vì ở đó người dùng điền chứ không lật xem.
+- Các trang khác và hộp thoại đổi theo cùng kiểu sau khi chủ dự án xem Tổng quan trên iPhone.

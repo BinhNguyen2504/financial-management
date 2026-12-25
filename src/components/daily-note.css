@@ -50,52 +50,6 @@
   display: block;
   min-height: 1.65em;
 }
-/* Overview only: today in Vietnam. Plain UI type, so the quote keeps its voice;
- * the three parts break between each other, never inside one. Every part
- * starts with a fixed-width "·"; the line is shifted left by that width and
- * clipped there, so whichever part begins a line (at any width or language)
- * loses its separator. */
-.daily-note-date {
-  --date-gap: 1.25em;
-  grid-column: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 0;
-  margin: 6px 0 0;
-  margin-inline-start: calc(-1 * var(--date-gap));
-  clip-path: inset(-4px -4px -4px var(--date-gap));
-  min-height: 1.5em;
-  font-size: var(--font-size-14);
-  line-height: 1.5;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.daily-note-date > * {
-  white-space: nowrap;
-}
-.daily-note-date > *::before {
-  content: "·";
-  display: inline-block;
-  width: var(--date-gap);
-  text-align: center;
-  color: var(--muted);
-  font-weight: var(--weight-regular);
-}
-.daily-note-date-lunar {
-  color: var(--primary);
-  font-weight: var(--weight-medium);
-}
-/* Narrow cards (phones, half-width widget): weekday, date and time first,
- * the lunar date on its own line. */
-.daily-note:has(> .daily-note-date) {
-  container-type: inline-size;
-}
-@container (max-width: 560px) {
-  .daily-note-date-lunar {
-    order: 3;
-    flex-basis: 100%;
-  }
-}
 .overview-widget .daily-note {
   margin: 0;
   padding: 18px;

@@ -160,7 +160,6 @@ export const overview = {
   "Lãi/lỗ chưa chốt": "Unrealized gain/loss",
   "Tiền chờ": "Investment cash",
   "Tổng dự phòng": "Total reserves",
-  "Quỹ khẩn cấp đủ trang trải {0} tháng": "Emergency covers {0} months",
   "Nguồn tính mục tiêu quỹ đã thay đổi. Mở Quỹ an toàn để kiểm tra.":
     "The expense source for fund targets has changed. Open Safety funds to review it.",
   Khác: "Other",
@@ -181,14 +180,8 @@ export const overview = {
   "Còn {0} sổ. Mở Tiết kiệm để xem tất cả.":
     "{0} more deposits. Open Savings to view all.",
   "Sổ đã hoặc sắp đến hạn": "Deposits due or approaching maturity",
-  "Trong 7 ngày tới, gồm sổ đã đến hạn chưa xử lý.":
-    "Within seven days, including outstanding matured deposits.",
   "Thu cố định chưa nhập": "Missing recurring income",
   "Trong tháng hiện tại.": "In the current month.",
-  "Tiết kiệm cần kiểm tra định giá": "Savings valuations to review",
-  "Giá đã cũ theo tháng hoặc chưa có giá.":
-    "Valuation predates this month or is missing.",
-  "Đầu tư cần kiểm tra định giá": "Investment valuations to review",
   "Nguồn tính quỹ thay đổi": "Fund expense source changed",
   "Nguồn chi phí sinh hoạt không còn đầy đủ.":
     "The living expense source is incomplete.",
@@ -365,7 +358,6 @@ export const overview = {
   "Còn tiêu được": "Left to spend",
   "Tính từ các hũ bạn đã ghi, không phải số dư tài khoản.":
     "Based on the jars you recorded, not an account balance.",
-  "Còn {0} mục tiêu khác.": "{0} more goals.",
   "{0} vượt {1}": "{0} is over by {1}",
   "{0} chỉ còn {1}": "{0} has only {1} left",
   "Đã chi nhiều hơn mức tháng.": "Spending is above the monthly plan.",
@@ -378,12 +370,6 @@ export const overview = {
   "{0} khoản có định giá cũ hoặc thiếu giá":
     "{0} categories with an old or missing valuation",
   "Còn được tiêu mỗi ngày": "Can still spend per day",
-  "Chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định.":
-    "Shared evenly over the {0} days left, today included, without {1} regular bill jars.",
-  "Chia đều cho {0} ngày còn lại, tính cả hôm nay.":
-    "Shared evenly over the {0} days left, today included.",
-  "Chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.":
-    "Shared evenly over the {0} days left. Rent, power and other bills are still counted, so it may be too high.",
   "Chọn hũ cố định": "Choose regular bill jars",
   "Đổi hũ cố định": "Change regular bill jars",
   "Tiền đã có trong hũ": "Money put in the jars",
@@ -393,4 +379,32 @@ export const overview = {
     "Does not include {0} set aside in accumulation jars, because that money is for later.",
   "Đã chi chưa gồm {0} lấy từ hũ tích lũy.":
     "Spending does not include {0} taken from accumulation jars.",
+  "Còn tiêu được trong {0}": "Left to spend in {0}",
+  "mỗi ngày, còn {0} ngày": "a day, {0} days left",
+  "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay, không gồm {1} hũ cố định.":
+    "The daily amount is shared evenly over the {0} days left, today included, without {1} regular bill jars.",
+  "Số mỗi ngày chia đều cho {0} ngày còn lại, tính cả hôm nay.":
+    "The daily amount is shared evenly over the {0} days left, today included.",
+  "Số mỗi ngày chia đều cho {0} ngày còn lại. Đang gồm cả tiền nhà, điện… nên có thể cao hơn thực tế.":
+    "The daily amount is shared evenly over the {0} days left. Rent, power and other bills are still counted, so it may be too high.",
+  "Mức tháng: {0}.": "Monthly plan: {0}.",
+  "Đã chi {0}% khi tháng đã qua {1}%": "{0}% spent with {1}% of the month gone",
+  "Xem các hũ": "See the jars",
+  "Các sổ của bạn": "Your books",
+  "Các sổ có thể cùng ghi một khoản tiền nên không cộng thành tổng.":
+    "The books can record the same money, so they are not added up.",
+  "Đã nhận {0}": "Received in {0}",
+  "Giá trị hiện tại": "Current value",
+  "Lãi/lỗ: {0}": "Gain/loss: {0}",
+  "Lãi/lỗ: chưa đủ dữ liệu": "Gain/loss: not enough data",
+  "Lãi {0}": "Up {0}",
+  "Lỗ {0}": "Down {0}",
+  "Đủ sống {0} tháng": "Emergency fund covers {0} months",
+  "Xem cả {0} mục tiêu": "See all {0} goals",
+  "Tách tiền nhà, điện khỏi số mỗi ngày.":
+    "Keep rent and power out of the daily amount.",
+  "Trong 7 ngày tới.": "Within the next 7 days.",
+  "Tiết kiệm cần cập nhật giá": "Savings values to update",
+  "Đầu tư cần cập nhật giá": "Investment values to update",
+  "Giá cũ hoặc chưa có giá.": "Old or missing price.",
 } as const;

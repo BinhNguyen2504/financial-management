@@ -1,3 +1,4 @@
+import { openPeriod } from "./helpers/month-year";
 import { expect, test, type Locator } from "@playwright/test";
 import { openReviewAccount } from "./helpers/review-account";
 
@@ -74,8 +75,24 @@ test("Reports shows the whole month and year on the narrowest phone", async ({
   await openReviewAccount(page);
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/reports");
+  // The month in view, then the kind of period and every year in the open panel.
+  const month = page.locator(".reports-filters .period-trigger");
+  await expect(month).toContainText(/Tháng \d+\/\d{4}/);
+  expect(
+    await month.evaluate(
+      (element) => element.scrollWidth - element.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  const panel = await openPeriod(page.locator(".reports-filters"));
+  expect(
+    await panel
+      .getByRole("button")
+      .evaluateAll((months) =>
+        months.filter((item) => item.scrollWidth > item.clientWidth + 1),
+      ),
+  ).toEqual([]);
   const selects = page.locator(".reports-filters select");
-  await expect(selects).toHaveCount(3);
+  await expect(selects).toHaveCount(2);
   await page.evaluate(() => document.fonts.ready);
   const cut = await selects.evaluateAll((elements) =>
     (elements as HTMLSelectElement[]).flatMap((select) => {

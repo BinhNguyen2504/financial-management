@@ -104,3 +104,17 @@ Khi thẻ Chi tiêu đứng đầu, số còn trong hũ chi tháng và số còn
 ## Còn tiêu được — 25/12/2026
 
 Số chính của thẻ Chi tiêu đổi tên từ "Còn trong các hũ chi tháng này" thành **Còn tiêu được**, cùng tên và cùng hàm tính với trang Chi tiêu, và không tính hũ đã ngừng. Tiền đã có trong hũ và lời nhắc số này không phải số dư tài khoản vẫn hiện trên thẻ; phép tính nằm trong **Vì sao ra số này?**. Chi tiết tại [đợt 10](ux-round-10.md#mỗi-tên-một-con-số).
+
+## Giao diện mới — 25/12/2026
+
+Chủ dự án duyệt mẫu rồi mới viết mã. Dữ liệu, API và bố cục đã lưu không đổi; không có migration.
+
+- **Phần đầu.** Trên điện thoại, thanh trên cùng, ngày, âm lịch, giờ, số **Còn tiêu được** và chiếc hũ nằm chung một nền đậm. Khi thẻ Chi tiêu không đứng đầu hoặc đang tắt, phần đầu còn ngày giờ và tiêu đề. Trên máy tính, ngày giờ nằm dưới tiêu đề.
+- **Số mỗi ngày** đứng ngay dưới số chính: "mỗi ngày, còn 7 ngày". Lời giải thích, Mức tháng và phần hũ tích lũy nằm trong **Vì sao ra số này?**.
+- **Đã chi so với tháng.** Thanh cho biết đã chi bao nhiêu phần trăm tiền trong hũ, vạch đứng là phần tháng đã qua. Tính bằng BigInt trong `domain/overview/pace.ts`; ẩn khi đang che tiền hoặc hũ chưa có tiền.
+- **Cần chú ý.** Mỗi việc một dòng có biểu tượng, bấm cả dòng để mở. **Chọn hũ cố định** hiện ở đây cho tới khi người dùng chọn lần đầu.
+- **Các sổ của bạn.** Thu nhập, Tiết kiệm, Đầu tư và Quỹ an toàn đứng cạnh nhau thì nằm chung một thẻ, mỗi sổ một dòng, bấm cả dòng để mở. Xếp xen thẻ khác vào giữa thì tách ra; thứ tự người dùng đã lưu không bị đổi (`domain/overview/segments.ts`). Cảnh báo và lỗi tải vẫn hiện ở đúng dòng.
+- **Thứ tự mặc định mới:** Chi tiêu, Cần chú ý, Thu nhập, Tiết kiệm, Đầu tư, Quỹ an toàn, Mục tiêu. Bố cục đã lưu giữ nguyên.
+- **Lời nhắn** đứng cuối trang trên mọi màn hình, không còn kèm ngày giờ.
+
+Bỏ: tiêu đề nhỏ của thẻ Chi tiêu, dòng mô tả dưới tiêu đề trang, các câu nhắc trùng nhau, và dòng bản quyền trên điện thoại.

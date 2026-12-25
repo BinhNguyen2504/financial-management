@@ -2,31 +2,69 @@
   container-type: inline-size;
 }
 .overview-heading {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title art customize" "date art customize";
+  align-items: center;
+  gap: 4px 20px;
+  margin-bottom: 20px;
+}
+.overview-heading > .help-page-title {
+  grid-area: title;
+}
+.overview-heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+}
+.overview-heading > .garden-art {
+  grid-area: art;
+  width: 128px;
+  height: auto;
+}
+.overview-heading > .overview-customize-top {
+  grid-area: customize;
+}
+.overview-heading > .overview-refresh {
+  position: absolute;
+  right: 0;
+  bottom: -20px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 .overview-workspace > .overview-customize-end {
   display: none;
 }
-.overview-heading > div {
-  flex: 1;
-  min-width: 0;
-}
-.overview-heading h1 {
-  font-size: clamp(24px, 3vw, 32px);
+/* Today in Vietnam: weekday and date, the hour, then the lunar date. */
+.today-line {
+  grid-area: date;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  min-height: 1.5em;
   margin: 0;
-}
-.overview-heading p {
-  margin: 8px 0 0;
   color: var(--muted);
+  font-size: var(--font-size-16);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
-.overview-heading > svg,
-.overview-heading > .garden {
-  width: 128px;
-  height: auto;
-  flex: none;
+.today-line > * {
+  white-space: nowrap;
+}
+.today-line > time:first-child {
+  color: var(--text);
+  font-weight: var(--weight-strong);
+}
+.today-line > time:last-child {
+  order: 1;
+}
+.today-line > .today-line-lunar {
+  order: 2;
 }
 .overview-widget-grid {
   display: grid;
@@ -38,80 +76,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.overview-widget {
-  min-width: 0;
-  padding: var(--card-padding);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow-wrap: anywhere;
-}
-.overview-widget > header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.overview-widget h2 {
-  font-size: 18px;
-  margin: 0;
-}
-.overview-widget header p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.overview-widget header > a {
-  flex: none;
-  font-size: 13px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-.overview-widget dl {
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-.overview-value {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-.overview-widget dt {
-  color: var(--muted);
-}
-.overview-widget dd {
-  margin: 0;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.overview-value-main {
-  margin-bottom: 4px;
-}
-.overview-value-main dd {
-  font-size: clamp(22px, 3.5cqi, 30px);
-  font-weight: 700;
-  text-align: left;
-  margin-top: 6px;
-}
-.overview-widget p {
-  margin: 0;
-}
-.overview-empty,
-.overview-footnote {
-  color: var(--muted);
-  line-height: 1.6;
-}
-.overview-footnote {
-  font-size: 13px;
-  margin: 18px 0 0;
-}
-.overview-warning {
-  color: var(--warning);
-}
 .overview-source-error {
   padding: 12px;
   background: var(--surface-alt);
@@ -121,65 +85,6 @@
 .overview-source-error button {
   margin-top: 8px;
   min-height: 44px;
-}
-.overview-list,
-.overview-attention {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 14px;
-}
-.overview-list li,
-.overview-attention a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-.overview-list li > span,
-.overview-attention a > span {
-  min-width: 0;
-}
-.overview-list li > span:last-child {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.overview-list small,
-.overview-attention small {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 3px;
-}
-.overview-attention a {
-  min-height: 44px;
-  color: inherit;
-  text-decoration: none;
-}
-.overview-attention a:hover strong {
-  text-decoration: underline;
-}
-.overview-attention a > span:last-child {
-  white-space: nowrap;
-}
-.overview-fund-rows {
-  display: grid;
-  gap: 14px;
-}
-.overview-fund-rows > div > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-.overview-fund-rows progress {
-  display: block;
-  width: 100%;
-  height: 8px;
-  margin-top: 8px;
-  accent-color: var(--accent);
 }
 .overview-allocation {
   width: 100%;
@@ -212,13 +117,6 @@
   display: block;
   background: var(--accent);
   height: 100%;
-}
-.overview-refresh,
-.overview-preview-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
 }
 .overview-customize {
   display: grid;
@@ -277,52 +175,6 @@
 .overview-empty-layout {
   padding: 24px;
 }
-@media (max-width: 700px) {
-  .overview-heading {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .overview-heading > .garden,
-  .overview-heading > svg {
-    display: none;
-  }
-  .overview-heading > button {
-    flex-basis: 100%;
-  }
-  /* Phones: customise after the cards, so the first number sits higher. */
-  .overview-heading > .overview-customize-top {
-    display: none;
-  }
-  /* Phones: the first card's number opens the page and the quote closes
-     it, as on the other working pages. Order is visual only; the quote has
-     no controls, so keyboard order is unchanged. */
-  .overview-workspace {
-    display: flex;
-    flex-direction: column;
-  }
-  /* Outranks the shared working-page quote spacing in workspace-comfort.css. */
-  .zen-overview.overview-workspace > .daily-note {
-    order: 1;
-    margin: 24px 0 0;
-  }
-  .overview-workspace > .overview-customize-end {
-    display: inline-flex;
-    align-self: flex-start;
-    margin-top: 16px;
-    order: 2;
-  }
-  .overview-workspace > .overview-footnote {
-    order: 3;
-  }
-
-  .overview-value {
-    flex-wrap: wrap;
-    gap: 4px 10px;
-  }
-  .overview-value dd {
-    margin-left: auto;
-  }
-}
 @media (max-width: 600px) {
   .app-shell
     .expense-dialog.dialog-shell.dialog-detail:has(.overview-customize) {
@@ -357,50 +209,18 @@
 .overview-workspace .overview-widget li + li {
   margin-top: 0;
 }
-.overview-workspace .overview-attention {
-  gap: 10px;
-}
-.overview-workspace .overview-fund-rows progress {
-  appearance: none;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--surface-alt);
-}
-.overview-fund-rows progress::-webkit-progress-bar {
-  background: var(--surface-alt);
-}
-.overview-fund-rows progress::-webkit-progress-value {
-  background: var(--primary);
-}
-.overview-fund-rows progress::-moz-progress-bar {
-  background: var(--primary);
-}
-
-.overview-heading {
-  position: relative;
-}
-.overview-heading .overview-refresh {
-  position: absolute;
-  right: 0;
-  bottom: -20px;
-  margin: 0;
-  font-size: 12px;
-}
-.overview-workspace .overview-heading .expense-primary,
-.overview-workspace .overview-heading .help-trigger {
-  box-shadow: none;
-}
-
 .overview-initial-loading {
   min-height: 160px;
   display: grid;
   align-items: center;
   padding: 24px;
 }
-.overview-steps {
+.app-shell .overview-steps {
   grid-column: 1 / -1;
   padding: 22px;
+  border-color: transparent;
+  border-radius: 26px;
+  box-shadow: none;
 }
 .overview-steps > header {
   display: flex;
@@ -466,120 +286,581 @@
     justify-self: start;
   }
 }
-/* The question people open the app with gets the widest card and largest number. */
-.overview-widget-grid > [data-widget="expenses"]:first-child {
+/* Cards: no edges and no shadow, so only the lead stands out. */
+.app-shell .overview-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app-shell .overview-widget.panel {
+  padding: 20px;
+  border-color: transparent;
+  border-radius: 26px;
+  box-shadow: none;
+}
+.overview-widget p {
+  margin: 0;
+}
+.overview-widget dl,
+.overview-widget dd {
+  margin: 0;
+}
+.overview-widget > header > h2 {
+  font-size: 19px;
+  font-weight: var(--weight-strong);
+}
+.overview-widget small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.app-shell .overview-widget .overview-fine {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.app-shell .overview-widget .overview-warning {
+  color: var(--warning);
+  font-weight: var(--weight-medium);
+}
+.app-shell .overview-widget > .overview-next-step,
+.overview-lead-card > .overview-next-step {
+  align-self: flex-start;
+  gap: 2px;
+  font-weight: var(--weight-strong);
+}
+.overview-chevron {
+  flex: none;
+  color: var(--muted);
+}
+.overview-next-step > .overview-chevron {
+  color: currentcolor;
+}
+.overview-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.overview-icon[data-warm] {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.overview-count {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 7px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The question people open the app with: how much is left. */
+.app-shell .overview-lead {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 .overview-hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.overview-hero > dl {
-  flex: 1;
-  min-width: 0;
-}
-.overview-widget-grid > [data-widget="expenses"]:first-child .overview-hero {
-  padding: 18px;
-  border-radius: var(--radius-box);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-content: center;
+  gap: 0 10px;
+  padding: 24px 24px 72px;
+  border-radius: 26px;
   background: var(--hero);
   color: var(--on-hero);
 }
-.overview-widget-grid > [data-widget="expenses"]:first-child .overview-hero dt {
+.overview-hero > dl {
+  min-width: 0;
+}
+.overview-hero dt,
+.overview-hero .overview-value dd > span {
   color: var(--on-hero-soft);
+  font-size: var(--font-size-16);
+  font-weight: var(--weight-regular);
+}
+.overview-hero .overview-value dd > span {
+  display: inline-block;
+}
+.overview-hero dd {
+  font-variant-numeric: tabular-nums;
+}
+/* As large as the line allows: --figure-em is the width of the amount in ems. */
+.overview-hero .overview-value-main dd {
+  --beside: 84px;
+  margin-top: 2px;
+  font-size: clamp(
+    26px,
+    calc((100cqi - var(--beside)) / var(--figure-em, 5.2)),
+    52px
+  );
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .overview-hero .overview-value {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 0 8px;
-}
-/* Light liquid in clear glass, so the jar reads on the solid block. */
-.overview-widget-grid
-  > [data-widget="expenses"]:first-child
-  .overview-hero
-  .jar-vessel {
-  --jar-line: color-mix(in srgb, var(--on-hero) 65%, var(--hero));
-  --jar-fill: color-mix(in srgb, var(--on-hero) 62%, var(--hero));
-  --jar-edge: var(--on-hero);
-  --jar-glass: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
-}
-@container (min-width: 560px) {
-  .overview-hero > .jar-vessel {
-    order: -1;
-  }
-}
-@container (max-width: 559px) {
-  .overview-hero[data-long] > .jar-vessel {
-    display: none;
-  }
-}
-.overview-hero dt {
-  font-size: var(--font-size-14);
+  margin-top: 6px;
 }
 .overview-hero .overview-value dd {
-  margin-left: 0;
-  text-align: left;
   font-size: var(--font-size-18);
   font-weight: var(--weight-strong);
 }
-/* The other cards step back: the main block is the only one with an edge. */
-.overview-workspace .overview-widget {
+.overview-hero > .jar-vessel {
+  --jar-line: var(--on-hero);
+  --jar-fill: var(--garden-leaf-soft);
+  --jar-edge: var(--on-hero);
+  --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
+  width: 74px;
+  height: 90px;
+}
+@container (max-width: 299px) {
+  .overview-hero > .jar-vessel {
+    width: 56px;
+    height: 68px;
+  }
+  .overview-hero .overview-value-main dd {
+    --beside: 66px;
+  }
+}
+.overview-hero > .figure-reason {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.overview-hero > .figure-reason > summary {
+  min-height: 44px;
+  color: var(--on-hero);
+  font-size: 15px;
+  font-weight: var(--weight-strong);
+}
+.overview-hero > .figure-reason > summary::after {
+  background: var(--on-hero);
+}
+.overview-hero > .figure-reason :is(dt, dd, li, a) {
+  color: var(--on-hero);
+}
+.overview-hero > .figure-reason dt {
+  font-size: 15px;
+}
+.overview-hero > .figure-reason ul {
+  margin-bottom: 14px;
+}
+.overview-hero > .figure-reason dl > div {
+  border-color: color-mix(in srgb, var(--on-hero) 28%, var(--hero));
+}
+.app-shell .overview-lead > .overview-lead-card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: -52px 16px 0;
+  padding: 20px;
   border-color: transparent;
-  box-shadow: none;
+  border-radius: 26px;
+  box-shadow: 0 16px 36px -24px rgb(20 32 18 / 50%);
 }
-.overview-widget-grid
-  > [data-widget="expenses"]:first-child
-  .overview-value-main
-  dd {
-  font-size: clamp(26px, 8.6cqi, 42px);
-  line-height: 1.2;
+.overview-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
 }
-.overview-goals {
+.overview-pair > div:last-child {
+  text-align: right;
+}
+.overview-pair dt {
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.overview-pair dd {
+  font-size: clamp(16px, 7cqi, 23px);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+/* Spent so far, with a mark where today falls in the month. */
+.overview-pace {
+  margin-top: 6px;
+}
+.overview-track {
+  position: relative;
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--track);
+}
+.overview-track > span {
+  position: absolute;
+}
+.overview-track > span:first-child {
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: var(--primary);
+}
+.overview-track > span:last-child {
+  top: -4px;
+  width: 3px;
+  height: 20px;
+  margin-inline-start: -1.5px;
+  border-radius: 2px;
+  background: var(--text);
+}
+.overview-pace > p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--font-size-14);
+}
+.overview-workspace {
+  --track: color-mix(in srgb, var(--text) 11%, var(--surface));
+}
+
+/* Rows that open something: icon, words, figure, chevron. */
+.app-shell .overview-widget :is(.overview-attention, .overview-books > ul) {
+  gap: 0;
+}
+.overview-attention,
+.overview-books > ul,
+.overview-goals,
+.overview-list {
   display: grid;
   gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.overview-attention > li + li,
+.overview-books li + li {
+  border-top: 1px solid var(--border);
+}
+.overview-attention a,
+.app-shell .overview-widget .overview-book {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  margin: 0;
+  padding-block: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+.overview-attention a > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.overview-attention strong {
+  display: block;
+  font-size: var(--font-size-16);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+:is(.overview-attention a, .overview-book):hover :is(strong, h2, h3) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.overview-count + .overview-chevron {
+  margin-inline-start: -6px;
+}
+.app-shell .overview-books {
+  gap: 4px;
+}
+.overview-book-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+}
+.overview-book-name {
+  flex: 1 1 6.25rem;
+  min-width: 0;
+}
+.app-shell .overview-widget .overview-book {
+  gap: 10px;
+}
+.overview-workspace .overview-book :is(h2, h3) {
+  margin: 0;
+  font-size: var(--font-size-16);
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+}
+.overview-book dd {
+  font-size: 17px;
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.overview-books li > :is(.overview-warning, .overview-source-error) {
+  margin: 0 0 12px 56px;
+  font-size: var(--font-size-14);
+}
+.overview-books > .overview-fine {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
 .overview-goals li > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
-.overview-goals progress {
-  display: block;
-  width: 100%;
-  height: 8px;
-  margin-block: 6px 4px;
-  accent-color: var(--primary);
-}
-.overview-goals small {
-  color: var(--muted);
-  font-size: 13px;
+.overview-goals li > div > span {
+  flex: none;
+  font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 700px) {
-  .overview-heading {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    margin-bottom: 14px;
+.overview-goals progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-block: 8px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--track);
+  overflow: hidden;
+}
+.overview-goals progress::-webkit-progress-bar {
+  background: var(--track);
+}
+.overview-goals progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: var(--primary);
+}
+.overview-goals progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: var(--primary);
+}
+.overview-goals small {
+  font-variant-numeric: tabular-nums;
+}
+.overview-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.overview-list li > span {
+  min-width: 0;
+}
+.overview-list li > span:last-child {
+  flex: none;
+  text-align: right;
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 760px) {
+  .app-shell .overview-lead {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
   }
-  .overview-heading > :is(svg, .garden),
-  .overview-heading > div > p {
+  .app-shell .overview-lead > .overview-lead-card {
+    justify-content: center;
+    margin: 0;
+    padding: 24px;
+    box-shadow: none;
+  }
+  .overview-hero {
+    padding: 28px 32px 20px;
+  }
+  /* A card left alone in its row takes the whole of it. */
+  .overview-widget-grid:has(> .overview-lead:first-child)
+    > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .overview-widget-grid > :last-child:nth-child(even) .overview-goals {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px 32px;
+  }
+}
+/* These two measure the green block itself. */
+@container (min-width: 480px) {
+  .overview-hero > .jar-vessel {
+    width: 104px;
+    height: 127px;
+  }
+  .overview-hero .overview-value-main dd {
+    --beside: 114px;
+  }
+}
+@container (max-width: 479px) {
+  .overview-hero[data-long] > .jar-vessel {
     display: none;
   }
+  .overview-hero[data-long] .overview-value-main dd {
+    --beside: 0px;
+  }
 }
-.overview-daily {
-  margin: 0;
-  color: var(--muted);
+
+/* Phones: the top of the page is one green field that carries the date and,
+   when nothing stands between, the main number. */
+@media (max-width: 700px) {
+  .overview-workspace {
+    --gutter: 28px;
+  }
+  .app-shell main:has(> .overview-workspace) {
+    padding-top: 0;
+  }
+  .app-shell:has(.overview-workspace) .topbar {
+    border-color: transparent;
+    background: var(--hero);
+  }
+  .app-shell:has(.overview-workspace) .topbar .mobile-brand,
+  .app-shell:has(.overview-workspace)
+    .topbar
+    > .privacy-toggle:not(:focus-visible) {
+    color: var(--on-hero);
+  }
+  .app-shell:has(.overview-workspace) .topbar .brand-icon,
+  .app-shell:has(.overview-workspace) .topbar > .privacy-toggle,
+  .overview-heading .help-trigger {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
+    color: var(--on-hero);
+  }
+  .overview-heading {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas: "date help" "title title";
+    gap: 6px 12px;
+    margin: 0 calc(-1 * var(--gutter)) 16px;
+    padding: 10px var(--gutter) 22px;
+    border-radius: 0 0 30px 30px;
+    background: var(--hero);
+    color: var(--on-hero);
+  }
+  .overview-heading > .help-page-title {
+    display: contents;
+  }
+  .overview-heading h1 {
+    grid-area: title;
+    font-size: 26px;
+  }
+  .overview-heading .help-trigger {
+    grid-area: help;
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .overview-heading .help-trigger svg {
+    color: inherit;
+  }
+  /* The icon alone; its name stays for screen readers. */
+  .overview-heading .help-trigger > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .overview-heading > :is(.garden-art, .overview-customize-top) {
+    display: none;
+  }
+  .overview-heading > .overview-refresh {
+    right: var(--gutter);
+    bottom: 4px;
+    color: var(--on-hero-soft);
+  }
+  .today-line {
+    gap: 0 12px;
+    color: var(--on-hero-soft);
+    font-size: 15px;
+  }
+  .today-line > time:first-child {
+    color: var(--on-hero);
+    font-size: 17px;
+  }
+  .today-line > .today-line-lunar {
+    flex-basis: 100%;
+  }
+  .today-line-zone {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .overview-workspace > .overview-customize-end {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 16px;
+    border-color: transparent;
+    border-radius: 18px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: var(--weight-strong);
+    box-shadow: none;
+  }
+  .app-shell .overview-widget.panel {
+    padding: 18px;
+  }
+  /* The page ends with its quote; the site line stays on wide screens. */
+  .app-shell:has(.overview-workspace) .footer {
+    display: none;
+  }
+
+  .overview-workspace[data-joined="true"] > .overview-heading {
+    margin-bottom: 0;
+    padding-bottom: 8px;
+    border-radius: 0;
+  }
+  .overview-workspace[data-joined="true"] h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .overview-workspace[data-joined="true"] .overview-hero {
+    /* One pixel over the heading, so no seam shows between the two greens. */
+    margin: -1px calc(-1 * var(--gutter)) 0;
+    padding: 11px var(--gutter) 72px;
+    border-radius: 0 0 36px 36px;
+  }
+  .overview-workspace[data-joined="true"] .overview-lead-card {
+    margin-inline: 0;
+  }
 }
-.overview-daily a {
-  display: inline-block;
-  padding-block: 4px;
-  color: var(--primary);
-  font-weight: var(--weight-medium);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 639px) {
+  .overview-workspace {
+    --gutter: 20px;
+  }
+}
+.app-shell .overview-workspace dd[data-breaks] {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.overview-book dl,
+.overview-pair > div {
+  min-width: 0;
+  max-width: 100%;
+}
+/* Reading the sum should not stretch the card beside it. */
+.overview-lead:has(> .overview-hero > .figure-reason[open])
+  > .overview-lead-card {
+  align-self: start;
 }

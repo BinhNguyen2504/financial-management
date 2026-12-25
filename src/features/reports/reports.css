@@ -535,7 +535,7 @@
 .reports-empty {
   padding-block: 24px;
 }
-/* Month period: the shared "◂ month year ▸" stepper takes the rest of the row
+/* Month period: the shared "‹ month ›" picker takes the rest of the row
    (its own row on a phone) and keeps its own label sizing. */
 .reports-filters > .month-year-field {
   flex: 1 1 18rem;

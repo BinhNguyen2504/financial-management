@@ -1,5 +1,10 @@
 import { openJarOptions } from "./helpers/jar-options";
-import { selectMonthYear } from "./helpers/month-year";
+import {
+  expectViewedPeriod,
+  selectMonthYear,
+  selectViewedMonth,
+  selectViewedYear,
+} from "./helpers/month-year";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
@@ -381,12 +386,8 @@ test("archives are read-only, export versioned backups and reject old-year repor
     (await command(page, { type: "closeYear", year: year - 1 })).ok(),
   ).toBe(true);
   await page.reload();
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(String(year - 1));
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("12");
+  await selectViewedYear(page, String(year - 1));
+  await selectViewedMonth(page, "12");
   await expect(
     page.getByText(
       `Năm ${year - 1} đã chốt. Bạn có thể xem lịch sử. Sao lưu toàn bộ dữ liệu trong Cài đặt.`,
@@ -496,12 +497,8 @@ test("a foreground refresh at New Year opens January and exits the previous year
   });
   await page.clock.setFixedTime(new Date(`${year + 1}-01-01T00:00:01+07:00`));
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(
-    page.getByRole("combobox", { name: "Năm", exact: true }),
-  ).toHaveValue(String(year + 1));
-  await expect(
-    page.getByRole("combobox", { name: "Tháng", exact: true }),
-  ).toHaveValue("1");
+  await expectViewedPeriod(page, new RegExp(`^${String(year + 1)}-`));
+  await expectViewedPeriod(page, /-01$/);
   await expect(
     page.getByRole("button", { name: "Theo tháng", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");

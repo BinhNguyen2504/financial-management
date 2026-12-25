@@ -8,7 +8,7 @@ import { useUser } from "@/features/profile/user-provider";
 import { CurrentPeriodButton, ViewControls } from "@/components/view-controls";
 import { ActionOptions } from "@/components/action-options";
 import { StatusBadge } from "@/components/status-badge";
-import { MonthYearSelect } from "@/components/month-year-select";
+import { PeriodPicker } from "@/components/period-picker";
 import { ScrollTabs } from "@/components/scroll-tabs";
 import { formatDate } from "@/i18n/format";
 
@@ -203,8 +203,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
           {view && (
             <>
               <div className="savings-toolbar">
-                <MonthYearSelect
-                  stepper
+                <PeriodPicker
                   label={tr("Tháng đang xem")}
                   labelAccessory={
                     <StatusBadge
@@ -228,7 +227,7 @@ function AccountSavings(props: Parameters<typeof useSavingsWorkspace>[0]) {
                       onClick={() => setMonth(today.slice(0, 7))}
                     />
                   )}
-                </MonthYearSelect>
+                </PeriodPicker>
               </div>
               <div className="expense-actions savings-main-actions">
                 {/* The first step stays in view until there is something to

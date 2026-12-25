@@ -157,7 +157,7 @@ async function stationaryPickers(page: Page, requireOverflow = false) {
   if (requireOverflow) expect(overflow).toBe(true);
 }
 
-test("income geometry: direct period selects, whole labels, equal rows and stationary column controls in both languages", async ({
+test("income geometry: one-line month picker, whole labels, equal rows and stationary column controls in both languages", async ({
   page,
 }, info) => {
   test.setTimeout(180000);
@@ -180,23 +180,20 @@ test("income geometry: direct period selects, whole labels, equal rows and stati
         index % 2 ? "water" : "forest",
       );
       const controls = page.locator(".income-workspace .month-year-field");
-      const boxes = await controls
-        .locator("button, select")
-        .evaluateAll((nodes) =>
-          nodes.map((n) => {
-            const r = n.getBoundingClientRect();
-            return {
-              x: r.x,
-              right: r.right,
-              bottom: r.bottom,
-              h: r.height,
-              w: r.width,
-            };
-          }),
-        );
-      // Previous month, month, year, next month on one line.
-      expect(boxes).toHaveLength(4);
-      await expect(controls.getByRole("button")).toHaveCount(2);
+      const boxes = await controls.locator("button").evaluateAll((nodes) =>
+        nodes.map((n) => {
+          const r = n.getBoundingClientRect();
+          return {
+            x: r.x,
+            right: r.right,
+            bottom: r.bottom,
+            h: r.height,
+            w: r.width,
+          };
+        }),
+      );
+      // Previous month, the month in view, next month on one line.
+      expect(boxes).toHaveLength(3);
       for (let i = 1; i < boxes.length; i++) {
         expect(boxes[i].x).toBeGreaterThanOrEqual(boxes[i - 1].right);
         expect(Math.abs(boxes[i].bottom - boxes[0].bottom)).toBeLessThanOrEqual(
@@ -204,26 +201,15 @@ test("income geometry: direct period selects, whole labels, equal rows and stati
         );
       }
       expect(boxes.every((box) => box.h >= 44 && box.w >= 44)).toBe(true);
-      // Geometry alone misses selects whose value has been ellipsized by shared CSS.
-      const textFits = await controls.locator("select").evaluateAll((selects) =>
-        selects.every((element) => {
-          const select = element as HTMLSelectElement;
-          const style = getComputedStyle(select);
-          const canvas = document.createElement("canvas");
-          const context = canvas.getContext("2d")!;
-          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-          const width = context.measureText(
-            select.selectedOptions[0].textContent || "",
-          ).width;
-          return (
-            width <=
-            select.clientWidth -
-              parseFloat(style.paddingLeft) -
-              parseFloat(style.paddingRight) +
-              1
-          );
-        }),
-      );
+      // Geometry alone misses a month whose text has been cut.
+      const textFits = await controls
+        .locator(".period-trigger > span")
+        .evaluate(
+          (text) =>
+            text.scrollWidth <= text.clientWidth + 1 &&
+            text.getClientRects().length === 1 &&
+            text.getBoundingClientRect().height < 40,
+        );
       expect(textFits).toBe(true);
 
       await strip.getByRole("button").first().click();

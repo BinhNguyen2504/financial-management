@@ -1,3 +1,4 @@
+import { selectViewedYear } from "./helpers/month-year";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
@@ -341,9 +342,7 @@ test("expense closed selections, nested classification, brand backup, columns an
   expect(decoded.every(Boolean)).toBe(true);
   // The year list ends next year.
   const nextYear = String(new Date().getFullYear() + 1);
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(nextYear);
+  await selectViewedYear(page, nextYear);
   await expect(page.locator("main")).toContainText(
     `Năm ${nextYear} chưa có dữ liệu`,
   );

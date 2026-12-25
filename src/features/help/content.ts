@@ -52,7 +52,7 @@ function article(
 export const articles: HelpArticles = {
   overview: article(
     [
-      "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Mục tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.",
+      "Trả lời câu hỏi tháng này các hũ còn bao nhiêu để chi, rồi tóm tắt Thu nhập, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu. Bảy thẻ hiện sẵn; bạn có thể chọn trong 11 loại thẻ thông tin.",
     ],
     [
       "Đọc kỳ và tình trạng dữ liệu trước khi đọc số tiền. Thu nhập và Chi tiêu thuộc tháng hiện tại; tài sản và quỹ tính đến hôm nay theo giờ Việt Nam.",
@@ -85,7 +85,7 @@ export const articles: HelpArticles = {
         "Đọc bức tranh tháng",
         "Khi cần nhìn nhanh toàn bộ ứng dụng.",
         [
-          "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; chọn Xem để mở đúng trang.",
+          "Đọc số Còn tiêu được ở thẻ đầu tiên; bấm Vì sao ra số này để xem từng phần cộng trừ. Thẻ Cần chú ý gọi tên từng hũ vượt mức hoặc sắp hết kèm số tiền; bấm vào dòng đó để mở đúng trang.",
           "Mở chức năng tương ứng để đối chiếu, nhập liệu hoặc cập nhật định giá.",
         ],
         "Kết quả: Các thẻ thông tin dùng dữ liệu thực đã ghi, không tự tạo giao dịch.",
@@ -128,7 +128,7 @@ export const articles: HelpArticles = {
     ],
     [
       "Tổng quan không cộng các chức năng thành tài sản ròng hoặc tính tiền còn có thể chi. Quỹ an toàn có thể đã gồm tiền lấy từ Tiết kiệm, nên không cộng hai số này.",
-      "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở đầu trang. Lượt đọc lưu theo tab, ngoài backup tài chính.",
+      "Một chút bình yên có 200 lời nhắn Việt/Anh, mỗi câu tối đa 35 từ. Câu đổi khi chuyển trang hoặc tải lại; đổi ngôn ngữ chỉ đổi bản dịch. Bật thẻ thông tin để đặt lời nhắn trong lưới Tổng quan, tắt thẻ thông tin để hiện ở cuối trang. Lượt đọc lưu theo tab, ngoài backup tài chính.",
       "Lỗi một nguồn không làm mất thẻ thông tin khác. Số liệu lần tải trước được ghi nhãn khi cập nhật thất bại. Bố cục xung đột cần tải bản mới, không tự ghi đè.",
     ],
   ),
@@ -229,7 +229,7 @@ export const articles: HelpArticles = {
         "Biết mỗi ngày còn được tiêu bao nhiêu",
         "Khi muốn tiêu vừa đủ đến cuối tháng.",
         [
-          "Ở thẻ Chi tiêu của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.",
+          "Ở thẻ Cần chú ý của Tổng quan, bấm Chọn hũ cố định và đánh dấu các hũ như tiền nhà, điện, internet.",
           "Đọc số Còn được tiêu mỗi ngày: tiền còn tiêu được trong các hũ không cố định, chia đều cho số ngày đến hết tháng.",
         ],
         "Kết quả: có một mức tiêu tham khảo cho hôm nay. Số này đổi theo từng khoản bạn ghi và không phải giới hạn bắt buộc.",

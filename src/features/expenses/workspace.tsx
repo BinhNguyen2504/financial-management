@@ -10,7 +10,7 @@ import { CurrentPeriodButton } from "@/components/view-controls";
 import { AnimatedDetails } from "@/components/animated-details";
 import { FigureReason } from "@/components/figure-reason";
 import { StatusBadge } from "@/components/status-badge";
-import { MonthYearSelect } from "@/components/month-year-select";
+import { PeriodPicker } from "@/components/period-picker";
 import { ScrollTabs } from "@/components/scroll-tabs";
 import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
@@ -451,8 +451,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               )}
               <div className="expense-toolbar">
                 <div className="expense-filters">
-                  <MonthYearSelect
-                    stepper
+                  <PeriodPicker
                     min={view.book!.start}
                     monthDisabled={(period) => period < view.book!.start}
                     value={`${selectedYear}-${String(month ?? 1).padStart(2, "0")}`}
@@ -486,7 +485,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
                         }}
                       />
                     )}
-                  </MonthYearSelect>
+                  </PeriodPicker>
                 </div>
                 <ScrollTabs
                   className="expense-segment page-tabs"

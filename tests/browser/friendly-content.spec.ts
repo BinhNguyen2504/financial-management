@@ -112,7 +112,7 @@ test("new users get actionable empty states and guidance without financial write
   await page.getByRole("button", { name: "Ẩn phần này", exact: true }).click();
   for (const id of ["income", "expenses", "savings", "investments", "funds"]) {
     const card = page.locator(`[data-widget="${id}"]`);
-    await expect(card.locator(".friendly-empty")).toBeVisible();
+    await expect(card).toContainText("Chưa ");
     await expect(card.locator(".overview-next-step")).toBeVisible();
   }
   await page.getByRole("link", { name: /Mở Thu nhập để ghi nhận/ }).click();

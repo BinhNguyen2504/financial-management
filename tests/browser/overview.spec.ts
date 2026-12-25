@@ -358,7 +358,7 @@ test("all eleven widgets fit small screens, themes, privacy and English without 
     "Overview",
   );
   await expect(page.locator('[data-widget="income"]')).toContainText(
-    "Income this month",
+    "Received in",
   );
   await fits(page);
   await page.emulateMedia({ reducedMotion: "reduce" });

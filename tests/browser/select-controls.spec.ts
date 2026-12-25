@@ -1,3 +1,4 @@
+import { openPeriod } from "./helpers/month-year";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
@@ -451,6 +452,10 @@ test("shared selects keep size and arrows across modules, dialogs and client nav
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
       if (path !== "goals") await openFilters(page);
+      // The years of the month in view are a select inside its panel.
+      const period = page.locator("main .period-trigger");
+      const hasPeriod = (await period.count()) > 0;
+      if (hasPeriod) await openPeriod(page);
       await controlsFit(scope);
       expect(
         await page.evaluate(
@@ -458,6 +463,7 @@ test("shared selects keep size and arrows across modules, dialogs and client nav
         ),
         path,
       ).toBeLessThanOrEqual(1);
+      if (hasPeriod) await page.keyboard.press("Escape");
     }
     await page.screenshot({
       path: info.outputPath(`${path}-320.png`),

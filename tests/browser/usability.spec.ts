@@ -2,7 +2,13 @@ import { test, expect, type Page, type Locator } from "@playwright/test";
 import { showAllJars } from "./helpers/jar-list";
 import { randomUUID } from "node:crypto";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
-import { selectMonthYear } from "./helpers/month-year";
+import {
+  expectViewedPeriod,
+  openPeriod,
+  selectMonthYear,
+  selectViewedMonth,
+  selectViewedYear,
+} from "./helpers/month-year";
 import postgres from "postgres";
 import {
   buildReviewData,
@@ -332,21 +338,10 @@ test("shared month-year controls retain bounds, form drafts, localization and se
   page,
 }, info) => {
   await login(page);
-  const period = page
-    .locator(
-      ".income-workspace > .expense-toolbar .month-year-field, .income-workspace .expense-toolbar .month-year-field",
-    )
-    .first();
   const oldest = String(new Date().getFullYear() - 10);
-  await period
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(oldest);
-  await period
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("1");
-  await expect(
-    period.getByRole("combobox", { name: /(Năm|Year)$/ }),
-  ).toHaveValue(oldest);
+  await selectViewedYear(page, oldest);
+  await selectViewedMonth(page, 1);
+  await expectViewedPeriod(page, `${oldest}-01`);
   await page
     .getByRole("button", { name: "Thêm khoản thu khác", exact: true })
     .click();
@@ -376,32 +371,20 @@ test("shared month-year controls retain bounds, form drafts, localization and se
     await expect(controls).toBeVisible();
     for (const width of [320, 390, 768, 959, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const boxes = await controls.locator("select").evaluateAll((elements) =>
+      const boxes = await controls.locator("button").evaluateAll((elements) =>
         elements.map((e) => {
-          // The one-line viewer sizes each select to its value, so check
-          // that the value is whole rather than a fixed width.
-          const select = e as HTMLSelectElement;
-          const style = getComputedStyle(select);
-          const context = document.createElement("canvas").getContext("2d")!;
-          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-          return {
-            fits:
-              context.measureText(select.selectedOptions[0].textContent || "")
-                .width <=
-              select.clientWidth -
-                parseFloat(style.paddingLeft) -
-                parseFloat(style.paddingRight) +
-                1,
-            y: e.getBoundingClientRect().y,
-          };
+          const r = e.getBoundingClientRect();
+          return { y: r.y, whole: e.scrollWidth <= e.clientWidth + 1 };
         }),
       );
-      expect(boxes).toHaveLength(2);
-      for (const box of boxes) expect(box.fits, `${route}/${width}`).toBe(true);
-      expect(
-        Math.abs(boxes[0].y - boxes[1].y),
-        `${route}/${width}`,
-      ).toBeLessThanOrEqual(1);
+      expect(boxes).toHaveLength(3);
+      for (const box of boxes) {
+        expect(box.whole, `${route}/${width}`).toBe(true);
+        expect(
+          Math.abs(box.y - boxes[0].y),
+          `${route}/${width}`,
+        ).toBeLessThanOrEqual(1);
+      }
       if (width === 768)
         await page.screenshot({
           path: info.outputPath(`${route}-period-tablet.png`),
@@ -416,25 +399,29 @@ test("shared month-year controls retain bounds, form drafts, localization and se
   const today = (await (await page.request.get("/api/v1/savings")).json())
     .today as string;
   const currentMonth = Number(today.slice(5, 7));
+  await expect(viewing.locator(".period-trigger")).toBeVisible();
+  await expectViewedPeriod(page, today.slice(0, 7));
+  // Savings cannot be viewed ahead of today.
   await expect(
-    viewing.getByRole("combobox", { name: /(Năm|Year)$/ }),
-  ).toHaveValue(today.slice(0, 4));
+    viewing.getByRole("button", { name: "Tháng sau", exact: true }),
+  ).toBeDisabled();
   if (currentMonth < 12)
     await expect(
-      viewing.locator(`option[value="${currentMonth + 1}"]`).last(),
-    ).toHaveAttribute("disabled", "");
+      (await openPeriod(page))
+        .locator(".period-months button")
+        .nth(currentMonth),
+    ).toBeDisabled();
   await page.goto("/settings");
   await page.getByRole("radio", { name: "English", exact: true }).check();
   await page.goto("/income");
+  const months = await openPeriod(page);
   await expect(
-    page.getByRole("combobox", { name: "Year", exact: true }),
+    months.getByRole("combobox", { name: "Year", exact: true }),
   ).toBeVisible();
-  await expect(
-    page
-      .getByRole("combobox", { name: "Month", exact: true })
-      .locator('option[value="1"]'),
-    // The one-line month viewer uses short English names to fit 320px.
-  ).toHaveText("Jan");
+  // Short English names keep three months on a line at 320px.
+  await expect(months.locator(".period-months button").first()).toHaveText(
+    "Jan",
+  );
 });
 
 test("responsive type roles and plain-language failures cover every application route", async ({

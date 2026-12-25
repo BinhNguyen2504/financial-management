@@ -101,7 +101,10 @@ test("with a full account, buttons keep apart and nothing is cut off or pushes t
       }
       const found = await page.evaluate(() => {
         const visible = (e: Element) =>
-          e.checkVisibility() && !e.closest(".sr-only");
+          e.checkVisibility() &&
+          !e.closest(".sr-only") &&
+          // Kept for screen readers only, such as the Overview title on phones.
+          getComputedStyle(e).clipPath !== "inset(50%)";
         const name = (e: Element) =>
           `${e.getAttribute("aria-label") ?? e.textContent?.trim()}`.slice(
             0,

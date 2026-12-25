@@ -27,7 +27,7 @@ const WEEKDAYS_EN = [
   "Saturday",
 ];
 
-/** Text for the three parts, kept apart so a narrow card breaks between them. */
+/** Text for the three parts, kept apart so a narrow line breaks between them. */
 export function dateLineParts(moment: VietnamMoment, locale: Locale) {
   const [year, month, day] = moment.date.split("-");
   const { lunar } = moment;
@@ -86,16 +86,20 @@ export function DateLine({ locale }: { locale: Locale }) {
     serverMinute,
   );
   if (minute === null)
-    return (
-      <p className="daily-note-date" data-pending="true" aria-hidden="true" />
-    );
+    return <p className="today-line" data-pending="true" aria-hidden="true" />;
   const moment = vietnamMoment(new Date(minute * 60_000));
   const parts = dateLineParts(moment, locale);
   return (
-    <p className="daily-note-date">
+    <p className="today-line">
       <time dateTime={moment.date}>{parts.solar}</time>
-      <span className="daily-note-date-lunar">{parts.lunar}</span>
-      <time dateTime={`${moment.date}T${moment.time}+07:00`}>{parts.time}</time>
+      <span className="today-line-lunar">{parts.lunar}</span>
+      <time dateTime={`${moment.date}T${moment.time}+07:00`}>
+        {moment.time}
+        {/* Phones keep only the hour in view. */}
+        <span className="today-line-zone">
+          {parts.time.slice(moment.time.length)}
+        </span>
+      </time>
     </p>
   );
 }

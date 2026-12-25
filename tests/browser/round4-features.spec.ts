@@ -29,14 +29,14 @@ async function command(page: Page, module: string, action: unknown) {
   expect(r.ok(), await r.text()).toBe(true);
 }
 
-test("Overview quote shows Vietnam date, lunar date and time, and turns the minute", async ({
+test("Overview shows Vietnam date, lunar date and time, and turns the minute", async ({
   page,
 }) => {
   await login(page, "/overview");
   // 23:59 on 16/02/2026 in Vietnam; the next minute is Tết Bính Ngọ.
   await page.clock.install({ time: new Date("2026-02-16T16:59:10Z") });
   await page.goto("/overview");
-  const line = page.locator(".daily-note-date");
+  const line = page.locator(".today-line");
   await expect(line).toContainText("Thứ Hai, 16/02/2026");
   await expect(line).toContainText("năm Ất Tỵ");
   await expect(line).toContainText("23:59 giờ Việt Nam");
@@ -49,9 +49,9 @@ test("Overview quote shows Vietnam date, lunar date and time, and turns the minu
   await expect(line).toContainText("Thứ Ba, 17/02/2026");
   await expect(line).toContainText("Âm lịch 1/1 năm Bính Ngọ");
   await expect(line).toContainText("00:00 giờ Việt Nam");
-  // Other pages keep the plain quote.
+  // Other pages keep the plain quote, without a date.
   await page.goto("/budgets");
-  await expect(page.locator(".daily-note-date")).toHaveCount(0);
+  await expect(page.locator(".today-line")).toHaveCount(0);
 });
 
 test("Help search finds every guide without accents, from Ctrl+K or the panel", async ({

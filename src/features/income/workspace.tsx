@@ -6,7 +6,7 @@ import { useUser } from "@/features/profile/user-provider";
 import { CurrentPeriodButton, ViewControls } from "@/components/view-controls";
 import { generationOf } from "@/lib/data-generation";
 import { StatusBadge } from "@/components/status-badge";
-import { MonthYearSelect } from "@/components/month-year-select";
+import { PeriodPicker } from "@/components/period-picker";
 import { ScrollTabs } from "@/components/scroll-tabs";
 
 import { Garden } from "@/components/garden";
@@ -261,8 +261,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
           {view && (
             <>
               <div className="expense-toolbar">
-                <MonthYearSelect
-                  stepper
+                <PeriodPicker
                   min={categories.map((c) => c.start).sort()[0]}
                   value={`${year}-${String(month).padStart(2, "0")}`}
                   onChange={(period) => {
@@ -278,7 +277,7 @@ function AccountIncome(props: Parameters<typeof useIncomeWorkspace>[0]) {
                       }}
                     />
                   )}
-                </MonthYearSelect>
+                </PeriodPicker>
                 <div className="expense-actions">
                   {!categories.length && (
                     <button

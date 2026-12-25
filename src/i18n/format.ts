@@ -141,3 +141,25 @@ export function parseDecimal(
   if (!new RegExp(`^\\d{0,${precision}}$`).test(parts[1])) return null;
   return `${whole}.${parts[1]}`;
 }
+
+/** The month alone, for text that already sits in one year. */
+export function formatMonthOnly(value: string, locale: Locale = "vi") {
+  const month = Number(value.slice(5, 7));
+  return locale === "vi"
+    ? `tháng ${month}`
+    : new Intl.DateTimeFormat("en-GB", {
+        month: "long",
+        timeZone: "UTC",
+      }).format(new Date(Date.UTC(2000, month - 1, 1)));
+}
+
+/** "Tháng 3" / "Mar", for the twelve buttons of a month picker. */
+export function formatMonthShort(value: string, locale: Locale = "vi") {
+  const month = Number(value.slice(5, 7));
+  return locale === "vi"
+    ? `Tháng ${month}`
+    : new Intl.DateTimeFormat("en-GB", {
+        month: "short",
+        timeZone: "UTC",
+      }).format(new Date(Date.UTC(2000, month - 1, 1)));
+}

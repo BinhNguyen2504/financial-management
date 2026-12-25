@@ -20,8 +20,6 @@ export const common = {
 
   "Theo dõi tiền đã thu, đã chi và các khoản bạn đang tích lũy.":
     "Track money received, spending and the savings you are building.",
-  "Các sổ có thể theo dõi cùng một khoản tiền. Vì vậy, các số ở đây được trình bày riêng, không cộng thành tổng tài sản.":
-    "Books may track the same money. These figures are shown separately rather than added into total assets.",
   "Quỹ ghi lại tiền bạn đã dành riêng; ứng dụng không tự chuyển tiền. Theo dõi kế hoạch mua sắm và cuộc sống ở Mục tiêu.":
     "Funds record money you have set aside; the app does not move money. Track purchases and life plans in Goals.",
   "Biết bạn đã chuẩn bị được bao nhiêu cho điều muốn đạt.":

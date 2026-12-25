@@ -1,4 +1,9 @@
-import { selectMonthYear } from "./helpers/month-year";
+import {
+  expectViewedPeriod,
+  selectMonthYear,
+  selectViewedMonth,
+  selectViewedYear,
+} from "./helpers/month-year";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -58,15 +63,9 @@ async function confirmPreview(page: Page) {
   await expect(page.getByRole("dialog")).toBeHidden();
 }
 async function selectHistory(page: Page) {
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(String(history));
-  await expect(
-    page.getByRole("combobox", { name: "Năm", exact: true }),
-  ).toHaveValue(String(history));
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("1");
+  await selectViewedYear(page, String(history));
+  await expectViewedPeriod(page, new RegExp(`^${String(history)}-`));
+  await selectViewedMonth(page, "1");
 }
 async function addCategory(page: Page, name = "Lương thử nghiệm") {
   await page
@@ -195,9 +194,7 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
   await expect(
     page.getByRole("heading", { name: "Lương thử nghiệm", exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("2");
+  await selectViewedMonth(page, "2");
   await expect(
     page.getByRole("heading", { name: "Lương mới", exact: true }),
   ).toBeVisible();
@@ -213,15 +210,11 @@ test("income CRUD, effective history, reports, CSV and responsive themes", async
   await page
     .getByRole("button", { name: "Nhập thu nhập", exact: true })
     .click();
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("3");
+  await selectViewedMonth(page, "3");
   await expect(
     page.getByRole("button", { name: "Nhập Lương mới", exact: true }),
   ).toHaveCount(0);
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("1");
+  await selectViewedMonth(page, "1");
   await page
     .getByRole("button", { name: "Xóa số thu Lương thử nghiệm", exact: true })
     .click();
@@ -399,34 +392,20 @@ test("income rollover shows empty next-year months and future is read-only", asy
     ).ok(),
   ).toBe(true);
   await page.reload();
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(String(history));
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("12");
+  await selectViewedYear(page, String(history));
+  await selectViewedMonth(page, "12");
   await expect(page.locator(".income-summary")).toContainText("100 ₫");
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(String(year));
-  await page
-    .getByRole("combobox", { name: "Tháng", exact: true })
-    .selectOption("1");
-  await expect(
-    page.getByRole("combobox", { name: "Năm", exact: true }),
-  ).toHaveValue(String(year));
-  await expect(
-    page.getByRole("combobox", { name: "Tháng", exact: true }),
-  ).toHaveValue("1");
+  await selectViewedYear(page, String(year));
+  await selectViewedMonth(page, "1");
+  await expectViewedPeriod(page, new RegExp(`^${String(year)}-`));
+  await expectViewedPeriod(page, /-01$/);
   await expect(
     page.getByRole("button", { name: "Nhập Qua năm", exact: true }),
   ).toBeVisible();
   expect(
     (await view(page)).rows.find((r) => r.month === `${year}-01`)!.amount,
   ).toBeNull();
-  await page
-    .getByRole("combobox", { name: "Năm", exact: true })
-    .selectOption(String(year + 1));
+  await selectViewedYear(page, String(year + 1));
   await expect(
     page.getByRole("button", { name: "Nhập Qua năm", exact: true }),
   ).toBeDisabled();
@@ -802,13 +781,11 @@ test("duplicate source names are rejected, category actions show text with icons
     exact: true,
   });
   await expect(current).toBeVisible();
-  const selects = await field.locator("select").last().boundingBox();
+  const selects = await field.locator(".period-trigger").boundingBox();
   const target = await current.boundingBox();
   expect(target!.y).toBeGreaterThanOrEqual(selects!.y + selects!.height - 1);
   expect(target!.y - (selects!.y + selects!.height)).toBeLessThan(24);
   await current.click();
   await expect(current).toBeHidden();
-  await expect(
-    page.getByRole("combobox", { name: "Năm", exact: true }),
-  ).toHaveValue(String(year));
+  await expectViewedPeriod(page, new RegExp(`^${String(year)}-`));
 });
