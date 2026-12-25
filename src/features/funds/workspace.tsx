@@ -28,6 +28,7 @@ import { useFundsWorkspace } from "./use-funds-workspace";
 import { formatDecimal } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
 import { MoneyFigure } from "@/components/privacy";
+import { ActionOptions } from "@/components/action-options";
 import "@/components/main-figures.css";
 
 export function FundsWorkspace() {
@@ -73,18 +74,20 @@ export function FundsWorkspace() {
             >
               {tr("Ghi giao dịch")}
             </button>
-            <button
-              className="expense-secondary"
-              onClick={() => setDetail("locations")}
-            >
-              {tr("Nơi giữ tiền")}
-            </button>
-            <button
-              className="expense-secondary"
-              onClick={() => setEditor({ type: "configure" })}
-            >
-              {tr("Điều chỉnh mục tiêu")}
-            </button>
+            <ActionOptions>
+              <button
+                className="expense-secondary"
+                onClick={() => setDetail("locations")}
+              >
+                {tr("Nơi giữ tiền")}
+              </button>
+              <button
+                className="expense-secondary"
+                onClick={() => setEditor({ type: "configure" })}
+              >
+                {tr("Điều chỉnh mục tiêu")}
+              </button>
+            </ActionOptions>
           </div>
         )}
       </header>

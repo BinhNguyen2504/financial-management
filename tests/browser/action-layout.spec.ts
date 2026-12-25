@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
@@ -435,7 +436,7 @@ test("shared actions remain spaced across populated application pages and dialog
               ? "Điều chỉnh mục tiêu"
               : null;
     if (opener) {
-      const trigger = page.getByRole("button", { name: opener, exact: true });
+      const trigger = await workspaceAction(page, opener);
       await trigger.click();
       await separated(page.locator(".dialog-footer-actions").last(), 12);
       await page.keyboard.press("Escape");

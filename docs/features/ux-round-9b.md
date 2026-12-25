@@ -24,6 +24,19 @@ Ngày 23/12/2026 áp dụng cho **Tổng quan** và **Chi tiêu**. Người dùn
 - Điện thoại: các số đi kèm là từng hàng, nhãn bên trái và số bên phải, thay cho lưới thẻ.
 - Kiểu dùng chung nằm ở `components/main-figures.css`. Tab Báo cáo của Tiết kiệm và Đầu tư giữ dạng thẻ.
 
+## Đầu trang gọn trên điện thoại — 25/12/2026
+
+Trên điện thoại, giữa tiêu đề và số chính chỉ còn **một hàng nút**: việc hay làm nhất và **Thao tác khác**. Máy tính giữ nguyên các nút.
+
+| Trang       | Trong "Thao tác khác"                                | Số chính bắt đầu ở (rộng 390px) |
+| ----------- | ---------------------------------------------------- | ------------------------------- |
+| Đầu tư      | Thêm khoản đầu tư, Xem tài sản tại ngày khác, Tải lại | 371px → 261px                   |
+| Quỹ an toàn | Nơi giữ tiền, Điều chỉnh mục tiêu                    | 258px → 202px                   |
+| Tiết kiệm   | Đã gom từ trước, không đổi                           | 347px                           |
+
+- Tiết kiệm còn thấp hơn hai trang kia vì có bộ chọn tháng. Bộ này giữ nguyên: các số bên dưới tính theo tháng đang chọn.
+- Đầu tư chưa có khoản nào thì nút chính là **Thêm khoản đầu tư**, như Tiết kiệm.
+
 ## Hình hũ
 
 - Có ở danh sách hũ (điện thoại và máy tính), chi tiết hũ, form Vừa chi và khối số chính của Tổng quan. Biểu tượng của hũ nằm trong hình; riêng 🫙 thì không vẽ thêm.
@@ -67,3 +80,7 @@ Trên cloud (Node 22.24, Linux, Chromium máy tính và mô phỏng iPhone 13, P
 - Bước đăng nhập của kiểm thử nay chờ rời trang đăng nhập. Trước đó vài ca đôi khi gọi dữ liệu khi chưa có phiên, kể cả trên bản chưa sửa.
 
 Giới hạn: bốn trang và nút Ghi mới chưa kiểm trên iPhone thật, Safari, Firefox hay trình đọc màn hình; chưa chạy `test:visual` vì trên cloud không có bộ ảnh cũ để so.
+
+### Bổ sung 25/12/2026: đầu trang gọn trên điện thoại
+
+Cùng môi trường cloud ở trên: lint, architecture (**384 source files / 0 violations**), format, typecheck, **601/601 unit** và build qua. Đã chạy 18 spec trình duyệt có dùng các nút này, ở cấu hình máy tính và mô phỏng iPhone 13; ca hỏng ở lượt đầu đều qua khi chạy lại sau khi sửa kiểm thử (một ca còn theo cách bố trí cũ, các ca khác gọi dữ liệu trước khi đăng nhập xong). `layout-guard` có ca mới: ở 390 và 360px, ba trang chỉ có một hàng nút và số chính nằm trọn trong màn hình đầu. Chưa kiểm trên iPhone thật hay Safari.

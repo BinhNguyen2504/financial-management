@@ -240,6 +240,13 @@
     margin-bottom: 12px;
     gap: 10px;
   }
+  /* Looking back at another date waits in "Thao tác khác" until asked for. */
+  .app-shell .investment-date[data-idle="true"] {
+    display: none;
+  }
+  .app-shell .investment-toolbar .investment-date-ask {
+    display: flex;
+  }
   .app-shell .savings-main-actions {
     margin-bottom: 12px;
     gap: 8px;

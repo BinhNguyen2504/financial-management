@@ -13,7 +13,7 @@ async function setup(page: Page) {
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/investments$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/investments");
   const response = await page.request.post("/api/v1/investments/commands", {
     headers: { origin: process.env.TEST_BASE_URL! },
     data: {
@@ -32,7 +32,7 @@ async function setup(page: Page) {
   expect(response.ok(), await response.text()).toBe(true);
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),
+    page.getByRole("button", { name: "Ghi giao dịch", exact: true }),
   ).toBeEnabled();
 }
 

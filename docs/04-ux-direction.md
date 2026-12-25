@@ -511,3 +511,4 @@ Chi tiết và giới hạn ở [đợt 9, phần B](features/ux-round-9b.md).
 
 - **Khối số chính ở cả sáu trang.** Tiết kiệm, Đầu tư, Quỹ và Mục tiêu dùng chung `main-figures`. Trang không có tổng hợp lệ (Mục tiêu) thì nêu một mục quan trọng nhất, không cộng các mục lại.
 - **Ghi nhanh không rời trang.** Việc ghi trong vài giây mở trên trang đang xem; chỉ chuyển trang khi việc đó cần cả trang.
+- **Một hàng nút trên điện thoại.** Đầu Tiết kiệm, Đầu tư và Quỹ chỉ có việc hay làm nhất và "Thao tác khác", để số chính nằm cao.

@@ -162,3 +162,7 @@ Hệ số `"0"` của `rainy_day`/`sinking` nghĩa là chưa dùng quỹ đó (m
 ## Khối số chính — 25/12/2026
 
 "Tổng dự phòng" là khối nền đậm; ba số còn lại nằm cạnh (máy tính) hoặc thành từng hàng (điện thoại). Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).
+
+## Một hàng nút trên điện thoại — 25/12/2026
+
+Trên điện thoại, **Nơi giữ tiền** và **Điều chỉnh mục tiêu** nằm trong **Thao tác khác**, cạnh **Ghi giao dịch**. Máy tính giữ nguyên ba nút ([đợt 9, phần B](ux-round-9b.md#đầu-trang-gọn-trên-điện-thoại--25122026)).

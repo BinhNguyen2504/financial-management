@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { vietnamClock } from "../../src/domain/expenses/engine";
@@ -16,7 +17,7 @@ async function login(page: Page) {
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/funds$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/funds");
   await expect(
     page.getByRole("button", { name: "Bắt đầu xây quỹ" }),
   ).toBeVisible();
@@ -770,7 +771,7 @@ test("locations archive only at zero; canceled entries remain in history and lis
   page,
 }) => {
   const s = await setup(page);
-  await page.getByRole("button", { name: "Nơi giữ tiền", exact: true }).click();
+  await (await workspaceAction(page, "Nơi giữ tiền")).click();
   await page
     .getByRole("button", { name: "Thêm nơi giữ tiền", exact: true })
     .click();
@@ -809,7 +810,7 @@ test("locations archive only at zero; canceled entries remain in history and lis
   await save(page);
   await expect(page.locator(".fund-pagination")).toContainText("20 giao dịch");
   expect((await view(page)).book?.revisions).toHaveLength(22);
-  await page.getByRole("button", { name: "Nơi giữ tiền", exact: true }).click();
+  await (await workspaceAction(page, "Nơi giữ tiền")).click();
   await page
     .getByRole("button", { name: "Sửa Ngân hàng", exact: true })
     .click();

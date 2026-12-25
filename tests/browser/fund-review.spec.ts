@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
@@ -74,9 +75,7 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
   await expect(living.locator(".fund-living-amount")).toContainText(
     "6.000.000",
   );
-  await page
-    .getByRole("button", { name: "Điều chỉnh mục tiêu", exact: true })
-    .click();
+  await (await workspaceAction(page, "Điều chỉnh mục tiêu")).click();
   const configure = page.getByRole("dialog");
   const sourceToggle = configure.getByRole("checkbox", {
     name: "Cập nhật mức sinh hoạt từ Chi tiêu hiện tại",
@@ -201,7 +200,7 @@ test("synthetic Fund review renders garden, pagination, archived locations, hist
     fullPage: true,
   });
   await page.getByRole("button", { name: "Đóng", exact: true }).click();
-  await page.getByRole("button", { name: "Nơi giữ tiền", exact: true }).click();
+  await (await workspaceAction(page, "Nơi giữ tiền")).click();
   await expect(page.getByRole("dialog")).toContainText("VIB · đã đối soát");
   await expect(page.getByRole("dialog")).toContainText("Timo · chờ bổ sung");
   await page.getByRole("button", { name: "Đóng", exact: true }).click();

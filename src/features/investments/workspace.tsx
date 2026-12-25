@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
 import { FilterOptions } from "@/components/filter-options";
@@ -57,6 +57,9 @@ function AccountInvestment(
   // Back to today closes the date line; focus returns to its summary instead
   // of falling to the page when the reset button goes away.
   const dateSummary = useRef<HTMLElement>(null);
+  const dateLine = useRef<HTMLDetailsElement>(null);
+  /** On phones the date line waits in the options until it is asked for. */
+  const [dateAsked, setDateAsked] = useState(false);
   const {
     setDetails,
     tr,
@@ -260,6 +263,16 @@ function AccountInvestment(
       </article>
     );
   }
+  const empty = !!view && !categories.length;
+  const createButton = (
+    <button
+      className={empty ? "expense-primary" : "expense-secondary"}
+      disabled={!view || loading}
+      onClick={() => open({ type: "create" })}
+    >
+      {tr("Thêm khoản đầu tư")}
+    </button>
+  );
   return (
     <div
       className="investment-workspace"
@@ -294,7 +307,9 @@ function AccountInvestment(
             {/* Looking back is an advanced view: one quiet line until used,
                 and it says so plainly while a past date is shown. */}
             <details
+              ref={dateLine}
               className="investment-date"
+              data-idle={!dateAsked && date === initialToday}
               open={date !== initialToday ? true : undefined}
             >
               <summary ref={dateSummary}>
@@ -320,6 +335,7 @@ function AccountInvestment(
                   <CurrentPeriodButton
                     onClick={() => {
                       setDate(initialToday);
+                      setDateAsked(true);
                       requestAnimationFrame(() => dateSummary.current?.focus());
                     }}
                   />
@@ -327,22 +343,37 @@ function AccountInvestment(
               </div>
             </details>
             <div className="expense-actions">
-              <button
-                className="expense-primary"
-                disabled={!view || loading}
-                onClick={() => open({ type: "transaction" })}
-              >
-                {tr("Ghi giao dịch")}
-              </button>
-              <button
-                className="expense-secondary"
-                disabled={!view || loading}
-                onClick={() => open({ type: "create" })}
-              >
-                {tr("Thêm khoản đầu tư")}
-              </button>
+              {/* As in Savings: the first step stays in view until there is
+                  something to record against, then moves into the options. */}
+              {empty ? (
+                createButton
+              ) : (
+                <button
+                  className="expense-primary"
+                  disabled={!view || loading}
+                  onClick={() => open({ type: "transaction" })}
+                >
+                  {tr("Ghi giao dịch")}
+                </button>
+              )}
               <ActionOptions>
-                {" "}
+                {!empty && createButton}
+                {!dateAsked && date === initialToday && (
+                  <button
+                    className="expense-secondary investment-date-ask"
+                    onClick={() => {
+                      setDateAsked(true);
+                      requestAnimationFrame(() => {
+                        const line = dateLine.current;
+                        if (!line) return;
+                        line.open = true;
+                        line.querySelector("input")?.focus();
+                      });
+                    }}
+                  >
+                    {tr("Xem tài sản tại ngày khác")}
+                  </button>
+                )}
                 <button
                   className="expense-secondary"
                   disabled={loading}

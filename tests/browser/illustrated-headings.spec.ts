@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
@@ -39,7 +40,7 @@ test("financial headings balance illustrations, copy and controls across themes 
     await route.fulfill({ response });
   });
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/settings");
   await expect(
     page.getByRole("radio", { name: "Khu vườn — Xanh lục", exact: true }),
   ).toBeVisible();
@@ -158,7 +159,7 @@ test("financial headings balance illustrations, copy and controls across themes 
         ),
       ).toBe(true);
       for (const control of await header
-        .locator(".heading-actions button")
+        .locator(".heading-actions button:not(.action-options-trigger)")
         .all()) {
         await expect(control).toBeVisible();
         const box = (await control.boundingBox())!;
@@ -185,12 +186,12 @@ test("financial headings balance illustrations, copy and controls across themes 
     await expect(help).toBeVisible();
     await help.getByRole("button", { name: "Đóng", exact: true }).click();
     if (path === "budgets" || path === "funds") {
-      await header
-        .getByRole("button", {
-          name: path === "budgets" ? "Phân loại" : "Điều chỉnh mục tiêu",
-          exact: true,
-        })
-        .click();
+      await (
+        await workspaceAction(
+          page,
+          path === "budgets" ? "Phân loại" : "Điều chỉnh mục tiêu",
+        )
+      ).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await dialog.getByRole("button", { name: "Đóng", exact: true }).click();

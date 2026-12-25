@@ -35,7 +35,7 @@ async function setup(page: Page) {
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/investments$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/investments");
   const ids = { asset: randomUUID(), cash: randomUUID(), other: randomUUID() };
   for (const [key, id] of Object.entries(ids)) {
     const v = await (await page.request.get("/api/v1/investments")).json();

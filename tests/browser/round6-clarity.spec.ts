@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
@@ -10,13 +11,13 @@ async function login(page: Page, path: string) {
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await expect(page).toHaveURL((url) => url.pathname === path);
   await expect(page.locator(".privacy-toggle")).toBeEnabled();
 }
 
 test("Investments opens with three numbers; cost, value and past dates wait one tap away", async ({
   page,
-}) => {
+}, info) => {
   await login(page, "/investments");
   const cards = page.locator(".investment-summary > .metric");
   await expect(cards).toHaveCount(3);
@@ -32,7 +33,12 @@ test("Investments opens with three numbers; cost, value and past dates wait one 
   const date = page.locator(".investment-date");
   await expect(date.locator("summary")).toHaveText("Xem tài sản tại ngày khác");
   await expect(date.locator('input[type="date"]')).toBeHidden();
-  await date.locator("summary").click();
+  if (info.project.name === "mobile") {
+    // On phones the line waits in the options and opens ready to use.
+    await expect(date).toBeHidden();
+    await (await workspaceAction(page, "Xem tài sản tại ngày khác")).click();
+    await expect(date.locator('input[type="date"]')).toBeFocused();
+  } else await date.locator("summary").click();
   await date.locator('input[type="date"]').fill("2026-01-15");
   await expect(date.locator("summary")).toHaveText(
     "Đang xem tài sản ngày 15/01/2026",

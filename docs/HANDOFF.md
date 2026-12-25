@@ -2,13 +2,14 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 07:30 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 08:30 (giờ Việt Nam).
 
 ## Đang ở đâu
 
 - **UX đợt 9, phần A:** đã lên `main`. [Chi tiết](features/ux-round-9.md)
 - **UX đợt 9, phần B** (khối số chính, hình hũ vơi dần): chủ dự án đã xem Tổng quan, Chi tiêu và form Ghi trên iPhone và đồng ý. Ngày 25/12/2026 làm tiếp Tiết kiệm, Đầu tư, Quỹ và Mục tiêu. [Chi tiết](features/ux-round-9b.md)
 - **Nút Ghi mở form ngay trên trang đang xem**, không chuyển sang Chi tiêu (yêu cầu của chủ dự án, 25/12/2026). [Chi tiết](features/ux-round-9.md)
+- **Đầu trang trên điện thoại (25/12/2026):** Đầu tư và Quỹ còn một hàng nút; Tiết kiệm đã gọn từ trước. [Chi tiết](features/ux-round-9b.md)
 - **Clip giới thiệu: còn đang sửa, chỉ làm trên máy của chủ dự án.** Phiên cloud không sửa `marketing/promo-video`. Mã đã gộp vào `main` ([kịch bản](marketing/clip-gioi-thieu.md)); khóa giọng đọc, video và âm thanh đã dựng không có trên GitHub.
 - **Cấu hình Claude cho Opus 5.6 (25/12/2026):** `CLAUDE.md` có mục mức kiểm tra; skill `check` và `ui-verify` chạy được cả trên cloud (không có `nvm`) và chỉ kiểm phần bị ảnh hưởng; sáu skill thiết kế không dùng đã ẩn khỏi Claude. Xem [cấu hình cho agent](11-source-maintenance.md).
 - **CI và đồng bộ hai nơi:** commit chỉ đổi tài liệu không chạy bộ trình duyệt; bộ này chia sáu phần song song. Xem [cách CI chọn việc](11-source-maintenance.md).
@@ -16,11 +17,12 @@ Cập nhật: 25/12/2026, 07:30 (giờ Việt Nam).
 ## Đang chờ chủ dự án
 
 - Xem Tiết kiệm, Đầu tư, Quỹ, Mục tiêu và nút Ghi từ một trang bất kỳ trên iPhone.
+- Quyết định: có cho "Vừa nhận tiền" và "Để dành" trong form Ghi mở ngay tại chỗ không. Hiện hai tab này chuyển sang Thu nhập và Tiết kiệm. Claude đề xuất làm.
 - Trả lời: có thay các tên thật trong dữ liệu mẫu (`scripts/lib/review-data.mjs`, vài spec và `docs/10-sample-data.md`) bằng tên chung không.
 
 ## Việc tiếp theo
 
-1. Chưa duyệt, đã đề xuất: dọn đầu trang trên điện thoại ở Tiết kiệm, Đầu tư, Quỹ; thống nhất biểu tượng, tranh minh họa, bo góc và khoảng cách.
+1. Chưa duyệt, đã đề xuất: hai tab của form Ghi mở tại chỗ (xem trên); thống nhất biểu tượng, tranh minh họa, bo góc và khoảng cách.
 2. Trước khi mời người khác dùng thử: trang nói rõ dữ liệu lưu ở đâu, ai xem được, cách xóa tài khoản.
 
 ## Nhánh đang mở

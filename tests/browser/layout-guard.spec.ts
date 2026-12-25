@@ -194,6 +194,40 @@ test("the main number of a page stays readable in every theme, light and dark", 
   }
 });
 
+test("on phones one row of buttons stands between the title and the main number", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "Phones only.");
+  await openReviewAccount(page);
+  for (const [path, inMenu] of [
+    ["/savings", "Thêm khoản tiết kiệm"],
+    ["/investments", "Thêm khoản đầu tư"],
+    ["/funds", "Điều chỉnh mục tiêu"],
+  ]) {
+    await page.goto(path);
+    const more = page.getByRole("button", { name: "Thao tác khác" });
+    const figures = page.locator(".main-figures");
+    await expect(figures).toBeVisible();
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 664 });
+      const record = page
+        .getByRole("button", { name: "Ghi giao dịch", exact: true })
+        .first();
+      const row = (await record.boundingBox())!;
+      expect((await more.boundingBox())!.y, `${path} ${width}`).toBe(row.y);
+      const option = page.getByRole("button", { name: inMenu, exact: true });
+      await expect(option).toBeHidden();
+      // The whole main number is in view without scrolling.
+      const hero = (await figures.locator("> *").first().boundingBox())!;
+      const bar = (await page.locator(".bottom-nav").boundingBox())!;
+      expect(hero.y + hero.height, `${path} ${width}`).toBeLessThan(bar.y);
+      await more.click();
+      await expect(option).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
+  }
+});
+
 test("Goals leads with the first goal in order that still needs money, never a sum", async ({
   page,
 }) => {

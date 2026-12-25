@@ -1,3 +1,4 @@
+import { workspaceAction } from "./helpers/workspace-actions";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { investmentClock } from "../../src/domain/investments/engine";
@@ -15,7 +16,7 @@ async function login(page: Page) {
     .getByRole("button", { name: "Gửi mã đăng nhập", exact: true })
     .click();
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
-  await expect(page).toHaveURL(/\/investments$/);
+  await expect(page).toHaveURL((url) => url.pathname === "/investments");
   await expect(
     page.getByRole("button", { name: "Thêm khoản đầu tư", exact: true }),
   ).toBeEnabled();
@@ -60,9 +61,7 @@ async function save(page: Page) {
   await expect(d).toBeHidden();
 }
 async function category(page: Page, name: string, kind = "investment") {
-  await page
-    .getByRole("button", { name: "Thêm khoản đầu tư", exact: true })
-    .click();
+  await (await workspaceAction(page, "Thêm khoản đầu tư")).click();
   await page.getByLabel("Tên khoản đầu tư", { exact: true }).fill(name);
   await page.getByLabel("Ngày bắt đầu", { exact: true }).fill(start);
   await save(page);

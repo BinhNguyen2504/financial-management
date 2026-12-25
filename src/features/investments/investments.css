@@ -45,6 +45,9 @@
   color: var(--text);
   font-weight: var(--weight-medium);
 }
+.investment-toolbar .investment-date-ask {
+  display: none;
+}
 .investment-date[open] > summary {
   color: var(--primary);
 }

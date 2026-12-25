@@ -193,3 +193,7 @@ Nạp tiền, Rút tiền, Chuyển ví và Thêm thao tác ở từng ví hiệ
 ## Khối số chính — 25/12/2026
 
 "Tài sản trong Đầu tư" là khối nền đậm; Lãi/lỗ phần đang giữ và Tiền chờ bỏ thẻ, trên điện thoại thành từng hàng. Số và cách tính không đổi ([đợt 9, phần B](ux-round-9b.md#bốn-trang-còn-lại--25122026)).
+
+## Một hàng nút trên điện thoại — 25/12/2026
+
+Trên điện thoại, đầu trang còn **Ghi giao dịch** và **Thao tác khác**. Menu này chứa Thêm khoản đầu tư, Xem tài sản tại ngày khác và Tải lại. Chọn xem ngày khác thì dòng chọn ngày hiện ra, mở sẵn. Khi chưa có khoản nào, nút chính là **Thêm khoản đầu tư** ở mọi cỡ màn hình, vì chưa có gì để ghi giao dịch ([đợt 9, phần B](ux-round-9b.md#đầu-trang-gọn-trên-điện-thoại--25122026)).
