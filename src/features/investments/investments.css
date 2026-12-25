@@ -730,13 +730,16 @@
 .investment-card-foot {
   flex: 1 0 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
   padding-inline-start: 56px;
 }
+/* With large text the button moves under the figures. */
 .investment-card-foot > dl {
-  flex: 1 1 0;
+  flex: 1 1 6.5rem;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 2px 20px;
@@ -754,8 +757,11 @@
 .investment-card-foot dt {
   color: var(--muted);
 }
+/* A very long amount breaks instead of widening the page. */
 .investment-card-foot dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
@@ -771,7 +777,6 @@
 }
 @container (max-width: 279px) {
   .investment-card-foot {
-    flex-wrap: wrap;
     padding-inline-start: 0;
   }
 }

@@ -333,3 +333,83 @@ test("a jar empties as its money is spent, and shows no level while amounts are 
   await expect(page.locator(".jar-vessel-fill")).toHaveCount(0);
   await expect(page.locator(".overview-hero[data-long]")).toHaveCount(0);
 });
+
+test("a 24-digit amount never widens Income, Savings or Investments", async ({
+  page,
+}) => {
+  await openReviewAccount(page);
+  const amount = "9".repeat(24);
+  const command = async (module: string, action: object) => {
+    const view = await (await page.request.get(`/api/v1/${module}`)).json();
+    const response = await page.request.post(`/api/v1/${module}/commands`, {
+      headers: {
+        origin: process.env.TEST_BASE_URL!,
+        "X-Data-Generation": String(view.dataGeneration ?? 0),
+      },
+      data: {
+        id: randomUUID(),
+        expectedVersion: view.book?.version ?? 0,
+        action,
+      },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+  };
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+  }).format(new Date());
+  const month = today.slice(0, 7);
+  const { book } = await (await page.request.get("/api/v1/income")).json();
+  await command("income", {
+    type: "setMonthly",
+    categoryId: book.categories[0].id,
+    month,
+    amount,
+    note: "",
+  });
+  const saving = randomUUID();
+  await command("savings", {
+    type: "createCategory",
+    id: saving,
+    name: "Số rất lớn",
+    kind: "cash",
+    start: month,
+  });
+  const wallet = randomUUID();
+  await command("investments", {
+    type: "createCategory",
+    id: randomUUID(),
+    walletId: wallet,
+    kind: "investment",
+    name: "Số rất lớn",
+    start: today,
+  });
+  for (const [module, categoryId] of [
+    ["savings", saving],
+    ["investments", wallet],
+  ])
+    await command(module, {
+      type: "postTransaction",
+      transaction: {
+        id: randomUUID(),
+        categoryId,
+        kind: "deposit",
+        date: today,
+        amount,
+      },
+    });
+  for (const path of ["/income", "/savings", "/investments"]) {
+    await page.goto(path);
+    await expect(page.locator(".page-hero")).toContainText(
+      "1.000.000.000.000.000.",
+    );
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      // Not innerWidth: a phone grows it to fit whatever is too wide.
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth), {
+          message: `${path} ${width}`,
+        })
+        .toBeLessThanOrEqual(width + 1);
+    }
+  }
+});

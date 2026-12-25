@@ -7,6 +7,7 @@
 - Runner trình duyệt và SEO nay build bằng Turbopack như bản đang chạy. Bộ trình duyệt đầy đủ trên bản trước thay đổi này (commit `31fb4a1`), build kiểu mới: 701 ca qua, 15 bỏ qua, không ca nào hỏng.
 - Bản mới: chạy các spec chạm tới ba trang. Phần lớn ca hỏng do còn trỏ vào khối cũ, đã cập nhật, không xóa ca nào. Hai lỗi thật tìm ra và đã sửa: bản tiếng Anh của Đầu tư tràn ngang 21px ở 375–390px; hàng nút xuống hai dòng ở 360px. CI chạy trọn bộ trước khi lên `main`.
 - Xem lại bằng mắt ở 360px, tiếng Anh, ba chủ đề và chế độ ẩn số tiền: tìm thêm hai lỗi và đã sửa. Mở "Thao tác khác" làm thẻ trắng đè lên thanh điều hướng dưới; nay menu tự cuộn cho đủ phía trên thanh, và `layout-guard` kiểm điều này. Hai nút tiếng Anh xuống hai hàng ở 360px; nay một hàng (320px vẫn hai hàng).
+- CI trên nhánh (commit `ae62b03`) có 7 ca hỏng, tìm thêm hai lỗi thật ở hàng "Vốn / Tiền chờ" của Đầu tư và đã sửa: số 24 chữ số làm trang tràn ngang và hộp thoại lệch theo; chữ 200% làm tràn 24px. Thêm ca kiểm số 24 chữ số cho cả ba trang. Hai lỗi nhỏ còn lại: chữ ẩn của nút "?" bị tính là ngắt dòng; ca kiểm cuộn đo ở vị trí mà tab ngắn hơn không có.
 - So chức năng bản cũ và bản mới bằng máy: [bảng so](audits/2026-12-25-feature-parity.md#thu-nhập-tiết-kiệm-đầu-tư--đã-viết-mã-25122026).
 - Giới hạn: chưa thử iPhone thật, Safari hay người dùng thật; chưa mở bản đang chạy.
 

@@ -347,7 +347,12 @@ test("shared report tables and tab keyboard scrolling preserve page and dialog p
           .querySelector<HTMLElement>('[aria-selected="true"]')
           ?.focus({ preventScroll: true }),
       );
+      // Past the tabs, at a height the shorter first tab has as well.
+      await page.evaluate(() =>
+        window.scrollTo({ top: 600, behavior: "instant" }),
+      );
       const y = await page.evaluate(() => scrollY);
+      expect(y).toBe(600);
       await page.keyboard.press("Home");
       await stripsFit(page);
       expect(await page.evaluate(() => scrollY)).toBe(y);
