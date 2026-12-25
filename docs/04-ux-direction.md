@@ -543,13 +543,21 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Việc còn thiếu đứng trước:** nguồn thu chưa nhập, sổ gần đến hạn, giá vàng đã cũ.
 - **Một kiểu tab** cho mọi trang; `Hướng dẫn` trên điện thoại là nút tròn hình cuốn sách.
 
+## Trang giới thiệu mới — 25/12/2026
+
+- **Cùng một sản phẩm với app:** chữ Nunito, màu Khu vườn, hũ có mực nước và khối xanh đầu trang. Thay nhận diện riêng (nền ngà, chữ đen, cam đồng) ở các ghi chú trước.
+- **Cho thử trước khi giải thích:** ngay đầu trang, khách bấm một khoản chi và thấy hũ vơi đi. Không cần tài khoản.
+- **Trên điện thoại, hũ đứng ngay sau nút đăng ký;** các ghi chú xuống dưới hũ.
+- **Phản hồi không làm trang nhảy:** dòng báo dưới hũ giữ chỗ sẵn, và được đọc cho trình đọc màn hình.
+- **Số minh họa khớp nhau** ở mọi chỗ trên trang.
+
 ## Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới — 25/12/2026
 
 - **Số chính trả lời câu hỏi của trang bằng lời thường:** Quỹ an toàn nói đủ sống mấy tháng, Mục tiêu nói mục tiêu ưu tiên nhất đang có bao nhiêu, Báo cáo nói thu hay chi nhiều hơn. Cài đặt không có số nên đầu trang là các lối tắt.
 - **Lựa chọn ít và hay đổi là nút cạnh nhau**, không phải ô chọn: Tháng/Quý/Năm, Sáng/Tối/Theo hệ thống, hai ngôn ngữ, năm chủ đề.
 - **Hai chuỗi số trong một biểu đồ khác nhau cả độ đậm lẫn viền**, để người mù màu và bản in vẫn phân biệt được. Không dùng cặp màu xanh và đỏ.
 - **Phần trăm và số tháng không có số 0 thừa.**
-- **Mọi trang trong app dùng `.page-top`**, kể cả Thông tin cá nhân và các trang "Sắp có", nên nút Hướng dẫn giống nhau. Chỉ trang giới thiệu cho khách còn kiểu riêng.
+- **Mọi trang trong app dùng `.page-top`**, kể cả Thông tin cá nhân và các trang "Sắp có", nên nút Hướng dẫn giống nhau.
 
 ## Chi tiêu mới và khung hộp thoại — 25/12/2026
 

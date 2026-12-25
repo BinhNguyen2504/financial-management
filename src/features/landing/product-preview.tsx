@@ -2,7 +2,7 @@
 import { QuoteCard } from "@/features/quotes/card";
 import { AnimatedDetails } from "@/components/animated-details";
 import { StatusBadge } from "@/components/status-badge";
-import { formatMoney } from "@/i18n/format";
+import { formatMoney, formatMonth } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
 
 import { ScrollTabs } from "@/components/scroll-tabs";
@@ -15,10 +15,11 @@ import { ThemeIcon, ThemeText } from "@/components/theme-decoration";
 import { JarPicture } from "@/components/jar-vessel";
 import { ModuleIcon } from "@/components/module-icon";
 import { modules, navigationModules } from "@/features/catalog";
-import { LabelName } from "@/features/expenses/label-visual";
 import { ProgressScene } from "@/features/funds/progress-scene";
-import { ArrowDownLeft, ArrowUpRight, Eye, EyeOff } from "lucide-react";
+import { ChevronRight, Eye, EyeOff } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { percent, sample, sampleJars } from "./sample";
+import "./product-preview.css";
 
 const tabs = navigationModules.filter((item) =>
   [
@@ -50,101 +51,108 @@ const helpPreview = {
   funds:
     "Chọn muốn đủ sống mấy tháng, ứng dụng tính số tiền cần có từ các hũ sinh hoạt. Quỹ phát sinh và Quỹ chi dự kiến là tùy chọn. Đổi mục tiêu không tự thêm tiền vào quỹ. Có thể gắn khoản tiền mặt hoặc tiền gửi trong Tiết kiệm vào một quỹ; giao dịch làm quỹ giảm sẽ được cảnh báo trước khi lưu.",
 };
+type Figure = { label: string } & ({ money: string } | { text: string });
+type Row = {
+  name: string;
+  note: string;
+  /** Said instead while amounts are hidden, when the note names one. */
+  hiddenNote?: string;
+  emoji: string;
+  amount: string;
+  percent: number;
+};
+type Book = {
+  subtitle: string;
+  /** The one number the page is opened for. */
+  main: Figure;
+  figures: Figure[];
+  columns: [string, string];
+  rows: Row[];
+  chartLabel: string;
+  bars: readonly number[];
+};
 // Fixed illustrative data, including in server-rendered public SEO content.
 // Never substitute account data or fetch financial APIs for this preview.
-const illustrativeGoal = {
-  target: "100000000",
-  current: "40000000",
-  monthly: "5000000",
-};
-const illustrativeReport = { income: "28500000", spending: "12000000" };
 const data = {
   reports: {
-    title: "Báo cáo tổng hợp, so sánh và đối chiếu từng sổ.",
     subtitle:
       "Thu–chi minh họa; trong ứng dụng còn có tài sản đã ghi nhận và sức khỏe tài chính.",
-    label: "Thu nhập đã ghi nhận",
-    value: illustrativeReport.income,
-    secondary: "Thu trừ chi",
-    secondaryValue: (
-      BigInt(illustrativeReport.income) - BigInt(illustrativeReport.spending)
-    ).toString(),
+    main: {
+      label: "Thu nhiều hơn chi",
+      money: (BigInt(sample.income) - BigInt(sample.spent)).toString(),
+    },
+    figures: [
+      { label: "Thu nhập đã ghi nhận", money: sample.income },
+      { label: "Đã chi", money: sample.spent },
+    ],
     columns: ["Nguồn số liệu", "Số tiền VND"],
     rows: [
       {
         name: "Thu nhập",
         note: "Tổng thực nhận",
         emoji: "",
-        amount: illustrativeReport.income,
+        amount: sample.income,
         percent: 100,
       },
       {
         name: "Chi tiêu",
         note: "Chi tiêu theo sổ hũ",
         emoji: "",
-        amount: illustrativeReport.spending,
-        percent: 42,
+        amount: sample.spent,
+        percent: percent(sample.spent, sample.income),
       },
     ],
-    chartLabel:
-      "Thu–chi minh họa; trong ứng dụng còn có tài sản đã ghi nhận và sức khỏe tài chính.",
-    bars: [
-      100,
-      Number(
-        (BigInt(illustrativeReport.spending) * 100n) /
-          BigInt(illustrativeReport.income),
-      ),
-    ],
+    chartLabel: "Thu và chi sáu tháng",
+    bars: [],
   },
   goals: {
-    title: "Mua xe, từng bước chuẩn bị.",
     subtitle: "Sổ riêng và kế hoạch góp; số liệu minh họa cố định.",
-    label: "Đã chuẩn bị cho Mua xe",
-    value: illustrativeGoal.current,
-    secondary: "Còn thiếu",
-    secondaryValue: (
-      BigInt(illustrativeGoal.target) - BigInt(illustrativeGoal.current)
-    ).toString(),
+    main: { label: "Đã chuẩn bị cho Mua xe", money: sample.goal.current },
+    figures: [
+      {
+        label: "Còn thiếu",
+        money: (
+          BigInt(sample.goal.target) - BigInt(sample.goal.current)
+        ).toString(),
+      },
+      { label: "Góp mỗi tháng", money: sample.goal.monthly },
+    ],
     columns: ["Mục tiêu", "Đã đạt"],
     rows: [
       {
         name: "Mua xe",
         note: "Sổ riêng · 40 / 100 triệu",
+        hiddenNote: "Sổ riêng",
         emoji: "",
-        amount: illustrativeGoal.current,
-        percent: Number(
-          (BigInt(illustrativeGoal.current) * 100n) /
-            BigInt(illustrativeGoal.target),
-        ),
+        amount: sample.goal.current,
+        percent: percent(sample.goal.current, sample.goal.target),
       },
     ],
     chartLabel: "Kế hoạch góp minh họa",
     bars: [],
   },
   overview: {
-    title: "Tổng quan",
     subtitle: "Theo dõi tiền đã thu, đã chi và các khoản bạn đang tích lũy.",
-    label: "Tổng thực nhận",
-    value: "28500000",
-    secondary: "Thẻ thông tin mặc định",
-    secondaryValue: "7",
-    columns: ["Module", "Giá trị minh họa"],
+    main: { label: "Còn tiêu được trong tháng 6", money: sample.left },
+    figures: [],
+    columns: ["", ""],
     rows: [],
     chartLabel: "",
     bars: [],
   },
   funds: {
-    title: "Từng bước vun đắp sự an tâm.",
     subtitle: "Chuẩn bị từng quỹ dự phòng theo nhu cầu sinh hoạt của bạn.",
-    label: "Tổng dự phòng",
-    value: "42750000",
-    secondary: "Quỹ khẩn cấp đủ trang trải",
-    secondaryValue: "3 tháng",
+    main: { label: "Quỹ khẩn cấp đủ trang trải", text: "3 tháng" },
+    figures: [
+      { label: "Tổng dự phòng", money: sample.funds },
+      { label: "Mức sinh hoạt mỗi tháng", money: sample.living },
+    ],
     columns: ["Quỹ an toàn", "Đã dự phòng"],
     rows: [
       {
         name: "Quỹ khẩn cấp",
         note: "27 / 54 triệu · Hoàn thành 50%",
+        hiddenNote: "Hoàn thành 50%",
         emoji: "🌳",
         amount: "27000000",
         percent: 50,
@@ -152,6 +160,7 @@ const data = {
       {
         name: "Quỹ phát sinh",
         note: "6,75 / 9 triệu · Hoàn thành 75%",
+        hiddenNote: "Hoàn thành 75%",
         emoji: "☂️",
         amount: "6750000",
         percent: 75,
@@ -159,22 +168,20 @@ const data = {
       {
         name: "Quỹ chi dự kiến",
         note: "9 / 18 triệu · Hoàn thành 50%",
+        hiddenNote: "Hoàn thành 50%",
         emoji: "🌉",
         amount: "9000000",
         percent: 50,
       },
     ],
-    chartLabel: "EMERGENCY · CÂY ĐANG LỚN",
-    bars: [0, 0, 0, 0, 0, 0],
+    chartLabel: "Quỹ khẩn cấp: đủ 3 trong 6 tháng",
+    bars: [],
   },
   income: {
-    title: "Những điều bạn đã làm được.",
     subtitle:
       "Thu cố định và phát sinh phân biệt rõ; khoản chưa nhập có nhắc bổ sung.",
-    label: "Tổng thực nhận",
-    value: "28500000",
-    secondary: "Nguồn thu trong tháng",
-    secondaryValue: "2 nguồn",
+    main: { label: "Tổng thực nhận", money: sample.income },
+    figures: [{ label: "Nguồn thu trong tháng", text: "2 nguồn" }],
     columns: ["Nguồn thu", "Thực nhận"],
     rows: [
       {
@@ -192,66 +199,57 @@ const data = {
         percent: 12,
       },
     ],
-    chartLabel: "THỰC NHẬN THEO THÁNG",
-    bars: [45, 58, 50, 72, 64, 86],
+    chartLabel: "Thực nhận theo tháng",
+    bars: sample.flow.map(([income]) => income),
   },
   budgets: {
-    title: "Chăm chút cho tháng của bạn.",
     subtitle:
       "Bỏ tiền vào hũ đầu tháng, bấm Vừa chi mỗi lần chi và nhìn số còn lại của từng hũ.",
-    label: "Kế hoạch tháng",
-    value: "12000000",
-    secondary: "Số còn trong hũ",
-    secondaryValue: "4650000",
-    columns: ["Hũ chi tiêu", "Còn trong hũ"],
-    rows: [
-      {
-        name: "Sinh hoạt",
-        note: "Chi hàng tháng · Đã dùng 65%",
-        emoji: "🏡",
-        amount: "2450000",
-        percent: 65,
-      },
-      {
-        name: "Chăm sóc bản thân",
-        note: "Chi hàng tháng · Đã dùng 56%",
-        emoji: "🌷",
-        amount: "2200000",
-        percent: 56,
-      },
+    main: { label: "Còn tiêu được", money: sample.left },
+    figures: [
+      { label: "Đã chi", money: sample.spent },
+      { label: "Đã bỏ vào", money: sample.put },
     ],
-    chartLabel: "ĐÃ CHI THEO THÁNG",
-    bars: [60, 48, 72, 55, 68, 52],
+    columns: ["Hũ chi tiêu", "Còn trong hũ"],
+    rows: sampleJars.map((jar) => ({
+      name: jar.name,
+      note: "Đã dùng {0}%",
+      emoji: jar.emoji,
+      amount: jar.left,
+      percent: 100 - percent(jar.left, jar.put),
+    })),
+    chartLabel: "Đã chi theo tháng",
+    bars: sample.flow.map(([, spent]) => spent * 2),
   },
   investments: {
-    title: "Nhìn rõ những khoản đang đầu tư.",
     subtitle:
       "Tổng giá trị gồm tài sản đã mua và tiền chờ riêng của khoản đầu tư.",
-    label: "Đang có trong Đầu tư",
-    value: "11000000",
-    secondary: "Khoản đầu tư và ví",
-    secondaryValue: "1 khoản đầu tư · 1 ví",
+    main: { label: "Đang có trong Đầu tư", money: sample.investments },
+    figures: [
+      { label: "Lãi/lỗ phần đang giữ", money: sample.profit },
+      { label: "Khoản đầu tư và ví", text: "1 khoản đầu tư · 1 ví" },
+    ],
     columns: ["Khoản đầu tư", "Tổng giá trị hiện tại"],
     rows: [
       {
         name: "Cổ phiếu",
         note: "Tài sản 8 triệu + tiền chờ 3 triệu · Vốn 7 triệu · Lãi 1 triệu",
+        hiddenNote: "Tài sản và tiền chờ của cùng khoản đầu tư",
         emoji: "📈",
-        amount: "11000000",
+        amount: sample.investments,
         percent: 100,
       },
     ],
-    chartLabel: "TÀI SẢN ĐẦU TƯ CUỐI THÁNG",
+    chartLabel: "Tài sản đầu tư cuối tháng",
     bars: [45, 55, 52, 68, 80, 85],
   },
   savings: {
-    title: "Những điều đang lớn lên.",
     subtitle:
       "Đối chiếu giao dịch theo tháng, kỳ báo cáo và lịch sử thay đổi theo dòng thời gian.",
-    label: "Đang có trong Tiết kiệm",
-    value: "85000000",
-    secondary: "Khoản tiết kiệm đang theo dõi",
-    secondaryValue: "2 khoản tiết kiệm",
+    main: { label: "Đang có trong Tiết kiệm", money: sample.savings },
+    figures: [
+      { label: "Khoản tiết kiệm đang theo dõi", text: "2 khoản tiết kiệm" },
+    ],
     columns: ["Khoản tiết kiệm", "Giá trị"],
     rows: [
       {
@@ -269,10 +267,21 @@ const data = {
         percent: 71,
       },
     ],
-    chartLabel: "TÀI SẢN TIẾT KIỆM CUỐI THÁNG",
+    chartLabel: "Tài sản tiết kiệm cuối tháng",
     bars: [30, 42, 50, 62, 75, 90],
   },
-} as const;
+} satisfies Record<string, Book>;
+/** The books that share one card on Overview, as in the app. */
+const books = [
+  { slug: "income", note: "Đã nhận tháng 6", money: sample.income },
+  { slug: "savings", note: "Giá trị hiện tại", money: sample.savings },
+  {
+    slug: "investments",
+    note: "Gồm khoản đầu tư và tiền chờ",
+    money: sample.investments,
+  },
+  { slug: "funds", note: "Đủ trang trải 3 tháng", money: sample.funds },
+] as const;
 type PreviewKey = keyof typeof data;
 
 export function ProductPreview({
@@ -287,7 +296,7 @@ export function ProductPreview({
   const id = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const workspace = useRef<HTMLDivElement>(null);
-  const selected = data[active];
+  const selected: Book = data[active];
   const money = (value: string) =>
     hidden ? "•••••• ₫" : formatMoney(value, locale);
   const selectTab = (key: PreviewKey) => {
@@ -300,20 +309,51 @@ export function ProductPreview({
       preventScroll: true,
     });
   }
-  function cardHeading(title: string, key: PreviewKey) {
+  const show = (figure: Figure) =>
+    "money" in figure ? money(figure.money) : tr(figure.text);
+  /** Opens the card or row it stands in. */
+  function opener(key: PreviewKey) {
     return (
-      <header>
-        <h3>{tr(title)}</h3>
-        <button
-          type="button"
-          onClick={() => openPreview(key)}
-          aria-label={`${tr("Mở")} ${tr(modules.find((item) => item.slug === key)!.title)}`}
-        >
-          {tr("Mở")} <ArrowUpRight size={14} aria-hidden="true" />
-        </button>
-      </header>
+      <button
+        type="button"
+        className="preview-open"
+        onClick={() => openPreview(key)}
+        aria-label={`${tr("Mở")} ${tr(modules.find((item) => item.slug === key)!.title)}`}
+      >
+        <ChevronRight size={20} aria-hidden="true" />
+      </button>
     );
   }
+  const bar = (value: number) => (
+    <span className="preview-progress">
+      <i style={{ width: `${value}%` }} />
+    </span>
+  );
+  /** Six months; the pair of a month is money in, then money out. */
+  const columns = (months: readonly (readonly number[])[]) => (
+    <div
+      className="preview-bars"
+      role="img"
+      aria-label={tr("Minh họa thay đổi qua sáu tháng")}
+    >
+      {months.map((heights, month) => (
+        <div key={month}>
+          <span>
+            {heights.map((height, index) => (
+              <i
+                key={index}
+                data-flow={
+                  heights.length > 1 ? (index ? "spent" : "income") : undefined
+                }
+                style={{ height: `${hidden ? 0 : height}%` }}
+              />
+            ))}
+          </span>
+          <small>{tr("T{0}", { 0: month + 1 })}</small>
+        </div>
+      ))}
+    </div>
+  );
   const changeTab = (
     event: KeyboardEvent<HTMLButtonElement>,
     index: number,
@@ -410,16 +450,6 @@ export function ProductPreview({
           aria-label={tr("Nội dung xem thử ứng dụng")}
           tabIndex={0}
         >
-          <div className="preview-quote">
-            <QuoteCard
-              quote={{
-                id: "illustrative-quote",
-                topic: "goals",
-                vi: "Một bước nhỏ hôm nay cũng xứng đáng được ghi nhận.",
-                en: "One small step today deserves to be recognised.",
-              }}
-            />
-          </div>
           {tabs.map((item) => (
             <div
               key={item.slug}
@@ -431,96 +461,144 @@ export function ProductPreview({
             >
               {active === item.slug && (
                 <>
-                  <div className="preview-heading">
-                    <div>
-                      <h2>{tr(item.title)}</h2>
-                      <span>{tr(selected.subtitle)}</span>
+                  <div className="preview-top">
+                    <div className="preview-heading">
+                      <div>
+                        <h2>{tr(item.title)}</h2>
+                        <span>{tr(selected.subtitle)}</span>
+                      </div>
+                      {!neutral &&
+                        (active === "savings" || active === "investments") && (
+                          <AssetScene kind={active} />
+                        )}
+                      {!neutral && active === "budgets" && (
+                        <Garden variant="jar" />
+                      )}
+                      {!neutral && active === "income" && (
+                        <Garden variant="harvest" />
+                      )}
+                      {!neutral && active === "funds" && <SafetyScene />}
                     </div>
-                    {!neutral &&
-                      (active === "savings" || active === "investments") && (
-                        <AssetScene kind={active} />
-                      )}
-                    {!neutral && active === "budgets" && (
-                      <Garden variant="jar" />
+                    <AnimatedDetails className="preview-help" key={active}>
+                      <summary>
+                        {tr("Hướng dẫn ·")}{" "}
+                        {tr(
+                          modules.find((item) => item.slug === active)!.title,
+                        )}
+                      </summary>
+                      <p>{tr(helpPreview[active])}</p>
+                      <small>
+                        {tr(
+                          "Mỗi mục có cách bắt đầu và giải thích số liệu. Mở Hướng dẫn khi cần các bước chi tiết.",
+                        )}
+                      </small>
+                    </AnimatedDetails>
+                    {active !== "overview" && (
+                      <p
+                        className="preview-period"
+                        aria-label={tr("Kỳ minh họa cố định")}
+                      >
+                        {formatMonth(sample.period, locale)}
+                      </p>
                     )}
-                    {!neutral && active === "income" && (
-                      <Garden variant="harvest" />
-                    )}
-                    {!neutral && active === "funds" && <SafetyScene />}
                   </div>
-                  <AnimatedDetails className="preview-help" key={active}>
-                    <summary>
-                      {tr("Hướng dẫn ·")}{" "}
-                      {tr(modules.find((item) => item.slug === active)!.title)}
-                    </summary>
-                    <p>{tr(helpPreview[active])}</p>
-                    <small>
-                      {tr(
-                        "Mỗi mục có cách bắt đầu và giải thích số liệu. Mở Hướng dẫn khi cần các bước chi tiết.",
-                      )}
-                    </small>
-                  </AnimatedDetails>
-                  <div
-                    className="preview-workspace-top"
-                    hidden={active === "overview"}
-                  >
-                    <dl
-                      className="preview-period"
-                      aria-label={tr("Kỳ minh họa cố định")}
-                    >
-                      <div>
-                        <dt>{tr("Năm")}</dt>
-                        <dd>2026</dd>
-                      </div>
-                      <div>
-                        <dt>{tr("Tháng")}</dt>
-                        <dd>{tr("Tháng")} 6</dd>
-                      </div>
+                  <div className="preview-hero">
+                    <dl>
+                      <dt>{tr(selected.main.label)}</dt>
+                      <dd>{show(selected.main)}</dd>
                     </dl>
+                    {active === "overview" || active === "budgets" ? (
+                      <JarPicture
+                        size="large"
+                        level={100 - sample.spentPercent}
+                        hidden={hidden}
+                      />
+                    ) : (
+                      <span className="preview-hero-icon" aria-hidden="true">
+                        <ModuleIcon name={item.icon} size={28} />
+                      </span>
+                    )}
+                    {active === "overview" && (
+                      <p>
+                        {tr("{0} mỗi ngày, còn {1} ngày", {
+                          0: money(sample.perDay),
+                          1: sample.daysLeft,
+                        })}
+                      </p>
+                    )}
                   </div>
                   {active === "overview" ? (
                     <div className="preview-overview-grid">
-                      <section>
-                        {cardHeading("Chi tiêu tháng này", "budgets")}
-                        <small>{tr("Còn tiêu được")}</small>
-                        <strong>{money(data.budgets.secondaryValue)}</strong>
-                        <span>
-                          {tr("Đã chi")} · {money("7350000")}
-                        </span>
+                      <section
+                        className="preview-lift"
+                        aria-label={tr("Chi tiêu tháng này")}
+                      >
+                        <dl className="preview-figures">
+                          <div>
+                            <dt>{tr("Đã chi")}</dt>
+                            <dd>{money(sample.spent)}</dd>
+                          </div>
+                          <div>
+                            <dt>{tr("Tiền đã có trong hũ")}</dt>
+                            <dd>{money(sample.put)}</dd>
+                          </div>
+                        </dl>
+                        {!hidden && (
+                          <>
+                            {" "}
+                            {bar(sample.spentPercent)}
+                            <small>
+                              {tr("Đã chi {0}% khi tháng đã qua {1}%", {
+                                0: sample.spentPercent,
+                                1: sample.monthPercent,
+                              })}
+                            </small>
+                          </>
+                        )}
+                        {opener("budgets")}
                       </section>
                       <section>
-                        {cardHeading("Thu nhập tháng này", "income")}
-                        <small>{tr("Tổng thực nhận")}</small>
-                        <strong>{money(data.income.value)}</strong>
+                        <h3>{tr("Các sổ của bạn")}</h3>
+                        <ul>
+                          {books.map((book) => {
+                            const page = modules.find(
+                              (module) => module.slug === book.slug,
+                            )!;
+                            return (
+                              <li key={book.slug}>
+                                <span
+                                  className="preview-row-emoji"
+                                  aria-hidden="true"
+                                >
+                                  <ModuleIcon name={page.icon} size={21} />
+                                </span>
+                                <div className="preview-row-info">
+                                  <strong>{tr(page.title)}</strong>
+                                  <small>{tr(book.note)}</small>
+                                </div>
+                                <span className="preview-row-money">
+                                  {money(book.money)}
+                                </span>
+                                {opener(book.slug)}
+                              </li>
+                            );
+                          })}
+                        </ul>
                       </section>
                       <section>
-                        {cardHeading("Mục tiêu", "goals")}
-                        <small>{tr(data.goals.label)}</small>
-                        <strong>{money(data.goals.value)}</strong>
-                        <span>
-                          {tr("Còn thiếu")} · {money(data.goals.secondaryValue)}
-                        </span>
-                      </section>
-                      <section>
-                        {cardHeading("Tiết kiệm hiện tại", "savings")}
-                        <small>{tr("Theo định giá đã nhập")}</small>
-                        <strong>{money(data.savings.value)}</strong>
-                      </section>
-                      <section>
-                        {cardHeading("Đầu tư hiện tại", "investments")}
-                        <small>{tr("Gồm khoản đầu tư và tiền chờ")}</small>
-                        <strong>{money(data.investments.value)}</strong>
-                        <span>
-                          {tr("Lãi/lỗ phần đang giữ")} · {money("1000000")}
-                        </span>
-                      </section>
-                      <section>
-                        {cardHeading("Quỹ an toàn", "funds")}
-                        <strong>{money(data.funds.value)}</strong>
-                        <small>
-                          {tr("Quỹ khẩn cấp đủ trang trải")} ·{" "}
-                          {tr(data.funds.secondaryValue)}
-                        </small>
+                        <h3>{tr("Mục tiêu")}</h3>
+                        <dl className="preview-figures">
+                          <div>
+                            <dt>{tr(data.goals.main.label)}</dt>
+                            <dd>{money(sample.goal.current)}</dd>
+                          </div>
+                          <div>
+                            <dt>{tr("Còn thiếu")}</dt>
+                            <dd>{money(data.goals.figures[0].money)}</dd>
+                          </div>
+                        </dl>
+                        {bar(data.goals.rows[0].percent)}
+                        {opener("goals")}
                       </section>
                       <p>
                         {tr(
@@ -530,53 +608,35 @@ export function ProductPreview({
                     </div>
                   ) : (
                     <>
-                      <div className="preview-metrics">
-                        <div>
-                          <span>{tr(selected.label)}</span>
-                          <strong>{money(selected.value)}</strong>
-                          <small>
-                            <ArrowDownLeft size={14} aria-hidden="true" />
-                            {tr("Tháng 06 · Dữ liệu mẫu")}
-                          </small>
-                        </div>
-                        <div>
-                          <span>{tr(selected.secondary)}</span>
-                          <strong>
-                            {active === "budgets" ||
-                            active === "goals" ||
-                            active === "reports"
-                              ? money(selected.secondaryValue)
-                              : tr(selected.secondaryValue)}
-                          </strong>
-                          <small>
-                            <ArrowUpRight size={14} aria-hidden="true" />
-                            {tr("Theo nhịp của bạn")}
-                          </small>
-                        </div>
-                      </div>
+                      <dl className="preview-metrics preview-figures preview-lift">
+                        {selected.figures.map((figure) => (
+                          <div key={figure.label}>
+                            <dt>{tr(figure.label)}</dt>
+                            <dd>{show(figure)}</dd>
+                          </div>
+                        ))}
+                      </dl>
                       <div className="preview-detail-grid">
-                        <div
-                          className={`preview-rows${active === "reports" ? " preview-report-table" : ""}`}
-                        >
+                        <div className="preview-rows">
                           <div className="preview-table-heading">
                             <span>{tr(selected.columns[0])}</span>
                             <span>{tr(selected.columns[1])}</span>
                           </div>
                           {selected.rows.map((row) => (
-                            <div className="preview-row" key={tr(row.name)}>
+                            <div className="preview-row" key={row.name}>
                               {active === "budgets" ? (
                                 <JarPicture
                                   level={100 - row.percent}
                                   hidden={hidden}
                                 >
-                                  {!neutral && row.emoji}
+                                  {row.emoji}
                                 </JarPicture>
                               ) : (
                                 <span
                                   className="preview-row-emoji"
                                   aria-hidden="true"
                                 >
-                                  {neutral || active === "goals" ? (
+                                  {neutral || !row.emoji ? (
                                     <ModuleIcon name={item.icon} size={21} />
                                   ) : active === "funds" ? (
                                     <ThemeIcon size={21} />
@@ -588,33 +648,11 @@ export function ProductPreview({
                               <div className="preview-row-info">
                                 <strong>{tr(row.name)}</strong>
                                 <small>
-                                  {active === "funds"
-                                    ? tr("Hoàn thành {0}%", { 0: row.percent })
-                                    : hidden && active === "investments"
-                                      ? tr(
-                                          "Tài sản và tiền chờ của cùng khoản đầu tư",
-                                        )
-                                      : tr(row.note)}
+                                  {tr((hidden && row.hiddenNote) || row.note, {
+                                    0: row.percent,
+                                  })}
                                 </small>
-                                {active === "budgets" && (
-                                  <span className="preview-payment">
-                                    <LabelName
-                                      name={
-                                        row.name === "Sinh hoạt"
-                                          ? "Timo"
-                                          : "HSBC"
-                                      }
-                                    />
-                                  </span>
-                                )}
-                                <span
-                                  className="preview-progress"
-                                  hidden={
-                                    active === "funds" || active === "budgets"
-                                  }
-                                >
-                                  <i style={{ width: `${row.percent}%` }} />
-                                </span>
+                                {bar(row.percent)}
                               </div>
                               <span className="preview-row-money">
                                 {money(row.amount)}
@@ -622,67 +660,45 @@ export function ProductPreview({
                             </div>
                           ))}
                         </div>
-                        <div
-                          className={`preview-chart ${active === "funds" ? "preview-chart-funds" : ""}`}
-                        >
-                          <span>
-                            {neutral && active === "funds"
-                              ? tr("EMERGENCY · TIẾN ĐỘ DỰ PHÒNG")
-                              : tr(selected.chartLabel)}
-                          </span>
+                        <div className="preview-chart">
+                          <span>{tr(selected.chartLabel)}</span>
                           {active === "goals" ? (
-                            <div className="goal-preview-plan">
-                              <span>{tr("Kế hoạch góp")}</span>
+                            <p className="preview-goal-plan">
                               <strong>
-                                {money(illustrativeGoal.monthly)}
+                                {money(sample.goal.monthly)}
                                 {tr("/tháng")}
                               </strong>
-                              <p>
-                                {tr(
-                                  "Cần thêm 60 triệu, dự định góp 5 triệu mỗi tháng trong 12 tháng.",
-                                )}
-                              </p>
-                            </div>
+                              {tr("Còn khoảng 12 tháng là đủ.")}
+                            </p>
                           ) : active === "funds" ? (
+                            neutral ? (
+                              <div className="preview-months">
+                                {Array.from(
+                                  { length: sample.fundTarget },
+                                  (_, index) => (
+                                    <JarPicture
+                                      key={index}
+                                      level={
+                                        index < sample.fundMonths ? 100 : 0
+                                      }
+                                      hidden={false}
+                                    />
+                                  ),
+                                )}
+                              </div>
+                            ) : (
+                              <ProgressScene fund="emergency" percent="50" />
+                            )
+                          ) : active === "reports" ? (
                             <>
-                              {neutral ? (
-                                <div
-                                  className="marketing-fund-progress"
-                                  role="img"
-                                  aria-label={tr(
-                                    "Quỹ khẩn cấp đã chuẩn bị 50% mục tiêu",
-                                  )}
-                                >
-                                  <span>
-                                    50<small>%</small>
-                                  </span>
-                                </div>
-                              ) : (
-                                <ProgressScene fund="emergency" percent="50" />
-                              )}
-                              <p>
-                                {tr("Đã chuẩn bị 50% · Mức sinh hoạt")}{" "}
-                                {money("9000000")}
-                                {tr("/tháng")}
-                              </p>
+                              <div className="preview-legend">
+                                <span data-flow="income">{tr("Thu")}</span>
+                                <span data-flow="spent">{tr("Chi")}</span>
+                              </div>
+                              {columns(sample.flow)}
                             </>
                           ) : (
-                            <div
-                              className="preview-bars"
-                              role="img"
-                              aria-label={tr(
-                                active === "budgets"
-                                  ? "Minh họa mức đã chi khác nhau qua sáu tháng"
-                                  : "Minh họa xu hướng qua sáu tháng",
-                              )}
-                            >
-                              {selected.bars.map((height, index) => (
-                                <div key={index}>
-                                  <i style={{ height: `${height}%` }} />
-                                  <small>{tr("T{0}", { 0: index + 1 })}</small>
-                                </div>
-                              ))}
-                            </div>
+                            columns(selected.bars.map((height) => [height]))
                           )}
                           <small>{tr("Số liệu minh họa cố định")}</small>
                         </div>
@@ -693,6 +709,16 @@ export function ProductPreview({
               )}
             </div>
           ))}
+          <div className="preview-quote">
+            <QuoteCard
+              quote={{
+                id: "illustrative-quote",
+                topic: "goals",
+                vi: "Một bước nhỏ hôm nay cũng xứng đáng được ghi nhận.",
+                en: "One small step today deserves to be recognised.",
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>

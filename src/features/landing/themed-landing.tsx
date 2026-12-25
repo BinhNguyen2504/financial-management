@@ -4,7 +4,6 @@ import { StatusBadge } from "@/components/status-badge";
 import { useI18n } from "@/i18n/provider";
 
 import { Garden } from "@/components/garden";
-import { ModuleIcon } from "@/components/module-icon";
 import { ThemeIcon, ThemeText } from "@/components/theme-decoration";
 import {
   workspaceComfortSummary,
@@ -17,17 +16,15 @@ import Link from "next/link";
 import { StartLink } from "@/features/landing/account-actions";
 import { ProductPreview } from "@/features/landing/product-preview";
 import {
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  EyeOff,
-  Fingerprint,
-} from "lucide-react";
+  FeatureGrid,
+  IntroFinal,
+  IntroHeading,
+  IntroHero,
+  type FeatureCopy,
+} from "@/features/landing/intro-parts";
+import { Check, EyeOff, Fingerprint } from "lucide-react";
 
-const features = modules.filter((item) =>
-  ["income", "budgets", "savings", "investments", "funds"].includes(item.slug),
-);
-const benefits: Record<string, { heading: string; detail: string }> = {
+const benefits: FeatureCopy = {
   funds: {
     heading: "Vun đắp nền tảng an tâm.",
     detail: "Chi phí sinh hoạt · Ba quỹ · Tiến độ trực quan",
@@ -49,135 +46,88 @@ const benefits: Record<string, { heading: string; detail: string }> = {
     detail:
       "Tiền · Sổ tiền gửi · Vàng · Khoản tiết kiệm và giao dịch rõ từng cột",
   },
+  goals: {
+    heading: "Từ mong muốn đến từng tháng góp.",
+    detail: "Hạn · Mức góp mỗi tháng · Thứ tự ưu tiên",
+  },
+  reports: {
+    heading: "Thu nhiều hơn hay chi nhiều hơn, nhìn là biết.",
+    detail: "Tháng, quý, năm · Sức khỏe tài chính · Xuất bảng",
+  },
 };
 
 export function ThemedLanding() {
   const { t: tr } = useI18n("landing");
   return (
     <>
-      <section
-        className="landing-hero landing-container"
-        aria-labelledby="landing-title"
-      >
-        <div className="hero-topline">
-          <span className="landing-kicker">
-            <span className="status-dot" />
-            {tr("TÀI CHÍNH CÁ NHÂN, THEO NHỊP CỦA BẠN")}
-          </span>
-          <StatusBadge tone="info" size="compact" className="landing-stage">
-            {tr("Đang phát triển")}
-          </StatusBadge>
-        </div>
-        <div className="hero-copy">
-          <h1 id="landing-title">
-            {tr("Một nơi rõ ràng hơn")}
-            <br /> {tr("cho")} <span>{tr("tài chính của bạn.")}</span>
-          </h1>
-          <div className="hero-aside">
-            <p>
-              {tr("Hiểu tiền mình kiếm được.")}
-              <br /> {tr("Chủ động với những khoản chi.")}
-              <br /> {tr("Vun đắp điều mình muốn giữ lại.")}
-            </p>
-            <span>
-              {tr("Một công cụ từ nhu cầu thật, cho cuộc sống hàng ngày.")}
-            </span>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <div className="landing-actions">
-            <StartLink />
-            <a className="landing-secondary" href="#trai-nghiem">
-              {tr("Khám phá giao diện")}{" "}
-              <ArrowDown size={17} aria-hidden="true" />
-            </a>
-          </div>
-          <p>{tr("Ít rối hơn. Có chủ đích hơn.")}</p>
-        </div>
-      </section>
+      <IntroHero
+        titleId="landing-title"
+        tagline={tr("Tài chính cá nhân, theo nhịp của bạn")}
+        title={tr("Một nơi rõ ràng hơn cho tài chính của bạn.")}
+        lead={tr(
+          "Hiểu tiền mình kiếm được. Chủ động với những khoản chi. Vun đắp điều mình muốn giữ lại.",
+        )}
+        start={<StartLink />}
+      />
 
       <section
-        className="landing-container preview-section"
+        className="intro-section landing-container"
         id="trai-nghiem"
         aria-label={tr("Khám phá giao diện")}
       >
         <ProductPreview />
-        <div className="preview-caption">
-          <span>{tr("01 / MỘT GÓC KHÔNG GIAN CỦA BẠN")}</span>
-          <p>
-            {tr(
-              "Khám phá từng sổ với dữ liệu minh họa. Từ Tổng quan, chọn Mở để xem chi tiết hoặc thử che số tiền.",
-            )}
-          </p>
-        </div>
+        <p className="intro-caption">
+          {tr(
+            "Khám phá từng sổ với dữ liệu minh họa. Từ Tổng quan, chọn một sổ để xem chi tiết hoặc thử che số tiền.",
+          )}
+        </p>
       </section>
 
       <section
-        className="landing-container landing-section"
+        className="intro-section landing-container"
         aria-labelledby="features-title"
       >
-        <div className="section-intro">
-          <p className="landing-kicker">
-            {tr("BẮT ĐẦU TỪ NHỮNG ĐIỀU THIẾT THỰC")}
-          </p>
-          <h2 id="features-title">
-            {tr("Từng mảnh ghép.")}
-            <br />
-            {tr("Một bức tranh rõ hơn.")}
-          </h2>
-          <p>
-            {tr("Không cần thay đổi mọi thứ trong một ngày.")}
-            <br />
-            {tr("Bắt đầu từ điều bạn muốn hiểu rõ hơn hôm nay.")}
-          </p>
-        </div>
-        <div className="landing-features">
-          {features.map((item, index) => (
-            <article className="landing-feature" key={item.slug}>
-              <div className="feature-top">
-                <span className="feature-number">0{index + 1}</span>
-                <ModuleIcon name={item.icon} size={25} />
-              </div>
-              <p className="feature-label">{tr(item.title)}</p>
-              <h3>{tr(benefits[item.slug].heading)}</h3>
-              <p>{tr(item.description)}</p>
-              <span className="feature-detail">
-                {tr(benefits[item.slug].detail)}
-              </span>
-            </article>
-          ))}
-        </div>
-        <div className="landing-principles">
-          <p>
-            <EyeOff size={19} aria-hidden="true" />
-            <span>{tr("Che số tiền khi cần riêng tư")}</span>
-          </p>
-          <p>
-            <Fingerprint size={19} aria-hidden="true" />
-            <span>{tr("Không gian riêng sau đăng nhập")}</span>
-          </p>
-          <p>
-            <ThemeIcon size={19} kind="sprout" />
-            <span>{tr("Năm chủ đề, sáng/tối theo bạn")}</span>
-          </p>
-        </div>
+        <IntroHeading
+          id="features-title"
+          title={
+            <>
+              {tr("Từng mảnh ghép.")} {tr("Một bức tranh rõ hơn.")}
+            </>
+          }
+        >
+          {tr("Không cần thay đổi mọi thứ trong một ngày.")}{" "}
+          {tr("Bắt đầu từ điều bạn muốn hiểu rõ hơn hôm nay.")}
+        </IntroHeading>
+        <FeatureGrid copy={benefits} />
+        <ul className="intro-benefits">
+          <li>
+            <EyeOff size={22} aria-hidden="true" />
+            {tr("Che số tiền khi cần riêng tư")}
+          </li>
+          <li>
+            <Fingerprint size={22} aria-hidden="true" />
+            {tr("Không gian riêng sau đăng nhập")}
+          </li>
+          <li>
+            <ThemeIcon size={22} kind="sprout" />
+            {tr("Năm chủ đề, sáng/tối theo bạn")}
+          </li>
+        </ul>
       </section>
 
       <section
-        className="landing-story"
+        className="intro-band"
         id="cau-chuyen"
         aria-labelledby="story-title"
       >
-        <div className="landing-container story-grid">
+        <div className="landing-container intro-story">
           <div className="story-art">
-            <span className="landing-kicker">{tr("ĐIỂM KHỞI ĐẦU")}</span>
             <Garden variant="garden" />
             <span className="story-art-note">
               <ThemeText name="storyNote" />
             </span>
           </div>
           <div className="story-copy">
-            <p className="landing-kicker">{tr("TỪ MỘT NHU CẦU RẤT THẬT")}</p>
             <h2 id="story-title">
               {tr("Một công cụ để")}
               <br />
@@ -203,25 +153,22 @@ export function ThemedLanding() {
       </section>
 
       <section
-        className="landing-container landing-section development-section"
+        className="landing-container intro-section"
         id="dang-phat-trien"
         aria-labelledby="development-title"
       >
-        <div className="section-intro">
-          <p className="landing-kicker">
-            {tr("MỘT SẢN PHẨM ĐANG ĐƯỢC VUN ĐẮP")}
-          </p>
-          <h2 id="development-title">
-            {tr("Có gì hôm nay,")}
-            <br />
-            {tr("và điều gì ở phía trước.")}
-          </h2>
-          <p>
-            {tr(
-              "Ứng dụng vẫn đang phát triển. Cùng nhìn lại những gì đã có trong phiên bản hiện tại và những phần đang tiếp tục được xây dựng.",
-            )}
-          </p>
-        </div>
+        <IntroHeading
+          id="development-title"
+          title={
+            <>
+              {tr("Có gì hôm nay,")} {tr("và điều gì ở phía trước.")}
+            </>
+          }
+        >
+          {tr(
+            "Ứng dụng vẫn đang phát triển. Cùng nhìn lại những gì đã có trong phiên bản hiện tại và những phần đang tiếp tục được xây dựng.",
+          )}
+        </IntroHeading>
         <div className="development-grid">
           <div className="development-current">
             <h3>{tr("Có trong bản hiện tại")}</h3>
@@ -231,7 +178,10 @@ export function ThemedLanding() {
                 <div className="development-row" key={item.slug}>
                   <Check size={17} aria-hidden="true" />
                   <span>{tr(item.title)}</span>
-                  <small>{tr(moduleStatusLabels[item.status])}</small>
+                  {/* The title already says it for the rest. */}
+                  {item.status !== "implemented" && (
+                    <small>{tr(moduleStatusLabels[item.status])}</small>
+                  )}
                 </div>
               ))}
             <p>
@@ -266,14 +216,14 @@ export function ThemedLanding() {
       </section>
 
       <section
-        className="landing-container faq-section"
+        className="landing-container intro-section faq-section"
         aria-labelledby="faq-title"
       >
-        <div className="section-intro faq-section-intro">
+        <div className="faq-section-intro">
           <h2 id="faq-title">{tr("Một vài điều bạn có thể muốn biết")}</h2>
           <p>{tr("Tìm câu trả lời để bắt đầu tự tin hơn.")}</p>
         </div>
-        <div className="landing-faq faq-list">
+        <div className="faq-list">
           <AnimatedDetails>
             <summary>
               {tr("Tôi chưa quen các khái niệm tài chính, bắt đầu thế nào?")}
@@ -346,27 +296,18 @@ export function ThemedLanding() {
         </div>
       </section>
 
-      <section
-        className="landing-container landing-final"
-        aria-labelledby="final-title"
-      >
-        <div>
-          <p className="landing-kicker">{tr("BẮT ĐẦU TỪ HÔM NAY")}</p>
-          <h2 id="final-title">
+      <IntroFinal
+        titleId="final-title"
+        title={
+          <>
             {tr("Một chút rõ ràng.")}
             <br />
             {tr("Thêm nhiều chủ động.")}
-          </h2>
-          <p>{tr("Mở không gian của bạn và bắt đầu từ điều nhỏ nhất.")}</p>
-        </div>
-        <StartLink final />
-        <ArrowUpRight
-          className="final-decoration"
-          size={160}
-          strokeWidth={0.7}
-          aria-hidden="true"
-        />
-      </section>
+          </>
+        }
+        lead={tr("Mở không gian của bạn và bắt đầu từ điều nhỏ nhất.")}
+        start={<StartLink final />}
+      />
     </>
   );
 }

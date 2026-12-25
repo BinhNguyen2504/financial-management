@@ -3,13 +3,12 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
   gap: clamp(24px, 6vw, 80px);
-  padding-block: 64px 100px;
 }
 .faq-section-intro {
   min-width: 0;
   align-self: start;
   padding: clamp(22px, 3vw, 36px);
-  border-radius: 20px;
+  border-radius: 26px;
   background: var(--primary-soft);
 }
 .public-shell .faq-section-intro h2 {
@@ -21,12 +20,12 @@
   text-wrap: balance;
 }
 .public-shell .faq-section-intro > p {
+  margin: 14px 0 0;
   font-size: var(--font-size-16);
   line-height: 1.7;
 }
-.public-shell .faq-section-intro > .marketing-eyebrow {
-  margin-block: 0 16px;
-  font-size: var(--font-size-12);
+.faq-section-intro > .intro-stage {
+  margin-top: 18px;
 }
 .public-shell .faq-list {
   min-width: 0;
@@ -41,7 +40,7 @@
   padding-inline: 16px;
   margin-bottom: 8px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 18px;
   background: var(--surface);
 }
 .public-shell .faq-list > details[open] {
@@ -82,22 +81,21 @@
   color: var(--primary);
 }
 .public-shell .faq-list p,
-.public-shell .faq-list .marketing-answer {
-  font-size: var(--font-size-14);
-  line-height: 1.8;
+.public-shell .faq-list .faq-answer {
+  font-size: var(--font-size-16);
+  line-height: 1.7;
   color: var(--text);
   overflow-wrap: anywhere;
 }
 .public-shell .faq-list details > p {
   padding-bottom: 18px;
 }
-.public-shell .faq-list .marketing-answer {
+.public-shell .faq-list .faq-answer {
   padding-bottom: 20px;
 }
 @media (max-width: 800px) {
   .faq-section {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 40px 64px;
     gap: 24px;
   }
 }

@@ -1,10 +1,6 @@
 // Public product copy and fixed illustrative data only; never account data.
 export const landing = {
   "Kế hoạch góp": "Contribution plan",
-  "Khám phá từng sổ với dữ liệu minh họa. Từ Tổng quan, chọn Mở để xem chi tiết hoặc thử che số tiền.":
-    "Explore each ledger with sample data. From Overview, choose Open for details or try hiding amounts.",
-  "Tháng này nhận bao nhiêu? Các hũ còn lại thế nào? Bắt đầu từ Tổng quan, chọn Mở để khám phá từng sổ bằng dữ liệu minh họa.":
-    "How much came in this month? What remains in your jars? Start with Overview and choose Open to explore each ledger with sample data.",
 
   Mở: "Open",
   "Danh mục cố định là nguồn thu lặp lại, không có nghĩa số tiền cố định. Khoản thu khác là khoản riêng lẻ. Chưa nhập khác với đã ghi nhận 0 đồng. Xóa danh mục khi không còn số thu ở bất kỳ tháng nào; nếu còn số thu, dùng Ngừng.":
@@ -32,46 +28,23 @@ export const landing = {
     "Follow your savings journey, transaction by transaction.",
   "Hiểu từng khoản đầu tư.": "Understand every investment.",
   "Chủ động trước bất ngờ.": "Be ready for the unexpected.",
-  "TÀI CHÍNH RÕ RÀNG. CUỘC SỐNG CHỦ ĐỘNG.": "CLEAR FINANCES. A LIFE YOU SHAPE.",
-  "Làm chủ tiền bạc.": "Take charge of your money.",
-  "Sống trọn điều": "Make room for the life",
-  "bạn muốn.": "you want.",
   "Financial Manager giúp bạn quản lý tài chính cá nhân: theo dõi thu nhập, chia hũ chi tiêu, tích lũy tiết kiệm và ghi nhận đầu tư. Từ những khoản thu chi mỗi ngày đến các dự định dài lâu.":
     "Financial Manager helps you manage your personal finances: track income, plan spending jars, build savings and record investments. From everyday income and expenses to your longer-term plans.",
   "Khám phá giao diện": "Explore the interface",
   "Xem thử ngay, không cần tài khoản.": "Try it now, no account needed.",
-  "Minh họa kế hoạch chi tiêu tháng 06 năm 2026":
-    "Illustrative spending plan for June 2026",
-  "MỘT GÓC TÀI CHÍNH CỦA BẠN / 01": "A GLIMPSE OF YOUR FINANCES / 01",
-  "KẾ HOẠCH THÁNG": "MONTHLY PLAN",
-  "Mỗi đồng tiền.": "Every coin.",
-  "Một mục đích.": "A purpose.",
-  "Sinh hoạt": "Living costs",
-  "Chăm sóc bản thân": "Self-care",
-  "Số còn trong hũ": "Left in jars",
-  "Thu nhập tháng 06": "June income",
-  "Từng bước, thêm vững vàng.": "One step at a time, a stronger foundation.",
-  "DỮ LIỆU MINH HỌA · KHÔNG PHẢI TÀI KHOẢN THẬT":
-    "ILLUSTRATIVE DATA · NOT A REAL ACCOUNT",
   "Lợi ích sản phẩm": "Product benefits",
   "Thu, chi và tích lũy trong một nơi":
     "Income, expenses and savings in one place",
   "Chủ động che số tiền khi cần": "Hide amounts whenever you need",
   "Không gian riêng sau đăng nhập": "Your private workspace after sign-in",
-  "01 / TỪ CON SỐ ĐẾN SỰ RÕ RÀNG": "01 / FROM NUMBERS TO CLARITY",
   "Bớt đoán.": "Less guesswork.",
   "Hiểu rõ hơn.": "More understanding.",
   "Tháng này nhận bao nhiêu? Các hũ còn lại thế nào? Phần tích lũy đang ở đâu? Khám phá từng mục bằng dữ liệu minh họa bên dưới.":
     "How much came in this month? What is left in your jars? Where are your savings? Explore each section using the illustrative data below.",
-  "BẢN XEM THỬ TƯƠNG TÁC": "INTERACTIVE PREVIEW",
-  "Chọn một mục, thử che số tiền. Lời nhắn và số liệu ở đây là minh họa cố định.":
-    "Choose a section and try hiding amounts. The note and figures here are fixed examples.",
-  "02 / CHO TỪNG QUYẾT ĐỊNH MỖI NGÀY": "02 / FOR EVERYDAY DECISIONS",
   "Quản lý thu chi,": "Manage income, expenses,",
   "tiết kiệm và đầu tư.": "savings and investments.",
   "Bắt đầu từ một khoản thu, một hũ chi tiêu. Thêm những mảnh ghép khác khi bạn sẵn sàng.":
     "Start with one income entry and one spending jar. Add other pieces when you are ready.",
-  "03 / MỘT THÓI QUEN, MỘT THAY ĐỔI": "03 / ONE HABIT, ONE CHANGE",
   "Tiền có kế hoạch.": "A plan for your money.",
   "Bạn có khoảng thở.": "Room for you to breathe.",
   "Financial Manager bắt đầu từ một nhu cầu rất thật: có một công cụ mà chính mình muốn mở mỗi ngày. Ít rối hơn, rõ ràng hơn, gần với cuộc sống hơn.":
@@ -86,7 +59,6 @@ export const landing = {
   "Điều chỉnh theo cuộc sống": "Adjust as life changes",
   "Xem lại lịch sử, cập nhật kế hoạch và từng bước chuẩn bị cho điều phía trước.":
     "Review your history, update your plan and prepare for what comes next, one step at a time.",
-  "RÕ RÀNG NGAY TỪ ĐẦU": "CLEAR FROM THE START",
   "Hiểu sản phẩm.": "Know the product.",
   "An tâm bắt đầu.": "Start with confidence.",
   "Những điều có thể bạn muốn biết trước khi mở không gian của mình.":
@@ -165,7 +137,6 @@ export const landing = {
     "Whose numbers are shown on this page?",
   "Đây là dữ liệu minh họa cố định. Bản xem thử không đọc tài chính của bạn và không lưu thao tác vào tài khoản.":
     "This is fixed illustrative data. The preview does not read your finances or save actions to your account.",
-  "CHO NHỮNG ĐIỀU BẠN MUỐN": "FOR THE THINGS YOU WANT",
   "Ngày mai rõ ràng hơn.": "A clearer tomorrow.",
   "Bắt đầu từ hôm nay.": "Starts today.",
   "Một khoản thu. Một hũ chi tiêu. Một bước chủ động.":
@@ -185,8 +156,6 @@ export const landing = {
   "27 / 54 triệu · Hoàn thành 50%": "27 / 54 million · 50% complete",
   "6,75 / 9 triệu · Hoàn thành 75%": "6.75 / 9 million · 75% complete",
   "9 / 18 triệu · Hoàn thành 50%": "9 / 18 million · 50% complete",
-  "EMERGENCY · CÂY ĐANG LỚN": "EMERGENCY · A GROWING TREE",
-  "Những điều bạn đã làm được.": "What you have achieved.",
   "Thu cố định và phát sinh phân biệt rõ; khoản chưa nhập có nhắc bổ sung.":
     "Recurring and one-off income are clearly separated, with reminders for missing entries.",
   "Tổng thực nhận": "Total received",
@@ -198,20 +167,12 @@ export const landing = {
   "Cố định · Đã ghi nhận": "Recurring · Recorded",
   "Dự án cá nhân": "Personal project",
   "Phát sinh · Khoản thu một lần": "Additional · One-off income",
-  "Chăm chút cho tháng của bạn.": "Care for your month.",
   "Hũ chi tháng và tích lũy gọn gàng, dễ theo dõi số còn lại.":
     "Monthly and accumulating jars, organised so you can see what remains.",
-  "Kế hoạch tháng": "Monthly plan",
-  "Chi hàng tháng · Đã dùng 65%": "Monthly spending · 65% used",
-  "Chi hàng tháng · Đã dùng 56%": "Monthly spending · 56% used",
-  "THỰC NHẬN THEO THÁNG": "MONTHLY RECEIPTS",
-  "ĐÃ CHI THEO THÁNG": "SPENT BY MONTH",
-  "Nhìn rõ những khoản đang đầu tư.": "See your investments clearly.",
   "Theo dõi tài sản và tiền chờ, kèm ngày cập nhật giá trị.":
     "Track your assets and available cash, with a valuation date.",
   "Định giá 30/06/2026": "Valued on 30/06/2026",
   "Tiền chờ · Không tính ROI": "Available cash · Excluded from ROI",
-  "TÀI SẢN ĐẦU TƯ CUỐI THÁNG": "INVESTMENT ASSETS AT MONTH END",
   "Đọc rõ từng danh mục, đối chiếu giao dịch theo tháng và kỳ báo cáo.":
     "Read each portfolio clearly and review transactions by month and reporting period.",
   "Đối chiếu giao dịch theo tháng, kỳ báo cáo và lịch sử thay đổi theo dòng thời gian.":
@@ -220,7 +181,6 @@ export const landing = {
   "Tiền · Tích lũy đều đặn": "Cash · Regular saving",
   "Sổ tiết kiệm": "Term deposit",
   "Tiền gửi · Theo dõi từng sổ": "Deposits · Track each account",
-  "TÀI SẢN TIẾT KIỆM CUỐI THÁNG": "SAVINGS ASSETS AT MONTH END",
   "financial manager / không gian cá nhân":
     "financial manager / personal workspace",
   "Dữ liệu minh họa": "Illustrative data",
@@ -238,16 +198,6 @@ export const landing = {
   "Hướng dẫn ·": "Help ·",
   "Mỗi mục có cách bắt đầu và giải thích số liệu. Mở Hướng dẫn khi cần các bước chi tiết.":
     "Each section explains how to start and read its figures. Open Help for detailed steps.",
-  "Tháng 06 · Dữ liệu mẫu": "June · Sample data",
-  "Theo nhịp của bạn": "At your own pace",
-  "Hoàn thành {0}%": "{0}% complete",
-  "EMERGENCY · TIẾN ĐỘ DỰ PHÒNG": "EMERGENCY · RESERVE PROGRESS",
-  "Quỹ khẩn cấp đã chuẩn bị 50% mục tiêu":
-    "Emergency Fund has reached 50% of its target",
-  "Đã chuẩn bị 50% · Mức sinh hoạt": "50% funded · Living costs",
-  "Minh họa mức đã chi khác nhau qua sáu tháng":
-    "Illustrative spending differences over six months",
-  "Minh họa xu hướng qua sáu tháng": "Illustrative trend over six months",
   "T{0}": "M{0}",
   "Số liệu minh họa cố định": "Fixed illustrative figures",
   "Financial Manager — Trang giới thiệu": "Financial Manager — Introduction",
@@ -271,20 +221,8 @@ export const landing = {
     "Monthly jars · Accumulating jars · Record accumulated spending",
   "Hiểu rõ vốn và giá trị hiện tại.": "Understand capital and current value.",
   "Nhìn thấy hành trình tích lũy.": "See your savings journey.",
-  "TÀI CHÍNH CÁ NHÂN, THEO NHỊP CỦA BẠN": "PERSONAL FINANCES, AT YOUR OWN PACE",
-  "Một nơi rõ ràng hơn": "A clearer place",
-  cho: "for",
-  "tài chính của bạn.": "your finances.",
-  "Hiểu tiền mình kiếm được.": "Understand what you earn.",
-  "Chủ động với những khoản chi.": "Take charge of what you spend.",
-  "Vun đắp điều mình muốn giữ lại.": "Build what you want to keep.",
-  "Một công cụ từ nhu cầu thật, cho cuộc sống hàng ngày.":
-    "A tool born from a real need, for everyday life.",
-  "Ít rối hơn. Có chủ đích hơn.": "Less clutter. More purpose.",
-  "01 / MỘT GÓC KHÔNG GIAN CỦA BẠN": "01 / A GLIMPSE OF YOUR WORKSPACE",
   "Khám phá các mục với dữ liệu minh họa. Thử che số tiền để xem cách bảo vệ sự riêng tư.":
     "Explore the sections with sample data. Try hiding amounts for more privacy.",
-  "BẮT ĐẦU TỪ NHỮNG ĐIỀU THIẾT THỰC": "START WITH WHAT MATTERS",
   "Từng mảnh ghép.": "Each piece.",
   "Một bức tranh rõ hơn.": "A clearer picture.",
   "Không cần thay đổi mọi thứ trong một ngày.":
@@ -293,8 +231,6 @@ export const landing = {
     "Start with what you want to understand better today.",
   "Che số tiền khi cần riêng tư": "Hide amounts when you need privacy",
   "Năm chủ đề, sáng/tối theo bạn": "Five themes, light or dark to suit you",
-  "ĐIỂM KHỞI ĐẦU": "THE STARTING POINT",
-  "TỪ MỘT NHU CẦU RẤT THẬT": "FROM A REAL NEED",
   "Một công cụ để": "A tool",
   "chính mình muốn dùng.": "I would want to use myself.",
   "Financial Manager bắt đầu từ nhu cầu quản lý tài chính cá nhân: biết tháng này nhận được bao nhiêu, những hũ chi tiêu còn lại thế nào và phần tích lũy đang đi đến đâu.":
@@ -304,7 +240,6 @@ export const landing = {
   "Không cần một bức tranh hoàn hảo.": "You do not need a perfect picture.",
   "Chỉ cần hiểu rõ hơn từng chút một.":
     "Just understand a little more, one step at a time.",
-  "MỘT SẢN PHẨM ĐANG ĐƯỢC VUN ĐẮP": "A PRODUCT TAKING SHAPE",
   "Có gì hôm nay,": "What is here today,",
   "và điều gì ở phía trước.": "and what comes next.",
   "Ứng dụng vẫn đang phát triển. Cùng nhìn lại những gì đã có trong phiên bản hiện tại và những phần đang tiếp tục được xây dựng.":
@@ -333,7 +268,6 @@ export const landing = {
   "Ứng dụng đã hoàn thiện chưa?": "Is the app finished?",
   "Chưa. Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn đã có trong phiên bản hiện tại; các phần còn lại tiếp tục được xây dựng. Trang giới thiệu sẽ được rà soát và cập nhật cùng những thay đổi của sản phẩm.":
     "Not yet. Income, Expenses, Savings, Investments and Safety funds are available in the current version; other parts are still being built. The introduction is reviewed and updated alongside product changes.",
-  "BẮT ĐẦU TỪ HÔM NAY": "START TODAY",
   "Một chút rõ ràng.": "A little clarity.",
   "Thêm nhiều chủ động.": "More control.",
   "Mở không gian của bạn và bắt đầu từ điều nhỏ nhất.":
@@ -357,4 +291,59 @@ export const landing = {
     "Portfolios · Available cash · Gains/losses",
   "Tiền · Sổ tiền gửi · Vàng · Khoản tiết kiệm và giao dịch rõ từng cột":
     "Cash · Term deposits · Gold · Clear portfolio and transaction columns",
+  "Từ mong muốn đến từng tháng góp.": "From a wish to a monthly amount.",
+  "Thu nhiều hơn hay chi nhiều hơn, nhìn là biết.":
+    "See at a glance whether you earned or spent more.",
+  "Làm chủ tiền bạc. Sống trọn điều bạn muốn.":
+    "Take charge of your money. Live the life you want.",
+  "Biết ngay tháng này còn tiêu được bao nhiêu.":
+    "Know what you can still spend this month.",
+  "Không cần liên kết ngân hàng.": "No bank connection needed.",
+  "Ai xem được dữ liệu của bạn?": "Who can see your data?",
+  "Tháng này nhận bao nhiêu? Các hũ còn lại thế nào? Chọn từng mục để xem thử, bấm con mắt để che số tiền. Mọi con số là minh họa cố định.":
+    "How much came in this month? What is left in each jar? Choose a section to look around, or press the eye to hide the amounts. Every figure is a fixed example.",
+  "Thu nhiều hơn chi": "Earned more than spent",
+  "Thu và chi sáu tháng": "Money in and out over six months",
+  "Góp mỗi tháng": "Monthly contribution",
+  "Còn tiêu được trong tháng 6": "Left to spend in June",
+  "Mức sinh hoạt mỗi tháng": "Living costs per month",
+  "Quỹ khẩn cấp: đủ 3 trong 6 tháng": "Emergency fund: 3 of 6 months covered",
+  "Đã dùng {0}%": "{0}% used",
+  "Đã chi theo tháng": "Spent by month",
+  "Tài sản đầu tư cuối tháng": "Investment assets at month end",
+  "Tài sản tiết kiệm cuối tháng": "Savings assets at month end",
+  "Đã nhận tháng 6": "Received in June",
+  "Đủ trang trải 3 tháng": "Covers 3 months",
+  "Minh họa thay đổi qua sáu tháng": "Illustrated change over six months",
+  "{0} mỗi ngày, còn {1} ngày": "{0} a day, {1} days left",
+  "Còn khoảng 12 tháng là đủ.": "About 12 months to go.",
+  "Hỏi đáp": "Questions",
+  "Đi lại": "Transport",
+  "Hạn · Mức góp mỗi tháng · Thứ tự ưu tiên":
+    "Deadline · Monthly contribution · Priority order",
+  "Tháng, quý, năm · Sức khỏe tài chính · Xuất bảng":
+    "Month, quarter, year · Financial health · Table export",
+  "Tài chính cá nhân, theo nhịp của bạn": "Personal finance, at your own pace",
+  "Khám phá từng sổ với dữ liệu minh họa. Từ Tổng quan, chọn một sổ để xem chi tiết hoặc thử che số tiền.":
+    "Explore each book with sample data. From Overview, choose a book to see its details, or try hiding the amounts.",
+  "Đi chợ": "Groceries",
+  "Đổ xăng": "Petrol",
+  "Mua áo": "A new shirt",
+  "Chọn một khoản để xem tiền trong hũ vơi đi.":
+    "Choose one to see the money in its jar go down.",
+  "Hũ {jar} chỉ còn {left}, không đủ cho {item}.":
+    "The {jar} jar has only {left}, not enough for {item}.",
+  "Đã ghi {item} {amount}. Hũ {jar} còn {left}.":
+    "Recorded {item} {amount}. The {jar} jar has {left} left.",
+  "Thử ghi một khoản chi, dữ liệu minh họa":
+    "Try recording some spending, sample data",
+  "Còn tiêu được tháng này": "Left to spend this month",
+  "Dữ liệu minh họa, không phải tài khoản thật.":
+    "Sample data, not a real account.",
+  "Làm lại": "Start again",
+  "Một nơi rõ ràng hơn cho tài chính của bạn.":
+    "A clearer place for your finances.",
+  "Hiểu tiền mình kiếm được. Chủ động với những khoản chi. Vun đắp điều mình muốn giữ lại.":
+    "Understand what you earn. Choose what you spend. Grow what you want to keep.",
+  "Hoàn thành {0}%": "{0}% complete",
 } as const;

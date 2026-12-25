@@ -31,7 +31,9 @@ test("landing exposes SEO in server HTML for visitors and crawlers", async ({
     await page.goto("/?utm_source=seo-check");
     await expect(page).toHaveTitle(title);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toContainText("Làm chủ tiền bạc.");
+    await expect(page.locator("h1")).toContainText(
+      "Biết ngay tháng này còn tiêu được bao nhiêu.",
+    );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       /Quản lý tài chính cá nhân với Financial Manager/,
@@ -188,7 +190,7 @@ test("guest copy stays readable on narrow screens without financial API access",
   await page.goto("/");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
-    await expect(page.locator(".marketing-lead")).toBeVisible();
+    await expect(page.locator(".intro-hero .intro-lead")).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -196,7 +198,7 @@ test("guest copy stays readable on narrow screens without financial API access",
     ).toBe(true);
     expect(
       await page
-        .locator(".marketing-lead, #marketing-features-title")
+        .locator(".intro-hero .intro-lead, #marketing-features-title")
         .evaluateAll((elements) =>
           elements.every((el) => el.scrollWidth <= el.clientWidth + 1),
         ),

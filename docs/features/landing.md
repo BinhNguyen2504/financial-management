@@ -1,5 +1,25 @@
 # Landing và xác thực truy cập
 
+## Trang giới thiệu mới — 25/12/2026
+
+Mục này thay phần mô tả nhận diện, thứ tự nội dung và bố cục bản xem thử ở các mục cũ bên dưới. Ranh giới truy cập không đổi.
+
+**Vì sao đổi.** [Bản đánh giá](../audits/2026-12-25-ux-audit.md) ghi trang giới thiệu và app như hai sản phẩm: khác chữ, khác màu, hình minh họa không giống giao diện thật.
+
+**Khách.** Dùng chung chữ, màu và hình hũ với app, luôn là chủ đề Khu vườn nền sáng, không theo tùy chọn đã lưu. Thứ tự: tiêu đề "Biết ngay tháng này còn tiêu được bao nhiêu." cùng bộ hũ bấm thử → ba lợi ích → bản xem thử → bảy phần của app → câu chuyện và ba bước → tám câu hỏi → lời mời cuối. Câu cũ "Làm chủ tiền bạc. Sống trọn điều bạn muốn." thành dòng khẩu hiệu dưới tiêu đề. Ghi chú về quyền riêng tư nằm cạnh nút đăng ký và dẫn tới `/privacy`.
+
+**Người đã đăng nhập.** Cùng bố cục, theo chủ đề và chế độ sáng/tối đã chọn, giữ hình minh họa ở phần câu chuyện và trạng thái từng phần.
+
+**Bộ hũ bấm thử** (`try-jars.tsx`). Bốn hũ mẫu, ba khoản chi mẫu. Bấm một khoản thì nước trong hũ hạ và số còn lại đổi. Hũ không xuống dưới 0 mà báo không đủ. "Làm lại" đưa về ban đầu. Chỉ chạy trên trang, không lưu, không gọi API.
+
+**Số minh họa** nằm một chỗ trong `sample.ts` và khớp nhau giữa bộ hũ, bản xem thử và biểu đồ; `tests/landing-sample.test.ts` kiểm điều này.
+
+**Bản xem thử.** Vẫn tám mục, che số tiền, tháng cố định và nút Mở tới từng sổ. Mỗi mục mở đầu bằng khối xanh với số chính như app thật; tổng quan gộp bốn sổ vào một thẻ.
+
+**Ảnh chia sẻ** (`opengraph-image.tsx`) đổi theo tiêu đề và màu mới.
+
+**Đã bỏ:** ba thẻ trang trí nghiêng, thanh phần trăm quỹ (nay là sáu hũ tháng) và các câu nhắc lặp ý.
+
 ## Cập nhật Đầu tư — 02/11/2026
 
 Preview Đầu tư dùng cố định một danh mục Cổ phiếu: vốn 7 triệu, tài sản 8 triệu và tiền chờ 3 triệu; tổng 11 triệu, lãi phần đang giữ 1 triệu. Ví nằm trong cùng danh mục, không trình bày như tài sản đầu tư ngang hàng. Catalog/copy phản ánh ví riêng từng danh mục và lãi/lỗ phần còn giữ. Không fetch tài chính hoặc dùng dữ liệu tài khoản. Các mục có ngày trước đây giữ làm lịch sử.

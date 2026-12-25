@@ -138,7 +138,9 @@ test("guest header translates the full landing and preserves interactive preview
   await expect(page).toHaveTitle(
     "Personal finance management | Financial Manager",
   );
-  await expect(page.locator("h1")).toContainText("Take charge of your money.");
+  await expect(page.locator("h1")).toContainText(
+    "Know what you can still spend this month.",
+  );
   await expect(
     preview.getByRole("tab", { name: "Income", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
@@ -169,7 +171,9 @@ test("guest header translates the full landing and preserves interactive preview
   ).not.toBe("none");
   await page.reload();
   await expect(picker(page)).toHaveValue("en");
-  await expect(page.locator("h1")).toContainText("Take charge of your money.");
+  await expect(page.locator("h1")).toContainText(
+    "Know what you can still spend this month.",
+  );
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(
     page.getByRole("heading", {
@@ -208,7 +212,7 @@ test("English cookie renders home and public chrome without JavaScript", async (
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toContainText(
-      "Take charge of your money.",
+      "Know what you can still spend this month.",
     );
     await expect(page).toHaveTitle(
       "Personal finance management | Financial Manager",
@@ -298,7 +302,9 @@ test("blocked localStorage preserves the public language through cookie and navi
   });
   await page.goto("/");
   await picker(page).selectOption("en");
-  await expect(page.locator("h1")).toContainText("Take charge of your money.");
+  await expect(page.locator("h1")).toContainText(
+    "Know what you can still spend this month.",
+  );
   await page.reload();
   await expect(picker(page)).toHaveValue("en");
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
@@ -338,7 +344,9 @@ test("both blocked persistence mechanisms keep the selected language for the pub
   });
   await page.goto("/");
   await picker(page).selectOption("en");
-  await expect(page.locator("h1")).toContainText("Take charge of your money.");
+  await expect(page.locator("h1")).toContainText(
+    "Know what you can still spend this month.",
+  );
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(
     page.getByRole("heading", {

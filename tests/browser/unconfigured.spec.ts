@@ -11,7 +11,7 @@ test.describe("without Auth configuration", () => {
   }, info) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Làm chủ tiền bạc.",
+      "Biết ngay tháng này còn tiêu được bao nhiêu.",
     );
     await expect(
       page.getByRole("link", { name: "Đăng nhập", exact: true }),

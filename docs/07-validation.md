@@ -1,5 +1,15 @@
 # Xác minh
 
+## Trang giới thiệu mới — 25/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (409 tệp, 0 vi phạm), định dạng, 625 kiểm thử đơn vị, typecheck và build đều đạt. Ca đơn vị mới kiểm các số minh họa khớp nhau.
+- Trình duyệt: các spec chạm tới trang giới thiệu, ngôn ngữ, SEO, chủ đề, ô chọn, cuộn, Quỹ an toàn, Hướng dẫn, lời nhắn và trang Dữ liệu của bạn đều qua sau khi sửa. Kỳ vọng theo tiêu đề, màu và bố cục mới được cập nhật; không xóa ca nào. Thêm ca bấm hũ: số giảm đúng, không xuống dưới 0, "Làm lại" trả về ban đầu, không gọi API tài chính.
+- Lỗi thật tìm ra và đã sửa: bản xem thử trên máy tính cao hơn 1.000px; ở bản nháp, chữ trong hũ chạm nhau ở 320px, chữ 200% chồng lên nhau và nước trong hũ quá mờ ở nền tối.
+- Xem bằng mắt: khách ở 320, 390, 768 và 1440px, tiếng Anh, chữ 200%, tắt JavaScript; người đã đăng nhập với năm chủ đề, sáng và tối.
+- Tắt JavaScript thì vẫn đọc được cả trang, nhưng các nút thử hũ không phản hồi.
+- Giới hạn: chưa thử iPhone thật, Safari, trình đọc màn hình hay người dùng thật; chưa mở bản đang chạy.
+
 ## Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới — 25/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.

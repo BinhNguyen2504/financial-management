@@ -32,7 +32,7 @@ export function StartLink({ final = false }: { final?: boolean }) {
   const { t: tr } = useI18n("landing");
   // The application destination also works before hydration, through the server guard.
   return (
-    <Link className="landing-button" href="/overview" prefetch={false}>
+    <Link className="intro-button" href="/overview" prefetch={false}>
       {tr(
         user
           ? "Vào ứng dụng"

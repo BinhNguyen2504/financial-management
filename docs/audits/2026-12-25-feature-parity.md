@@ -68,6 +68,16 @@ Máy mở bản cũ và bản mới cùng dữ liệu mẫu, tài khoản đầy
 | Báo cáo     | "Diễn biến trong kỳ" đổi tên thành "Biểu đồ trong kỳ"                            | Có thêm sáu tháng ở đầu trang                |
 | Cài đặt     | Mô tả chỉ hiện cho chủ đề đang chọn; các câu trùng về ngôn ngữ và sao lưu gộp lại | Trang ngắn hơn                               |
 
+### Trang giới thiệu — đã viết mã 25/12/2026
+
+So mã bản cũ và bản mới: đủ liên kết, đủ tám câu hỏi, đủ tám mục xem thử, che số tiền, đổi ngôn ngữ và đăng nhập. Những chỗ khác, ngoài các mục đã ghi ở trên:
+
+| Phần          | Khác gì                                                                   | Vì sao                            |
+| ------------- | ------------------------------------------------------------------------- | --------------------------------- |
+| Đầu trang     | Khẩu hiệu cũ thành dòng dưới tiêu đề                                      | Tiêu đề nói thẳng app giúp gì     |
+| Năm chức năng | Thành bảy, thêm Mục tiêu và Báo cáo                                       | Hai phần này đã có trong app      |
+| Bản xem thử   | Năm thẻ Tổng quan gộp lại, mỗi sổ vẫn có nút Mở; thanh quỹ thành sáu hũ   | Giống app hiện nay                |
+
 ## Chức năng phải còn
 
 Lấy từ các lệnh máy chủ nhận và các phần đang có trên màn hình. Dùng để rà lại khi viết mã cho từng trang.

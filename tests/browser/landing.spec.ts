@@ -33,7 +33,7 @@ test("public landing and preview stay independent of financial APIs and account 
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Làm chủ tiền bạc.",
+    "Biết ngay tháng này còn tiêu được bao nhiêu.",
   );
   await expect(
     page.getByRole("link", { name: "Đăng nhập", exact: true }),
@@ -116,7 +116,7 @@ test("login returns to the requested page and authenticated users can revisit th
     page.getByRole("link", { name: "Đăng nhập", exact: true }),
   ).toHaveCount(0);
   await expect(
-    page.locator(".landing-hero").getByRole("link", { name: "Vào ứng dụng" }),
+    page.locator(".intro-hero").getByRole("link", { name: "Vào ứng dụng" }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Tài khoản của Bạn", exact: true })
@@ -138,7 +138,7 @@ test("login returns to the requested page and authenticated users can revisit th
   ).toBeVisible();
   await expect(page.locator("[data-landing-audience=guest]")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Làm chủ tiền bạc",
+    "Biết ngay tháng này còn tiêu được bao nhiêu.",
   );
   await page.goto("/savings");
   await expect(page).toHaveURL(/\/login\?next=%2Fsavings$/);
@@ -188,7 +188,7 @@ test("member homepage is correct in server HTML and stays stable through delayed
       "Một nơi rõ ràng hơn",
     );
     await expect(
-      document.locator(".marketing-shell, .marketing-hero"),
+      document.locator(".marketing-shell, .intro-notes"),
     ).toHaveCount(0);
     await expect(
       document.getByRole("link", { name: "Thông tin cá nhân", exact: true }),
@@ -237,7 +237,7 @@ test("member homepage is correct in server HTML and stays stable through delayed
       "Một nơi rõ ràng hơn",
     );
     await expect(
-      page.locator(".marketing-shell, .marketing-hero, .user-loading"),
+      page.locator(".marketing-shell, .intro-notes, .user-loading"),
     ).toHaveCount(0);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).toHaveAttribute(
@@ -363,7 +363,7 @@ test("landing supports small phones, tablets, dark mode, zoom and reduced motion
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const clipped = await page
         .locator(
-          ".marketing-hero-copy, .marketing-composition, .marketing-feature, .marketing-details > div, .marketing-hero h1, .preview-workspace, .preview-tabs, .preview-metrics",
+          ".intro-hero, .intro-hero h1, .try-jars, .try-jars-shelf > li, .feature-card, .faq-section > div, .intro-final, .preview-workspace, .preview-tabs, .preview-metrics",
         )
         .evaluateAll((elements) =>
           elements
@@ -371,12 +371,10 @@ test("landing supports small phones, tablets, dark mode, zoom and reduced motion
               const bounds = element.getBoundingClientRect();
               return (
                 bounds.left < -1 ||
-                bounds.right > innerWidth + 1 ||
-                (!element.classList.contains("marketing-composition") &&
-                  // Tab strips intentionally scroll within their visible frame.
-                  !["auto", "scroll"].includes(
-                    getComputedStyle(element).overflowX,
-                  ) &&
+                bounds.right > innerWidth + 1 || // Tab strips intentionally scroll within their visible frame.
+                (!["auto", "scroll"].includes(
+                  getComputedStyle(element).overflowX,
+                ) &&
                   element.scrollWidth > element.clientWidth + 1)
               );
             })
@@ -405,7 +403,7 @@ test("landing supports small phones, tablets, dark mode, zoom and reduced motion
   });
   expect(
     await page
-      .locator(".marketing-hero")
+      .locator(".intro-hero")
       .evaluate((element) => getComputedStyle(element).animationName),
   ).toBe("none");
   await page.setViewportSize({
@@ -440,7 +438,7 @@ test("landing remains readable without JavaScript; private routes still redirect
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Làm chủ tiền bạc.",
+      "Biết ngay tháng này còn tiêu được bao nhiêu.",
     );
     await expect(page.locator(".preview-heading")).toContainText(
       "Theo dõi tiền đã thu, đã chi và các khoản bạn đang tích lũy.",
@@ -475,13 +473,13 @@ test("guest branding ignores saved app themes and preserves preferences through 
         },
         { visual, mode },
       );
-      await expect(shell).toHaveCSS("background-color", "rgb(250, 249, 246)");
-      await expect(shell).toHaveCSS("color", "rgb(36, 36, 32)");
+      await expect(shell).toHaveCSS("background-color", "rgb(247, 243, 235)");
+      await expect(shell).toHaveCSS("color", "rgb(63, 58, 50)");
       await expect(shell).toHaveCSS("color-scheme", "light");
     }
   }
   await page.getByRole("tab", { name: "Quỹ an toàn", exact: true }).click();
-  await expect(page.locator(".marketing-fund-progress")).toBeVisible();
+  await expect(page.locator(".preview-months .jar-vessel")).toHaveCount(6);
   await expect(page.locator(".fund-scene, .garden-art")).toHaveCount(0);
   await page.reload();
   await expect(shell).toBeVisible();
@@ -491,7 +489,7 @@ test("guest branding ignores saved app themes and preserves preferences through 
   );
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page
-    .locator(".marketing-hero")
+    .locator(".intro-hero")
     .getByRole("link", { name: "Bắt đầu sử dụng" })
     .click();
   await expect(page).toHaveURL(/\/login\?next=%2Foverview$/);
@@ -509,4 +507,39 @@ test("guest branding ignores saved app themes and preserves preferences through 
       localStorage.getItem("fm-theme"),
     ]),
   ).toEqual(["water", "dark"]);
+});
+
+test("the jars at the top answer a tap and call no financial API", async ({
+  page,
+}) => {
+  const financial: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/v1/")) financial.push(request.url());
+  });
+  await page.goto("/");
+  const jars = page.locator(".try-jars");
+  const total = jars.locator(".try-jars-total");
+  await expect(total).toHaveText("4.650.000 ₫");
+  // The preview below shows the same sample month.
+  await expect(page.locator(".preview-hero dd")).toHaveText("4.650.000 ₫");
+  const height = await jars.evaluate((el) => el.clientHeight);
+  await jars.getByRole("button", { name: "Đi chợ" }).click();
+  await expect(total).toHaveText("4.400.000 ₫");
+  await expect(jars.getByRole("listitem").first()).toContainText("1.350.000 ₫");
+  await expect(jars.getByRole("status")).toHaveText(
+    "Đã ghi Đi chợ 250.000 ₫. Hũ Ăn uống còn 1.350.000 ₫.",
+  );
+  expect(await jars.evaluate((el) => el.clientHeight)).toBe(height);
+  // A jar never goes below zero; it says why instead.
+  for (let i = 0; i < 3; i++)
+    await jars.getByRole("button", { name: "Mua áo" }).click();
+  await expect(total).toHaveText("3.700.000 ₫");
+  await expect(jars.getByRole("status")).toHaveText(
+    "Hũ Mua sắm chỉ còn 100.000 ₫, không đủ cho Mua áo.",
+  );
+  await jars.getByRole("button", { name: "Làm lại", exact: true }).click();
+  await expect(total).toHaveText("4.650.000 ₫");
+  await expect(jars.getByRole("button", { name: "Đi chợ" })).toBeFocused();
+  await expect(jars.getByRole("button", { name: "Làm lại" })).toHaveCount(0);
+  expect(financial).toEqual([]);
 });

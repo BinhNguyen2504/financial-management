@@ -1,0 +1,139 @@
+/* Four jars on a shelf, on the coloured field at the top of the landing. */
+.try-jars {
+  container-type: inline-size;
+  min-width: 0;
+  text-align: center;
+}
+.try-jars p {
+  margin: 0;
+}
+.try-jars-label {
+  color: var(--on-hero-soft);
+  font-size: var(--font-size-16);
+}
+.try-jars-total {
+  font-size: clamp(32px, 11cqi, 52px);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.try-jars-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.try-jars-shelf > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+  font-size: var(--font-size-14);
+  line-height: 1.45;
+}
+.try-jars-shelf .jar-vessel {
+  --jar-line: var(--on-hero);
+  --jar-fill: color-mix(in srgb, var(--on-hero) 45%, var(--garden-leaf));
+  --jar-edge: var(--on-hero);
+  --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
+  width: min(82px, 82%);
+  height: auto;
+  aspect-ratio: 74 / 90;
+}
+/* The shelf runs on under all four. */
+.try-jars-shelf strong {
+  width: 100%;
+  margin-top: -1px;
+  padding: 10px 2px 0;
+  border-top: 5px solid var(--garden-pot);
+  font-weight: var(--weight-strong);
+}
+.try-jars-shelf span:not(.jar-vessel) {
+  max-width: 100%;
+  color: var(--on-hero-soft);
+  font-variant-numeric: tabular-nums;
+}
+.try-jars-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.try-jars-buttons > button {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--on-hero) 45%, var(--hero));
+  border-radius: 23px;
+  background: transparent;
+  color: var(--on-hero);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+.try-jars-buttons > button > span {
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+.try-jars-buttons > button:hover {
+  border-color: var(--on-hero);
+  background: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
+}
+.try-jars-buttons > button:active {
+  background: color-mix(in srgb, var(--on-hero) 22%, var(--hero));
+}
+/* Two lines are always kept, so the page never jumps on a tap. */
+.try-jars > .try-jars-message {
+  display: grid;
+  place-content: center;
+  min-height: 3.2em;
+  text-wrap: balance;
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.try-jars > .try-jars-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+  min-height: 44px;
+  color: var(--on-hero-soft);
+  font-size: var(--font-size-14);
+}
+.try-jars-note > button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--on-hero);
+  font-size: inherit;
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+/* An amount stays on one line under its jar; where four do not fit, on small
+   phones or with enlarged text, the jars stand two and two. */
+@container (max-width: 23.75rem) {
+  .try-jars-shelf > li {
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+  }
+}
+@container (max-width: 18.5rem) {
+  .try-jars-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .try-jars-shelf .jar-vessel {
+    width: 74px;
+  }
+  .try-jars-shelf > li {
+    font-size: var(--font-size-14);
+    letter-spacing: normal;
+  }
+}

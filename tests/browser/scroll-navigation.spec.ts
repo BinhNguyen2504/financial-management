@@ -94,7 +94,7 @@ for (const reduced of [false, true]) {
     await page.emulateMedia({ reducedMotion: motion });
     await page.goto("/");
     const root = page.locator("html");
-    const links = page.locator('a.marketing-text-link[href="#trai-nghiem"]');
+    const links = page.locator('a.intro-text-link[href="#trai-nghiem"]');
     await recordScroll(root);
     await links.first().click();
     await expectScroll(root, reduced);
