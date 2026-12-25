@@ -27,6 +27,7 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 
 ## Đang chờ chủ dự án
 
+- **Chọn phần lời nhắn cần làm** trong [bốn đề xuất](audits/2026-12-26-quotes.md#đề-xuất). Chưa làm khi chủ dự án chưa đồng ý.
 - **Chọn phần hình minh họa cần làm** trong [ba đề xuất](audits/2026-12-26-illustrations.md#đề-xuất). Chưa làm khi chủ dự án chưa đồng ý.
 - **Xem trên iPhone: trang giới thiệu mới** (cả lúc chưa đăng nhập và đã đăng nhập), cùng Quỹ an toàn, Mục tiêu, Báo cáo và Cài đặt mới. Chủ dự án đã đồng ý với các trang trước đó. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**.
 - **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).

@@ -1,5 +1,15 @@
 # Xác minh
 
+## Nước trong hũ ở nền tối — 26/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (409 tệp, 0 vi phạm), định dạng, 625 kiểm thử đơn vị và typecheck đạt trên máy; build đạt trong CI.
+- Trình duyệt trên máy: `visual-themes`, `overview`, `landing`, `funds`, `layout-guard` 115 qua, 1 bỏ qua, 0 hỏng. CI trên nhánh làm việc (`645e256`) qua đủ sáu phần trình duyệt.
+- Ca mới: nước khác thành hũ ít nhất 3 lần ở Tổng quan và trang giới thiệu, năm chủ đề, sáng và tối; nút Hướng dẫn của Tổng quan nằm cạnh ngày ở 320 và 390px.
+- Xem bằng mắt: Tổng quan ở 390px với năm chủ đề, sáng và tối; Quỹ an toàn ở 390px với năm chủ đề, nền tối; bảng mọi hình minh họa.
+- Giới hạn: chưa thử iPhone thật, Safari hay người dùng thật; chưa mở bản đang chạy.
+- Đã rà tài liệu: cập nhật quy ước UX, bàn giao và hai bản đánh giá ([hình minh họa](audits/2026-12-26-illustrations.md), [lời nhắn](audits/2026-12-26-quotes.md)); catalog, README và chữ trên landing không cần đổi.
+
 ## Trang giới thiệu mới — 25/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
