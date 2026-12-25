@@ -413,7 +413,11 @@ test("a 24-digit amount never widens a page of money", async ({ page }) => {
       note: "",
     },
   });
-  await addGoals(page, [{ name: "Số rất lớn", target: amount, saved: "1" }]);
+  // A single goal has no summary above it, so add others.
+  await addGoals(page, [
+    { name: "Số rất lớn", target: amount, saved: "1" },
+    ...sampleGoals,
+  ]);
   for (const [path, money] of [
     ["/income", ".page-hero"],
     ["/savings", ".page-hero"],
