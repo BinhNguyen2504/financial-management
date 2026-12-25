@@ -314,6 +314,15 @@ test("all eleven widgets fit small screens, themes, privacy and English without 
   await expect(page.locator("[data-widget]")).toHaveCount(11);
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    if (width < 700) {
+      // On phones the guide stands beside the date, not alone under it.
+      const date = (await page.locator(".today-line").boundingBox())!;
+      const guide = (await page
+        .locator(".overview-heading .help-trigger")
+        .boundingBox())!;
+      expect(guide.x).toBeGreaterThanOrEqual(date.x + date.width);
+      expect(guide.y).toBeLessThan(date.y + date.height);
+    }
     for (const dark of [false, true]) {
       await page.evaluate(
         ({ dark }) =>

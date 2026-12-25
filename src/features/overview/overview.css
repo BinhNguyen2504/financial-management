@@ -569,7 +569,8 @@
     grid-template-areas: "date help" "title title";
     gap: 6px 12px;
   }
-  .overview-heading > .help-page-title {
+  /* Outranks the shared title row: here the guide stands beside the date. */
+  .app-shell .page-top.overview-heading > .help-page-title {
     display: contents;
   }
   .overview-heading h1 {

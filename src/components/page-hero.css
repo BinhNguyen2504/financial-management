@@ -86,7 +86,7 @@
 }
 .page-hero > .jar-vessel {
   --jar-line: var(--on-hero);
-  --jar-fill: var(--garden-leaf-soft);
+  --jar-fill: color-mix(in srgb, var(--on-hero) 65%, var(--garden-leaf));
   --jar-edge: var(--on-hero);
   --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
   width: 74px;

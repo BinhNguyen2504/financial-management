@@ -611,6 +611,54 @@ test("text and focus colors remain readable on all theme surfaces at narrow and 
     }
 });
 
+test("the water in a jar stands out from its glass on every theme and mode", async ({
+  page,
+}) => {
+  await login(page, true);
+  // One page per kind of coloured ground: a main number in the app, and the landing.
+  for (const [path, jar] of [
+    ["/overview", ".page-hero > .jar-vessel"],
+    ["/", ".try-jars .jar-vessel"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`${jar} .jar-water`).first()).toBeAttached();
+    for (const theme of visualThemeKeys)
+      for (const mode of ["light", "dark"]) {
+        const ratio = await page.evaluate(
+          ({ theme, mode, jar }) => {
+            document.documentElement.dataset.visualTheme = theme;
+            document.documentElement.dataset.theme = mode;
+            const context = document
+              .createElement("canvas")
+              .getContext("2d", { willReadFrequently: true })!;
+            const luminance = (part: string) => {
+              context.fillStyle = getComputedStyle(
+                document.querySelector(`${jar} ${part}`)!,
+              ).fill;
+              context.fillRect(0, 0, 1, 1);
+              const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map(
+                (value) => {
+                  const v = value / 255;
+                  return v <= 0.03928
+                    ? v / 12.92
+                    : ((v + 0.055) / 1.055) ** 2.4;
+                },
+              );
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const pair = [
+              luminance(".jar-water"),
+              luminance(".jar-glass-back"),
+            ];
+            return (Math.max(...pair) + 0.05) / (Math.min(...pair) + 0.05);
+          },
+          { theme, mode, jar },
+        );
+        expect(ratio, `${path} ${theme} ${mode}`).toBeGreaterThanOrEqual(3);
+      }
+  }
+});
+
 test("service worker serves the selected earth theme offline and caches only the fallback", async ({
   browser,
   browserName,

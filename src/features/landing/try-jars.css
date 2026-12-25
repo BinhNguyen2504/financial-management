@@ -35,7 +35,7 @@
 }
 .try-jars-shelf .jar-vessel {
   --jar-line: var(--on-hero);
-  --jar-fill: color-mix(in srgb, var(--on-hero) 45%, var(--garden-leaf));
+  --jar-fill: color-mix(in srgb, var(--on-hero) 65%, var(--garden-leaf));
   --jar-edge: var(--on-hero);
   --jar-glass: color-mix(in srgb, var(--on-hero) 12%, var(--hero));
   width: min(82px, 82%);

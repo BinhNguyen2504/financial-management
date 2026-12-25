@@ -543,6 +543,12 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Việc còn thiếu đứng trước:** nguồn thu chưa nhập, sổ gần đến hạn, giá vàng đã cũ.
 - **Một kiểu tab** cho mọi trang; `Hướng dẫn` trên điện thoại là nút tròn hình cuốn sách.
 
+## Nước trong hũ và hình minh họa — 26/12/2026
+
+- **Nước trong hũ trên nền màu dùng một công thức** (65% `--on-hero` pha `--garden-leaf`) ở mọi trang và trang giới thiệu. Nước khác thành hũ ít nhất 3 lần ở cả năm chủ đề, sáng và tối; trước đó nền tối chỉ 1,05–1,42. `visual-themes.spec.ts` kiểm điều này.
+- **Trên điện thoại, nút Hướng dẫn của Tổng quan nằm cạnh ngày**, không chiếm riêng một hàng.
+- [Đánh giá toàn bộ hình minh họa](audits/2026-12-26-illustrations.md): điểm tốt, điểm yếu và đề xuất; phần đề xuất chưa làm.
+
 ## Trang giới thiệu mới — 25/12/2026
 
 - **Cùng một sản phẩm với app:** chữ Nunito, màu Khu vườn, hũ có mực nước và khối xanh đầu trang. Thay nhận diện riêng (nền ngà, chữ đen, cam đồng) ở các ghi chú trước.
