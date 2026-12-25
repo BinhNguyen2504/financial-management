@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 25/12/2026, 16:40 (giờ Việt Nam).
+Cập nhật: 25/12/2026, 16:35 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -21,7 +21,7 @@ Cập nhật: 25/12/2026, 16:40 (giờ Việt Nam).
 
 ## Đang chờ chủ dự án
 
-- Duyệt [giao diện mới của Tổng quan và Chi tiêu](design/ux-2026-12-25/other-pages.html), và chọn danh sách "Các hũ khác" mở sẵn hay gập; chưa viết mã đợt 2 trước khi có câu trả lời. Chủ dự án muốn thay đổi **thấy rõ**: bản chỉ đổi CSS đã bị chê là không khác bản cũ.
+- Duyệt [giao diện mới của Tổng quan và Chi tiêu](design/ux-2026-12-25/other-pages.html), gồm bảng chấm từng mục; chưa viết mã đợt 2 trước khi có câu trả lời. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**: bản chỉ đổi CSS đã bị chê là không khác bản cũ.
 - **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.

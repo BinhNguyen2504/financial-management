@@ -4,37 +4,44 @@ Yêu cầu của chủ dự án: mỗi chức năng của bản cũ phải đư�
 
 ## Điều kiện để một trang mới được thay trang cũ
 
-1. **Không mất gì.** Mọi chữ, số, nút và liên kết hiện trên trang cũ vẫn hiện trên trang mới. Máy kiểm việc này trong bộ kiểm thử, không dựa vào mắt.
-2. **Không thêm chạm.** Áp dụng cho mọi thao tác, không chỉ việc hằng ngày. Không dời nút hay số vào menu hoặc phần phải mở ra.
+1. **Không mất chức năng hay thông tin quan trọng.** Mọi nút, liên kết và ô chọn của trang cũ vẫn dùng được; máy kiểm việc này. Chữ thừa và chỗ lặp được bỏ, nhưng phải ghi lý do trong bảng chấm.
+2. **Việc hằng ngày không thêm chạm.** Việc ít dùng được dời hay gộp nếu trang dễ dùng hơn, và phải ghi rõ nay nằm ở đâu.
 3. **Kiểm thử cũ vẫn qua.** Không xóa ca nào để cho qua.
 4. **Hoàn lại được từng trang.** Mỗi trang là một commit riêng.
 5. **Chủ dự án xem trên iPhone** rồi mới làm trang kế tiếp.
 
-Muốn làm khác điều 1 hoặc 2 ở bất cứ chỗ nào thì phải hỏi chủ dự án trước.
+Muốn bỏ hẳn một chức năng thì phải hỏi chủ dự án trước.
 
 ## Kết quả so
 
-Lần đầu, giao diện mới chỉ đổi CSS cho chín trang. Không mất gì, nhưng chủ dự án nhận xét **gần như không khác bản cũ**, nên bản đó đã bỏ. Bản hiện nay sắp lại chính các phần đang có của Tổng quan và Chi tiêu trên điện thoại ([CSS](../design/ux-2026-12-25/mau-dien-thoai.css), [cách sắp](../design/ux-2026-12-25/mau-dien-thoai.js)); đây là bản thử, không phải mã để đưa vào app.
+Chủ dự án làm rõ quy tắc ngày 25/12/2026: **không cần giữ từng chữ hay cách dùng y hệt**. Mỗi mục được cân theo mức cần thiết; thông tin quan trọng phải còn, chức năng không được mất, cách dùng được đổi nếu tốt hơn.
 
-| Trang | Chữ và số còn đủ | Nút và liên kết còn đủ |
-| --- | --- | --- |
-| Tổng quan, 390 px và nền tối | 88/88 | 23/23 |
-| Tổng quan, 320 px | 87/87 | 23/23 |
-| Chi tiêu, 390 px và nền tối | 103/103 | 61/61 |
-| Chi tiêu, 320 px | 102/102 | 61/61 |
+Bản thử của Tổng quan và Chi tiêu trên điện thoại ([CSS](../design/ux-2026-12-25/mau-dien-thoai.css), [cách sắp](../design/ux-2026-12-25/mau-dien-thoai.js)) theo quy tắc này. Đây không phải mã để đưa vào app. Máy đánh dấu từng nút, liên kết và ô chọn của bản cũ rồi tìm lại trong bản thử, ở 390 px, 320 px và nền tối:
 
-Chi tiêu được so khi danh sách "Các hũ khác" đang mở ở cả hai bản. Trang giới thiệu chỉ đổi [CSS và phần đầu](../design/ux-2026-12-25/giao-dien-moi-trang-gioi-thieu.css), giữ đủ 36 nút và liên kết trên điện thoại, 39 trên máy tính.
+| Trang | Còn thấy ngay | Cần thêm một chạm | Mất |
+| --- | --- | --- | --- |
+| Tổng quan | 23/23 | 0 | 0 |
+| Chi tiêu | 59/61 | 2: ô sắp xếp, nút Tăng dần (trong "Lọc, sắp xếp") | 0 |
+
+Đã bấm thử 15 thao tác chính, đều mở đúng. Trang giới thiệu chỉ đổi [CSS và phần đầu](../design/ux-2026-12-25/giao-dien-moi-trang-gioi-thieu.css), giữ đủ 36 nút và liên kết trên điện thoại, 39 trên máy tính.
 
 ## Những chỗ khác bản cũ
 
-| Chỗ | Khác gì | Vì sao tốt hơn |
+Bảng chấm đủ từng mục nằm trong [trang so sánh](../design/ux-2026-12-25/other-pages.html#cham).
+
+| Chỗ | Khác gì | Vì sao |
 | --- | --- | --- |
-| Tổng quan | Phần đầu xanh tràn màn hình; ngày, âm lịch, giờ từ cuối lên đầu trang | Thấy ngay khi mở app |
-| Tổng quan | Thêm thanh so phần đã chi với phần tháng đã qua | Biết tiêu nhanh hay chậm mà không phải tính |
-| Tổng quan | Thu nhập, Tiết kiệm, Đầu tư, Quỹ có biểu tượng, số tiền bên phải | Dễ dò; trang ngắn hơn 8% |
-| Chi tiêu | Hũ có mực nước; nút Vừa chi ngang hàng với hũ | Thấy hũ nào sắp cạn |
-| Chi tiêu | "Các hũ khác" mở sẵn | Bớt một chạm, nhưng trang dài hơn; **chờ chủ dự án chọn** |
+| Tổng quan | Ngày, âm lịch, giờ lên đầu trang | Chủ dự án yêu cầu giữ |
+| Tổng quan | Đã chi và tiền đã có trong hũ thành một thanh, so với phần tháng đã qua | Biết tiêu nhanh hay chậm |
+| Tổng quan | Mức tháng và tiền lấy từ hũ tích lũy vào "Vì sao ra số này?" | Ít xem; Mức tháng vẫn hiện ở Chi tiêu |
+| Tổng quan | "Chọn hũ cố định" thành một việc trong Cần chú ý; chọn xong thì liên kết nằm trong "Vì sao ra số này?" | Việc làm một lần |
+| Tổng quan | Thu nhập, Tiết kiệm, Đầu tư, Quỹ gom một thẻ; vẫn ẩn, hiện và xếp được từng sổ | Trang ngắn hơn một phần ba |
+| Chi tiêu | "Cần bỏ thêm vào hũ" gộp vào nút "Bỏ vào cả 3 hũ" | Cùng một số |
+| Chi tiêu | Lọc và sắp xếp chung một nút; danh sách hũ mở sẵn | Thấy hũ sớm hơn |
+| Chi tiêu | Bỏ lời nhắn mỗi ngày và ghi chú lặp | Lời nhắn còn ở Tổng quan |
 | Trang giới thiệu | Ba thẻ trang trí thành bộ hũ bấm thử; tiêu đề mới | Hiểu cách dùng hũ trước khi đăng ký |
+
+Khi viết mã phải giữ: số "Cần bỏ thêm" khi chỉ còn một hũ chưa có tiền (nút của hũ đó ghi số), "Dự kiến bỏ vào" ở tháng tương lai, và cảnh báo hũ vượt mức khi người dùng tắt thẻ Cần chú ý.
 
 ## Chức năng phải còn
 

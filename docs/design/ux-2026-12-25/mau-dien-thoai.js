@@ -19,3 +19,43 @@ if(bu){const hero=el('nx-hero'),m=$('.expense-metrics');hero.append($('.expense-
  $$('.jar-progress').forEach(p=>{const x=Math.min(100,parseInt(p.textContent.replace(/\D/g,''))||0);p.insertAdjacentHTML('beforeend',`<i class="nx-bar"><i style="width:${x}%"></i></i>`)});
  $$('.expense-jar-card').forEach(c=>{const o=$('.expense-jar-open',c),t=$('.expense-jar-text',o);t.querySelector('strong').after($('.expense-jar-left',o));const g=$('.expense-fund-button',c);if(g){const x=[...g.childNodes].find(n=>n.nodeType===3);}})}
 };
+// Prototype only. Second step after mau-dien-thoai.js: merges duplicates and trims words.
+window.__lean=()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],el=(c,h='',t='div')=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
+const gone=(...a)=>a.flat().forEach(e=>e&&e.classList.add('nx-gone'));const app=$('.app-shell');app.classList.add('lx');
+const chev='<svg class="nx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const text=(e,v)=>{const w=[...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(w)w.textContent=v;else e.textContent=v};
+$$('.nx-hero .help-trigger').forEach(h=>{h.setAttribute('aria-label','Hướng dẫn');h.classList.add('nx-round')});gone($$('footer'));
+const ov=$('.zen-overview'),bu=$('.expenses-workspace');
+const row=(l,v)=>el('nx-rrow',`<span>${l}</span><strong>${v}</strong>`);
+const into=(d,...n)=>{const b=$(':scope>div',d)||d;b.append(...n)};
+if(ov){const hero=$('.nx-hero'),w=$('[data-widget=expenses]'),head=$('.overview-heading',hero);
+ const [d,l,t]=$('.daily-note-date',hero).children;d.textContent=d.textContent.replace('/2026','');l.textContent=l.textContent.replace(/ năm.*/,'');t.textContent=t.textContent.replace(' giờ Việt Nam','');
+ $('.nx-day',hero).append($('.help-trigger',head));head.classList.add('nx-sr');gone($('.nx-main>header',hero));
+ $('.overview-value-main dt',hero).textContent='Còn tiêu được trong tháng 12';
+ const v=$('.overview-hero .overview-value',hero);v.append(el('','mỗi ngày, trong 7 ngày còn lại','span'));gone($('dt',v));
+ const link=$('.overview-daily a',hero);const at=$('.overview-attention'),li=el('',`<span class="nx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.500 12 5l8 6.500M6.500 10v9h11v-9M10 19v-5h4v5"/></svg></span>`,'li');
+ link.innerHTML=li.innerHTML+'<span><strong>Chọn hũ cố định</strong><small>Tách tiền nhà, điện ra khỏi số mỗi ngày</small></span>'+chev;li.innerHTML='';li.append(link);at.append(li);gone($('.overview-daily',hero));
+ const f=$$('dl .overview-value dd',w).map(x=>x.innerHTML);const old=$(':scope>dl',w);gone(old,$$(':scope>p',w));
+ old.after(el('nx-two',`<div><span>Đã chi</span><strong>${f[1]}</strong></div><div><span>Đã có trong hũ</span><strong>${f[0]}</strong></div>`));
+ $('.nx-pace p',w).innerHTML=$('.nx-pace p',w).innerHTML.replace(' tiền trong hũ, ',' khi ');
+ const go=$('.overview-next-step',w);go.innerHTML='Xem các hũ'+chev;w.append(el('nx-fine','Theo các hũ bạn đã ghi, không phải số dư tài khoản.','p'));
+ into($('.figure-reason',hero),row('Mức tháng',f[2]),row('Lấy từ hũ tích lũy, không tính vào Đã chi','7.500.000 ₫'));
+ gone($('[data-widget=attention]>header p'));
+ $$('.overview-attention li a').forEach(a=>{const s=a.lastElementChild;if(s.classList.contains('nx-chev'))return;const n=s.textContent.replace(/[^0-9]/g,'');s.innerHTML=(n?`<b class="nx-n">${n}</b>`:'')+chev;const sm=$('small',a);sm.textContent=/đến hạn/.test(a.textContent)?'Trong 7 ngày tới':/vượt/.test(a.textContent)?'Đã chi nhiều hơn mức tháng':'Giá cũ hoặc chưa có giá';const st=$('strong',a);st.textContent=st.textContent.replace('cần kiểm tra định giá','cần cập nhật giá').replace('Sổ đã hoặc sắp','Sổ tiết kiệm sắp')});
+ const g=el('panel overview-widget nx-books','<header><h2>Các sổ của bạn</h2></header>','section');const first=$('.nx-fig');first.before(g);
+ for(const c of $$('.nx-fig')){const k=c.dataset.widget,a=$('.overview-next-step',c),h=$('h2',c).textContent.replace(/ (tháng này|hiện tại)/,''),m=$('.overview-value-main dd',c).innerHTML;const sub={income:'Thực nhận tháng 12',savings:'Giá trị hiện tại',investments:'Lãi '+($('.overview-value dd',c)?.textContent||''),funds:'Đủ sống 4,5 tháng'}[k];const ic=$('.nx-ic',c);a.innerHTML='';a.className='nx-book overview-next-step';a.append(ic,el('',`<strong>${h}</strong><small>${sub}</small>`,'span'),el('nx-sum',m,'b'),el('',chev,'i'));g.append(a);gone(c)}
+ g.append(el('nx-fine','Các sổ có thể cùng ghi một khoản tiền nên không cộng thành tổng.','p'));gone($('.overview-footnote'));
+ const go2=$('[data-widget=goals]');gone($('header p',go2),$$(':scope>p',go2));const ga=$('.overview-next-step',go2);ga.innerHTML='Xem cả 4 mục tiêu'+chev;g.after(go2);
+ text($('.overview-customize-end'),'Tùy chỉnh Tổng quan')}
+if(bu){const m=$('.expense-metrics.nx-lift'),a=$$('.metric',m),by=n=>a.find(x=>$('h2',x).textContent.startsWith(n));
+ const c=by('Cần bỏ thêm');gone(c,$('small',by('Mức tháng')),$('small',by('Đã bỏ vào')),$('small',by('Đang để dành')));m.prepend(by('Đã chi'));$('small',by('Đã chi')).textContent=$('small',by('Đã chi')).textContent.replace('Cả tháng 11/2026:','Tháng 11:');by('Đang để dành').append(el('metric-note','Trong hũ tích lũy','small'));[by('Mức tháng'),by('Đã bỏ vào')].forEach(x=>x.classList.add('nx-minor'));
+ into($('.figure-reason',bu),row('Hũ tích lũy: đã bỏ vào tháng này','7.500.000 ₫'),row('Hũ tích lũy: đã dùng tháng này','7.500.000 ₫'));
+ const head=$('.expense-section-heading'),tools=$('.nx-tools'),acts=$$('.expense-list-actions button');$('h2',head).append(el('nx-n','18','b'));gone($('.expense-section-tools',head),$('.expense-list-actions',head));
+ const fb=$('.filter-options button',tools);text(fb,'Lọc, sắp xếp');const bar=el('nx-acts');bar.append(acts[1],fb,acts[0]);tools.before(bar);tools.classList.add('nx-panel');fb.addEventListener('click',()=>tools.classList.toggle('is-open'));
+ const fa=$('.expense-fund-all');if(fa){$('p',fa).textContent='3 hũ chưa có tiền tháng này';const b=$('button',fa);b.innerHTML='Bỏ vào cả 3 hũ · 926.500 ₫'}
+ gone($('.daily-note',bu));
+ $$('.expense-jar-card').forEach(c=>{const t=$('.expense-jar-text',c),l=$('.expense-jar-left',c),p=$('.jar-progress',c),g=$('.jar-growth',c),s=$('span',l),b=$('.expense-fund-button',c);
+  const over=/Vượt/.test(s.textContent);if(!over){const st=$('strong',l);st.insertAdjacentText('beforebegin','');s.textContent=g&&/vun đắp/.test(g.textContent)?'để dành':'còn lại'}if(g)gone(g);
+  if(p&&!b){const x=$('.nx-bar',p),n=p.textContent.replace(/\D/g,'');[...p.childNodes].forEach(q=>q!==x&&(q.nodeType===3?q.textContent='':gone(q)));p.classList.add('nx-pline');p.append(el('',n+'%','em'));if(+n>=80)p.classList.add('is-near')}
+  if(b){const n=b.textContent.match(/[\d.]+\s*₫/);b.innerHTML='Bỏ vào<br>'+(n?n[0]:'');b.setAttribute('aria-label','Bỏ tiền vào '+$('strong',t).textContent)}})}
+};
