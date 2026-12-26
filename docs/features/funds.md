@@ -178,3 +178,17 @@ Trang theo cùng kiểu với các sổ khác ([quy ước](../04-ux-direction.m
 - Phần trăm bỏ số 0 thừa: "50%" thay cho "50,00%".
 
 Không đổi cách tính, dữ liệu hay API.
+
+## Hình theo phần trăm vẽ lại — 26/12/2026
+
+Mỗi hình có nét chấm cho thấy lúc đủ tiền trông ra sao, nên nhìn là biết còn thiếu bao nhiêu. Khoản góp đầu tiên đã thấy khác; từ 100% có dấu hoàn thành, phần vượt vẫn ghi bằng số. Bản vẽ ít chi tiết, nét dày để đọc được ở cỡ 76px trên điện thoại.
+
+| Chủ đề | Quỹ khẩn cấp | Quỹ phát sinh | Quỹ chi dự kiến |
+|---|---|---|---|
+| Khu vườn | Mầm cây lớn thành cây, đủ tiền thì ra quả | Chiếc ô mở dần | Con đường tới lá cờ |
+| Dòng nước | Giọt nước đầy dần | Xô hứng nước mưa | Thuyền đi tới bến |
+| Kim ngân | Ba chồng xu | Túi tiền | Rương |
+| Lửa ấm | Lửa trong lò | Đèn lồng | Năm ngọn đèn trên đường |
+| Đất lành | Ngôi nhà xây từng viên gạch, đủ tiền thì có mái | Mái vòm đất | Bậc thang |
+
+Bảng này thay cho các hình tả ở mục 21/10/2026. Hình vẫn lấy phần trăm thật, giữ nguyên khi ẩn số tiền, không thay cho chữ và số. Mã ở `features/funds/*-progress-scene.tsx`, mảnh vẽ dùng chung ở `components/drawing.tsx`. Không đổi cách tính, dữ liệu hay API.

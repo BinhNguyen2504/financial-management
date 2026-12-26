@@ -27,6 +27,7 @@ export function PageHero({
   figure,
   missing,
   level,
+  picture,
   icon,
   notes = [],
   drawing,
@@ -42,6 +43,8 @@ export function PageHero({
   missing?: string;
   /** 0–100, from `jarLevel`; without it no jar is drawn. */
   level?: number;
+  /** Takes the place of the jar on phones, where the heading has no drawing. */
+  picture?: ReactNode;
   /** Stands where the jar would, for money that is not in a jar. */
   icon?: IconName;
   /** Short lines under the number, the most needed first. */
@@ -93,6 +96,7 @@ export function PageHero({
           {notes.map((note, index) => note && <p key={index}>{note}</p>)}
         </div>
       )}
+      {picture && <span className="page-hero-picture">{picture}</span>}
       {drawing}
       {reason}
     </div>

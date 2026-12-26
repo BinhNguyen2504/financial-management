@@ -1,6 +1,6 @@
 # Đánh giá hình minh họa — 26/12/2026
 
-Phạm vi: mọi hình vẽ trong app, trên năm chủ đề. Xem hình ở nền sáng và tối, đo cỡ hiện thật ở 390px và 1440px trên dữ liệu mẫu. Ngoài lỗi nước trong hũ, **chưa đổi hình nào trong app**. Chủ dự án đồng ý cả ba đề xuất và muốn xem mẫu trước: [bản vẽ mới, cạnh hình đang có](../design/hinh-minh-hoa-2026-12-26/ban-ve-moi.html).
+Phạm vi: mọi hình vẽ trong app, trên năm chủ đề. Xem hình ở nền sáng và tối, đo cỡ hiện thật ở 390px và 1440px trên dữ liệu mẫu. Ngoài lỗi nước trong hũ, lúc đánh giá chưa đổi hình nào. Cùng ngày, chủ dự án xem [bản vẽ mới, cạnh hình cũ](../design/hinh-minh-hoa-2026-12-26/ban-ve-moi.html), đồng ý, và cả bộ [đã viết mã](../04-ux-direction.md#bộ-hình-minh-họa-mới--26122026). Phần dưới tả các hình trước khi đổi.
 
 Chưa thử với người dùng thật, iPhone thật hay Safari. Nhận xét "dễ hiểu", "khó hiểu" dưới đây là đánh giá chuyên môn.
 

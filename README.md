@@ -237,7 +237,7 @@ Tab trong app và dialog giữ nhãn một dòng, cuộn ngang khi thiếu chỗ
 
 ### Minh họa Tiết kiệm và Đầu tư — 26/10/2026
 
-Mỗi trang có năm cảnh riêng theo theme: Tiết kiệm dùng nhà kính, bồn hứng nước, heo đất, đèn lồng và chum; Đầu tư dùng vườn cây ăn quả, thuyền buồm, cân tài sản, lò gốm và cầu đá. Bộ mười hình SVG hỗ trợ sáng/tối, xuất hiện cả trong preview thành viên; trạng thái trống có cảnh khác tiêu đề. Hình trang trí không biểu thị số dư hay cam kết lợi nhuận. Xem [chủ đề giao diện](docs/features/themes.md).
+Mỗi trang có năm cảnh riêng theo theme: Tiết kiệm dùng nhà kính, bồn hứng nước, heo đất, đèn lồng và chum; Đầu tư dùng vườn cây ăn quả, thuyền buồm, chồng xu cao dần, ba ngọn đèn và cầu đá. Bộ mười hình SVG hỗ trợ sáng/tối, xuất hiện cả trong preview thành viên; trạng thái trống có cảnh khác tiêu đề. Hình trang trí không biểu thị số dư hay cam kết lợi nhuận. Xem [chủ đề giao diện](docs/features/themes.md).
 
 ### Tiêu đề và tỷ lệ minh họa — 26/10/2026
 
@@ -294,6 +294,8 @@ Danh sách giao dịch và chi tiết ba quỹ dùng nút bút/thùng rác 44×4
 ## Lời nhắn truyền cảm hứng — 02/11/2026
 
 Từ 26/12/2026: mỗi ngày một câu, chỉ ở Tổng quan, có nút "Câu khác", lưu câu thích, tự viết câu (chỉ giữ trên trình duyệt đang dùng) và tắt được trong Cài đặt; có câu riêng khi đầu tháng, vừa góp quỹ hoặc hũ vượt mức; kho câu được viết lại, một nửa về tiền, thói quen và mục tiêu. Xem [chi tiết](docs/features/quotes.md#mỗi-ngày-một-câu--26122026). Đoạn dưới mô tả bản trước.
+
+Cùng ngày, bộ hình minh họa được vẽ lại: hình của ba quỹ và Mục tiêu đổi rõ theo phần trăm, có nét chấm cho phần còn thiếu và dấu hoàn thành ở 100%; Báo cáo và các trang trống có hình đúng việc hơn. Xem [Quỹ an toàn](docs/features/funds.md#hình-theo-phần-trăm-vẽ-lại--26122026).
 
 Không gian ứng dụng có 200 lời nhắn tự viết Việt/Anh, mỗi bản tối đa 35 từ. Câu đổi khi chuyển trang hoặc reload, không lặp trước khi dùng hết kho; đổi ngôn ngữ chỉ đổi bản dịch. Chữ serif nghiêng, dấu ngoặc kép SVG và nền nhẹ theo theme tạo điểm nhấn, không dùng emoji. Tổng quan giữ widget lời nhắn đã chọn; nếu tắt widget, câu nằm ở đầu trang. Lượt đọc chỉ lưu theo tab, ngoài dữ liệu tài chính và backup; storage bị chặn thì không bảo đảm nhớ qua reload. Preview công khai dùng một câu cố định. Xem [đặc tả quote](docs/features/quotes.md). Từ 19/12/2026, lời nhắn ở Tổng quan có thêm thứ, ngày dương lịch, ngày âm lịch (năm Can Chi, tháng nhuận) và giờ:phút theo giờ Việt Nam, đổi mỗi phút.
 

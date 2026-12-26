@@ -83,9 +83,16 @@ test("financial headings balance illustrations, copy and controls across themes 
     const header = page.locator(".illustrated-heading");
     const art = header.locator(".heading-art > .garden-art");
     await expect(header).toHaveCount(1);
-    await expect(art).toBeVisible();
-    await expect(art).toHaveAttribute("aria-hidden", "true");
-    await expect(art).toHaveAttribute("focusable", "false");
+    // The jar on this page shows the real level, so its heading has no drawing.
+    const illustrated = path !== "budgets";
+    // These drawings are one for every theme; only their colours change.
+    const shared = ["goals", "reports"].includes(path);
+    if (illustrated) {
+      await expect(art).toBeVisible();
+      await expect(art).toHaveAttribute("aria-hidden", "true");
+      await expect(art).toHaveAttribute("focusable", "false");
+    } else await expect(art).toHaveCount(0);
+    if (shared) await expect(art).toHaveAttribute("data-every-theme", "");
     for (const visual of visualThemeKeys)
       for (const mode of ["light", "dark"] as const) {
         await page.evaluate(
@@ -100,13 +107,16 @@ test("financial headings balance illustrations, copy and controls across themes 
           "data-visual-theme",
           visual,
         );
-        await expect(
-          art.locator(`:scope > [data-visual-only="${visual}"]`),
-        ).toBeVisible();
-        for (const other of visualThemeKeys.filter((key) => key !== visual))
+        if (!illustrated) continue;
+        if (!shared) {
           await expect(
-            art.locator(`:scope > [data-visual-only="${other}"]`),
-          ).toBeHidden();
+            art.locator(`:scope > [data-visual-only="${visual}"]`),
+          ).toBeVisible();
+          for (const other of visualThemeKeys.filter((key) => key !== visual))
+            await expect(
+              art.locator(`:scope > [data-visual-only="${other}"]`),
+            ).toBeHidden();
+        }
         expect(
           await art.evaluate((node) =>
             [node, ...node.querySelectorAll("*")].every(
@@ -144,17 +154,19 @@ test("financial headings balance illustrations, copy and controls across themes 
         ).toBe(true);
         continue;
       }
-      await expect(art).toBeVisible();
-      const drawing = (await art.boundingBox())!;
       const copy = (await header.locator(".heading-copy").boundingBox())!;
       const frame = (await header.boundingBox())!;
-      expect(drawing.width).toBeGreaterThanOrEqual(width <= 700 ? 60 : 120);
-      expect(drawing.width).toBeLessThanOrEqual(width <= 700 ? 68 : 132);
-      expect(drawing.x).toBeGreaterThanOrEqual(frame.x - 1);
-      expect(drawing.x + drawing.width).toBeLessThanOrEqual(
-        frame.x + frame.width + 1,
-      );
-      expect(copy.x + copy.width).toBeLessThanOrEqual(drawing.x + 1);
+      if (illustrated) {
+        await expect(art).toBeVisible();
+        const drawing = (await art.boundingBox())!;
+        expect(drawing.width).toBeGreaterThanOrEqual(width <= 700 ? 60 : 120);
+        expect(drawing.width).toBeLessThanOrEqual(width <= 700 ? 68 : 132);
+        expect(drawing.x).toBeGreaterThanOrEqual(frame.x - 1);
+        expect(drawing.x + drawing.width).toBeLessThanOrEqual(
+          frame.x + frame.width + 1,
+        );
+        expect(copy.x + copy.width).toBeLessThanOrEqual(drawing.x + 1);
+      }
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -218,9 +230,13 @@ test("financial headings balance illustrations, copy and controls across themes 
   ]) {
     const preview = page.locator(".product-preview");
     await preview.getByRole("tab", { name, exact: true }).click();
-    await expect(
-      preview.locator(".preview-heading > .garden-art"),
-    ).toBeVisible();
+    await expect(preview.locator(".preview-heading > .garden-art")).toHaveCount(
+      name === "Chi tiêu" ? 0 : 1,
+    );
+    if (name !== "Chi tiêu")
+      await expect(
+        preview.locator(".preview-heading > .garden-art"),
+      ).toBeVisible();
     await page.setViewportSize({ width: 320, height: 800 });
     expect(
       await page.evaluate(

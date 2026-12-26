@@ -302,6 +302,16 @@
 .goal-empty {
   padding: var(--card-padding);
 }
+/* The heading shows the same drawing from tablet width. */
+.goal-empty > .garden-art {
+  width: 180px;
+  margin: 0 auto 12px;
+}
+@media (min-width: 701px) {
+  .goal-empty > .garden-art {
+    display: none;
+  }
+}
 .goal-empty h2 {
   font-size: var(--font-size-24);
 }

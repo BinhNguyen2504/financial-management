@@ -4,7 +4,6 @@ import { DailyNote, useDailyNoteShown } from "@/components/daily-note";
 import Link from "next/link";
 import { useRef } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import { Garden } from "@/components/garden";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { HelpPageTitle } from "@/features/help/provider";
 import { useUser } from "@/features/profile/user-provider";
@@ -108,7 +107,6 @@ function AccountOverview({
       <header className="page-top overview-heading" data-joined={joined}>
         <DateLine locale={locale} />
         <HelpPageTitle>{t("Tổng quan")}</HelpPageTitle>
-        <Garden variant="jar" />
         <button
           ref={customizeTop}
           className="expense-secondary overview-customize-top"

@@ -1,7 +1,39 @@
+import {
+  clay,
+  Flag,
+  Ghost,
+  ink,
+  Line,
+  main,
+  parts,
+  Shape,
+  soft,
+} from "@/components/drawing";
 import type { FundId } from "@/domain/funds/schema";
-import { ClayShelter, Pebble } from "@/components/earth-scene";
+import { useId } from "react";
 
-/** Only the shared, clamped progress ratio enters the decorative scene. */
+/** Two brick patterns in turn, laid from the ground up. */
+const bricks = Array.from({ length: 4 }, (_, row) =>
+  (row % 2
+    ? [
+        [48, 18],
+        [66, 36],
+        [102, 36],
+        [138, 36],
+        [174, 18],
+      ]
+    : [48, 84, 120, 156].map((x) => [x, 36])
+  ).map(([x, width]) => ({ x, width, y: 144 - row * 21 })),
+).flat();
+const roof = "M32 80L120 22L208 80Z";
+const dome = "M36 164V104Q36 24 120 24T204 104V164Z";
+const stairs = "M20 164V142H56V120H92V98H128V76H164V54H214V164Z";
+
+/** Half the width of the dome at a height. */
+const domeWidth = (y: number) =>
+  y > 104 ? 84 : 84 * Math.sqrt(Math.max(0, (y - 20) / 84));
+
+/** A house rises brick by brick, a dome and stairs are built up. */
 export function EarthProgressScene({
   fund,
   progress: p,
@@ -9,62 +41,85 @@ export function EarthProgressScene({
   fund: FundId;
   progress: number;
 }) {
-  const ink = "var(--earth-ink)",
-    soft = "var(--earth-soft)";
-  return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="180" cy="207" rx="145" ry="13" fill="var(--garden-shadow)" />
-      <circle cx="288" cy="46" r="26" fill="var(--garden-sun)" />
-      {fund === "emergency" && (
-        <>
-          <path d="M60 205H300" stroke={ink} strokeWidth="5" />
-          <g
-            data-earth-foundation=""
-            transform={`translate(180 202) scale(1 ${p})`}
-            stroke={ink}
-            strokeWidth="3"
-          >
-            <path
-              d="M-112 0L-96-38H-72V-76H-45V-114H45V-76H72V-38H96L112 0Z"
-              fill={soft}
+  const clip = useId();
+  if (fund === "emergency")
+    return (
+      <>
+        <Ghost d="M48 164V80H192V164Z" />
+        <Ghost d={roof} />
+        {/* The last share is the roof, so 100% is the first finished house. */}
+        {bricks
+          .slice(0, parts(p, bricks.length + 2))
+          .map(({ x, y, width }, i) => (
+            <rect
+              key={i}
+              data-brick=""
+              x={x}
+              y={y}
+              width={width}
+              height="21"
+              rx="3"
+              fill={i % 3 ? main : clay}
+              stroke={ink}
+              strokeWidth="3.5"
             />
-            <path d="M-96-38H96L112 0H-112Z" fill="var(--earth-clay)" />
-            <path d="M-72-76H72V-38H-72Z" fill="var(--earth-fill)" />
-            <path d="M-45-76V-38M17-76V-38M-48-38V0M45-38V0M0-114V-76" />
+          ))}
+        {p === 1 && (
+          <>
+            <Shape d={roof} fill={clay} />
+            <Shape
+              d="M106 164V128Q106 116 120 116T134 128V164Z"
+              fill={soft}
+              width={4}
+            />
+          </>
+        )}
+      </>
+    );
+  if (fund === "rainy_day") {
+    const y = 150 - 126 * p,
+      half = domeWidth(y);
+    return (
+      <>
+        <Line
+          d="M18 34L10 50M222 34L230 50M40 14L36 24M200 14L204 24"
+          color={soft}
+        />
+        <Ghost d={dome} />
+        {p > 0 && (
+          <>
+            <clipPath id={clip}>
+              <rect data-level={y} y={y} width="240" height={170 - y} />
+            </clipPath>
+            <g clipPath={`url(#${clip})`}>
+              <Shape d={dome} fill={clay} />
+              <Line
+                d="M40 128H88M152 128H200M42 92H198M66 56H174M66 128V162M176 128V162M80 92V128M160 92V128M120 56V92"
+                width={3.5}
+              />
+              <Shape d="M94 164V128Q94 104 120 104T146 128V164Z" fill={soft} />
+            </g>
+            {p < 1 && <Line d={`M${120 - half} ${y}H${120 + half}`} />}
+          </>
+        )}
+      </>
+    );
+  }
+  const width = 23 + Math.max(16, p * 194);
+  return (
+    <>
+      <Ghost d={stairs} />
+      {p > 0 && (
+        <>
+          <clipPath id={clip}>
+            <rect data-built={width} width={width} height="180" />
+          </clipPath>
+          <g clipPath={`url(#${clip})`}>
+            <Shape d={stairs} />
           </g>
         </>
       )}
-      {fund === "rainy_day" && (
-        <>
-          <ClayShelter coverage={0.35 + 0.65 * p} />
-          <path
-            d="M45 96L63 89M40 126H62M299 96L317 89M298 126H320"
-            stroke={ink}
-            strokeWidth="3"
-          />
-        </>
-      )}
-      {fund === "sinking" && (
-        <>
-          <path
-            d="M45 204H99V182H144V160H189V138H234V116H305"
-            stroke={soft}
-            strokeWidth="25"
-          />
-          <path
-            d="M45 204H99V182H144V160H189V138H234V116H305M301 113V61L326 72L301 85"
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <g
-            data-earth-traveler=""
-            transform={`translate(${65 + 220 * p} ${183 - 67 * p})`}
-          >
-            <Pebble x={0} y={0} scale={0.6} />
-            <Pebble x={0} y={-18} scale={0.4} />
-          </g>
-        </>
-      )}
-    </g>
+      <Flag x={190} y={52} reached={p === 1} />
+    </>
   );
 }

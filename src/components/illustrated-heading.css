@@ -47,6 +47,11 @@
 .illustrated-heading:not(:has(> .heading-actions)) {
   grid-template-areas: "copy art";
 }
+/* A page whose jar already shows the real level has no second drawing. */
+.app-shell .illustrated-heading.illustrated-heading:not(:has(> .heading-art)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "actions";
+}
 .illustrated-heading:not(:has(> .heading-actions)) > .heading-copy {
   align-self: center;
 }

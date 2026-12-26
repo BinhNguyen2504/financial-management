@@ -134,3 +134,7 @@ Noto Serif italic 400 với latin/vietnamese thay font serif sẵn có trên thi
 - Ngôn ngữ, chế độ hiển thị và chủ đề nằm chung thẻ **Ngôn ngữ và giao diện**. Chế độ hiển thị là ba nút cạnh nhau; năm chủ đề là năm hình tròn trên một hàng.
 - Mô tả chỉ hiện cho chủ đề đang chọn. Tên đầy đủ, ví dụ "Khu vườn — Xanh lục", vẫn là tên của từng nút cho trình đọc màn hình; chủ đề đang chọn có viền và dấu chọn.
 - Khóa lưu, màu và cách áp dụng không đổi.
+
+## Hình vẽ lại — 26/12/2026
+
+Hình ba quỹ theo phần trăm vẽ lại cho cả năm chủ đề ([bảng từng hình](funds.md#hình-theo-phần-trăm-vẽ-lại--26122026)). Đầu tư của Kim ngân là chồng xu cao dần thay cho cái cân; của Lửa ấm là ba ngọn đèn thay cho lò gốm. Cảnh khởi đầu của Lửa ấm là ngọn nến, của Đất lành là mầm cây. Báo cáo, Mục tiêu và Chi tiêu khi chưa có hũ dùng một hình chung, chỉ đổi màu theo chủ đề. Các cảnh khác giữ nguyên.

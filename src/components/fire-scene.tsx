@@ -1,4 +1,5 @@
 import type { GardenVariant } from "./garden-types";
+import { Candle } from "./pictures";
 
 const ink = "var(--fire-ink)",
   fill = "var(--fire-fill)",
@@ -90,7 +91,10 @@ export function FireScene({ variant }: { variant: GardenVariant }) {
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
       <ellipse cx="182" cy="211" rx="139" ry="13" fill="var(--garden-shadow)" />
-      <circle cx="278" cy="59" r="27" fill="var(--garden-sun)" />
+      {/* The candle has a glow of its own. */}
+      {variant !== "sprout" && (
+        <circle cx="278" cy="59" r="27" fill="var(--garden-sun)" />
+      )}
       {variant === "garden" && (
         <>
           <ellipse cx="180" cy="178" rx="83" ry="26" fill={soft} />
@@ -118,17 +122,7 @@ export function FireScene({ variant }: { variant: GardenVariant }) {
           />
         </>
       )}
-      {variant === "sprout" && (
-        <>
-          <ellipse cx="180" cy="194" rx="77" ry="15" fill={soft} />
-          <Flame x={180} y={165} scale={1.5} />
-          <path
-            d="M117 123L104 114M243 123L256 114M180 49V35"
-            stroke={ink}
-            strokeWidth="3"
-          />
-        </>
-      )}
+      {variant === "sprout" && <Candle />}
       {variant === "harvest" && (
         <>
           <path d="M56 66Q180 94 304 66" stroke={ink} strokeWidth="3" />

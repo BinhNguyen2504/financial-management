@@ -14,6 +14,7 @@ import { PeriodPicker } from "@/components/period-picker";
 import { ScrollTabs } from "@/components/scroll-tabs";
 import { ColumnPicker, ColumnTable } from "@/components/column-table";
 import { Garden } from "@/components/garden";
+import { FirstCoinPicture } from "@/components/pictures";
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { JarVessel } from "@/components/jar-vessel";
 import { breaks, PageHero } from "@/components/page-hero";
@@ -435,9 +436,6 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
               )}
             </p>
           </div>
-          <div className="heading-art">
-            <Garden variant="jar" />
-          </div>
           {view?.book && (
             <div className="expense-actions heading-actions">
               {labelsButton()}
@@ -563,7 +561,7 @@ function AccountExpense(props: Parameters<typeof useExpenseWorkspace>[0]) {
           )}
           {view && !view.book && (
             <section className="panel expense-setup">
-              <Garden variant="sprout" />
+              <FirstCoinPicture />
               <h2>{tr("Bắt đầu từ tháng bạn chọn")}</h2>
               <p>
                 {tr(

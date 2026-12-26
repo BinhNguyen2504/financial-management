@@ -5,7 +5,7 @@ import { sliceOffsets } from "@/lib/chart-data";
 import { useI18n } from "@/i18n/provider";
 
 import { useChartTooltip } from "@/components/chart-tooltip";
-import { Garden } from "@/components/garden";
+import { ReportPicture } from "@/components/pictures";
 import { useMoney } from "@/components/privacy";
 import type { ReportItem } from "@/domain/expenses/reports";
 import { useId, useState } from "react";
@@ -17,7 +17,7 @@ export function ChartEmpty() {
 
   return (
     <div className="chart-empty">
-      <Garden variant="balance" />
+      <ReportPicture />
       <p>{tr("Chưa có giá trị để vẽ biểu đồ.")}</p>
       <span>
         {tr("Các khoản trong kỳ hoặc bộ lọc khác sẽ xuất hiện ở đây.")}

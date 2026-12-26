@@ -77,6 +77,35 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--on-hero) 14%, var(--hero));
 }
+/* On paper, so its lines read on any green. Beside the notes rather than the
+   amount, which may need the whole line. */
+.page-hero-picture {
+  display: none;
+}
+@media (max-width: 700px) {
+  .page-hero:has(> .page-hero-picture) > dl {
+    grid-column: 1 / -1;
+  }
+  .page-hero:has(> .page-hero-picture) > .page-hero-notes {
+    grid-column: 1;
+    align-self: center;
+    text-wrap: balance;
+  }
+  .page-hero > .page-hero-picture {
+    display: block;
+    width: 96px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .page-hero:has(> .page-hero-picture) > .jar-vessel {
+    display: none;
+  }
+  .page-hero:has(> .page-hero-picture) .page-hero-main dd {
+    --beside: 0px;
+  }
+}
 .page-hero .page-hero-more {
   margin-top: 6px;
 }

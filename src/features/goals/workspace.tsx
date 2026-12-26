@@ -1,5 +1,5 @@
 "use client";
-import { Garden } from "@/components/garden";
+import { GoalPicture } from "@/components/pictures";
 import { FilterOptions } from "@/components/filter-options";
 import { EmptyState } from "@/components/empty-state";
 import { PageGuide } from "@/features/help/page-guide";
@@ -85,6 +85,10 @@ function Workspace({
       ? all.find((g) => g.status === "active" && !stateOf(g.id).ready)
       : undefined;
   const firstState = first && stateOf(first.id);
+  /** What the drawing climbs: the first goal, or the only one. */
+  const climbing = first ?? (all.length === 1 ? all[0] : undefined);
+  const climbed = climbing ? stateOf(climbing.id).percent : null;
+  const goalShare = climbed === null ? null : level(climbed);
   const selected = view?.book?.goals.find((g) => g.id === detail);
   const createButton = (className: string) => (
     <button
@@ -137,7 +141,7 @@ function Workspace({
             </p>
           </div>
           <div className="heading-art">
-            <Garden variant="path" />
+            <GoalPicture percent={goalShare} />
           </div>
         </header>
         <PageGuide pageId="goals" hasData={view ? all.length > 0 : undefined} />
@@ -160,6 +164,7 @@ function Workspace({
         <>
           {!all.length ? (
             <section className="goal-empty panel action-message">
+              <GoalPicture percent={null} />
               <EmptyState
                 level={2}
                 title={tr("Bắt đầu từ điều bạn muốn đạt.")}
@@ -189,6 +194,7 @@ function Workspace({
                       value={firstState.current}
                       missing={tr("Chưa đủ dữ liệu")}
                       level={level(firstState.percent)}
+                      picture={<GoalPicture percent={goalShare} />}
                       notes={[
                         firstState.percent === null
                           ? tr("Mục tiêu {0}", { 0: money(first.target) })

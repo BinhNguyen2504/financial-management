@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { EarthScene } from "../src/components/earth-scene";
+import { GoalPicture } from "../src/components/pictures";
 import { preferenceScript } from "../src/components/ui-preferences";
 import {
   displayMode,
@@ -11,10 +12,8 @@ import {
   visualThemeKeys,
   visualThemes,
 } from "../src/components/visual-theme";
-import { EarthProgressScene } from "../src/features/funds/earth-progress-scene";
-import { FireProgressScene } from "../src/features/funds/fire-progress-scene";
+import type { FundId } from "../src/domain/funds/schema";
 import { ProgressScene } from "../src/features/funds/progress-scene";
-import { WaterProgressScene } from "../src/features/funds/water-progress-scene";
 
 describe("visual theme compatibility and bootstrap", () => {
   it("keeps existing display preferences and defaults unknown values safely", () => {
@@ -69,140 +68,116 @@ describe("visual theme compatibility and bootstrap", () => {
   });
 });
 
-describe("water fund progress", () => {
-  it("starts empty and advances each scene toward its visible goal without reversing", () => {
-    const heights: number[] = [],
-      roofWidths: number[] = [],
-      boatPositions: number[] = [];
-    for (const p of [0, 0.24, 0.25, 0.5, 0.75, 1]) {
-      const reservoir = renderToStaticMarkup(
-        createElement(WaterProgressScene, { fund: "emergency", progress: p }),
-      );
-      heights.push(
-        Number(
-          reservoir.match(/data-water-level=""[^>]*height="([^"]+)"/)?.[1],
-        ),
-      );
-      const shelter = renderToStaticMarkup(
-        createElement(WaterProgressScene, { fund: "rainy_day", progress: p }),
-      );
-      roofWidths.push(
-        Number(shelter.match(/data-water-shelter=""[^>]*scale\(([^ ]+)/)?.[1]),
-      );
-      const boat = renderToStaticMarkup(
-        createElement(WaterProgressScene, { fund: "sinking", progress: p }),
-      );
-      boatPositions.push(
-        Number(boat.match(/data-water-boat=""[^>]*translate\(([^ ]+)/)?.[1]),
-      );
-    }
-    for (const values of [heights, roofWidths, boatPositions]) {
-      expect(values.every(Number.isFinite)).toBe(true);
-      for (let index = 1; index < values.length; index++)
-        expect(values[index]).toBeGreaterThan(values[index - 1]);
-    }
-    expect(heights[0]).toBe(0);
-    expect(heights.at(-1)).toBeGreaterThan(100);
-    expect(heights.at(-1)).toBeLessThan(230);
-    expect(roofWidths[0]).toBeGreaterThan(0);
-    expect(roofWidths.at(-1)).toBe(1);
-    // At completion the boat reaches the pier on the right of the 360px scene.
-    expect(boatPositions[0]).toBeLessThan(90);
-    expect(boatPositions.at(-1)).toBeGreaterThan(260);
-    expect(boatPositions.at(-1)).toBeLessThan(330);
-  });
-});
+/** One theme's part of a fund's drawing. */
+const fundDrawing = (theme: string, fund: FundId, percent: string) => {
+  const markup = renderToStaticMarkup(
+    createElement(ProgressScene, { fund, percent }),
+  );
+  return markup
+    .split(`<g data-visual-only="${theme}">`)[1]
+    .split("<g data-visual-only=")[0];
+};
+const numbers = (
+  theme: string,
+  fund: FundId,
+  attribute: string,
+  percents = ["1", "24.99", "25", "50", "75", "99"],
+) =>
+  percents.map((percent) =>
+    Number(
+      fundDrawing(theme, fund, percent).match(
+        new RegExp(`data-${attribute}="([^"]+)"`),
+      )?.[1],
+    ),
+  );
+const count = (theme: string, fund: FundId, attribute: string, p: string) =>
+  fundDrawing(theme, fund, p).split(`data-${attribute}=`).length - 1;
 
-describe("gold fund progress", () => {
-  it("keeps milestones, overflow bounds and distinct accumulating scenes", () => {
-    for (const fund of ["emergency", "rainy_day", "sinking"] as const) {
-      let previous = "";
-      for (const [percent, stage] of [
-        ["0", 0],
-        ["24.99", 1],
-        ["25", 2],
-        ["50", 3],
-        ["75", 4],
-        ["100", 5],
-      ] as const) {
-        const markup = renderToStaticMarkup(
-          createElement(ProgressScene, { fund, percent }),
+describe("fund progress in every theme", () => {
+  const funds = ["emergency", "rainy_day", "sinking"] as const;
+  it("shows the first money, changes at each step and marks only 100%", () => {
+    for (const theme of visualThemeKeys)
+      for (const fund of funds) {
+        const steps = ["0", "1", "15", "25", "50", "75", "100"].map((p) =>
+          fundDrawing(theme, fund, p),
         );
-        expect(markup).toContain(`data-stage="${stage}"`);
-        const gold = markup
-          .split('<g data-visual-only="gold">')[1]
-          .split('<g data-visual-only="fire">')[0];
-        expect(gold).not.toBe(previous);
-        expect(gold).not.toMatch(/NaN|Infinity/);
-        if (percent === "0") {
-          if (fund === "emergency") expect(gold).toContain("scale(1 0)");
-          if (fund === "rainy_day") expect(gold).toContain("scale(0)");
-          if (fund === "sinking")
-            expect(gold).toMatch(/data-gold-chest-level=""[^>]*height="0"/);
-        }
-        previous = gold;
+        for (let i = 1; i < steps.length; i++)
+          expect(steps[i], `${theme} ${fund} ${i}`).not.toBe(steps[i - 1]);
+        for (const step of steps) expect(step).not.toMatch(/NaN|Infinity/);
+        expect(steps[0]).toContain("drawing-ghost");
+        expect(steps.map((step) => step.includes("data-done"))).toEqual([
+          ...Array(6).fill(false),
+          true,
+        ]);
+        expect(fundDrawing(theme, fund, "99.99")).not.toContain("data-done");
+        for (const percent of ["125", "999999999999999999999999999999"])
+          expect(fundDrawing(theme, fund, percent)).toBe(steps[6]);
       }
-      const complete = renderToStaticMarkup(
-        createElement(ProgressScene, { fund, percent: "100" }),
-      );
-      for (const percent of ["125", "999999999999999999999999999999"]) {
-        expect(
-          renderToStaticMarkup(createElement(ProgressScene, { fund, percent })),
-        ).toBe(complete);
-      }
-    }
   });
-});
-
-describe("fire fund progress", () => {
-  it("starts with an unlit reserve and advances warmth and the ember toward their goals", () => {
-    const warmth: number[] = [],
-      light: number[] = [],
-      positions: number[] = [];
-    for (const progress of [0, 0.2499, 0.25, 0.5, 0.75, 1]) {
-      const scene = (fund: "emergency" | "rainy_day" | "sinking") =>
-        renderToStaticMarkup(
-          createElement(FireProgressScene, { fund, progress }),
-        );
-      warmth.push(
-        Number(
-          scene("emergency").match(
-            /data-fire-hearth-flame=""[^>]*scale\(([^)]+)/,
-          )?.[1],
-        ),
+  it("only ever moves toward the finished picture", () => {
+    for (const [theme, fund, attribute, direction] of [
+      ["forest", "rainy_day", "umbrella", 1],
+      ["forest", "sinking", "traveler", 1],
+      ["water", "emergency", "level", -1],
+      ["water", "rainy_day", "level", -1],
+      ["water", "sinking", "boat", 1],
+      ["gold", "sinking", "level", -1],
+      ["fire", "emergency", "flame", 1],
+      ["fire", "rainy_day", "flame", 1],
+      ["earth", "rainy_day", "level", -1],
+      ["earth", "sinking", "built", 1],
+    ] as const) {
+      const values = numbers(
+        theme,
+        fund,
+        attribute,
+        // The traveler waits beside the flag instead of standing on it.
+        attribute === "traveler" ? ["1", "25", "50", "75", "89"] : undefined,
       );
-      light.push(
-        Number(
-          scene("rainy_day").match(
-            /data-fire-lantern-light=""[^>]*scale\(([^)]+)/,
-          )?.[1],
-        ),
-      );
-      positions.push(
-        Number(
-          scene("sinking").match(
-            /data-fire-ember=""[^>]*translate\(([^ ]+)/,
-          )?.[1],
-        ),
-      );
-    }
-    for (const values of [warmth, light, positions]) {
-      expect(values.every(Number.isFinite)).toBe(true);
+      expect(values.every(Number.isFinite), `${theme} ${fund}`).toBe(true);
       for (let i = 1; i < values.length; i++)
-        expect(values[i]).toBeGreaterThan(values[i - 1]);
+        expect(values[i] * direction).toBeGreaterThan(
+          values[i - 1] * direction,
+        );
     }
-    expect(warmth[0]).toBe(0);
-    expect(light[0]).toBe(0);
-    expect(warmth.at(-1)).toBe(1);
-    expect(light.at(-1)).toBeGreaterThan(0);
-    expect(light.at(-1)).toBeLessThanOrEqual(1);
-    expect(positions[0]).toBeLessThan(90);
-    expect(positions.at(-1)).toBeGreaterThan(260);
-    expect(positions.at(-1)).toBeLessThan(330);
+    for (const [theme, fund, attribute, whole] of [
+      ["gold", "emergency", "coin", 18],
+      ["gold", "rainy_day", "coin", 16],
+      ["fire", "sinking", "flame", 5],
+      ["earth", "emergency", "brick", 18],
+    ] as const) {
+      const values = ["0", "1", "25", "50", "75", "100"].map((p) =>
+        count(theme, fund, attribute, p),
+      );
+      expect(values.slice(0, 2)).toEqual([0, 1]);
+      expect(values.at(-1)).toBe(whole);
+      expect(values).toEqual([...values].sort((a, b) => a - b));
+    }
   });
 });
 
-describe("earth illustrations and fund progress", () => {
+describe("goal drawing", () => {
+  const draw = (percent: number | null) =>
+    renderToStaticMarkup(createElement(GoalPicture, { percent }));
+  it("climbs with the share saved and marks only a goal reached", () => {
+    const heights = [0, 10, 40, 60, 90].map((percent) =>
+      Number(
+        draw(percent).match(/data-climber="" cx="[^"]+" cy="([^"]+)"/)?.[1],
+      ),
+    );
+    expect(heights.every(Number.isFinite)).toBe(true);
+    for (let i = 1; i < heights.length; i++)
+      expect(heights[i]).toBeLessThan(heights[i - 1]);
+    expect(draw(99)).not.toContain("data-done");
+    expect(draw(100)).toContain("data-done");
+    expect(draw(250)).toBe(draw(100));
+  });
+  it("claims no progress when there is none to show", () => {
+    expect(draw(null)).not.toMatch(/data-climber|data-done|NaN/);
+  });
+});
+
+describe("earth illustrations", () => {
   it("provides a distinct landscape for every existing illustration context", () => {
     const scenes = [
       "garden",
@@ -219,51 +194,5 @@ describe("earth illustrations and fund progress", () => {
     );
     expect(new Set(drawings).size).toBe(scenes.length);
     for (const drawing of drawings) expect(drawing).toContain("<path");
-  });
-  it("builds the foundation and shelter while moving the stones up toward the goal", () => {
-    const heights: number[] = [],
-      widths: number[] = [],
-      x: number[] = [],
-      y: number[] = [];
-    for (const progress of [0, 0.2499, 0.25, 0.5, 0.75, 1]) {
-      const scene = (fund: "emergency" | "rainy_day" | "sinking") =>
-        renderToStaticMarkup(
-          createElement(EarthProgressScene, { fund, progress }),
-        );
-      heights.push(
-        Number(
-          scene("emergency").match(
-            /data-earth-foundation=""[^>]*scale\(1 ([^)]+)/,
-          )?.[1],
-        ),
-      );
-      widths.push(
-        Number(
-          scene("rainy_day").match(
-            /data-earth-shelter=""[^>]*scale\(([^ ]+)/,
-          )?.[1],
-        ),
-      );
-      const position = scene("sinking").match(
-        /data-earth-traveler=""[^>]*translate\(([^ ]+) ([^)]+)/,
-      );
-      x.push(Number(position?.[1]));
-      y.push(Number(position?.[2]));
-    }
-    for (const values of [heights, widths, x]) {
-      expect(values.every(Number.isFinite)).toBe(true);
-      for (let i = 1; i < values.length; i++)
-        expect(values[i]).toBeGreaterThan(values[i - 1]);
-    }
-    expect(y.every(Number.isFinite)).toBe(true);
-    for (let i = 1; i < y.length; i++) expect(y[i]).toBeLessThan(y[i - 1]);
-    expect(heights[0]).toBe(0);
-    expect(heights.at(-1)).toBe(1);
-    expect(widths[0]).toBeGreaterThan(0);
-    expect(widths.at(-1)).toBe(1);
-    expect(x[0]).toBeLessThan(90);
-    expect(x.at(-1)).toBeGreaterThan(260);
-    expect(x.at(-1)).toBeLessThan(330);
-    expect(y.at(-1)).toBeGreaterThan(50);
   });
 });

@@ -111,3 +111,7 @@ Trang theo cùng kiểu với các sổ khác ([quy ước](../04-ux-direction.m
 - Mỗi thẻ mục tiêu có mực nước riêng; chạm cả thẻ để mở. Trên điện thoại, tìm, trạng thái và tải lại nằm trong nút **Tìm, lọc**.
 
 Không đổi thứ tự ưu tiên, cách tính, dữ liệu hay API.
+
+## Đường lên núi theo tiến độ — 26/12/2026
+
+Hình của trang là con đường lên đỉnh núi, dài theo phần trăm của mục tiêu xếp đầu còn thiếu tiền; chỉ có một mục tiêu thì theo mục tiêu đó. Đủ 100% thì có dấu hoàn thành. Khi chưa có mục tiêu hoặc chưa đủ dữ liệu, đường chỉ là nét chấm, không vẽ tiến độ giả. Máy tính và máy tính bảng hiện hình cạnh tiêu đề; điện thoại hiện cạnh phần trăm và hạn, thay chiếc hũ. Phần trăm và số tiền vẫn ghi bằng chữ. Mã ở `components/pictures.tsx`.

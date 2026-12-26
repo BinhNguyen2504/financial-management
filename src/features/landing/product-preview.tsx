@@ -471,9 +471,6 @@ export function ProductPreview({
                         (active === "savings" || active === "investments") && (
                           <AssetScene kind={active} />
                         )}
-                      {!neutral && active === "budgets" && (
-                        <Garden variant="jar" />
-                      )}
                       {!neutral && active === "income" && (
                         <Garden variant="harvest" />
                       )}

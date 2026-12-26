@@ -1,5 +1,5 @@
 "use client";
-import { Garden } from "@/components/garden";
+import { ReportPicture } from "@/components/pictures";
 import { PageGuide } from "@/features/help/page-guide";
 import { useViewState } from "@/components/use-view-state";
 import { PeriodPicker } from "@/components/period-picker";
@@ -244,7 +244,7 @@ function AccountReports({ configured }: { configured: boolean }) {
             <p>{t("Nhìn lại từng kỳ, hiểu rõ từng sổ.")}</p>
           </div>
           <div className="heading-art">
-            <Garden variant="balance" />
+            <ReportPicture />
           </div>
         </header>
         <PageGuide

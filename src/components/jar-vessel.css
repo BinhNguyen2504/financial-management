@@ -5,7 +5,7 @@
   width: 40px;
   height: 46px;
   --jar-line: color-mix(in srgb, var(--primary) 45%, var(--border));
-  --jar-fill: color-mix(in srgb, var(--garden-leaf) 62%, var(--surface));
+  --jar-fill: var(--garden-leaf);
   --jar-edge: var(--primary);
   --jar-glass: var(--surface);
 }

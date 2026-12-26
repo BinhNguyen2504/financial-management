@@ -573,3 +573,11 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Hộp thoại trên điện thoại (tới 700px) là tấm trượt từ mép dưới:** rộng hết màn hình, bo góc trên 28px, cao tối đa 90% phần nhìn thấy, chừa vùng an toàn và bàn phím. Bảng Hướng dẫn và màn hình rộng hơn vẫn là thẻ ở giữa. Quy tắc này thay lề hai bên của hộp thoại điện thoại trước đây.
 - **Một khuôn cho mọi form** (`components/dialog-frame.css`): ô nhập có nền, cao 50px; phần của form dài phân bằng tiêu đề, không bằng khung; một nút chính nổi bật; nội dung mờ dần dưới hàng nút thay cho đường kẻ. Module không đặt lại các giá trị này.
 - **Giữ nguyên:** đủ ô nhập, bản nháp, hỏi trước khi bỏ, chống ghi hai lần, thứ tự focus, nút Back đóng hộp thoại trước, chỗ hiện thông báo. Giảm chuyển động thì tấm trượt hiện ngay.
+
+## Bộ hình minh họa mới — 26/12/2026
+
+- **Hình có tiến độ** (Quỹ an toàn, Mục tiêu) vẽ nét chấm cho phần còn thiếu, đổi ngay từ khoản đầu tiên và chỉ có dấu hoàn thành ở 100%. Vật di chuyển không đè lên đích.
+- **Mỗi trang một ý, một hình.** Tổng quan và Chi tiêu bỏ hũ trang trí cạnh tiêu đề, vì chiếc hũ có mực nước thật đứng ngay dưới.
+- **Hình nói đúng việc của trang:** Báo cáo là cuốn sổ có biểu đồ; Chi tiêu khi chưa có hũ là chiếc hũ sắp nhận đồng xu đầu tiên; Đầu tư khi chưa có gì là ngọn nến (Lửa ấm) hoặc mầm cây (Đất lành); Đầu tư của Lửa ấm là ba ngọn đèn cao dần, của Kim ngân là chồng xu cao dần.
+- **Bản vẽ mới** dùng khung 240 × 180, nét 5 đơn vị trở lên, chỉ lấy màu từ token `--garden-*` và `--surface`. Hình chung cho mọi chủ đề có `data-every-theme`; hình riêng từng chủ đề vẫn dùng `data-visual-only`.
+- Nước trong hũ nhỏ ở danh sách tô đậm hơn.

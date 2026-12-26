@@ -420,7 +420,7 @@ test("selected theme combinations fit all workspaces, help, charts and fund dial
         await page.waitForLoadState("networkidle");
         await fit(page);
         for (const art of await page
-          .locator(".garden-art, .fund-scene")
+          .locator(".garden-art:not([data-every-theme]), .fund-scene")
           .all()) {
           if (await art.isVisible()) {
             const forced = await art.getAttribute("data-visual-preview");

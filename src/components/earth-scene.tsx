@@ -1,4 +1,5 @@
 import type { GardenVariant } from "./garden-types";
+import { SoilSprout } from "./pictures";
 
 const ink = "var(--earth-ink)",
   fill = "var(--earth-fill)",
@@ -115,13 +116,7 @@ export function EarthScene({ variant }: { variant: GardenVariant }) {
           <Pebble x={280} y={197} scale={0.65} />
         </>
       )}
-      {variant === "sprout" && (
-        <>
-          <ellipse cx="180" cy="196" rx="95" ry="17" fill={soft} />
-          <Pebble x={180} y={157} scale={1.65} />
-          <path d="M116 199H244M137 212H223" stroke={ink} strokeWidth="3" />
-        </>
-      )}
+      {variant === "sprout" && <SoilSprout />}
       {variant === "harvest" && <Terraces />}
       {variant === "grove" && (
         <>

@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
+Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -23,13 +23,13 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 - **Thu nhập, Tiết kiệm, Đầu tư mới (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mảnh dùng chung ở `components/page-hero.tsx` và `components/page-parts.tsx`; trang mới dùng lại hai tệp này. [Quy ước](04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 - **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân và các trang "Sắp có" dùng chung phần đầu trang. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 - **Trang giới thiệu mới (25/12/2026):** cùng chữ, màu và hũ với app; đầu trang có bộ hũ bấm thử bằng số minh họa cố định. [Chi tiết](features/landing.md#trang-giới-thiệu-mới--25122026)
-- **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. Đã [đánh giá toàn bộ hình minh họa](audits/2026-12-26-illustrations.md), chưa vẽ lại hình nào.
+- **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. [Bộ hình minh họa](audits/2026-12-26-illustrations.md) đã vẽ lại theo mẫu chủ dự án duyệt: ba quỹ và Mục tiêu đổi theo phần trăm, Báo cáo, Đầu tư và các trang trống có hình mới. [Chi tiết](04-ux-direction.md#bộ-hình-minh-họa-mới--26122026)
 - **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 
 ## Đang chờ chủ dự án
 
-- **Duyệt bộ hình minh họa vẽ lại**: [bản vẽ mới, cạnh hình đang có](design/hinh-minh-hoa-2026-12-26/ban-ve-moi.html) (mở bằng trình duyệt; chọn chủ đề, nền và phần trăm). Chủ dự án đồng ý vẽ lại theo ba đề xuất nhưng muốn **xem mẫu trước khi đưa vào app**; chưa đổi hình nào trong app.
-- **Xem lời nhắn mỗi ngày trên iPhone** ở Tổng quan, thử "Câu khác" và công tắc trong Cài đặt.
+- **Xem hình mới trên iPhone:** Quỹ an toàn và Mục tiêu.
+- **Xem lời nhắn mỗi ngày trên iPhone** ở Tổng quan, thử "Câu khác", "Lưu", "Của bạn" và công tắc trong Cài đặt.
 - **Xem trên iPhone: trang giới thiệu mới** (cả lúc chưa đăng nhập và đã đăng nhập), cùng Quỹ an toàn, Mục tiêu, Báo cáo và Cài đặt mới. Chủ dự án đã đồng ý với các trang trước đó. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**.
 - **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
@@ -39,8 +39,6 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
 ## Việc tiếp theo
-
-Khi chủ dự án duyệt mẫu, đưa bộ hình minh họa mới vào app, hình quỹ trước.
 
 Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 

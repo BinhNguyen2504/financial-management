@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RisingCoins, RisingLamps } from "./pictures";
 
 const ink = "var(--garden-stem)";
 const main = "var(--garden-leaf)";
@@ -170,40 +171,7 @@ export function AssetScene({ kind }: { kind: "savings" | "investments" }) {
             <Coin x={74} y={195} r={14} />
           </>
         ) : (
-          <>
-            <circle cx="181" cy="64" r="32" fill={soft} />
-            <path
-              d="M180 64V201M146 205H214M82 101L276 83"
-              stroke={ink}
-              strokeWidth="6"
-            />
-            <circle
-              cx="180"
-              cy="92"
-              r="9"
-              fill={main}
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <path
-              d="M103 99L74 159H132ZM257 85L228 145H286Z"
-              stroke={rim}
-              strokeWidth="3"
-            />
-            <path d="M65 159H141Q133 183 103 183Q73 183 65 159Z" fill={main} />
-            <path
-              d="M219 145H295Q287 169 257 169Q227 169 219 145Z"
-              fill={main}
-            />
-            <Coin x={103} y={139} r={17} />
-            <path
-              d="M238 126H276L281 140H233Z"
-              fill={warm}
-              stroke={ink}
-              strokeWidth="2"
-            />
-            <path d="M153 201L164 188H196L207 201" fill={clay} />
-          </>
+          <RisingCoins />
         )}
       </Scene>
       <Scene theme="fire">
@@ -242,45 +210,7 @@ export function AssetScene({ kind }: { kind: "savings" | "investments" }) {
             />
           </>
         ) : (
-          <>
-            <path
-              d="M83 202V109Q83 47 148 47Q213 47 213 109V202Z"
-              fill={clay}
-            />
-            <path
-              d="M101 150V112Q101 67 148 67Q195 67 195 112V150Z"
-              fill={soft}
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <path d="M104 150H192M148 68V149" stroke={rim} strokeWidth="4" />
-            <path
-              d="M119 124L124 143H142L147 124M160 110H177L183 141H154Z"
-              fill={main}
-              stroke={ink}
-              strokeWidth="2"
-            />
-            <path d="M113 202V176Q148 153 183 176V202Z" fill={ink} />
-            <path
-              d="M148 170C151 186 172 185 164 199H130Q125 187 148 170Z"
-              fill={warm}
-            />
-            <path
-              d="M232 143H283L278 157Q305 204 277 207H239Q212 204 238 157Z"
-              fill={main}
-            />
-            <path
-              d="M236 143H280M235 181Q258 193 284 181"
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <path
-              d="M241 114Q230 103 242 92M264 112Q253 101 265 90"
-              stroke={rim}
-              strokeWidth="3"
-            />
-            <path d="M205 60V32H183V59" fill={rim} />
-          </>
+          <RisingLamps />
         )}
       </Scene>
       <Scene theme="earth">

@@ -209,7 +209,8 @@
   width: 100%;
   max-height: 220px;
   display: block;
-  aspect-ratio: 360 / 230;
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
 .fund-scene-saved > g {
   animation: fund-arrive 700ms ease-out both;

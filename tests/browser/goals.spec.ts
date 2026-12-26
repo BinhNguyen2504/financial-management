@@ -651,3 +651,61 @@ test("stages multiple priorities, preserves filtered-out goals, and discards wit
     "Du lịch",
   ]);
 });
+test("the mountain drawing climbs with the first goal, on phones and larger screens", async ({
+  page,
+}, info) => {
+  await login(page);
+  const phone = info.project.name === "mobile";
+  // Before any goal the trail is only dotted; one copy of it shows at a time.
+  const drawings = page.locator('[data-scene="goal"]:visible');
+  await expect(drawings).toHaveCount(1);
+  await expect(drawings.locator("[data-climber]")).toHaveCount(0);
+  const post = (goalId: string, amount: string) =>
+    command(page, {
+      type: "postTransaction",
+      transaction: {
+        id: randomUUID(),
+        goalId,
+        kind: "deposit",
+        toGoalId: null,
+        amount,
+        occurredAt: new Date(Date.now() - 60000).toISOString(),
+        note: "",
+      },
+    });
+  const ids = [randomUUID(), randomUUID()];
+  for (const [i, id] of ids.entries())
+    await command(page, {
+      type: "saveGoal",
+      goal: {
+        id,
+        name: `Mục tiêu ${i + 1}`,
+        note: "",
+        purpose: "spending",
+        mode: "ledger",
+        basis: "capital",
+        target: "100000000",
+        deadline: null,
+        monthly: "0",
+        links: [],
+      },
+    });
+  const climber = page
+    .locator(phone ? ".page-hero-picture" : ".heading-art")
+    .locator("[data-climber]");
+  const height = async () => Number(await climber.getAttribute("cy"));
+  await post(ids[0], "20000000");
+  await page.reload();
+  await expect(climber).toBeVisible();
+  await expect(drawings).toHaveCount(1);
+  const before = await height();
+  await post(ids[0], "50000000");
+  await page.reload();
+  await expect(climber).toBeVisible();
+  expect(await height()).toBeLessThan(before);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
