@@ -1,25 +1,4 @@
 /* Working screens retain their themes and illustrations while keeping the job in view. */
-.app-shell main > .daily-note,
-.app-shell .overview-workspace > .daily-note {
-  padding: 12px 18px;
-  margin-bottom: 16px;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 4px 12px;
-}
-.app-shell main > .daily-note .daily-note-mark,
-.overview-workspace > .daily-note .daily-note-mark {
-  width: 24px;
-  height: 24px;
-}
-.app-shell main > .daily-note .daily-note-message,
-.overview-workspace > .daily-note .daily-note-message {
-  font-size: var(--font-size-18);
-}
-/* On working pages the quote closes the page instead of opening it. */
-.app-shell main > .daily-note,
-.app-shell .overview-workspace > .daily-note {
-  margin-block: 32px 0;
-}
 .app-shell .illustrated-heading.illustrated-heading {
   grid-template-columns: minmax(0, 1fr) 128px;
   grid-template-areas: "copy art" "actions actions";

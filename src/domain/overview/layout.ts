@@ -101,6 +101,7 @@ export const widgetCatalog: Record<
   },
   peace: {
     title: "Một chút bình yên",
-    description: "Lời nhắn mới khi chuyển trang hoặc tải lại, tối đa 35 từ.",
+    description:
+      "Mỗi ngày một câu. Bật để tự xếp chỗ; để trống thì câu nằm dưới Cần chú ý. Tắt hẳn trong Cài đặt.",
   },
 };

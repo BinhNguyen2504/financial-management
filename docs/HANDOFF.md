@@ -24,11 +24,12 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 - **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân và các trang "Sắp có" dùng chung phần đầu trang. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 - **Trang giới thiệu mới (25/12/2026):** cùng chữ, màu và hũ với app; đầu trang có bộ hũ bấm thử bằng số minh họa cố định. [Chi tiết](features/landing.md#trang-giới-thiệu-mới--25122026)
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. Đã [đánh giá toàn bộ hình minh họa](audits/2026-12-26-illustrations.md), chưa vẽ lại hình nào.
+- **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 
 ## Đang chờ chủ dự án
 
-- **Chọn phần lời nhắn cần làm** trong [bốn đề xuất](audits/2026-12-26-quotes.md#đề-xuất). Chưa làm khi chủ dự án chưa đồng ý.
-- **Chọn phần hình minh họa cần làm** trong [ba đề xuất](audits/2026-12-26-illustrations.md#đề-xuất). Chưa làm khi chủ dự án chưa đồng ý.
+- **Duyệt bộ hình minh họa vẽ lại**: [bản vẽ mới, cạnh hình đang có](design/hinh-minh-hoa-2026-12-26/ban-ve-moi.html) (mở bằng trình duyệt; chọn chủ đề, nền và phần trăm). Chủ dự án đồng ý vẽ lại theo ba đề xuất nhưng muốn **xem mẫu trước khi đưa vào app**; chưa đổi hình nào trong app.
+- **Xem lời nhắn mỗi ngày trên iPhone** ở Tổng quan, thử "Câu khác" và công tắc trong Cài đặt.
 - **Xem trên iPhone: trang giới thiệu mới** (cả lúc chưa đăng nhập và đã đăng nhập), cùng Quỹ an toàn, Mục tiêu, Báo cáo và Cài đặt mới. Chủ dự án đã đồng ý với các trang trước đó. Quy tắc chủ dự án chốt: **không cần giữ từng chữ**, cân theo mức cần thiết; thông tin quan trọng và mọi chức năng phải còn, cách dùng được đổi nếu tốt hơn. Chủ dự án muốn thay đổi **thấy rõ**.
 - **Yêu cầu lâu dài của chủ dự án:** mọi chức năng của bản cũ phải còn nguyên hoặc có cách dùng tốt hơn; không có cách tốt hơn thì giữ đủ. Mỗi trang mới phải đạt [các điều kiện này](audits/2026-12-25-feature-parity.md).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
@@ -38,6 +39,8 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
 ## Việc tiếp theo
+
+Chủ dự án đã đồng ý, làm ngay sau lời nhắn mỗi ngày: **câu đúng lúc** (đầu tháng, góp quỹ xong, hũ bị âm) và **lưu câu thích, tự viết câu**, theo mục 3 và 4 của [đề xuất](audits/2026-12-26-quotes.md#đề-xuất). Rồi đưa bộ hình mới vào app khi được duyệt.
 
 Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 

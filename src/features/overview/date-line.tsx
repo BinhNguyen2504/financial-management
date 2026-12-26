@@ -6,6 +6,7 @@ import {
   vietnamMoment,
   type VietnamMoment,
 } from "@/domain/shared/lunar-calendar";
+import { subscribeMinute } from "@/components/minute";
 import type { Locale } from "@/i18n/locale";
 
 const WEEKDAYS_VI = [
@@ -46,33 +47,8 @@ export function dateLineParts(moment: VietnamMoment, locale: Locale) {
       };
 }
 
-/** Minute store: the snapshot is the current minute number, so it is stable
- * between renders and changes once a minute. The server has no clock (null). */
-function subscribeMinute(onChange: () => void) {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const schedule = () => {
-    clearTimeout(timer);
-    timer = setTimeout(
-      () => {
-        onChange();
-        schedule();
-      },
-      60_000 - (Date.now() % 60_000) + 50,
-    );
-  };
-  const onVisibility = () => {
-    if (document.visibilityState === "visible") {
-      onChange();
-      schedule();
-    } else clearTimeout(timer);
-  };
-  schedule();
-  document.addEventListener("visibilitychange", onVisibility);
-  return () => {
-    clearTimeout(timer);
-    document.removeEventListener("visibilitychange", onVisibility);
-  };
-}
+/** The snapshot is the current minute number, so it is stable between renders
+ * and changes once a minute. The server has no clock (null). */
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 const serverMinute = () => null;
 

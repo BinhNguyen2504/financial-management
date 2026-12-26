@@ -115,6 +115,6 @@ Chủ dự án duyệt mẫu rồi mới viết mã. Dữ liệu, API và bố c
 - **Cần chú ý.** Mỗi việc một dòng có biểu tượng, bấm cả dòng để mở. **Chọn hũ cố định** hiện ở đây cho tới khi người dùng chọn lần đầu.
 - **Các sổ của bạn.** Thu nhập, Tiết kiệm, Đầu tư và Quỹ an toàn đứng cạnh nhau thì nằm chung một thẻ, mỗi sổ một dòng, bấm cả dòng để mở. Xếp xen thẻ khác vào giữa thì tách ra; thứ tự người dùng đã lưu không bị đổi (`domain/overview/segments.ts`). Cảnh báo và lỗi tải vẫn hiện ở đúng dòng.
 - **Thứ tự mặc định mới:** Chi tiêu, Cần chú ý, Thu nhập, Tiết kiệm, Đầu tư, Quỹ an toàn, Mục tiêu. Bố cục đã lưu giữ nguyên.
-- **Lời nhắn** đứng cuối trang trên mọi màn hình, không còn kèm ngày giờ.
+- **Lời nhắn** đứng cuối trang trên mọi màn hình, không còn kèm ngày giờ. Từ 26/12/2026: mỗi ngày một câu, nằm dưới Cần chú ý, có "Câu khác" và tắt được trong Cài đặt ([chi tiết](quotes.md#mỗi-ngày-một-câu--26122026)).
 
 Bỏ: tiêu đề nhỏ của thẻ Chi tiêu, dòng mô tả dưới tiêu đề trang, các câu nhắc trùng nhau, và dòng bản quyền trên điện thoại.

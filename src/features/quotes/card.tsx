@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/i18n/provider";
 import { Noto_Serif } from "next/font/google";
+import type { ReactNode } from "react";
 import type { Quote } from "./catalog";
 import "@/components/daily-note.css";
 
@@ -13,13 +14,16 @@ const quoteFont = Noto_Serif({
   variable: "--font-quote",
 });
 
-/** Shared presentation; previews pass fixed copy without the session provider. */
+/** Shared presentation; previews pass fixed copy instead of the note of the day. */
 export function QuoteCard({
   quote,
   showLabel = true,
+  action,
 }: {
   quote: Quote | null;
   showLabel?: boolean;
+  /** What the reader can do with the note; previews have none. */
+  action?: ReactNode;
 }) {
   const { locale, t } = useI18n();
   return (
@@ -44,13 +48,17 @@ export function QuoteCard({
       >
         <path d="M2 21C2 10 7 4 17 2v5C11 9 9 12 9 17h8v17H2V21Zm21 0C23 10 28 4 38 2v5c-6 2-8 5-8 10h8v17H23V21Z" />
       </svg>
-      <blockquote className={`${quoteFont.variable} daily-note-message`}>
+      <blockquote
+        className={`${quoteFont.variable} daily-note-message`}
+        aria-live={action ? "polite" : undefined}
+      >
         {quote ? (
           quote[locale]
         ) : (
           <span className="daily-note-placeholder" aria-hidden="true" />
         )}
       </blockquote>
+      {action}
     </figure>
   );
 }

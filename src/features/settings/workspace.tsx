@@ -5,6 +5,7 @@ import { LanguagePicker } from "@/i18n/language-picker";
 
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 
+import { DailyNoteSwitch } from "@/components/daily-note";
 import { ThemePicker } from "@/components/ui-preferences";
 
 import { HelpButton, HelpPageTitle } from "@/features/help/provider";
@@ -114,6 +115,7 @@ export function SettingsWorkspace() {
         <h2 id="appearance-heading">{tr("Ngôn ngữ và giao diện")}</h2>
         <LanguagePicker />
         <ThemePicker />
+        <DailyNoteSwitch />
         <p className="page-fine">
           {tr(
             "Ngôn ngữ, định dạng số và giao diện được ghi nhớ trên trình duyệt này. Tiền tệ VND và giờ Việt Nam.",

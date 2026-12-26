@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
-import { quotes, CATALOG_VERSION } from "../../src/features/quotes/catalog";
-import { QUOTE_STORAGE_KEY } from "../../src/features/quotes/sequence";
+import { quotes } from "../../src/features/quotes/catalog";
+import { dailyQuote } from "../../src/features/quotes/daily";
 import { visualThemeKeys } from "../../src/components/visual-theme";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 
@@ -40,12 +40,6 @@ async function navigate(page: Page, path: string) {
       page.locator(`.navigation a[aria-current="page"]`).first(),
     ).toHaveAttribute("href", path);
 }
-async function sequence(page: Page) {
-  return page.evaluate(
-    (key) => JSON.parse(sessionStorage.getItem(key)!),
-    QUOTE_STORAGE_KEY,
-  );
-}
 async function saveWidgets(page: Page, widgets: string[]) {
   const previous = await (
     await page.request.get("/api/v1/overview/layout")
@@ -62,116 +56,120 @@ async function saveWidgets(page: Page, widgets: string[]) {
   expect(response.ok(), await response.text()).toBe(true);
 }
 
-test("every app route, SPA history and reload draw one fresh quote; public surfaces have only fixed illustrative copy", async ({
+/** The offset that brings a chosen note up today, whatever day the test runs. */
+async function show(page: Page, id: string) {
+  await page.evaluate(
+    (skips) => localStorage.setItem("fm-daily-note-skips", skips),
+    String(
+      quotes.findIndex((_, skips) => dailyQuote(today(), skips).id === id),
+    ),
+  );
+  await page.reload();
+  expect(await quoteId(page)).toBe(id);
+}
+const today = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format();
+
+test("one note a day stays through navigation, reload and language; other pages have none", async ({
   page,
 }) => {
-  test.setTimeout(180000);
+  test.setTimeout(120000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await login(page);
-  let remaining = (await sequence(page)).remaining.length;
-  const seen = new Set([await quoteId(page)]);
+  const id = await quoteId(page);
+  const quote = quotes.find((quote) => quote.id === id)!;
   for (const path of [
     "/income",
+    "/budgets",
     "/savings",
     "/investments",
     "/funds",
     "/goals",
-    "/transactions",
-    "/accounts",
     "/reports",
+    "/transactions",
     "/settings",
   ]) {
     await navigate(page, path);
-    const id = await quoteId(page);
-    expect(seen.has(id)).toBe(false);
-    seen.add(id);
-    // Planned pages are opened from Settings, which draws its own quote first.
-    remaining -= path === "/transactions" || path === "/accounts" ? 2 : 1;
-    expect((await sequence(page)).remaining).toHaveLength(remaining);
+    await expect(page.locator("main .daily-note")).toHaveCount(0);
   }
-  await page.goBack();
-  await expect(page).toHaveURL(/\/reports$/);
-  const back = await quoteId(page);
-  expect(seen.has(back)).toBe(false);
-  expect((await sequence(page)).remaining).toHaveLength(--remaining);
-  await page.goForward();
-  await expect(page).toHaveURL(/\/settings$/);
-  const forward = await quoteId(page);
-  expect(forward).not.toBe(back);
-  expect((await sequence(page)).remaining).toHaveLength(--remaining);
+  await page.getByRole("radio", { name: "English", exact: true }).check();
+  await page.goto("/overview");
+  expect(await quoteId(page)).toBe(id);
+  await expect(page.locator(".daily-note-message")).toHaveText(quote.en);
   await page.reload();
-  expect(await quoteId(page)).not.toBe(forward);
-  expect((await sequence(page)).remaining).toHaveLength(--remaining);
-  await page.waitForLoadState("networkidle");
-  await page.goto("/profile");
-  await quoteId(page);
-  const beforePublic = JSON.stringify(await sequence(page));
-  // A full document navigation must not abort WebKit's in-flight sidebar prefetches.
+  expect(await quoteId(page)).toBe(id);
   await page.waitForLoadState("networkidle");
   await page.goto("/");
-  await expect(page.locator(".daily-note")).toHaveCount(1);
-  await expect(page.locator(".preview-quote .daily-note")).toHaveAttribute(
-    "data-quote-id",
-    "illustrative-quote",
-  );
-  const sample = await page.locator(".preview-quote blockquote").textContent();
-  await page.getByRole("tab", { name: "Thu nhập", exact: true }).click();
-  await expect(page.locator(".preview-quote blockquote")).toHaveText(sample!);
-  expect(JSON.stringify(await sequence(page))).toBe(beforePublic);
-  await page.reload();
-  await expect(page.locator(".preview-quote blockquote")).toHaveText(sample!);
+  // The public preview keeps one fixed note, and only on its Overview.
+  const sample = page.locator(".preview-quote .daily-note");
+  await expect(sample).toHaveAttribute("data-quote-id", "illustrative-quote");
+  await expect(sample.getByRole("button")).toHaveCount(0);
+  await page.getByRole("tab", { name: "Income", exact: true }).click();
+  await expect(page.locator(".daily-note")).toHaveCount(0);
   await page.waitForLoadState("networkidle");
   await page.context().clearCookies();
-  await page.evaluate(() => localStorage.clear());
   await page.goto("/login");
   await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
   await expect(page.locator(".daily-note")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("language, theme, privacy, query, hash, dialogs and foreground refresh keep the current quote", async ({
-  page,
-}) => {
+test("the note turns at midnight in Vietnam", async ({ page }) => {
   await login(page);
-  await navigate(page, "/settings");
-  const id = await quoteId(page);
-  const before = JSON.stringify(await sequence(page));
-  const quote = quotes.find((quote) => quote.id === id)!;
-  await expect(page.locator(".daily-note-message")).toHaveText(quote.vi);
-  await page.getByRole("radio", { name: "English", exact: true }).check();
-  await expect(page.locator(".daily-note-message")).toHaveText(quote.en);
-  await page.getByRole("radio", { name: "Tiếng Việt", exact: true }).check();
-  await page
-    .getByRole("radio", { name: "Đất lành — Nâu", exact: true })
-    .check();
-  await page.getByRole("radio", { name: "Tối", exact: true }).check();
-  await page.getByRole("button", { name: "Ẩn số tiền", exact: true }).click();
-  await page.evaluate(() => {
-    history.pushState(null, "", "/settings?quote=unchanged#appearance");
-    window.dispatchEvent(new Event("focus"));
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
-  expect(await quoteId(page)).toBe(id);
-  expect(JSON.stringify(await sequence(page))).toBe(before);
-  await navigate(page, "/overview");
-  const overviewId = await quoteId(page);
-  await page
-    .getByRole("button", { name: "Tùy chỉnh Tổng quan", exact: true })
-    .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Hủy", exact: true })
-    .click();
-  expect(await quoteId(page)).toBe(overviewId);
+  await page.clock.install({ time: new Date("2026-02-16T16:59:10Z") });
+  await page.goto("/overview");
+  expect(await quoteId(page)).toBe(dailyQuote("2026-02-16").id);
+  await page.clock.runFor(60_000);
+  await expect(page.locator("main .daily-note")).toHaveAttribute(
+    "data-quote-id",
+    dailyQuote("2026-02-17").id,
+  );
 });
 
-test("saved Overview layouts, preview and cancel preserve one quote and never write layout for placement", async ({
+test("Another note moves on and is remembered; the switch in Settings hides and returns it", async ({
   page,
 }) => {
   await login(page);
+  const first = await quoteId(page);
+  const next = page.getByRole("button", { name: "Câu khác", exact: true });
+  expect((await next.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await next.click();
+  const second = await quoteId(page);
+  expect(second).not.toBe(first);
+  await expect(next).toBeFocused();
+  await page.reload();
+  expect(await quoteId(page)).toBe(second);
+  // Turned off, it is gone from both of its places.
+  await navigate(page, "/settings");
+  const toggle = page.getByRole("switch", { name: /Lời nhắn mỗi ngày/ });
+  await expect(toggle).toBeChecked();
+  await toggle.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await navigate(page, "/overview");
+  await expect(
+    page.locator('.overview-widget-grid[data-ready="true"]'),
+  ).toBeVisible();
+  await expect(page.locator(".daily-note")).toHaveCount(0);
   await saveWidgets(page, ["income", "peace"]);
+  await page.reload();
+  await expect(page.locator('[data-widget="income"]')).toBeVisible();
+  await expect(page.locator('.daily-note, [data-widget="peace"]')).toHaveCount(
+    0,
+  );
+  await navigate(page, "/settings");
+  await toggle.check();
+  await navigate(page, "/overview");
+  expect(await quoteId(page)).toBe(second);
+});
+
+test("the note sits under Needs attention unless the user places its card, and never writes the layout", async ({
+  page,
+}) => {
+  await login(page);
+  // With no jar yet the first steps stand alone and the note closes the page.
+  await expect(page.locator(".overview-workspace > .daily-note")).toBeVisible();
+  await saveWidgets(page, ["income", "attention", "peace"]);
   const writes: string[] = [];
   page.on("request", (request) => {
     if (
@@ -188,7 +186,6 @@ test("saved Overview layouts, preview and cancel preserve one quote and never wr
   await expect(
     page.locator('[data-widget="peace"] .daily-note-label'),
   ).toHaveCount(0);
-  const before = JSON.stringify(await sequence(page));
   await page
     .getByRole("button", { name: "Tùy chỉnh Tổng quan", exact: true })
     .click();
@@ -198,7 +195,10 @@ test("saved Overview layouts, preview and cancel preserve one quote and never wr
     .getByRole("button", { name: "Xem thử bố cục", exact: true })
     .click();
   await expect(
-    page.locator(".overview-workspace > .daily-note"),
+    page.locator('.overview-with-note > [data-widget="attention"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator(".overview-with-note > .daily-note"),
   ).toHaveAttribute("data-quote-id", id);
   await page
     .locator(".overview-preview-note")
@@ -206,11 +206,10 @@ test("saved Overview layouts, preview and cancel preserve one quote and never wr
     .click();
   expect(await quoteId(page)).toBe(id);
   await expect(page.locator('[data-widget="peace"] .daily-note')).toBeVisible();
-  expect(JSON.stringify(await sequence(page))).toBe(before);
   expect(writes).toEqual([]);
   await saveWidgets(page, []);
   await page.reload();
-  await quoteId(page);
+  expect(await quoteId(page)).toBe(id);
   await expect(page.locator("[data-widget]")).toHaveCount(0);
   await expect(page.locator(".overview-workspace > .daily-note")).toBeVisible();
 });
@@ -250,12 +249,12 @@ test("slow or failing Overview layout never duplicates a quote; retry keeps the 
   expect(await quoteId(page)).toBe(id);
 });
 
-test("blocked session storage keeps the app usable and quotes still change on navigation", async ({
+test("blocked storage still shows the day's note and lets the user move on", async ({
   page,
 }) => {
   await login(page);
   await page.addInitScript(() =>
-    Object.defineProperty(window, "sessionStorage", {
+    Object.defineProperty(window, "localStorage", {
       get() {
         throw new Error("Storage blocked for test");
       },
@@ -263,10 +262,8 @@ test("blocked session storage keeps the app usable and quotes still change on na
   );
   await page.reload();
   const first = await quoteId(page);
-  await navigate(page, "/income");
+  await page.getByRole("button", { name: "Câu khác", exact: true }).click();
   expect(await quoteId(page)).not.toBe(first);
-  await page.reload();
-  await quoteId(page);
 });
 
 test("quote typography, full text and contrast fit five themes, both languages and narrow or enlarged viewports", async ({
@@ -274,23 +271,8 @@ test("quote typography, full text and contrast fit five themes, both languages a
 }, info) => {
   test.setTimeout(180000);
   await login(page);
-  await navigate(page, "/settings");
   const longest = [...quotes].sort((a, b) => b.vi.length - a.vi.length)[0];
-  await page.evaluate(
-    ({ key, version, id, lastId }) =>
-      sessionStorage.setItem(
-        key,
-        JSON.stringify({ version, lastId, remaining: [id] }),
-      ),
-    {
-      key: QUOTE_STORAGE_KEY,
-      version: CATALOG_VERSION,
-      id: longest.id,
-      lastId: quotes.find((quote) => quote.id !== longest.id)!.id,
-    },
-  );
-  await page.reload();
-  expect(await quoteId(page)).toBe(longest.id);
+  await show(page, longest.id);
   // Load the real italic face with the complete catalog, including Vietnamese tone marks.
   const font = await page.locator("main .daily-note blockquote").evaluate(
     async (element, text) => {
@@ -318,12 +300,13 @@ test("quote typography, full text and contrast fit five themes, both languages a
     expect(face.family).toMatch(/Noto[_ ]Serif/i);
   }
   for (const locale of ["vi", "en"] as const) {
-    await page
-      .getByRole("radio", {
-        name: locale === "vi" ? "Tiếng Việt" : "English",
-        exact: true,
-      })
-      .check();
+    // The server renders from the cookie, which outranks localStorage.
+    await page.evaluate((locale) => {
+      localStorage.setItem("fm-locale", locale);
+      document.cookie = `fm-locale=${locale}; Path=/`;
+    }, locale);
+    await page.reload();
+    await quoteId(page);
     for (const theme of visualThemeKeys)
       for (const mode of ["light", "dark"]) {
         await page.evaluate(

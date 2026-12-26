@@ -81,3 +81,49 @@
     font-size: var(--font-size-18);
   }
 }
+/* The note of the day: a card of its own under "Cần chú ý", or last. */
+.app-shell .overview-workspace .daily-note {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-content: center;
+  margin: 0;
+  padding: 18px 20px 10px;
+}
+.app-shell .overview-workspace > .daily-note {
+  margin-top: 16px;
+}
+.app-shell .overview-widget .daily-note {
+  padding: 0;
+  background: none;
+}
+.app-shell .overview-workspace .daily-note-mark {
+  width: 24px;
+  height: 22px;
+}
+.app-shell .overview-workspace .daily-note-message {
+  font-size: var(--font-size-18);
+}
+.daily-note-next {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+.daily-note-next:hover {
+  background: var(--primary-soft);
+}
+.daily-note-next > svg {
+  flex: none;
+}

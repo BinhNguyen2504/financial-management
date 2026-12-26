@@ -105,8 +105,12 @@ export const overview = {
     "Choose up to five jars to check regularly.",
   "Sổ đã đến hạn và sẽ đáo hạn trong 7 ngày.":
     "Outstanding deposits due now or within seven days.",
-  "Lời nhắn mới khi chuyển trang hoặc tải lại, tối đa 35 từ.":
-    "A fresh note on page navigation or reload, up to 35 words.",
+  "Mỗi ngày một câu. Bật để tự xếp chỗ; để trống thì câu nằm dưới Cần chú ý. Tắt hẳn trong Cài đặt.":
+    "One note a day. Turn on to place it yourself; otherwise it sits under Needs attention. Switch it off in Settings.",
+  "Câu khác": "Another note",
+  "Lời nhắn mỗi ngày": "Daily note",
+  "Một câu ngắn ở Tổng quan, đổi sau nửa đêm.":
+    "One short note on Overview, changing after midnight.",
   "Tùy chỉnh Tổng quan": "Customize overview",
   "Thay đổi được xem thử trên trang. Chọn Lưu để đồng bộ với tài khoản.":
     "Preview your changes on the page. Save to sync them with your account.",

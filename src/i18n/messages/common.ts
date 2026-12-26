@@ -60,8 +60,10 @@ export const common = {
     "Track maturing deposits and view reports",
   "Ghi mua, bán, nạp và rút tiền":
     "Record purchases, sales, deposits and withdrawals",
-  "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam trên lời nhắn":
-    "See the weekday, Gregorian and lunar date and Vietnam time on the daily note",
+  "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam ở đầu trang":
+    "See the weekday, date, lunar date and Vietnam time at the top of the page",
+  "Đọc một lời nhắn mỗi ngày, đổi câu khác hoặc tắt trong Cài đặt":
+    "Read one note a day, ask for another or switch it off in Settings",
   "Cập nhật giá trị tài sản đang giữ": "Update the value of current holdings",
   "Xem lịch sử giá vàng và mức tăng/giảm sau mỗi lần cập nhật":
     "See the gold price history and the rise or fall after each update",

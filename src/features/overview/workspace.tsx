@@ -1,6 +1,6 @@
 "use client";
 import { PageGuide } from "@/features/help/page-guide";
-import { DailyNote } from "@/components/daily-note";
+import { DailyNote, useDailyNoteShown } from "@/components/daily-note";
 import Link from "next/link";
 import { useRef } from "react";
 import { SlidersHorizontal } from "lucide-react";
@@ -65,7 +65,15 @@ function AccountOverview({
       customizeTrigger()?.focus({ preventScroll: true }),
     );
   }
-  const segments = overviewSegments(vm.layout?.widgets ?? []);
+  const [noteShown] = useDailyNoteShown();
+  const widgets = (vm.layout?.widgets ?? []).filter(
+    (id) => noteShown || id !== "peace",
+  );
+  const segments = overviewSegments(widgets);
+  // Placed by the user as a card, else under "Cần chú ý", else at the end.
+  const placed = widgets.includes("peace");
+  const noteInGrid =
+    configured && (!start || start.hasJars) && segments.includes("attention");
   // One title for the books, even when the user's order keeps them apart.
   const titledBooks = segments.find(
     (segment) => Array.isArray(segment) && segment.length > 1,
@@ -185,7 +193,7 @@ function AccountOverview({
           )}
         </div>
       )}
-      {vm.layout && !vm.layout.widgets.length && (
+      {vm.layout && !widgets.length && (
         <div className="panel overview-empty-layout">
           <h2>{t("Tổng quan theo cách của bạn")}</h2>
           <p>{t("Thêm thẻ thông tin để xem nhanh những điều bạn quan tâm.")}</p>
@@ -218,6 +226,11 @@ function AccountOverview({
                 titled={segment === titledBooks}
                 {...shared}
               />
+            ) : segment === "attention" && noteShown && !placed ? (
+              <div className="overview-with-note" key={segment}>
+                <OverviewWidget id={segment} {...shared} />
+                <DailyNote />
+              </div>
             ) : (
               <OverviewWidget key={segment} id={segment} {...shared} />
             ),
@@ -232,8 +245,9 @@ function AccountOverview({
         <SlidersHorizontal size={18} aria-hidden="true" />
         {t("Tùy chỉnh Tổng quan")}
       </button>
-      {(!configured || vm.layout || !vm.loading) &&
-        !vm.layout?.widgets.includes("peace") && <DailyNote />}
+      {(!configured || vm.layout || !vm.loading) && !placed && !noteInGrid && (
+        <DailyNote />
+      )}
       {vm.draft && vm.customizing && (
         <Customize
           layout={vm.draft}

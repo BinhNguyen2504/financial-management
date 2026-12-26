@@ -76,6 +76,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* The daily note keeps "Cần chú ý" company, in one column of the grid. */
+.overview-with-note {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  min-width: 0;
+}
 .overview-source-error {
   padding: 12px;
   background: var(--surface-alt);

@@ -709,16 +709,18 @@ export function ProductPreview({
               )}
             </div>
           ))}
-          <div className="preview-quote">
-            <QuoteCard
-              quote={{
-                id: "illustrative-quote",
-                topic: "goals",
-                vi: "Một bước nhỏ hôm nay cũng xứng đáng được ghi nhận.",
-                en: "One small step today deserves to be recognised.",
-              }}
-            />
-          </div>
+          {active === "overview" && (
+            <div className="preview-quote">
+              <QuoteCard
+                quote={{
+                  id: "illustrative-quote",
+                  topic: "money",
+                  vi: "Trước khi mua, thử để món đồ trong giỏ một đêm.",
+                  en: "Before you buy, try leaving it in the cart overnight.",
+                }}
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>

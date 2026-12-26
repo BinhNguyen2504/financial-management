@@ -1,5 +1,17 @@
 # Một chút bình yên — 02/11/2026
 
+## Mỗi ngày một câu — 26/12/2026
+
+Phần này là cách hoạt động hiện nay và thay cho "Khi nào đổi câu", "Hiển thị" và "Cấu trúc" bên dưới; các phần đó giữ lại làm lịch sử.
+
+- **Mỗi ngày một câu**, đổi sau nửa đêm giờ Việt Nam. Chuyển trang, tải lại, đổi ngôn ngữ hay chủ đề đều giữ câu. Ngày quyết định câu, nên mọi thiết bị thấy cùng một câu cho tới khi bấm "Câu khác".
+- **"Câu khác"** chuyển sang câu tiếp theo. Số lần bấm nhớ ở `localStorage` (`fm-daily-note-skips`), nên hôm sau không lặp lại câu đã bỏ qua. Hết 200 câu mới quay lại câu đầu; hai ngày liền nhau không cùng nhóm nội dung.
+- **Chỉ có ở Tổng quan**, ngay dưới Cần chú ý. Bật thẻ "Một chút bình yên" trong Tùy chỉnh Tổng quan để tự xếp chỗ. Nếu không có thẻ Cần chú ý, chưa có hũ nào hoặc bố cục chưa tải được thì câu nằm cuối trang. Các trang khác không còn lời nhắn.
+- **Tắt hẳn** ở Cài đặt, mục Ngôn ngữ và giao diện (`fm-daily-note`). Lựa chọn nhớ trên trình duyệt, ngoài tài khoản và bản sao lưu. Trình duyệt chặn bộ nhớ thì vẫn dùng được trong lần mở đó.
+- **Kho 200 câu viết lại:** 100 câu về tiền, thói quen và mục tiêu, nhiều câu kèm một việc nhỏ làm được ngay; 100 câu về bình yên, kiên nhẫn, chăm sóc bản thân, lòng biết ơn và niềm vui. Bỏ các câu dễ gây hiểu lầm khi người đọc đang thiếu tiền. Không quá 20 câu mở đầu bằng cùng một chữ.
+- **Mã:** `features/quotes/daily.ts` chọn câu (hàm thuần), `components/daily-note.tsx` giữ nút và công tắc. Không còn provider theo trang. Vẫn không đọc dữ liệu tài chính.
+- Bản xem thử ở trang giới thiệu có một câu cố định, chỉ ở mục Tổng quan, không có nút.
+
 Mỗi trang trong không gian ứng dụng có một lời nhắn. Kho gồm **200 câu tự viết**, chia đều tám nhóm: bình yên, thói quen, tiền bạc, kiên nhẫn, mục tiêu, chăm sóc bản thân, lòng biết ơn và niềm vui. Mỗi câu có bản Việt/Anh, mỗi bản **1–35 từ**, đếm bằng khoảng trắng. Không gán tác giả, không dùng emoji, không đưa lời hứa tài chính.
 
 ## Khi nào đổi câu
