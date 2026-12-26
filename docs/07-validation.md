@@ -1,5 +1,15 @@
 # Xác minh
 
+## Lời nhắn, bộ hình mới và trang giới thiệu — 26/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (415 tệp, 0 vi phạm), định dạng, 622 kiểm thử đơn vị và typecheck đạt trên máy; build đạt trong CI.
+- CI trên nhánh làm việc: lời nhắn (`de3b506`) và bản cuối (`55df6ba`) đều qua đủ sáu phần trình duyệt. Bản cuối: 717 ca qua, 15 bỏ qua, 0 hỏng.
+- Ca mới: hình ba quỹ khác nhau ở từng mức và tăng dần, năm chủ đề; đường lên núi của Mục tiêu dài theo mục tiêu xếp đầu, điện thoại và máy tính; trang giới thiệu không nhắc module `planned`, đầu trang khi đã đăng nhập không có nút Vào ứng dụng.
+- Xem bằng mắt với dữ liệu mẫu và tài khoản mới: Quỹ, Mục tiêu, Báo cáo, Đầu tư, Chi tiêu, Tổng quan ở một số chủ đề, cỡ màn hình, nền sáng và tối; trang giới thiệu ở 390, 1024 và 1440px, có và không đăng nhập, Việt và Anh.
+- Giới hạn: chưa thử iPhone thật, Safari hay người dùng thật; chưa mở bản đang chạy.
+- Đã rà tài liệu: README, Quỹ an toàn, Mục tiêu, lời nhắn, chủ đề, trang giới thiệu, quy ước UX, hai bản đánh giá và bàn giao; `catalog.ts` chỉ thêm dòng lời nhắn ở Tổng quan, trạng thái module không đổi.
+
 ## Nước trong hũ ở nền tối — 26/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
