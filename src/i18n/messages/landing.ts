@@ -96,8 +96,8 @@ export const landing = {
   "Dữ liệu nằm ở đâu": "Where it is kept",
   "Trong cơ sở dữ liệu do Supabase vận hành. Trang web chạy trên Vercel. Máy chủ xử lý và cơ sở dữ liệu đặt ở Singapore.":
     "In a database run by Supabase. The website runs on Vercel. The processing server and the database are in Singapore.",
-  "Trên thiết bị của bạn, trình duyệt chỉ giữ phiên đăng nhập, ngôn ngữ, giao diện, lựa chọn che số tiền và cách bạn đang xem trang.":
-    "On your device, the browser only keeps your sign-in session, language, appearance, whether amounts are hidden and how you are viewing a page.",
+  "Trên thiết bị của bạn, trình duyệt chỉ giữ phiên đăng nhập, ngôn ngữ, giao diện, lựa chọn che số tiền, cách bạn đang xem trang và lời nhắn bạn lưu hoặc tự viết.":
+    "On your device, the browser only keeps your sign-in session, language, appearance, whether amounts are hidden, how you are viewing a page, and notes you save or write.",
   "Bản sao lưu bạn tải về nằm ở nơi bạn cất. File không có mật khẩu, ai mở được file đều đọc được số tiền.":
     "A backup you download stays where you put it. The file has no password: anyone who can open it can read the amounts.",
   "Supabase và Vercel có thể giữ nhật ký kỹ thuật, ví dụ địa chỉ IP, theo quy định riêng của họ.":

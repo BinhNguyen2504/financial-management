@@ -6,6 +6,14 @@ import { visualThemeKeys } from "../../src/components/visual-theme";
 import { completeTestEmailLogin } from "./helpers/test-email-login";
 
 async function login(page: Page) {
+  // Timely notes have their own test; the others must pass on any date.
+  await page.addInitScript((date) => {
+    try {
+      localStorage.setItem("fm-daily-note-passed", `${date}:month`);
+    } catch {
+      /* Storage may be blocked on purpose. */
+    }
+  }, today());
   await page.goto("/login?next=/overview");
   await completeTestEmailLogin(page, `${randomUUID()}@example.test`);
   await expect(
@@ -161,6 +169,86 @@ test("Another note moves on and is remembered; the switch in Settings hides and 
   await toggle.check();
   await navigate(page, "/overview");
   expect(await quoteId(page)).toBe(second);
+});
+
+test("own and saved notes are kept per account, come up again and can be undone", async ({
+  page,
+}) => {
+  await login(page);
+  const card = page.locator("main .daily-note");
+  const first = await quoteId(page);
+  const save = card.getByRole("button", { name: "Lưu", exact: true });
+  await expect(save).toHaveAttribute("aria-pressed", "false");
+  await save.click();
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  const open = card.getByRole("button", { name: "Của bạn", exact: true });
+  await open.click();
+  const dialog = page.getByRole("dialog");
+  const field = dialog.getByLabel("Viết một câu cho mình");
+  // Closing half way keeps the words.
+  await field.fill("Để dành cho chuyến đi với mẹ");
+  await dialog
+    .getByRole("button", { name: "Đóng", exact: true })
+    .last()
+    .click();
+  await expect(dialog).toHaveCount(0);
+  await open.click();
+  await expect(field).toHaveValue("Để dành cho chuyến đi với mẹ");
+  await dialog.getByRole("button", { name: "Thêm câu", exact: true }).click();
+  await expect(field).toHaveValue("");
+  await expect(dialog.getByRole("listitem")).toHaveCount(2);
+  await dialog
+    .getByRole("button", { name: /^Bỏ câu: Để dành cho chuyến đi/ })
+    .click();
+  await expect(dialog.getByRole("listitem")).toHaveCount(1);
+  await expect(
+    dialog.getByRole("button", { name: "Hoàn tác", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByRole("listitem")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await page.reload();
+  // Both kept notes turn up within two rounds of three.
+  const seen = new Set<string>();
+  for (let i = 0; i < 6; i++) {
+    const id = await quoteId(page);
+    seen.add(id);
+    if (id.startsWith("own-")) {
+      await expect(card.locator("figcaption")).toHaveText("Câu của bạn");
+      await expect(card.locator("blockquote")).toHaveText(
+        "Để dành cho chuyến đi với mẹ",
+      );
+      await expect(save).toHaveCount(0);
+    }
+    await card.getByRole("button", { name: "Câu khác", exact: true }).click();
+  }
+  expect(seen).toContain(first);
+  expect([...seen].some((id) => id.startsWith("own-"))).toBe(true);
+  const keys = await page.evaluate(() =>
+    Object.keys(localStorage).filter((key) => key.startsWith("fm-notes:")),
+  );
+  expect(keys).toHaveLength(1);
+  expect(keys[0].length).toBeGreaterThan("fm-notes:".length);
+});
+
+test("a new month speaks first, and moving on brings the note of the day", async ({
+  page,
+}) => {
+  await login(page);
+  await page.clock.install({ time: new Date("2026-03-01T03:00:00Z") });
+  await page.goto("/overview");
+  const card = page.locator("main .daily-note");
+  await expect(card).toHaveAttribute("data-quote-id", /^month-/);
+  await expect(card.locator("figcaption")).toHaveText("Đầu tháng");
+  await card.getByRole("button", { name: "Câu khác", exact: true }).click();
+  await expect(card).toHaveAttribute(
+    "data-quote-id",
+    dailyQuote("2026-03-01").id,
+  );
+  expect(
+    await page.evaluate(() => localStorage.getItem("fm-daily-note-passed")),
+  ).toBe("2026-03-01:month");
 });
 
 test("the note sits under Needs attention unless the user places its card, and never writes the layout", async ({

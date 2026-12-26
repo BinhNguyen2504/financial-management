@@ -9,8 +9,26 @@ Phần này là cách hoạt động hiện nay và thay cho "Khi nào đổi c�
 - **Chỉ có ở Tổng quan**, ngay dưới Cần chú ý. Bật thẻ "Một chút bình yên" trong Tùy chỉnh Tổng quan để tự xếp chỗ. Nếu không có thẻ Cần chú ý, chưa có hũ nào hoặc bố cục chưa tải được thì câu nằm cuối trang. Các trang khác không còn lời nhắn.
 - **Tắt hẳn** ở Cài đặt, mục Ngôn ngữ và giao diện (`fm-daily-note`). Lựa chọn nhớ trên trình duyệt, ngoài tài khoản và bản sao lưu. Trình duyệt chặn bộ nhớ thì vẫn dùng được trong lần mở đó.
 - **Kho 200 câu viết lại:** 100 câu về tiền, thói quen và mục tiêu, nhiều câu kèm một việc nhỏ làm được ngay; 100 câu về bình yên, kiên nhẫn, chăm sóc bản thân, lòng biết ơn và niềm vui. Bỏ các câu dễ gây hiểu lầm khi người đọc đang thiếu tiền. Không quá 20 câu mở đầu bằng cùng một chữ.
-- **Mã:** `features/quotes/daily.ts` chọn câu (hàm thuần), `components/daily-note.tsx` giữ nút và công tắc. Không còn provider theo trang. Vẫn không đọc dữ liệu tài chính.
+- **Mã:** `features/quotes/daily.ts` chọn câu (hàm thuần), `components/daily-note.tsx` giữ nút và công tắc. Không còn provider theo trang.
 - Bản xem thử ở trang giới thiệu có một câu cố định, chỉ ở mục Tổng quan, không có nút.
+
+### Câu đúng lúc
+
+Ba dịp có câu riêng, dòng nhỏ phía trên câu nói rõ vì sao. Bấm "Câu khác" là trở về câu của ngày.
+
+| Dịp | Khi nào | Lấy từ đâu |
+| --- | --- | --- |
+| Vừa góp vào quỹ | Cả ngày sau khi thêm tiền vào một quỹ ở trang Quỹ an toàn | Trình duyệt chỉ nhớ ngày góp, không nhớ số tiền hay tên quỹ |
+| Đầu tháng | Ngày 1 đến 3 | Ngày giờ Việt Nam |
+| Khi một hũ vượt mức | Cách một ngày một lần | Tổng quan đã tải số hũ vượt mức; không gọi API riêng |
+
+Thứ tự ưu tiên theo bảng. Câu không nêu số tiền, không trách, mỗi câu nhiều nhất một việc nhỏ. Việc này thay cho quy định cũ "không đọc dữ liệu tài chính để chọn câu": nay chỉ dùng đúng một dấu hiệu "có hũ vượt mức", xử lý ngay trên máy. Mã ở `features/quotes/moments.ts`.
+
+### Câu bạn lưu và câu bạn viết
+
+- **Lưu** giữ câu đang hiện; bấm lại để bỏ. **Của bạn** mở danh sách, viết câu mới (tối đa 140 ký tự, 50 câu) và bỏ câu, có Hoàn tác. Đóng khi đang viết dở thì mở lại vẫn còn chữ, cho tới khi rời Tổng quan.
+- Cứ ba lượt có một lượt là câu đã lưu hoặc tự viết, nên câu mình thích trở lại thường hơn.
+- **Chỉ giữ trên trình duyệt đang dùng**, tách theo tài khoản (`fm-notes:<tài khoản>`). Không đồng bộ sang máy khác, không nằm trong bản sao lưu, không mất khi đăng xuất. Trang "Dữ liệu của bạn" đã nói điều này. Mã ở `features/quotes/kept.ts`.
 
 Mỗi trang trong không gian ứng dụng có một lời nhắn. Kho gồm **200 câu tự viết**, chia đều tám nhóm: bình yên, thói quen, tiền bạc, kiên nhẫn, mục tiêu, chăm sóc bản thân, lòng biết ơn và niềm vui. Mỗi câu có bản Việt/Anh, mỗi bản **1–35 từ**, đếm bằng khoảng trắng. Không gán tác giả, không dùng emoji, không đưa lời hứa tài chính.
 

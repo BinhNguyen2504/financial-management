@@ -62,8 +62,8 @@ export const common = {
     "Record purchases, sales, deposits and withdrawals",
   "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam ở đầu trang":
     "See the weekday, date, lunar date and Vietnam time at the top of the page",
-  "Đọc một lời nhắn mỗi ngày, đổi câu khác hoặc tắt trong Cài đặt":
-    "Read one note a day, ask for another or switch it off in Settings",
+  "Đọc một lời nhắn mỗi ngày, lưu câu thích hoặc tự viết câu của mình":
+    "Read one note a day, save the ones you like or write your own",
   "Cập nhật giá trị tài sản đang giữ": "Update the value of current holdings",
   "Xem lịch sử giá vàng và mức tăng/giảm sau mỗi lần cập nhật":
     "See the gold price history and the rise or fall after each update",

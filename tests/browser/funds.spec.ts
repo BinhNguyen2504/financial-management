@@ -619,6 +619,12 @@ test("version conflicts preserve drafts and lost save responses retry once", asy
   await expect(page.getByRole("dialog")).toBeHidden();
   expect((await view(page)).state.total).toBe("105");
   expect((await view(page)).book?.revisions).toHaveLength(2);
+  // The daily note acknowledges the contribution on the same day.
+  await page.goto("/overview");
+  await expect(page.locator("main .daily-note")).toHaveAttribute(
+    "data-quote-id",
+    /^funded-/,
+  );
 });
 for (const progressTheme of ["gold", "fire", "earth"] as const)
   test(`real progress scenes, privacy, reduced motion, keyboard and responsive ${progressTheme} theme`, async ({

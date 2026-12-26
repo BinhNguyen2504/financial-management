@@ -17,7 +17,9 @@ import {
   useSaveOutcome,
 } from "@/components/unconfirmed-save";
 import { notSent, wasRefused } from "@/lib/save-outcome";
-import { useVisualTheme } from "@/components/ui-preferences";
+import { useVisualTheme, writePreference } from "@/components/ui-preferences";
+import { vietnamClock } from "@/domain/shared/clock";
+import { useUser } from "@/features/profile/user-provider";
 import { visualThemes } from "@/components/visual-theme";
 import { selectLiving } from "@/domain/funds/engine";
 import {
@@ -46,6 +48,7 @@ export function useFundEditor({
 }: Props) {
   const { t: tr, locale, config: localize } = useI18n("funds");
   const toast = useToast();
+  const { user } = useUser();
   const { setOffline, uncertain, setUncertain, notice } = useSaveOutcome();
   const keepUnconfirmed = useKeepUnconfirmed();
   const generation = useRef(generationOf(initial)).current;
@@ -249,6 +252,12 @@ export function useFundEditor({
         writing = true;
         const result = await send(command);
         toast("success", tr("Đã lưu thay đổi."));
+        // The daily note acknowledges it; only the day is kept, no amount.
+        if (mode.type === "transaction" && f.kind === "deposit")
+          writePreference(
+            `fm-note-funded:${user?.id ?? ""}`,
+            vietnamClock().today,
+          );
         onSaved(result.view);
       }
     } catch (e) {

@@ -714,7 +714,6 @@ export function ProductPreview({
               <QuoteCard
                 quote={{
                   id: "illustrative-quote",
-                  topic: "money",
                   vi: "Trước khi mua, thử để món đồ trong giỏ một đêm.",
                   en: "Before you buy, try leaving it in the cart overnight.",
                 }}

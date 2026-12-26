@@ -24,7 +24,7 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 - **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân và các trang "Sắp có" dùng chung phần đầu trang. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 - **Trang giới thiệu mới (25/12/2026):** cùng chữ, màu và hũ với app; đầu trang có bộ hũ bấm thử bằng số minh họa cố định. [Chi tiết](features/landing.md#trang-giới-thiệu-mới--25122026)
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. Đã [đánh giá toàn bộ hình minh họa](audits/2026-12-26-illustrations.md), chưa vẽ lại hình nào.
-- **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
+- **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 
 ## Đang chờ chủ dự án
 
@@ -40,7 +40,7 @@ Cập nhật: 26/12/2026, 01:00 (giờ Việt Nam).
 
 ## Việc tiếp theo
 
-Chủ dự án đã đồng ý, làm ngay sau lời nhắn mỗi ngày: **câu đúng lúc** (đầu tháng, góp quỹ xong, hũ bị âm) và **lưu câu thích, tự viết câu**, theo mục 3 và 4 của [đề xuất](audits/2026-12-26-quotes.md#đề-xuất). Rồi đưa bộ hình mới vào app khi được duyệt.
+Khi chủ dự án duyệt mẫu, đưa bộ hình minh họa mới vào app, hình quỹ trước.
 
 Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 

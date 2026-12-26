@@ -12,7 +12,6 @@ import { useI18n } from "@/i18n/provider";
 import { formatDate, formatDecimal } from "@/i18n/format";
 import { useMoney } from "@/components/privacy";
 import { EmptyState } from "@/components/empty-state";
-import { DailyNote } from "@/components/daily-note";
 import { LoadingStatus } from "@/components/loading";
 import { widgetCatalog, type WidgetId } from "@/domain/overview/layout";
 import type { BookId } from "@/domain/overview/segments";
@@ -29,8 +28,13 @@ import { SpendingHero, SpendingPace } from "./lead";
 
 export function OverviewWidget({
   id,
+  note,
   ...props
-}: WidgetProps & { id: Exclude<WidgetId, BookId> }) {
+}: WidgetProps & {
+  id: Exclude<WidgetId, BookId>;
+  /** The daily note, for the card that holds it. */
+  note: ReactNode;
+}) {
   const { t, locale, numberLocale } = useI18n("overview"),
     money = useMoney();
   const { loading, today, jarIds, widgets, onRetry } = props;
@@ -72,7 +76,7 @@ export function OverviewWidget({
         />
       );
   }
-  if (id === "peace") content = <DailyNote showLabel={false} />;
+  if (id === "peace") content = note;
   if (id === "goals") {
     const v = data("goals");
     action =

@@ -20,7 +20,7 @@ export const modules = [
       "Gọi tên hũ vượt mức, sắp hết và khoản cần kiểm tra lại",
       "Mở từng sổ để cập nhật và xem chi tiết",
       "Xem thứ, ngày dương lịch, âm lịch và giờ Việt Nam ở đầu trang",
-      "Đọc một lời nhắn mỗi ngày, đổi câu khác hoặc tắt trong Cài đặt",
+      "Đọc một lời nhắn mỗi ngày, lưu câu thích hoặc tự viết câu của mình",
     ],
     questions: [],
   },

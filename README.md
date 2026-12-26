@@ -293,7 +293,7 @@ Danh sách giao dịch và chi tiết ba quỹ dùng nút bút/thùng rác 44×4
 
 ## Lời nhắn truyền cảm hứng — 02/11/2026
 
-Từ 26/12/2026: mỗi ngày một câu, chỉ ở Tổng quan, có nút "Câu khác" và tắt được trong Cài đặt; kho câu được viết lại, một nửa về tiền, thói quen và mục tiêu. Xem [chi tiết](docs/features/quotes.md#mỗi-ngày-một-câu--26122026). Đoạn dưới mô tả bản trước.
+Từ 26/12/2026: mỗi ngày một câu, chỉ ở Tổng quan, có nút "Câu khác", lưu câu thích, tự viết câu (chỉ giữ trên trình duyệt đang dùng) và tắt được trong Cài đặt; có câu riêng khi đầu tháng, vừa góp quỹ hoặc hũ vượt mức; kho câu được viết lại, một nửa về tiền, thói quen và mục tiêu. Xem [chi tiết](docs/features/quotes.md#mỗi-ngày-một-câu--26122026). Đoạn dưới mô tả bản trước.
 
 Không gian ứng dụng có 200 lời nhắn tự viết Việt/Anh, mỗi bản tối đa 35 từ. Câu đổi khi chuyển trang hoặc reload, không lặp trước khi dùng hết kho; đổi ngôn ngữ chỉ đổi bản dịch. Chữ serif nghiêng, dấu ngoặc kép SVG và nền nhẹ theo theme tạo điểm nhấn, không dùng emoji. Tổng quan giữ widget lời nhắn đã chọn; nếu tắt widget, câu nằm ở đầu trang. Lượt đọc chỉ lưu theo tab, ngoài dữ liệu tài chính và backup; storage bị chặn thì không bảo đảm nhớ qua reload. Preview công khai dùng một câu cố định. Xem [đặc tả quote](docs/features/quotes.md). Từ 19/12/2026, lời nhắn ở Tổng quan có thêm thứ, ngày dương lịch, ngày âm lịch (năm Can Chi, tháng nhuận) và giờ:phút theo giờ Việt Nam, đổi mỗi phút.
 

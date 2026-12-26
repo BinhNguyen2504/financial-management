@@ -72,6 +72,10 @@ function AccountOverview({
   const segments = overviewSegments(widgets);
   // Placed by the user as a card, else under "Cần chú ý", else at the end.
   const placed = widgets.includes("peace");
+  const note = {
+    accountId,
+    over: expenses?.status === "ready" && expenses.data.over > 0,
+  };
   const noteInGrid =
     configured && (!start || start.hasJars) && segments.includes("attention");
   // One title for the books, even when the user's order keeps them apart.
@@ -79,6 +83,7 @@ function AccountOverview({
     (segment) => Array.isArray(segment) && segment.length > 1,
   );
   const shared = {
+    note: <DailyNote {...note} showLabel={false} />,
     sources: vm.sources,
     staleSources: vm.staleSources,
     loading: vm.loading,
@@ -229,7 +234,7 @@ function AccountOverview({
             ) : segment === "attention" && noteShown && !placed ? (
               <div className="overview-with-note" key={segment}>
                 <OverviewWidget id={segment} {...shared} />
-                <DailyNote />
+                <DailyNote {...note} />
               </div>
             ) : (
               <OverviewWidget key={segment} id={segment} {...shared} />
@@ -246,7 +251,7 @@ function AccountOverview({
         {t("Tùy chỉnh Tổng quan")}
       </button>
       {(!configured || vm.layout || !vm.loading) && !placed && !noteInGrid && (
-        <DailyNote />
+        <DailyNote {...note} />
       )}
       {vm.draft && vm.customizing && (
         <Customize

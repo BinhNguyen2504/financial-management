@@ -62,7 +62,7 @@ export function DataPage() {
           </li>
           <li>
             {tr(
-              "Trên thiết bị của bạn, trình duyệt chỉ giữ phiên đăng nhập, ngôn ngữ, giao diện, lựa chọn che số tiền và cách bạn đang xem trang.",
+              "Trên thiết bị của bạn, trình duyệt chỉ giữ phiên đăng nhập, ngôn ngữ, giao diện, lựa chọn che số tiền, cách bạn đang xem trang và lời nhắn bạn lưu hoặc tự viết.",
             )}
           </li>
           <li>

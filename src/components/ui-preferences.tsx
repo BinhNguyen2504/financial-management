@@ -50,16 +50,17 @@ export function usePreference(key: string, fallback: string) {
     () => readPreference(key, fallback),
     () => fallback,
   );
-  function set(next: string) {
-    try {
-      localStorage.setItem(key, next);
-      session.delete(key);
-    } catch {
-      session.set(key, next);
-    }
-    window.dispatchEvent(new Event(CHANGE));
+  return [value, (next: string) => writePreference(key, next)] as const;
+}
+/** Also for code that only records a choice and does not show it. */
+export function writePreference(key: string, next: string) {
+  try {
+    localStorage.setItem(key, next);
+    session.delete(key);
+  } catch {
+    session.set(key, next);
   }
-  return [value, set] as const;
+  window.dispatchEvent(new Event(CHANGE));
 }
 
 export function useVisualTheme() {

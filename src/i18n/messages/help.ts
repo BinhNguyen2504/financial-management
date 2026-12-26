@@ -1,8 +1,8 @@
 import { goals } from "./goals";
 import { reports } from "./reports";
 export const help = {
-  "Một chút bình yên có 200 lời nhắn, mỗi ngày một câu, đổi sau nửa đêm giờ Việt Nam. Chọn Câu khác nếu muốn đọc thêm. Câu nằm dưới Cần chú ý; bật thẻ này trong Tùy chỉnh Tổng quan để tự xếp chỗ. Muốn tắt hẳn, vào Cài đặt, mục Ngôn ngữ và giao diện. Lựa chọn được nhớ trên trình duyệt này.":
-    "A moment of calm holds 200 notes, one a day, changing after midnight in Vietnam. Choose Another note to read more. It sits under Needs attention; turn this card on in Customize overview to place it yourself. To switch it off, open Settings, Language and appearance. Your choice is remembered in this browser.",
+  "Một chút bình yên có 200 lời nhắn, mỗi ngày một câu, đổi sau nửa đêm giờ Việt Nam. Chọn Câu khác nếu muốn đọc thêm, Lưu để giữ câu thích, Của bạn để tự viết. Đầu tháng, vừa góp quỹ hoặc có hũ vượt mức thì có câu riêng. Câu nằm dưới Cần chú ý; bật thẻ này trong Tùy chỉnh Tổng quan để tự xếp chỗ. Muốn tắt hẳn, vào Cài đặt, mục Ngôn ngữ và giao diện. Lựa chọn được nhớ trên trình duyệt này.":
+    "A moment of calm holds 200 notes, one a day, changing after midnight in Vietnam. Choose Another to read more, Save to keep one you like, Yours to write your own. The start of a month, a fresh fund contribution or a jar over its limit has notes of its own. It sits under Needs attention; turn this card on in Customize overview to place it yourself. To switch it off, open Settings, Language and appearance. Your choice is remembered in this browser.",
   ...reports,
   "Lãi/lỗ phần đang giữ": "Gain/loss on current holdings",
   "Lãi/lỗ = giá trị tài sản đã mua − vốn đang đầu tư. Tiền chờ không tham gia phép tính này. Bán hết thì vốn, giá trị tài sản và lãi/lỗ bằng 0; tiền bán vẫn trong ví. Mua lại theo dõi phần mua mới.":

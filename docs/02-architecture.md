@@ -265,7 +265,7 @@ Từ 28/11/2026, tab Tổng hợp có thêm `Report.overview` (tài sản đã g
 
 ## Hệ thống quote theo điều hướng — 02/11/2026
 
-Từ 26/12/2026, QuoteProvider và lượt đọc theo tab đã bỏ. `features/quotes/daily.ts` chọn câu từ ngày giờ Việt Nam và số lần bấm "Câu khác"; `components/daily-note.tsx` đọc hai lựa chọn hiển thị trong localStorage. Đoạn dưới mô tả bản trước.
+Từ 26/12/2026, QuoteProvider và lượt đọc theo tab đã bỏ. `features/quotes/daily.ts` chọn câu từ ngày giờ Việt Nam và số lần bấm "Câu khác"; `components/daily-note.tsx` đọc lựa chọn hiển thị và các câu đã lưu hoặc tự viết trong localStorage. `moments.ts` chọn câu đúng lúc từ ngày và dấu hiệu có hũ vượt mức mà Tổng quan đã tải. Đoạn dưới mô tả bản trước.
 
 QuoteProvider trong AppShell quản lý một controller mỗi document bằng useSyncExternalStore. Catalog tĩnh gồm 200 cặp vi/en; effect pathname chọn một câu, effect lặp không làm tiến thêm. SSR và hydration đầu đều có snapshot null. SessionStorage chỉ lưu ID/phiên bản/lượt xáo trộn; lỗi storage dùng bộ nhớ, bfcache khôi phục đọc lại tiến độ của tab. Không API, database, cache tài chính hoặc thay guard pageAccess. Card trình bày tách khỏi controller để preview công khai dùng copy cố định mà không đọc browser storage hay API. Tổng quan quyết định vị trí theo layout đang xem, giữ nguyên widget peace và cấu hình tài khoản. Xem [quote](features/quotes.md).
 

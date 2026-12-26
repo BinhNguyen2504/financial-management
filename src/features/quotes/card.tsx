@@ -3,7 +3,7 @@
 import { useI18n } from "@/i18n/provider";
 import { Noto_Serif } from "next/font/google";
 import type { ReactNode } from "react";
-import type { Quote } from "./catalog";
+import type { Note } from "./catalog";
 import "@/components/daily-note.css";
 
 const quoteFont = Noto_Serif({
@@ -18,10 +18,13 @@ const quoteFont = Noto_Serif({
 export function QuoteCard({
   quote,
   showLabel = true,
+  label,
   action,
 }: {
-  quote: Quote | null;
+  quote: Note | null;
   showLabel?: boolean;
+  /** Replaces the usual line above the note. */
+  label?: string;
   /** What the reader can do with the note; previews have none. */
   action?: ReactNode;
 }) {
@@ -34,7 +37,7 @@ export function QuoteCard({
     >
       {showLabel && (
         <figcaption className="daily-note-label">
-          {t("Một chút bình yên")}
+          {label ?? t("Một chút bình yên")}
         </figcaption>
       )}
       <svg

@@ -818,12 +818,9 @@ const collections = {
 } as const;
 
 export type QuoteTopic = keyof typeof collections;
-export type Quote = Readonly<{
-  id: string;
-  topic: QuoteTopic;
-  vi: string;
-  en: string;
-}>;
+/** One note in both languages. */
+export type Note = Readonly<{ id: string; vi: string; en: string }>;
+export type Quote = Note & Readonly<{ topic: QuoteTopic }>;
 
 export const quotes: readonly Quote[] = Object.entries(collections).flatMap(
   ([topic, entries]) =>

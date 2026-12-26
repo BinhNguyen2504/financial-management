@@ -107,7 +107,27 @@ export const overview = {
     "Outstanding deposits due now or within seven days.",
   "Mỗi ngày một câu. Bật để tự xếp chỗ; để trống thì câu nằm dưới Cần chú ý. Tắt hẳn trong Cài đặt.":
     "One note a day. Turn on to place it yourself; otherwise it sits under Needs attention. Switch it off in Settings.",
-  "Câu khác": "Another note",
+  "Câu khác": "Another",
+  "Của bạn": "Yours",
+  "Câu của bạn": "Your notes",
+  "Vừa góp vào quỹ": "You just added to a fund",
+  "Đầu tháng": "Start of the month",
+  "Khi một hũ vượt mức": "When a jar goes over",
+  "Bỏ câu: {0}": "Remove note: {0}",
+  "Câu bạn viết hoặc lưu sẽ hiện lại thường hơn. Chỉ giữ trên trình duyệt này, không nằm trong bản sao lưu.":
+    "Notes you write or save come up more often. They stay in this browser only and are not part of a backup.",
+  "Viết một câu cho mình": "Write a note to yourself",
+  "Ví dụ: Để dành cho chuyến đi với mẹ.":
+    "For example: Saving for the trip with Mum.",
+  "Đã đủ {0} câu. Bỏ bớt một câu để viết thêm.":
+    "You have {0} notes. Remove one to write another.",
+  "Tối đa {0} ký tự.": "Up to {0} characters.",
+  "Thêm câu": "Add note",
+  "Đã bỏ câu.": "Note removed.",
+  "Bạn viết": "Written by you",
+  "Bạn lưu": "Saved by you",
+  "Chưa có câu nào. Bấm Lưu dưới lời nhắn bạn thích.":
+    "None yet. Press Save under a note you like.",
   "Lời nhắn mỗi ngày": "Daily note",
   "Một câu ngắn ở Tổng quan, đổi sau nửa đêm.":
     "One short note on Overview, changing after midnight.",

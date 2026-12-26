@@ -547,7 +547,7 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 
 - **Nước trong hũ trên nền màu dùng một công thức** (65% `--on-hero` pha `--garden-leaf`) ở mọi trang và trang giới thiệu. Nước khác thành hũ ít nhất 3 lần ở cả năm chủ đề, sáng và tối; trước đó nền tối chỉ 1,05–1,42. `visual-themes.spec.ts` kiểm điều này.
 - **Trên điện thoại, nút Hướng dẫn của Tổng quan nằm cạnh ngày**, không chiếm riêng một hàng.
-- **Lời nhắn mỗi ngày một câu**, chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", tắt được trong Cài đặt. Quy tắc này thay cho "chuyển trang đổi câu" ở mục 02/11/2026. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
+- **Lời nhắn mỗi ngày một câu**, chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu, tắt được trong Cài đặt. Đầu tháng, vừa góp quỹ hoặc hũ vượt mức có câu riêng và nói rõ vì sao. Quy tắc này thay cho "chuyển trang đổi câu" ở mục 02/11/2026. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 - [Đánh giá toàn bộ hình minh họa](audits/2026-12-26-illustrations.md): điểm tốt, điểm yếu và đề xuất; phần đề xuất chưa làm.
 
 ## Trang giới thiệu mới — 25/12/2026

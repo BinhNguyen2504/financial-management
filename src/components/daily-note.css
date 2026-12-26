@@ -103,14 +103,18 @@
 .app-shell .overview-workspace .daily-note-message {
   font-size: var(--font-size-18);
 }
-.daily-note-next {
-  grid-column: 2;
-  justify-self: start;
+.daily-note-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin-inline: -10px;
+}
+.daily-note-actions > button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-left: -10px;
   padding: 0 10px;
   border: 0;
   border-radius: 12px;
@@ -121,9 +125,71 @@
   font-weight: var(--weight-strong);
   cursor: pointer;
 }
-.daily-note-next:hover {
+.daily-note-actions > button:hover {
   background: var(--primary-soft);
 }
-.daily-note-next > svg {
+.daily-note-actions svg {
   flex: none;
+}
+
+.kept-notes-form {
+  display: grid;
+  gap: 8px;
+}
+.kept-notes-form > label {
+  font-weight: var(--weight-strong);
+}
+.kept-notes-form > textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.kept-notes-form > small,
+.kept-notes > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.kept-notes-form > .expense-primary {
+  justify-self: start;
+}
+.kept-notes-undo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+.kept-notes {
+  margin-top: 24px;
+}
+.kept-notes > h3 {
+  font-size: 16px;
+}
+.kept-notes > ul {
+  display: grid;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kept-notes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.kept-notes li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kept-notes li > button {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
 }
