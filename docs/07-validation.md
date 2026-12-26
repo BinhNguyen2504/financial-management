@@ -1,5 +1,15 @@
 # Xác minh
 
+## Gỡ hai trang "Sắp có" — 26/12/2026
+
+- Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (413 tệp, 0 vi phạm), định dạng, 622 kiểm thử đơn vị và typecheck đạt trên máy; build đạt trong CI.
+- Trình duyệt trên máy: mười spec liên quan, 112 ca qua. CI trên nhánh làm việc (`7adc5fd`) qua đủ sáu phần: 719 ca qua, 15 bỏ qua, 0 hỏng.
+- Ca mới: địa chỉ cũ `/accounts` và `/transactions` trả 404 và có đường về Tổng quan; liên kết đăng nhập cũ mở Tổng quan; Cài đặt không còn liên kết tới hai trang này.
+- Xem bằng mắt: Cài đặt và trang "Không tìm thấy" ở 390 và 1440px, nền sáng, tiếng Việt.
+- Giới hạn: chưa thử iPhone thật, Safari hay người dùng thật; chưa mở bản đang chạy.
+- Đã rà tài liệu: `catalog.ts`, kiến trúc, quy ước UX, Hướng dẫn, trang giới thiệu và bàn giao; README không cần đổi.
+
 ## Lời nhắn, bộ hình mới và trang giới thiệu — 26/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.
