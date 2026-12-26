@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { DeleteAccount } from "./delete-account";
 import { ResetData } from "./reset-data";
 import { RestoreStatus } from "./restore-status";
 import { InstallGuide } from "./install-guide";
@@ -36,6 +37,7 @@ function period(value: string | null) {
 }
 export function SettingsWorkspace() {
   const controller = useSettingsWorkspace();
+  const canDelete = controller.canDeleteAccount && !!controller.user?.email;
   const {
     tr,
     checking,
@@ -99,6 +101,13 @@ export function SettingsWorkspace() {
               <li>
                 <a href="#reset-data" className="settings-toc-danger">
                   {tr("Làm trống dữ liệu tài chính")}
+                </a>
+              </li>
+            )}
+            {canDelete && (
+              <li>
+                <a href="#delete-account" className="settings-toc-danger">
+                  {tr("Xóa tài khoản")}
                 </a>
               </li>
             )}
@@ -492,6 +501,14 @@ export function SettingsWorkspace() {
           onBusy={controller.setBusy}
           onReset={controller.afterReset}
           onChoose={chooseFile}
+        />
+      )}
+      {canDelete && user?.email && (
+        <DeleteAccount
+          key={user.id}
+          accountId={user.id}
+          email={user.email}
+          disabled={!!busy}
         />
       )}
     </div>

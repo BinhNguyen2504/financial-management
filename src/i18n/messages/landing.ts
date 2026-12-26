@@ -1,5 +1,9 @@
 // Public product copy and fixed illustrative data only; never account data.
 export const landing = {
+  "Vào Cài đặt, chọn Xóa tài khoản. App gửi mã tới email của bạn; nhập đúng mã rồi bấm Xóa vĩnh viễn thì tài khoản bị xóa ngay. Không nhận được email? Hãy nhắn Bình Nguyễn, hoặc người đã giới thiệu ứng dụng cho bạn.":
+    "In Settings, choose Delete account. The app sends a code to your email; enter it, then choose Delete permanently and the account is deleted at once. No email? Message Bình Nguyễn, or whoever introduced you to the app.",
+  "Đã xóa tài khoản. Cảm ơn bạn đã dùng Financial Manager.":
+    "Your account has been deleted. Thank you for using Financial Manager.",
   "Kế hoạch góp": "Contribution plan",
 
   Mở: "Open",

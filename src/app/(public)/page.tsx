@@ -1,5 +1,6 @@
 import { serverLocale } from "@/i18n/server";
 import type { Metadata } from "next";
+import { DeletedNotice } from "@/features/landing/deleted-notice";
 import { LandingAudience } from "@/features/landing/landing-audience";
 import { MarketingLanding } from "@/features/landing/marketing-landing";
 import { ThemedLanding } from "@/features/landing/themed-landing";
@@ -19,6 +20,7 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
       )}
+      <DeletedNotice />
       <LandingAudience marketing={<MarketingLanding />}>
         <ThemedLanding />
       </LandingAudience>

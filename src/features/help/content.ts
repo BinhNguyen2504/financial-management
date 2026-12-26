@@ -820,7 +820,7 @@ export const articles: HelpArticles = {
       term(
         "delete-account",
         "Xóa hẳn tài khoản",
-        "Làm trống dữ liệu vẫn giữ email và hồ sơ. Chưa có nút tự xóa tài khoản: mở **Dữ liệu của bạn** trong Cài đặt để đọc cách yêu cầu, cùng nơi lưu dữ liệu và ai xem được.",
+        "Làm trống dữ liệu vẫn giữ email và hồ sơ. Cách xóa hẳn tài khoản có ở trang **Dữ liệu của bạn** trong Cài đặt, cùng nơi lưu dữ liệu và ai xem được.",
       ),
       term(
         "profile-restore",

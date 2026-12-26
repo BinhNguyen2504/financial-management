@@ -46,6 +46,8 @@ export interface DataStatus {
   /** Partial (per-page) reset needs the module migration; undefined on older servers. */
   resetModulesReady?: boolean;
   dataGeneration: number;
+  /** Deleting the whole account is open for this person; undefined on older servers. */
+  accountDeletion?: boolean;
   blockers: RestoreBlocker[];
   reasons: string[];
 }

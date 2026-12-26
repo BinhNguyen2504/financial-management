@@ -289,7 +289,7 @@ Mọi câu phải đúng với bản đang chạy. Khi đổi một trong các �
 
 - nhà cung cấp hoặc vùng máy chủ (Supabase, Vercel, `sin1` trong `vercel.json`);
 - thông tin mới được thu thập, công cụ đo lường, dịch vụ bên ngoài, dữ liệu mới giữ trên thiết bị;
-- cách xóa. Hiện chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](../operations/delete-account.md).
+- cách xóa. Trang nói theo tình trạng thật: khi `ACCOUNT_DELETION=all` thì chỉ cách tự xóa trong Cài đặt, còn lại ghi chưa có nút và mời nhắn người vận hành. Hiện nút [đang tắt](backup.md#tự-xóa-tài-khoản--26122026); chủ dự án xóa theo [hướng dẫn](../operations/delete-account.md).
 
 Trang nói thẳng rằng người vận hành về kỹ thuật xem được dữ liệu. Không đổi câu này thành lời hứa mạnh hơn nếu chưa có mã hóa đầu cuối. Trang chưa có địa chỉ liên hệ công khai; chủ dự án quyết định có thêm hay không.
 

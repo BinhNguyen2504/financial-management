@@ -6,6 +6,7 @@ import { postgresGoalRepository } from "./goal-repository";
 import { postgresReportRepository } from "./report-repository";
 import "server-only";
 import postgres from "postgres";
+import { postgresAccountRepository } from "./account-repository";
 import { postgresDataRepository } from "./data-repository";
 import { postgresExpenseRepository } from "./expense-repository";
 import { postgresIncomeRepository } from "./income-repository";
@@ -19,6 +20,9 @@ export function reportRepository() {
 }
 export function goalRepository(expectedGeneration?: number) {
   return postgresGoalRepository(databaseConnection(), expectedGeneration);
+}
+export function accountRepository() {
+  return postgresAccountRepository(databaseConnection());
 }
 export function dataRepository() {
   return postgresDataRepository(databaseConnection());

@@ -1,6 +1,6 @@
 # Thiết kế: tự xóa tài khoản
 
-Ngày 26/12/2026. **Trạng thái: chờ chủ dự án duyệt.** Chưa có mã, chưa có migration.
+Ngày 26/12/2026. **Trạng thái: chủ dự án đã duyệt ngày 26/12/2026, chọn xóa ngay.** Đã có mã và tệp migration; nút đang tắt, migration chưa chạy trên Supabase. [Các bước bật](../operations/account-deletion-rollout.md)
 
 Phần 1 đến 4 viết cho chủ dự án. Phần 5 đến 8 dành cho người viết mã.
 

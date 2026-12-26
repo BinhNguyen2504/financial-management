@@ -1,6 +1,6 @@
 # Xóa hẳn một tài khoản
 
-Dành cho chủ dự án, khi một người dùng yêu cầu xóa tài khoản. Trang công khai `/privacy` hứa việc này, nên đừng bỏ bước nào. Thao tác **không hoàn tác được**.
+Dành cho chủ dự án, khi một người dùng yêu cầu xóa tài khoản. Khi [nút tự xóa](account-deletion-rollout.md) đã bật, cách này chỉ còn dùng cho người mất hộp thư nên không nhận được mã; khi đó phải xác nhận đúng người bằng cách khác bước 1. Trang công khai `/privacy` hứa việc này, nên đừng bỏ bước nào. Thao tác **không hoàn tác được**.
 
 Làm trống dữ liệu trong Cài đặt không đủ để xóa tài khoản: bảng nhật ký nhập/làm trống và bố cục Tổng quan vẫn trỏ tới người dùng, nên Supabase từ chối xóa.
 

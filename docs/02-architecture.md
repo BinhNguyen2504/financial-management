@@ -334,3 +334,7 @@ Hai lệnh hiện có nhận thêm trường tùy chọn, không thêm endpoint 
 - Điều hướng không còn nhóm "Đang phát triển"; `settings/workspace.tsx` liệt kê module `planned` dưới "Sắp có". Trang `/transactions`, `/accounts` vẫn tồn tại và vẫn `await pageAccess`.
 - Từ 26/12/2026 không còn module `planned`: gỡ route `[module]`, `planned-workspace.tsx`, mục "Sắp có" và giá trị `planned` của `ModuleStatus`. Mỗi module trong catalog có route riêng.
 - `features/help/page-guide.tsx` nhận `hasData`; `help/registry.ts` thêm `implemented` để bảng Hướng dẫn bỏ dòng trạng thái của trang đã có.
+
+## Tự xóa tài khoản — 26/12/2026
+
+`domain/account/deletion.ts` giữ luật thuần (ai được mở, mã email còn mới hay không); `server/account-repository.ts` gọi `delete_account()`; route `POST /api/v1/account/delete` là nơi duy nhất ghép hai phần. `authenticatedClaims` đọc token một lần, để Auth xác nhận **đúng token đó**, rồi mới dùng `amr` trong token. Hàm SQL ngoài thuộc role chạy migration vì chỉ role đó được xóa `auth.users` trên Supabase; phần xóa dữ liệu thuộc `financial_data_reset`, nên trigger lịch sử không phải tắt. Không thêm khóa quản trị nào vào app. Xem [thiết kế](design/tu-xoa-tai-khoan-2026-12-26.md) và [cách bật](operations/account-deletion-rollout.md).

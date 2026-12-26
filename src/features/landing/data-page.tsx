@@ -10,7 +10,7 @@ import { useUser } from "@/features/profile/user-provider";
  * must stay true of the deployed app; deleting an account follows
  * docs/operations/delete-account.md.
  */
-export function DataPage() {
+export function DataPage({ selfDelete }: { selfDelete: boolean }) {
   const { t: tr } = useI18n("landing");
   const { user } = useUser();
   return (
@@ -132,7 +132,9 @@ export function DataPage() {
         <h3 id="delete-account">{tr("Xóa hẳn tài khoản")}</h3>
         <p>
           {tr(
-            "Hiện chưa có nút tự xóa tài khoản. Hãy nhắn Bình Nguyễn, hoặc người đã giới thiệu ứng dụng cho bạn, và cho biết email bạn dùng để đăng nhập. Người vận hành sẽ hỏi lại qua email đó trước khi xóa.",
+            selfDelete
+              ? "Vào Cài đặt, chọn Xóa tài khoản. App gửi mã tới email của bạn; nhập đúng mã rồi bấm Xóa vĩnh viễn thì tài khoản bị xóa ngay. Không nhận được email? Hãy nhắn Bình Nguyễn, hoặc người đã giới thiệu ứng dụng cho bạn."
+              : "Hiện chưa có nút tự xóa tài khoản. Hãy nhắn Bình Nguyễn, hoặc người đã giới thiệu ứng dụng cho bạn, và cho biết email bạn dùng để đăng nhập. Người vận hành sẽ hỏi lại qua email đó trước khi xóa.",
           )}
         </p>
         <p>

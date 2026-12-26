@@ -26,6 +26,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. [Bộ hình minh họa](audits/2026-12-26-illustrations.md) đã vẽ lại theo mẫu chủ dự án duyệt: ba quỹ và Mục tiêu đổi theo phần trăm, Báo cáo, Đầu tư và các trang trống có hình mới. [Chi tiết](04-ux-direction.md#bộ-hình-minh-họa-mới--26122026)
 - **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 - **Trang giới thiệu chỉ nói về những gì đã có (26/12/2026):** yêu cầu lâu dài của chủ dự án, không nhắc tính năng chưa làm ở trang này; đầu trang khi đã đăng nhập bỏ nút "Vào ứng dụng". [Chi tiết](features/landing.md#chỉ-nói-về-những-gì-đã-có--26122026)
+- **Tự xóa tài khoản (26/12/2026):** đã có mã, migration và kiểm thử, **đang tắt**; chưa thử trên Supabase thật. [Chi tiết](features/backup.md#tự-xóa-tài-khoản--26122026)
 
 ## Đang chờ chủ dự án
 
@@ -36,7 +37,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
-- **Duyệt [bản thiết kế tự xóa tài khoản](design/tu-xoa-tai-khoan-2026-12-26.md):** xóa ngay hay chờ 7 ngày (mục 4).
+- **Bật tự xóa tài khoản** theo [bốn bước này](operations/account-deletion-rollout.md): sao lưu, chạy migration `202612260001`, thử bằng tài khoản phụ, rồi mở cho mọi người. Nút đang tắt, chưa ai thấy.
 - Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
@@ -45,7 +46,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 
 - Hũ không ghi gì khi hết tháng tính là "chưa rõ" cho tới khi người dùng trả lời (đợt 6). Hiện app vẫn tính là đã chi hết.
-- Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. [Bản thiết kế](design/tu-xoa-tai-khoan-2026-12-26.md) đã viết, **chờ chủ dự án duyệt**; chưa có mã hay migration.
+- Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. [Bản thiết kế](design/tu-xoa-tai-khoan-2026-12-26.md) đã duyệt (xóa ngay); mã và migration đã viết, nút đang tắt. Khi mở cho mọi người, rà lại Hướng dẫn, danh mục và trang giới thiệu.
 
 Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
 
@@ -53,7 +54,7 @@ Hai trang Tài khoản và Thu & chi ("Sắp có") đã gỡ khỏi app theo quy
 
 ## Nhánh đang mở
 
-Không có. UX đợt 10 và các bản dựng thử đã ở `main`.
+`claude/upbeat-wozniak-ffb5yn`: tự xóa tài khoản, đang kiểm thử trình duyệt và rà soát độc lập. Qua hết thì đưa lên `main` với nút tắt.
 
 ## Cách làm việc đã thống nhất
 

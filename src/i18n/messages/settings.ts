@@ -1,4 +1,46 @@
 export const settings = {
+  "Mã xác nhận (8 số)": "Confirmation code (8 digits)",
+  "Xóa tài khoản": "Delete account",
+  "Xóa hẳn email đăng nhập, thông tin cá nhân và mọi dữ liệu của bạn. Chỉ muốn bắt đầu lại? Dùng Làm trống dữ liệu tài chính ở trên.":
+    "Permanently deletes your sign-in email, personal information and all your data. Only want to start over? Use Clear financial data above.",
+  "Giữ tài khoản": "Keep account",
+  "Gửi mã xác nhận": "Send confirmation code",
+  "Xóa vĩnh viễn": "Delete permanently",
+  "Các bước xóa tài khoản": "Steps to delete the account",
+  "Xem điều sẽ mất": "See what you will lose",
+  "Xác nhận bằng email": "Confirm by email",
+  "Tài khoản sẽ bị xóa": "Account to be deleted",
+  "Sẽ mất, không lấy lại được": "Gone for good",
+  "Email đăng nhập và thông tin cá nhân":
+    "Your sign-in email and personal information",
+  "Dữ liệu ở mọi trang: thu, chi, tiết kiệm, đầu tư, quỹ và mục tiêu":
+    "Data on every page: income, spending, savings, investments, funds and goals",
+  "Toàn bộ lịch sử thay đổi": "The whole change history",
+  "Có thể bạn sẽ quay lại?": "Might you come back?",
+  "Tải bản sao lưu trước. Sau này bạn nhập lại được vào một tài khoản mới. File không có mật khẩu, hãy cất ở nơi an toàn.":
+    "Download a backup first. You can restore it into a new account later. The file has no password, so keep it somewhere safe.",
+  "Đã tạo file.": "File created.",
+  "Lưu lại file": "Save the file again",
+  "Mã vừa được gửi tới email này. Email ghi là mã đăng nhập, bạn dùng mã đó ở đây.":
+    "The code was just sent to this email. The message calls it a sign-in code; use it here.",
+  "Nhập đúng mã thì tài khoản vẫn còn. Chỉ xóa khi bạn bấm Xóa vĩnh viễn.":
+    "A correct code does not delete anything. Only Delete permanently does.",
+  "Kiểm tra mã": "Check code",
+  "Mã đúng. Tài khoản của bạn vẫn còn.":
+    "The code is correct. Your account still exists.",
+  "Bấm Xóa vĩnh viễn là xóa ngay, không hoàn tác được. Đổi ý thì bấm Giữ tài khoản.":
+    "Delete permanently takes effect at once and cannot be undone. Changed your mind? Choose Keep account.",
+  "Chưa tạo được bản sao lưu. Hãy thử lại.":
+    "The backup could not be created. Try again.",
+  "Tài khoản vẫn còn. Bạn có thể bấm xóa lại.":
+    "The account still exists. You can try deleting it again.",
+  "Phiên đăng nhập đã kết thúc nên chưa kiểm tra được. Hãy tải lại trang và đăng nhập lại để xem tài khoản còn hay không.":
+    "Your session has ended, so this could not be checked. Reload the page and sign in to see whether the account still exists.",
+  "Chưa kiểm tra được. Hãy kiểm tra mạng rồi thử lại.":
+    "This could not be checked. Check your connection and try again.",
+  "Chưa xóa được tài khoản.": "The account was not deleted.",
+  "Chưa biết đã xóa xong chưa. Bấm Kiểm tra lại để app hỏi máy chủ.":
+    "It is not known whether the account was deleted. Choose Check again to ask the server.",
   "Sao lưu toàn bộ dữ liệu tài chính, gồm cả Mục tiêu, lịch sử thay đổi và các kỳ đã chốt.":
     "Back up all financial data, including Goals, change history and closed periods.",
   "Khôi phục chỉ áp dụng cho tài khoản trống.":

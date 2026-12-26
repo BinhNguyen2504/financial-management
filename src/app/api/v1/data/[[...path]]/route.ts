@@ -3,6 +3,7 @@ import {
   financialHeaders as headers,
   type FinancialRouteContext as Context,
 } from "@/server/financial-api";
+import { deletionOpenFor } from "@/domain/account/deletion";
 import { BackupError, summarizeBackup } from "@/domain/backup/format";
 import {
   resetConfirmationFor,
@@ -15,7 +16,7 @@ import { ExpenseError } from "@/domain/expenses/engine";
 import { profileFields } from "@/features/profile/fields";
 import { authenticatedUser } from "@/server/auth";
 import { backupMaxBytes, checkBackupSize } from "@/server/data-repository";
-import { dataRepository } from "@/server/database";
+import { accountRepository, dataRepository } from "@/server/database";
 import { jsonResponse } from "@/server/json-response";
 import { sameOrigin } from "@/server/request-origin";
 import { NextResponse } from "next/server";
@@ -89,9 +90,15 @@ export async function GET(request: Request, context: Context) {
       const user = await authenticatedUser(request),
         path = ((await context.params).path ?? []).join("/");
       if (path === "status")
-        return jsonResponse(await dataRepository().status(user.id), {
-          headers,
-        });
+        return jsonResponse(
+          {
+            ...(await dataRepository().status(user.id)),
+            accountDeletion:
+              deletionOpenFor(process.env.ACCOUNT_DELETION, user.email) &&
+              (await accountRepository().deletionReady(user.id)),
+          },
+          { headers },
+        );
       if (path !== "backup")
         throw new BackupError("Đường dẫn không tồn tại.", 404);
       const backup = await dataRepository().backup(

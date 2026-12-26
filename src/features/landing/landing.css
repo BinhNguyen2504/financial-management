@@ -452,3 +452,15 @@
     flex: 0 1 auto;
   }
 }
+.deleted-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1120px, calc(100% - 32px));
+  margin: 16px auto 0;
+}
+.deleted-notice p {
+  margin: 0;
+}

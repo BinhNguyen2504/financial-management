@@ -45,6 +45,8 @@ export function useSettingsWorkspace() {
     update,
   } = useUser();
   const [status, setStatus] = useState<DataStatus | null>(null);
+  // Kept when a later check fails, so an open deletion dialog never disappears.
+  const [canDeleteAccount, setCanDeleteAccount] = useState(false);
   const [checking, setChecking] = useState(true);
   const [statusError, setStatusError] = useState("");
   const [backup, setBackup] = useState<FullBackup | null>(null);
@@ -76,8 +78,10 @@ export function useSettingsWorkspace() {
         if (
           sequence === statusRequest.current &&
           owner.current === requestedOwner
-        )
+        ) {
           setStatus(next);
+          setCanDeleteAccount(next.accountDeletion === true);
+        }
       } catch (e) {
         if (
           sequence === statusRequest.current &&
@@ -104,6 +108,7 @@ export function useSettingsWorkspace() {
     owner.current = user?.id;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset files, drafts and pending requests when account identity changes.
     setStatus(null);
+    setCanDeleteAccount(false);
     setBackup(null);
     setSummary(null);
     setFileName("");
@@ -467,5 +472,6 @@ export function useSettingsWorkspace() {
     setBusy,
     afterReset,
     importUncertain,
+    canDeleteAccount,
   };
 }

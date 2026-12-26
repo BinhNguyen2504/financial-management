@@ -182,7 +182,18 @@ Backup giữ V3; dữ liệu nơi giữ của Quỹ có thể thêm `savings` v�
 
 ## Xóa hẳn tài khoản — 25/12/2026
 
-Làm trống dữ liệu giữ lại tài khoản, hồ sơ, bố cục Tổng quan và nhật ký nhập/làm trống. Bốn bảng `overview_layouts`, `data_imports`, `data_resets`, `data_generations` vẫn tham chiếu `auth.users`, nên chỉ xóa người dùng trong Supabase sẽ bị từ chối. Chủ dự án dùng [tệp SQL và các bước](../operations/delete-account.md); ứng dụng chưa có nút tự xóa. Bảng mới có `owner_id` phải được thêm vào tệp này.
+Làm trống dữ liệu giữ lại tài khoản, hồ sơ, bố cục Tổng quan và nhật ký nhập/làm trống. Bốn bảng `overview_layouts`, `data_imports`, `data_resets`, `data_generations` vẫn tham chiếu `auth.users`, nên chỉ xóa người dùng trong Supabase sẽ bị từ chối. Chủ dự án dùng [tệp SQL và các bước](../operations/delete-account.md); từ 26/12/2026 có thêm [cách tự xóa trong app](#tự-xóa-tài-khoản--26122026), đang tắt. Bảng mới có `owner_id` phải được thêm vào tệp này.
+
+## Tự xóa tài khoản — 26/12/2026
+
+**Đang tắt.** Mục "Xóa tài khoản" ở cuối Cài đặt chỉ hiện khi đủ hai điều kiện: `ACCOUNT_DELETION` mở cho người đó và migration `202612260001_account_deletion.sql` đã chạy. Theo [thiết kế đã duyệt](../design/tu-xoa-tai-khoan-2026-12-26.md), xóa có hiệu lực ngay. [Các bước bật](../operations/account-deletion-rollout.md).
+
+- **Bước 1:** hộp thoại nói sẽ mất gì và mời tải bản sao lưu (không bắt buộc). **Bước 2:** nhập mã gửi tới email; đúng mã chỉ mở khóa nút đỏ, bấm **Xóa vĩnh viễn** mới xóa. Mã quá 10 phút thì phải gửi mã mới.
+- `POST /api/v1/account/delete` kiểm nguồn, người đang đăng nhập và thời điểm nhập mã trong chính token vừa được Auth xác nhận, rồi gọi `delete_account()`. Hàm không nhận tham số, giữ sáu khóa theo thứ tự chung, xóa 45 bảng và email đăng nhập trong một transaction.
+- Mất câu trả lời giữa chừng: app báo "Chưa biết đã xóa xong chưa" và hỏi lại dịch vụ đăng nhập. Chỉ báo đã xóa khi dịch vụ đó nói tài khoản không còn.
+- Sau khi xóa: đăng xuất trên máy này, xóa lời nhắn đã lưu và trạng thái trang của người đó trên trình duyệt, các tab khác về trang đăng nhập.
+- Đăng ký lại bằng email cũ là một tài khoản mới, trống; nhập lại được bản sao lưu.
+- Bảng mới có `owner_id` phải thêm vào **hai** nơi: `delete-account.sql` và một migration mới thay `erase_account_rows()`. Quên thì cả hai từ chối xóa và nêu tên bảng; `tests/account-deletion-postgres.test.ts` cũng báo lỗi.
 
 ## Cài đặt theo giao diện mới — 25/12/2026
 

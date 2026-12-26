@@ -1,4 +1,16 @@
 export const errors = {
+  "Tự xóa tài khoản chưa được bật trên hệ thống này.":
+    "Deleting your own account is not enabled on this system.",
+  "Chưa xác nhận được tài khoản còn hay không. Hãy kiểm tra lại.":
+    "It could not be confirmed whether the account still exists. Check again.",
+  "Dữ liệu của bạn đang được ghi ở nơi khác. Chưa có gì bị xóa; hãy thử lại sau ít phút.":
+    "Your data is being saved somewhere else. Nothing was deleted; try again in a few minutes.",
+  "Hệ thống chưa xóa được tài khoản. Chưa có gì bị xóa; hãy báo cho người vận hành.":
+    "The system could not delete the account. Nothing was deleted; please tell the operator.",
+  "Mã xác nhận đã quá 10 phút. Hãy gửi mã mới.":
+    "The confirmation code is more than 10 minutes old. Send a new one.",
+  "Chưa xác nhận được kết quả xóa tài khoản. Hãy kiểm tra lại.":
+    "The result of the deletion could not be confirmed. Check again.",
   "Nhập số tiền giao dịch.": "Enter the transaction amount.",
   "Hai phía giao dịch phải khác nhau.": "The two sides must be different.",
   "Chọn ví nhận.": "Choose receiving wallet.",

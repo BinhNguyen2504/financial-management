@@ -37,10 +37,20 @@ const confirmationCodes = new Map();
 const emailCodes = new Map();
 const signingKey = randomUUID();
 let authURL;
-function session(user) {
+/** When the email code behind a session was entered; refreshing keeps it. */
+const codeTimes = new WeakMap();
+/** Test control: the next session looks as if its code were this many seconds old. */
+const codeAges = new Map();
+async function removed(user) {
+  if ((await db`select 1 from auth.users where id=${user.id}`).length)
+    return false;
+  if (identities.get(user.email)?.id === user.id) identities.delete(user.email);
+  return true;
+}
+function session(user, codeAt = Math.floor(Date.now() / 1000)) {
   const encode = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
-  const payload = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: user.id, email: user.email, role: "authenticated", aud: "authenticated", iss: `${authURL}/auth/v1`, iat: now, exp: now + 3600 })}`;
+  const payload = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: user.id, email: user.email, role: "authenticated", aud: "authenticated", iss: `${authURL}/auth/v1`, iat: now, exp: now + 3600, amr: [{ method: "otp", timestamp: codeAt }] })}`;
   const access_token = `${payload}.${createHmac("sha256", signingKey).update(payload).digest("base64url")}`;
   const value = {
     access_token,
@@ -50,6 +60,7 @@ function session(user) {
     expires_at: now + 3600,
     user,
   };
+  codeTimes.set(value, codeAt);
   sessions.set(access_token, value);
   sessions.set(value.refresh_token, value);
   return value;
@@ -107,6 +118,8 @@ const auth = http.createServer(async (request, response) => {
       if (body.expired) value.expiresAt = Date.now() - 1;
       if (body.used) value.used = true;
       if (body.allowResend) value.sendAfter = 0;
+      // The next session looks as if its code was entered this long ago.
+      if (body.age) codeAges.set(body.email, body.age);
       if (/^[0-9]{8}$/.test(body.token ?? "")) value.token = body.token;
       return send(200, {
         expiresIn: Math.ceil((value.expiresAt - Date.now()) / 1000),
@@ -121,6 +134,12 @@ const auth = http.createServer(async (request, response) => {
       if (body.code_challenge) challenges.set(body.email, body.code_challenge);
       if (!body.email?.endsWith("@example.test"))
         return send(400, { message: "Test emails only" });
+      const known = identities.get(body.email);
+      if ((!known || (await removed(known))) && body.create_user === false)
+        return send(422, {
+          code: "otp_disabled",
+          message: "Signups not allowed for otp",
+        });
       if (!identities.has(body.email)) {
         const user = {
           id: randomUUID(),
@@ -158,7 +177,9 @@ const auth = http.createServer(async (request, response) => {
           message: "Token has expired or is invalid",
         });
       value.used = true;
-      return send(200, session(user));
+      const age = codeAges.get(body.email) ?? 0;
+      codeAges.delete(body.email);
+      return send(200, session(user, Math.floor(Date.now() / 1000) - age));
     }
     if (path === "/auth/v1/user") {
       const value = sessions.get(
@@ -173,6 +194,11 @@ const auth = http.createServer(async (request, response) => {
         return send(401, { message: "Invalid token" });
       if (authOutages.has(value.user.email))
         return send(503, { message: "Local Auth outage" });
+      if (await removed(value.user))
+        return send(403, {
+          code: "user_not_found",
+          message: "User from sub claim in JWT does not exist",
+        });
       if (request.method === "PUT") {
         value.user.user_metadata = {
           ...value.user.user_metadata,
@@ -197,7 +223,7 @@ const auth = http.createServer(async (request, response) => {
       if (old)
         refreshes.set(old.user.email, (refreshes.get(old.user.email) ?? 0) + 1);
       return old
-        ? send(200, session(old.user))
+        ? send(200, session(old.user, codeTimes.get(old)))
         : send(401, { message: "Invalid refresh" });
     }
     if (path === "/auth/v1/logout") {
@@ -251,6 +277,7 @@ const environment = {
   DATABASE_URL: process.env.TEST_DATABASE_URL,
   DATABASE_SSL: "disable",
   APP_ORIGIN: baseURL,
+  ACCOUNT_DELETION: "all",
   NEXT_PUBLIC_SUPABASE_URL:
     process.env.TEST_AUTH_UNCONFIGURED === "1" ? "" : authURL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:

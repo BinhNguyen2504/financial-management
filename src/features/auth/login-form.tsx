@@ -10,6 +10,7 @@ import {
 import { LoadingSpinner, LoadingStatus } from "@/components/loading";
 import { browserAuth } from "@/lib/supabase/browser";
 import type { User } from "@supabase/supabase-js";
+import { otpFailure } from "./otp-failure";
 import { OtpInput, emptyOtp, OTP_LENGTH } from "./otp-input";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -111,52 +112,14 @@ export function LoginForm({
         );
       }
     } catch (failure) {
-      const code =
-        failure && typeof failure === "object" && "code" in failure
-          ? failure.code
-          : undefined;
-      const status =
-        failure && typeof failure === "object" && "status" in failure
-          ? failure.status
-          : undefined;
-      if (
-        status === 429 ||
-        code === "over_email_send_rate_limit" ||
-        code === "over_request_rate_limit"
-      ) {
-        if (action === "send") {
-          const timestamp = Date.now();
-          sendAfter.current.set(key, timestamp + 60_000);
-          setNow(timestamp);
-        }
-        setError("Bạn đã thử quá nhiều lần. Hãy chờ một lát rồi thử lại.");
-      } else if (code === "signup_disabled" || code === "otp_disabled") {
-        setError(
-          "Email này chưa có tài khoản và ứng dụng hiện chưa nhận đăng ký mới. Kiểm tra lại email hoặc liên hệ người quản lý ứng dụng.",
-        );
-      } else if (
-        action === "verify" &&
-        (code === "otp_expired" || code === "access_denied")
-      ) {
-        setFieldErrors({
-          token:
-            "Mã không đúng, đã hết hạn hoặc đã được sử dụng. Kiểm tra mã hoặc yêu cầu mã mới.",
-        });
-      } else if (
-        !navigator.onLine ||
-        !status ||
-        (typeof status === "number" && status >= 500)
-      ) {
-        setError(
-          "Không thể kết nối dịch vụ đăng nhập. Kiểm tra kết nối và thử lại.",
-        );
-      } else {
-        setError(
-          action === "send"
-            ? "Chưa thể gửi mã đăng nhập. Kiểm tra email hoặc thử lại sau."
-            : "Chưa thể xác nhận phiên đăng nhập. Hãy thử lại.",
-        );
+      const reason = otpFailure(failure, action);
+      if (reason.limited && action === "send") {
+        const timestamp = Date.now();
+        sendAfter.current.set(key, timestamp + 60_000);
+        setNow(timestamp);
       }
+      if (reason.token) setFieldErrors({ token: reason.token });
+      if (reason.error) setError(reason.error);
     } finally {
       pending.current = false;
       setBusy(false);

@@ -83,3 +83,30 @@ export async function authenticatedUser(request?: Request) {
 export async function authenticatedOwner(request?: Request): Promise<string> {
   return (await authenticatedUser(request)).id;
 }
+
+/** The verified person, plus the claims of the very token Auth just accepted. */
+export async function authenticatedClaims(request: Request) {
+  const authorization = request.headers.get("authorization");
+  const token = authorization
+    ? authorization.replace(/^Bearer /i, "")
+    : (await (await serverAuth()).auth.getSession()).data.session?.access_token;
+  if (!token)
+    throw new ExpenseError(
+      "Vui lòng đăng nhập để mở dữ liệu tài chính.",
+      401,
+      "UNAUTHENTICATED",
+    );
+  // Auth checks the signature and that the account and session still exist.
+  const user = await authenticatedUser(
+    new Request(request.url, { headers: { authorization: `Bearer ${token}` } }),
+  );
+  let claims: Record<string, unknown> = {};
+  try {
+    claims = JSON.parse(
+      Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8"),
+    );
+  } catch {
+    // Unreadable claims prove nothing; the caller refuses.
+  }
+  return { user, claims: claims.sub === user.id ? claims : {} };
+}

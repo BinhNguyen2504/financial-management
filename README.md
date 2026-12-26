@@ -317,7 +317,7 @@ Mỗi sổ đọc bằng projection gọn, GET/preview dùng snapshot nhất qu�
 
 Từ 25/12/2026, bo góc, đệm trong thẻ, khoảng cách và cỡ biểu tượng dùng chung [một bộ cỡ](docs/04-ux-direction.md#một-bộ-cỡ-dùng-chung--25122026); Mục tiêu và Báo cáo có hình ở đầu trang như các trang khác. Mọi phần mở tại chỗ dùng chung một kiểu mũi tên.
 
-Từ 25/12/2026, trang công khai [Dữ liệu của bạn](docs/features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026) (`/privacy`) nói rõ dữ liệu lưu ở đâu, ai xem được và cách xóa. Chưa có nút tự xóa tài khoản; chủ dự án xóa theo [hướng dẫn](docs/operations/delete-account.md).
+Từ 25/12/2026, trang công khai [Dữ liệu của bạn](docs/features/landing.md#trang-dữ-liệu-của-bạn-privacy--25122026) (`/privacy`) nói rõ dữ liệu lưu ở đâu, ai xem được và cách xóa. Mã cho nút tự xóa tài khoản đã có nhưng [đang tắt](docs/features/backup.md#tự-xóa-tài-khoản--26122026) cho tới khi chủ dự án chạy migration và [bật](docs/operations/account-deletion-rollout.md); trước đó chủ dự án xóa theo [hướng dẫn](docs/operations/delete-account.md).
 
 Từ 22/12/2026, `vercel.json` đặt function ở Singapore (`sin1`) cùng vùng với database, và bỏ tiền vào hũ hiện kết quả ngay trong lúc lưu. Xem [nguyên nhân, số đo và cách kiểm tra](docs/features/performance-2026-12-22.md).
 
