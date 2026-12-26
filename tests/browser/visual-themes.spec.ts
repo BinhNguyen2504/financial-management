@@ -409,8 +409,6 @@ test("selected theme combinations fit all workspaces, help, charts and fund dial
         "funds",
         "goals",
         "settings",
-        "transactions",
-        "accounts",
         "reports",
         "profile",
       ]) {

@@ -118,3 +118,7 @@ Phần "Cách bắt đầu và đọc số liệu" tự mở khi trang chưa có
 - Code: `src/features/help/search.ts` (hàm thuần, test `tests/help-search.test.ts`), giao diện trong `panel.tsx`, phím tắt trong `provider.tsx`.
 
 Hướng dẫn Tiết kiệm và Đầu tư thêm bước xem **Lịch sử giá** / **Lịch sử giá trị** (vi/en).
+
+## Mười trang — 26/12/2026
+
+Hướng dẫn còn mười trang: chín module và Thông tin cá nhân. Bài của Thu & chi và Tài khoản đã gỡ cùng hai trang đó.

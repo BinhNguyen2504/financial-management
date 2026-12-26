@@ -397,9 +397,7 @@ test("shared actions remain spaced across populated application pages and dialog
     "funds",
     "settings",
     "profile",
-    "accounts",
     "reports",
-    "transactions",
   ]) {
     await page.goto(`/${path}`);
     await expect(page.locator("main h1")).toBeVisible();

@@ -1,5 +1,4 @@
 import {
-  ArrowLeftRight,
   Banknote,
   ChartNoAxesCombined,
   CircleHelp,
@@ -10,17 +9,14 @@ import {
   Settings2,
   ShieldCheck,
   Target,
-  Wallet,
 } from "lucide-react";
 import type { ModuleIcon as IconName } from "@/features/catalog";
 
 const icons = {
   overview: Gauge,
   income: Banknote,
-  transactions: ArrowLeftRight,
   Banknote,
   budgets: ListChecks,
-  accounts: Wallet,
   savings: PiggyBank,
   investments: ChartNoAxesCombined,
   funds: ShieldCheck,

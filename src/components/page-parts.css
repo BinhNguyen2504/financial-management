@@ -170,8 +170,7 @@
     .goals-workspace,
     .reports-workspace,
     .settings-workspace,
-    .profile-workspace,
-    .planned-workspace
+    .profile-workspace
   )
   .panel {
   border: 1px solid transparent;

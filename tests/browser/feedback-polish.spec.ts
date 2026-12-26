@@ -70,7 +70,6 @@ test("thin menu scrollbars retain keyboard access in expanded, collapsed and mob
         "scrollbar-width",
         browserName === "firefox" ? /^(thin|none)$/ : "thin",
       );
-      // Planned modules sit in a collapsed group and are not tab stops.
       const links = sidebar.locator("nav a:visible");
       await links.first().focus();
       for (let i = 1; i < (await links.count()); i++)

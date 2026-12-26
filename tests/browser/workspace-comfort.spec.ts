@@ -297,17 +297,13 @@ test("working screens show key figures on a phone and keep settings and navigati
   await expect(page.locator(".mobile-menu .navigation-group-label")).toHaveText(
     ["Thu nhập & Chi tiêu", "Tích lũy"],
   );
-  // Planned modules are named under "Sắp có" in Settings, not in the menu.
-  await expect(
-    page.locator(
-      '.mobile-menu a[href="/accounts"], .mobile-menu a[href="/transactions"]',
-    ),
-  ).toHaveCount(0);
   await page.locator(".mobile-menu > summary").click();
   await expect(page.locator(".mobile-menu")).not.toHaveAttribute("open");
-  await page.locator('.settings-coming a[href="/accounts"]').click();
-  await expect(page).toHaveURL(/\/accounts$/);
-  await expect(page.locator("main h1")).toBeVisible();
+  // Only what can be used is offered; there is no list of coming parts.
+  await expect(
+    page.locator('a[href="/accounts"], a[href="/transactions"]'),
+  ).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("Sắp có");
   await quiet();
   expect(errors).toEqual([]);
 });

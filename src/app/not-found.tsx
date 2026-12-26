@@ -6,13 +6,13 @@ export default function NotFound() {
   const { t: tr } = useI18n();
 
   return (
-    <div className="panel">
+    <main className="panel not-found">
       <p className="eyebrow">404</p>
       <h1>{tr("Không tìm thấy trang")}</h1>
-      <p>{tr("Đường dẫn này chưa có trong ứng dụng.")}</p>
+      <p>{tr("Đường dẫn này không có trong ứng dụng.")}</p>
       <Link className="text-link" href="/overview">
         {tr("Về tổng quan")}
       </Link>
-    </div>
+    </main>
   );
 }

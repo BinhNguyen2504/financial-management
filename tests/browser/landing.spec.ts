@@ -31,16 +31,16 @@ async function expectOnlyBuiltFeatures(page: Page) {
     .locator("summary", { hasText: "Tôi có thể sử dụng những gì hôm nay?" })
     .click();
   for (const item of modules) {
-    const line = questions
-      .locator(".faq-available strong")
-      .getByText(item.title, { exact: true });
-    if (item.status === "planned") await expect(line).toHaveCount(0);
-    else await expect(line).toBeVisible();
+    await expect(
+      questions
+        .locator(".faq-available strong")
+        .getByText(item.title, { exact: true }),
+    ).toBeVisible();
   }
   const words = await page
     .locator(".public-shell")
     .evaluate((node) => node.textContent ?? "");
-  for (const text of ["đang phát triển", "Sắp có", "tài sản ròng"])
+  for (const text of ["đang phát triển", "Sắp có", "tài sản ròng", "Thu & chi"])
     expect(words.toLowerCase()).not.toContain(text.toLowerCase());
 }
 
@@ -92,6 +92,21 @@ test("public landing and preview stay independent of financial APIs and account 
   expect(
     await page.evaluate(() => localStorage.getItem("fm-privacy")),
   ).toBeNull();
+});
+
+test("the removed Accounts and Transactions addresses lead back to Overview", async ({
+  page,
+}) => {
+  await login(page);
+  for (const path of ["/accounts", "/transactions"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await page.getByRole("link", { name: "Về tổng quan", exact: true }).click();
+    await expect(page).toHaveURL(/\/overview$/);
+  }
+  // An old sign-in link to them opens Overview instead.
+  await page.goto("/login?next=/accounts");
+  await expect(page).toHaveURL(/\/overview$/);
 });
 
 test("every application route requires login, including with a forged bearer header", async ({

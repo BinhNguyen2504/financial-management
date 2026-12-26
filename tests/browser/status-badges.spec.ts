@@ -232,7 +232,7 @@ test("status badges keep contrast and geometry across themes, modes, languages a
   await checkBadges(page);
 });
 
-test("status labels stay readable in module reports, planned pages and the public preview", async ({
+test("status labels stay readable in module reports and the public preview", async ({
   page,
 }, info) => {
   test.setTimeout(180000);
@@ -246,8 +246,6 @@ test("status labels stay readable in module reports, planned pages and the publi
     ["budgets", "Báo cáo năm"],
     ["savings", "Báo cáo"],
     ["investments", "Báo cáo"],
-    // Goals is implemented; Accounts exercises the planned-page status.
-    ["accounts", ""],
     ["funds", ""],
     ["goals", ""],
     ["settings", ""],

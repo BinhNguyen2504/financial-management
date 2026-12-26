@@ -174,23 +174,21 @@ export function IntroFinal({
   );
 }
 
-/** What works today, named from the shared catalog; planned parts stay out. */
+/** What works today, named from the shared catalog. */
 export function AvailableAnswer() {
   const { t: tr } = useI18n("landing");
   return (
     <AnimatedDetails>
       <summary>{tr("Tôi có thể sử dụng những gì hôm nay?")}</summary>
       <ul className="faq-answer faq-available">
-        {modules
-          .filter((item) => item.status !== "planned")
-          .map((item) => (
-            <li key={item.slug}>
-              <Check size={18} aria-hidden="true" />
-              <span>
-                <strong>{tr(item.title)}</strong>: {tr(item.description)}
-              </span>
-            </li>
-          ))}
+        {modules.map((item) => (
+          <li key={item.slug}>
+            <Check size={18} aria-hidden="true" />
+            <span>
+              <strong>{tr(item.title)}</strong>: {tr(item.description)}
+            </span>
+          </li>
+        ))}
       </ul>
     </AnimatedDetails>
   );

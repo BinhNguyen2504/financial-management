@@ -1,9 +1,8 @@
-export type ModuleStatus = "implemented" | "partial" | "planned";
+export type ModuleStatus = "implemented" | "partial";
 
 export const moduleStatusLabels: Record<ModuleStatus, string> = {
   implemented: "Có trong bản hiện tại",
   partial: "Đã có một phần",
-  planned: "Đang phát triển",
 };
 
 export const modules = [
@@ -40,25 +39,6 @@ export const modules = [
     questions: [],
   },
   {
-    slug: "transactions",
-    status: "planned",
-    title: "Thu & chi",
-    icon: "transactions",
-    label: "Ghi nhận một lần",
-    description:
-      "Một nơi để ghi thu nhập, chi tiêu và chuyển tiền giữa các tài khoản.",
-    scope: [
-      "Thu nhập theo nguồn và thời điểm thực nhận",
-      "Chi tiêu theo nhóm, tài khoản và mục đích",
-      "Chuyển tiền liên kết hai tài khoản trong một giao dịch",
-      "Mẫu nhập nhanh, giao dịch định kỳ và nhập bảng dữ liệu có xem trước",
-    ],
-    questions: [
-      "Bạn muốn ghi từng giao dịch hay tổng hợp theo ngày/tháng?",
-      "Nguồn thu và nhóm chi nào cần theo dõi?",
-    ],
-  },
-  {
     slug: "budgets",
     status: "implemented",
     title: "Chi tiêu",
@@ -77,23 +57,6 @@ export const modules = [
     questions: [
       "Tiền chưa chi có được cộng dồn sang tháng tiếp theo?",
       "Thay đổi ngân sách giữa tháng áp dụng từ thời điểm nào?",
-    ],
-  },
-  {
-    slug: "accounts",
-    status: "planned",
-    title: "Tài khoản",
-    icon: "accounts",
-    label: "Tiền đang nằm ở đâu",
-    description: "Quản lý tiền mặt, ví điện tử, ngân hàng và tiền chờ đầu tư.",
-    scope: [
-      "Số dư đầu kỳ và số dư tính từ giao dịch",
-      "Chuyển khoản, đối soát và điều chỉnh có lịch sử",
-      "Theo dõi dư nợ riêng với tài sản nếu cần",
-    ],
-    questions: [
-      "HSBC trong hệ thống hiện tại là tài khoản thanh toán hay thẻ tín dụng?",
-      "Bạn cần theo dõi dư nợ và lịch trả nợ đến mức nào?",
     ],
   },
   {
@@ -193,7 +156,6 @@ export const modules = [
       "Chọn Tiếng Việt hoặc English và năm chủ đề",
       "Sao lưu và kiểm tra điều kiện khôi phục",
       "Cài lên màn hình chính trên thiết bị có hỗ trợ",
-      "Xem các phần sắp có (Thu & chi, Tài khoản)",
     ],
     questions: [],
   },
@@ -212,13 +174,9 @@ const navigationOrder = [
   "goals",
   "reports",
   "settings",
-  "transactions",
-  "accounts",
 ];
 export const navigationModules = [...modules].sort(
-  (a, b) =>
-    Number(a.status === "planned") - Number(b.status === "planned") ||
-    navigationOrder.indexOf(a.slug) - navigationOrder.indexOf(b.slug),
+  (a, b) => navigationOrder.indexOf(a.slug) - navigationOrder.indexOf(b.slug),
 );
 
 // Shared product capability; does not change the implementation status of any module.
@@ -234,9 +192,6 @@ export const publicHomeSummary =
 
 export const languageSummary =
   "Chọn Tiếng Việt hoặc English trên thanh đầu trang hoặc trong Cài đặt; lựa chọn dùng chung cho trang chủ, đăng nhập và ứng dụng, được ghi nhớ trên trình duyệt. Tiền tệ vẫn là VND.";
-
-export const navigationSummary =
-  "Menu chia nhóm chức năng; phần đang phát triển có thể mở khi cần. Trên máy tính, nút thu gọn nằm cạnh logo; trên điện thoại, chạm ngoài để đóng.";
 
 // Working-screen comfort is a shared capability, independent of deployment status.
 export const workspaceComfortSummary =

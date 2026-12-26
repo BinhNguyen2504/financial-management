@@ -209,7 +209,6 @@ test("grid workspaces and inner panel headings have one source of spacing", asyn
     "goals",
     "reports",
     "settings",
-    "accounts",
     "profile",
   ]) {
     await go(page, route);

@@ -51,8 +51,8 @@ function files(directory: string): string[] {
 
 describe("product configuration", () => {
   it("keeps module statuses and slugs when the catalog is localized", () => {
-    // A message whose English text is "planned" once turned the status into
-    // Vietnamese and hid the planned modules from the navigation.
+    // A message whose English text equals a status once turned that status into
+    // Vietnamese and hid modules from the navigation.
     for (const locale of ["vi", "en"] as const) {
       const items = translateConfig(navigationModules, translator(locale));
       expect(items.map((item) => [item.slug, item.status])).toEqual(

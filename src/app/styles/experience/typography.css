@@ -32,7 +32,7 @@ body {
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
-.app-shell main :is(.page-heading, .module-heading, .heading-copy) h1,
+.app-shell main :is(.page-heading, .heading-copy) h1,
 .app-shell main h1 {
   font-size: var(--text-page-title);
   line-height: var(--leading-title);

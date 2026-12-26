@@ -29,7 +29,7 @@ async function fit(panel: Locator) {
   ).toBe(true);
 }
 
-test("all 12 pages provide the right help without finance requests, and contents support keyboard navigation", async ({
+test("every page provides the right help without finance requests, and contents support keyboard navigation", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -57,7 +57,7 @@ test("all 12 pages provide the right help without finance requests, and contents
     await expect(help(page).getByRole("heading", { level: 2 })).toHaveText(
       `Hướng dẫn · ${item.title}`,
     );
-    // Only pages that cannot be used yet say so; usable ones skip the line.
+    // A page that is only partly there says so; the rest skip the line.
     if (item.implemented)
       await expect(help(page).locator(".dialog-description")).toHaveCount(0);
     else

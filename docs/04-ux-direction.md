@@ -581,3 +581,11 @@ Quy tắc mới dùng chung; chi tiết và giới hạn ở [đợt 10](feature
 - **Hình nói đúng việc của trang:** Báo cáo là cuốn sổ có biểu đồ; Chi tiêu khi chưa có hũ là chiếc hũ sắp nhận đồng xu đầu tiên; Đầu tư khi chưa có gì là ngọn nến (Lửa ấm) hoặc mầm cây (Đất lành); Đầu tư của Lửa ấm là ba ngọn đèn cao dần, của Kim ngân là chồng xu cao dần.
 - **Bản vẽ mới** dùng khung 240 × 180, nét 5 đơn vị trở lên, chỉ lấy màu từ token `--garden-*` và `--surface`. Hình chung cho mọi chủ đề có `data-every-theme`; hình riêng từng chủ đề vẫn dùng `data-visual-only`.
 - Nước trong hũ nhỏ ở danh sách tô đậm hơn.
+
+## Gỡ hai trang "Sắp có" — 26/12/2026
+
+Chủ dự án quyết định gỡ trang Thu & chi và Tài khoản khỏi app, cùng mục "Sắp có" ở Cài đặt và hai bài Hướng dẫn của chúng. Hai trang chỉ giới thiệu phạm vi dự kiến, không có dữ liệu hay thao tác nào.
+
+- **App chỉ có phần dùng được.** Tính năng chưa làm không có trang, không nằm trong menu, Cài đặt, Hướng dẫn hay trang giới thiệu. Ý tưởng nằm ở tài liệu.
+- Địa chỉ cũ `/transactions` và `/accounts` báo không tìm thấy trang và có liên kết "Về tổng quan"; liên kết đăng nhập cũ trỏ tới chúng mở Tổng quan.
+- Mục này thay các câu cũ ở trên nói về trang dự kiến và mục "Sắp có".

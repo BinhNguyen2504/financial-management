@@ -59,7 +59,7 @@
   }
   html[data-sidebar="collapsed"]
     .sidebar
-    :is(.navigation-name, .development-tag, .nav-label, .sidebar-note),
+    :is(.navigation-name, .nav-label, .sidebar-note),
   html[data-sidebar="collapsed"] .brand > span:last-child {
     display: none;
   }
@@ -70,16 +70,6 @@
   html[data-sidebar="collapsed"] .navigation a {
     justify-content: center;
     padding-inline: 10px;
-  }
-  html[data-sidebar="collapsed"] .navigation a:has(.development-tag)::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-    position: absolute;
-    right: 7px;
-    top: 8px;
   }
 }
 @media (max-width: 959px) {

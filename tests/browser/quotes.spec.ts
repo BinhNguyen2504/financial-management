@@ -28,25 +28,19 @@ async function quoteId(page: Page) {
   return (await card.getAttribute("data-quote-id"))!;
 }
 async function navigate(page: Page, path: string) {
-  // Planned modules are not in the menu; Settings links to them.
-  const planned = path === "/transactions" || path === "/accounts";
-  if (planned) await navigate(page, "/settings");
   const menu = page.getByLabel("Menu chức năng", { exact: true });
-  if (!planned && (await menu.isVisible())) await menu.click();
-  if (planned) await page.locator(`.settings-coming a[href="${path}"]`).click();
-  else
-    await page
-      .locator(
-        `.navigation a[href="${path}"]:visible, .mobile-nav a[href="${path}"]:visible`,
-      )
-      .first()
-      .click();
+  if (await menu.isVisible()) await menu.click();
+  await page
+    .locator(
+      `.navigation a[href="${path}"]:visible, .mobile-nav a[href="${path}"]:visible`,
+    )
+    .first()
+    .click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(page.locator("main h1")).toBeVisible();
-  if (!planned)
-    await expect(
-      page.locator(`.navigation a[aria-current="page"]`).first(),
-    ).toHaveAttribute("href", path);
+  await expect(
+    page.locator(`.navigation a[aria-current="page"]`).first(),
+  ).toHaveAttribute("href", path);
 }
 async function saveWidgets(page: Page, widgets: string[]) {
   const previous = await (
@@ -95,7 +89,6 @@ test("one note a day stays through navigation, reload and language; other pages 
     "/funds",
     "/goals",
     "/reports",
-    "/transactions",
     "/settings",
   ]) {
     await navigate(page, path);

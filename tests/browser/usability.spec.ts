@@ -446,8 +446,6 @@ test("responsive type roles and plain-language failures cover every application 
     "funds",
     "profile",
     "settings",
-    "accounts",
-    "transactions",
     "goals",
     "reports",
   ]) {

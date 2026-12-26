@@ -608,22 +608,6 @@ button:disabled {
   max-width: 220px;
   margin: -12px auto 12px;
 }
-.module-heading {
-  position: relative;
-  padding-right: 200px;
-  min-height: 170px;
-}
-.module-heading > .garden-art {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 190px;
-}
-.module-heading > .pill {
-  display: block;
-  margin-bottom: 18px;
-  white-space: normal;
-}
 @media (max-width: 1199px) {
   .welcome-garden {
     padding: 28px;
@@ -777,14 +761,6 @@ button:disabled {
   }
   .auth-panel {
     padding: 24px;
-  }
-  .module-heading {
-    padding-right: 0;
-  }
-  .module-heading > .garden-art {
-    position: static;
-    width: 150px;
-    margin-bottom: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

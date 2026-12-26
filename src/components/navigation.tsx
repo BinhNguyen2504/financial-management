@@ -63,8 +63,6 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
       {group(["budgets", "income"], "Thu nhập & Chi tiêu")}
       {group(["savings", "investments", "funds", "goals"], "Tích lũy")}
       {group(["reports", "settings"])}
-      {/* Planned modules are not offered here: they cannot be used yet.
-          Settings lists them under "Sắp có"; their pages stay reachable. */}
     </nav>
   );
 }

@@ -58,17 +58,6 @@
 .fund-workspace > .illustrated-heading {
   margin-bottom: 0;
 }
-.module-heading.illustrated-heading {
-  padding-right: 0;
-  min-height: 0;
-}
-.planned-title {
-  margin-block: 8px 14px;
-  gap: 8px 14px;
-}
-.planned-title > .help-page-title {
-  min-width: 0;
-}
 
 @media (max-width: 700px) {
   .illustrated-heading.illustrated-heading {

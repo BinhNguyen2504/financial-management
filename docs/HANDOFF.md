@@ -21,7 +21,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 - **Tổng quan mới và bộ chọn tháng (25/12/2026):** đã viết mã theo mẫu được duyệt, cho điện thoại và máy tính. Bộ chọn tháng `‹ Tháng 12/2026 ›` dùng ở Chi tiêu, Thu nhập, Tiết kiệm và Báo cáo. [Chi tiết](features/overview.md#giao-diện-mới--25122026), [quy ước](04-ux-direction.md#tổng-quan-mới-và-bộ-chọn-tháng--25122026)
 - **Chi tiêu mới và khung hộp thoại chung (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mọi form dùng một khuôn; trên điện thoại là tấm trượt từ mép dưới. Phần đầu trang dùng chung ở `components/page-hero.tsx`. [Chi tiết](features/expenses.md#giao-diện-mới--25122026), [quy ước](04-ux-direction.md#chi-tiêu-mới-và-khung-hộp-thoại--25122026)
 - **Thu nhập, Tiết kiệm, Đầu tư mới (25/12/2026):** đã viết mã cho điện thoại và máy tính. Mảnh dùng chung ở `components/page-hero.tsx` và `components/page-parts.tsx`; trang mới dùng lại hai tệp này. [Quy ước](04-ux-direction.md#thu-nhập-tiết-kiệm-đầu-tư-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
-- **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân và các trang "Sắp có" dùng chung phần đầu trang. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
+- **Quỹ an toàn, Mục tiêu, Báo cáo, Cài đặt mới (25/12/2026):** đã viết mã cho điện thoại và máy tính; Thông tin cá nhân dùng chung phần đầu trang. [Quy ước](04-ux-direction.md#quỹ-an-toàn-mục-tiêu-báo-cáo-cài-đặt-mới--25122026), [bảng so chức năng](audits/2026-12-25-feature-parity.md)
 - **Trang giới thiệu mới (25/12/2026):** cùng chữ, màu và hũ với app; đầu trang có bộ hũ bấm thử bằng số minh họa cố định. [Chi tiết](features/landing.md#trang-giới-thiệu-mới--25122026)
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. [Bộ hình minh họa](audits/2026-12-26-illustrations.md) đã vẽ lại theo mẫu chủ dự án duyệt: ba quỹ và Mục tiêu đổi theo phần trăm, Báo cáo, Đầu tư và các trang trống có hình mới. [Chi tiết](04-ux-direction.md#bộ-hình-minh-họa-mới--26122026)
 - **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
@@ -48,7 +48,7 @@ Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế h
 
 Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
 
-Hai trang Tài khoản và Thu & chi vẫn hiện là "Sắp có" trong app; chủ dự án chưa quyết định có gỡ không.
+Hai trang Tài khoản và Thu & chi ("Sắp có") đã gỡ khỏi app theo quyết định của chủ dự án ngày 26/12/2026. [Chi tiết](04-ux-direction.md#gỡ-hai-trang-sắp-có--26122026)
 
 ## Nhánh đang mở
 

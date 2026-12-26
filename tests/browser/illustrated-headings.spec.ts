@@ -73,8 +73,6 @@ test("financial headings balance illustrations, copy and controls across themes 
     "funds",
     "goals",
     "reports",
-    "transactions",
-    "accounts",
   ]) {
     // Heading drawings show from tablet width; phones open on the figures.
     await page.setViewportSize({ width: 1024, height: 1000 });

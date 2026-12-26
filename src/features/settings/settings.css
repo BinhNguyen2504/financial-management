@@ -888,52 +888,24 @@
   }
 }
 /* Quiet cards: what is kept where, and what is still to come. */
-.app-shell :is(.settings-coming, .settings-privacy) {
+.app-shell .settings-privacy {
   display: grid;
   gap: 8px;
   padding: 20px;
-}
-.settings-coming ul {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.app-shell .settings-coming li {
-  position: relative;
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 10px 0;
-}
-.settings-coming li + li {
-  border-top: 1px solid var(--border);
 }
 .app-shell .settings-privacy p {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
 }
-:is(.settings-coming, .settings-privacy) a {
+.settings-privacy a {
   display: inline-flex;
   align-items: center;
   width: fit-content;
   min-height: 44px;
   font-weight: var(--weight-strong);
 }
-.settings-coming li > a {
-  min-height: 28px;
-}
 /* The whole row opens the page. */
-.settings-coming li > a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.settings-coming span {
-  color: var(--muted);
-  font-size: var(--font-size-14);
-}
 /* The one part that cannot be undone, last and in the warning colour. */
 .app-shell .settings-workspace .panel.settings-reset {
   border-color: color-mix(in srgb, var(--danger) 35%, var(--border));

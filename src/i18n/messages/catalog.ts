@@ -42,19 +42,8 @@ export const catalog = {
     "Searchable, paginated one-off income details",
   "Tab gọn trên mobile; nút chọn cột giữ vị trí khi cuộn bảng":
     "Compact mobile tabs; column controls stay in place while scrolling tables",
-  "Ghi nhận một lần": "Record once",
-  "Một nơi để ghi thu nhập, chi tiêu và chuyển tiền giữa các tài khoản.":
-    "A place to record income, expenses and transfers between accounts.",
-  "Thu nhập theo nguồn và thời điểm thực nhận":
-    "Income by source and receipt date",
   "Chi tiêu theo danh mục, tài khoản và mục đích":
     "Expenses by category, account and purpose",
-  "Chuyển tiền liên kết hai tài khoản trong một giao dịch":
-    "Transfers linking two accounts in one transaction",
-  "Mẫu nhập nhanh, giao dịch định kỳ và nhập bảng dữ liệu có xem trước":
-    "Quick entry, recurring transactions and CSV import with preview",
-  "Bạn muốn ghi từng giao dịch hay tổng hợp theo ngày/tháng?":
-    "Would you like individual entries or daily/monthly totals?",
   "Nguồn thu và danh mục chi nào cần theo dõi?":
     "Which income sources and expense categories do you need?",
   "Chi tiêu": "Expenses",
@@ -78,20 +67,6 @@ export const catalog = {
     "Should unspent money carry forward to the next month?",
   "Thay đổi ngân sách giữa tháng áp dụng từ thời điểm nào?":
     "When should a mid-month budget change take effect?",
-  "Tài khoản": "Accounts",
-  "Tiền đang nằm ở đâu": "Where your money is held",
-  "Quản lý tiền mặt, ví điện tử, ngân hàng và tiền chờ đầu tư.":
-    "Manage cash, e-wallets, bank accounts and investment cash.",
-  "Số dư đầu kỳ và số dư tính từ giao dịch":
-    "Opening balances and balances calculated from transactions",
-  "Chuyển khoản, đối soát và điều chỉnh có lịch sử":
-    "Transfers, reconciliation and adjustments with history",
-  "Theo dõi dư nợ riêng với tài sản nếu cần":
-    "Track liabilities separately from assets when needed",
-  "HSBC trong hệ thống hiện tại là tài khoản thanh toán hay thẻ tín dụng?":
-    "Is HSBC a current account or a credit card in your current system?",
-  "Bạn cần theo dõi dư nợ và lịch trả nợ đến mức nào?":
-    "How much detail do you need for debts and repayment schedules?",
   "Tiết kiệm": "Savings",
   "Tiêu đề có minh họa theo chủ đề, thích ứng màn hình":
     "Theme illustrations in responsive page headings",
@@ -209,14 +184,8 @@ export const catalog = {
     "Look back at, search and delete each purchase",
   "Ghi khoản vừa chi để biết hũ còn bao nhiêu":
     "Record what you just spent to see what is left in the jar",
-  "Chi tiêu theo nhóm, tài khoản và mục đích":
-    "Spending by group, account and purpose",
-  "Nguồn thu và nhóm chi nào cần theo dõi?":
-    "Which income sources and spending groups should be tracked?",
   "Ghi số tiền đang có ngay khi tạo khoản tiết kiệm":
     "Record the money you already hold when creating a savings category",
   "Một câu tóm tắt tiền thu, tiền chi và thu trừ chi của kỳ":
     "One sentence on income, spending and the difference in the period",
-  "Xem các phần sắp có (Thu & chi, Tài khoản)":
-    "See what is coming soon (Transactions, Accounts)",
 } as const;

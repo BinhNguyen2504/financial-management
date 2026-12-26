@@ -5,7 +5,7 @@
 Theo yêu cầu của chủ dự án, trang giới thiệu (khách và người đã đăng nhập) không nhắc tính năng chưa làm.
 
 - Đầu trang khi đã đăng nhập bỏ nút "Vào ứng dụng"; nút này vẫn là nút chính của khối mở đầu và lời mời cuối trang, cuối trang có thêm "Mở không gian của bạn".
-- Mục "Có gì hôm nay, và điều gì ở phía trước" và câu "Ứng dụng đã hoàn thiện chưa?" được thay bằng câu hỏi "Tôi có thể sử dụng những gì hôm nay?", dùng chung cho hai bản. Danh sách lấy từ catalog, chỉ gồm module không ở trạng thái `planned`.
+- Mục "Có gì hôm nay, và điều gì ở phía trước" và câu "Ứng dụng đã hoàn thiện chưa?" được thay bằng câu hỏi "Tôi có thể sử dụng những gì hôm nay?", dùng chung cho hai bản. Danh sách lấy từ catalog; catalog chỉ còn module dùng được sau khi [gỡ hai trang "Sắp có"](../04-ux-direction.md#gỡ-hai-trang-sắp-có--26122026).
 - Bỏ nhãn "Sản phẩm đang phát triển" ở bản khách và chữ "Đang phát triển" trên ảnh chia sẻ. Liên kết đầu trang và cuối trang là "Hỏi đáp" (`#hoi-dap`) cho cả hai bản.
 - **Vẫn giữ** các điều người dùng cần biết trước khi nhập dữ liệu: ứng dụng không lấy dữ liệu ngân hàng và không chuyển tiền, cần có mạng để lưu, dữ liệu nằm ở đâu và ai xem được. Trang `/privacy` không đổi, kể cả cách xóa tài khoản.
 

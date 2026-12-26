@@ -64,16 +64,4 @@ export const pageGuidance: Record<
     reading:
       "Thông tin hồ sơ giúp cá nhân hóa trải nghiệm, không thay đổi số liệu tài chính.",
   },
-  accounts: {
-    start:
-      "Chức năng này đang phát triển. Hiện bạn có thể theo dõi nơi giữ tiền trong từng sổ đang có.",
-    reading:
-      "Ứng dụng chưa tổng hợp số dư tài khoản ngân hàng hoặc tự lấy giao dịch ngân hàng.",
-  },
-  transactions: {
-    start:
-      "Chức năng này đang phát triển. Dùng Thu nhập và Chi tiêu để ghi nhận theo cách hiện có.",
-    reading:
-      "Thu nhập và Chi tiêu đang theo dõi theo các sổ riêng; chưa có danh sách giao dịch chung liên kết tài khoản.",
-  },
 };

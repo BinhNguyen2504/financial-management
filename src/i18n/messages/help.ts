@@ -645,50 +645,7 @@ export const help = {
     "Save may be disabled because nothing changed; it does not mean the profile is locked.",
   "Khôi phục hồ sơ từ bản sao lưu là lựa chọn riêng trong Cài đặt và **không đổi email** đăng nhập.":
     "Profile restoration is a separate Settings choice and **does not change sign-in email**.",
-  "Trang Thu & chi **đang phát triển**. Định hướng là một nơi ghi thu, chi và chuyển tiền; hiện trang chỉ giới thiệu phạm vi dự kiến.":
-    "The Income & expenses page is **in development**. It aims to provide one place for income, expenses and transfers; currently it only describes planned scope.",
-  "Mỗi lần ghi cần hiểu đó là tiền nhận, tiền tiêu hay chuyển giữa nơi giữ để tránh tính trùng.":
-    "Understand whether each entry is income, spending or movement between locations to avoid double-counting.",
   "Chuyển tiền": "Transfer money",
-  "Di chuyển tiền giữa hai nơi giữ; về ý nghĩa không tự tạo thu nhập hoặc chi phí. Sổ giao dịch chung cho toàn ứng dụng **chưa được triển khai**.":
-    "Move money between two locations; conceptually this does not create income or expenses. An application-wide transaction ledger **has not been implemented**.",
-  "Dùng các chức năng đã có": "Use available features",
-  "Khi bạn muốn ghi dữ liệu ngay hôm nay.": "To record data today.",
-  "Mở Thu nhập để ghi thực nhận cố định hoặc phát sinh.":
-    "Open Income for regular or one-off receipts.",
-  "Mở Chi tiêu để quản lý hũ và số đã chi theo tháng.":
-    "Open Expenses for jars and monthly actual spending.",
-  "Giao dịch của Tiết kiệm, Đầu tư và Quỹ an toàn được ghi trong từng trang tương ứng.":
-    "Savings, Investments and Safety fund transactions are recorded on their own pages.",
-  "Kết quả: sử dụng được sổ hiện có; dữ liệu giữa các mục không tự liên kết thành ledger chung.":
-    "Result: use existing ledgers; sections do not automatically combine into a shared ledger.",
-  "Muốn ghi lương đã nhận: dùng Thu nhập. Muốn đối chiếu còn bao nhiêu tiền trong hũ Sinh hoạt: dùng Chi tiêu.":
-    "To record received salary, use Income. To reconcile remaining Living costs jar money, use Expenses.",
-  "Các mục mô tả trên trang là dự kiến; chưa có nhập giao dịch chung, mẫu định kỳ hoặc nhập bảng dữ liệu chung để thao tác.":
-    "This page's descriptions are plans; shared transaction entry, recurring templates and shared CSV import are not available.",
-  "Trang Tài khoản **đang phát triển**, hướng đến việc biết tiền nằm ở đâu. Hiện chưa có sổ tài khoản chung để đối soát toàn ứng dụng.":
-    "Accounts is **in development**, intended to show where money is held. There is no shared account ledger for application-wide reconciliation yet.",
-  "Phân biệt ==mục đích sử dụng với nơi giữ tiền==. Tên ngân hàng không tự cho biết tiền được dành cho việc gì.":
-    "Separate ==spending purpose from holding location==. A bank name alone does not say what the money is for.",
-  "Tài khoản và nơi giữ": "Accounts and holding locations",
-  "Tiền mặt, ví điện tử hoặc ngân hàng là các nơi giữ tiền. Nơi để tiền trong Chi tiêu hiện chỉ là phân loại; ví trong từng mục là sổ độc lập.":
-    "Cash, e-wallets and banks hold money. Expenses holding methods are categories; wallets inside each section are independent ledgers.",
-  "Theo dõi nơi giữ bằng chức năng hiện có":
-    "Track holding locations with available features",
-  "Khi muốn tổ chức dữ liệu theo nơi tiền đang nằm.":
-    "To organise data by where money is held.",
-  "Trong Chi tiêu, dùng Nơi để tiền để phân loại hũ theo nơi chi.":
-    "In Expenses, use Where money is kept to categorise jars by spending location.",
-  "Trong Tiết kiệm/Đầu tư, dùng ví của mục đó; trong Quỹ an toàn, dùng Nơi giữ tiền.":
-    "In Savings/Investments use that section's wallets; in Safety funds use Holding locations.",
-  "Đối chiếu với app ngân hàng và ghi điều chỉnh phù hợp trong từng sổ.":
-    "Reconcile with your banking app and record suitable adjustments in each ledger.",
-  "Kết quả: nhìn rõ nơi giữ trong phạm vi từng mục, chưa có số dư tài khoản chung tự đồng bộ.":
-    "Result: clear locations within each section; no automatically synced shared account balance yet.",
-  "Tên Ngân hàng A trong Nơi để tiền của hũ giúp biết nơi dùng để chi. Nó chưa phải tài khoản ngân hàng được kết nối hay số dư tự cập nhật.":
-    "Bank A as a jar's holding method identifies where you spend. It is not a connected bank account or automatically updated balance.",
-  "Không cộng máy móc các sổ nếu bạn đã ghi cùng một khoản tiền ở nhiều nơi. Chưa có kết nối ngân hàng hoặc đối soát tự động toàn ứng dụng.":
-    "Do not simply add ledgers if the same money was recorded in several places. There is no banking connection or automatic application-wide reconciliation yet.",
   "Trang Mục tiêu **đang phát triển**, hướng đến theo dõi khoản tiền cần chuẩn bị và thời hạn cho mục tiêu mua sắm hoặc cuộc sống.":
     "Goals is **in development**, intended for tracking amounts and deadlines for purchases or life goals.",
   "Bắt đầu từ điều muốn đạt và phần còn thiếu để chuẩn bị từng bước. Phân biệt mong muốn này với dự phòng cho chi phí thiết yếu.":

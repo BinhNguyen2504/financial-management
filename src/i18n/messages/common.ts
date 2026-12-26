@@ -3,7 +3,6 @@ export const common = {
   "Xem {0}": "View {0}",
   "Mỗi mục có cách bắt đầu và giải thích số liệu. Nút Hướng dẫn mở các bước chi tiết, ngay cả khi đang nhập liệu.":
     "Each section explains how to start and read its figures. Help opens detailed steps, even while you are filling in a form.",
-  "Bạn có thể bắt đầu từ đây": "You can start here",
   "Ghi khoản thu thêm": "Record extra income",
   "Chưa có nguồn thu trong tháng này": "No income sources for this month",
   "Thêm nguồn thu như lương để ghi số thực nhận mỗi tháng. Nếu đã có nguồn thu, kiểm tra tháng bắt đầu của nguồn đó.":
@@ -150,14 +149,6 @@ export const common = {
     "You can update your display name and profile; enter only the information you want to keep.",
   "Thông tin hồ sơ giúp cá nhân hóa trải nghiệm, không thay đổi số liệu tài chính.":
     "Profile information personalizes your experience without changing financial figures.",
-  "Chức năng này đang phát triển. Hiện bạn có thể theo dõi nơi giữ tiền trong từng sổ đang có.":
-    "This section is in development. You can currently track holding locations within the available books.",
-  "Ứng dụng chưa tổng hợp số dư tài khoản ngân hàng hoặc tự lấy giao dịch ngân hàng.":
-    "The app does not yet consolidate bank balances or automatically retrieve bank transactions.",
-  "Chức năng này đang phát triển. Dùng Thu nhập và Chi tiêu để ghi nhận theo cách hiện có.":
-    "This section is in development. Use Income and Expenses to record data with the current tools.",
-  "Thu nhập và Chi tiêu đang theo dõi theo các sổ riêng; chưa có danh sách giao dịch chung liên kết tài khoản.":
-    "Income and Expenses currently use separate books; there is no unified transaction list linked to accounts yet.",
   "Cách bắt đầu và đọc số liệu": "Getting started and reading figures",
   "Bắt đầu thế nào": "How to get started",
   "Đọc kết quả ra sao": "How to read the results",
@@ -166,8 +157,6 @@ export const common = {
   "Kỳ trước có lưu ý": "Review the previous period notes",
   "Trong các sổ, ứng dụng nhớ kỳ xem, tab và bộ lọc theo tài khoản trong phiên trình duyệt. Khi đóng biểu mẫu có thay đổi, chọn Tiếp tục nhập hoặc Bỏ thay đổi.":
     "Each book remembers its viewing period, tab and filters for your account in this browser session. When closing a changed form, choose Keep editing or Discard changes.",
-  "Menu chia nhóm chức năng; phần đang phát triển có thể mở khi cần. Trên máy tính, nút thu gọn nằm cạnh logo; trên điện thoại, chạm ngoài để đóng.":
-    "The menu groups related features; expand planned features when needed. On desktop, collapse it beside the logo; on mobile, tap outside to close it.",
 
   "Bỏ thay đổi?": "Discard changes?",
   "Tiếp tục nhập": "Keep editing",
@@ -209,7 +198,7 @@ export const common = {
     "This backup is invalid or incompatible. Choose a file downloaded from Settings.",
   Hũ: "Jar",
   "Không tìm thấy trang": "Page not found",
-  "Đường dẫn này chưa có trong ứng dụng.":
+  "Đường dẫn này không có trong ứng dụng.":
     "This address is not available in the application.",
   "Về tổng quan": "Back to overview",
   "Quản lý tài chính cá nhân trên điện thoại và máy tính.":
@@ -455,13 +444,8 @@ export const common = {
   "Kiểm tra thông tin được đánh dấu": "Check the highlighted information",
   "Đầu tư": "Investments",
   "Quỹ an toàn": "Safety funds",
-  "Không tìm thấy": "Not found",
   "Tổng quan": "Overview",
-  "Phạm vi dự kiến": "Planned scope",
-  "Nội dung cần xây dựng": "What needs to be built",
   "Cần làm rõ cùng bạn": "Questions to clarify",
-  "Mảnh ghép này đang được xây dựng. Trong lúc chờ, bạn có thể chăm sóc các hũ và theo dõi tháng của mình trong Chi tiêu.":
-    "This feature is being built. Meanwhile, you can manage your jars and follow your month in Expenses.",
   "Chi tiêu": "Expenses",
   "Không gian cá nhân": "Personal workspace",
   "Một chút mỗi ngày, theo nhịp của bạn.":
@@ -537,7 +521,6 @@ export const common = {
   "Đã đổi ngôn ngữ.": "Language changed.",
   Sau: "After",
   Nam: "Male",
-  "Thu & chi": "Income & expenses",
   "Xanh lam": "Blue",
   "Định dạng số chưa hợp lệ.": "The number format is invalid.",
   "Nhập số nguyên VND, ví dụ {0}.":

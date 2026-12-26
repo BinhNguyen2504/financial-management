@@ -527,6 +527,15 @@ svg {
   color: var(--muted);
   font-size: var(--font-size-12);
 }
+.not-found {
+  width: min(560px, calc(100% - 32px));
+  margin: clamp(24px, 14vh, 140px) auto;
+}
+.not-found .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -539,23 +548,6 @@ svg {
 .back-link:hover,
 .text-link:hover {
   text-decoration: underline;
-}
-.module-heading {
-  margin-bottom: 35px;
-}
-.module-heading .module-icon {
-  margin-bottom: 22px;
-}
-.module-heading h1 {
-  font-size: var(--font-size-32);
-}
-.module-heading .eyebrow {
-  margin-bottom: 7px;
-}
-.spec-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 22px;
 }
 .panel {
   background: var(--surface);
@@ -572,32 +564,6 @@ svg {
 }
 .panel li + li {
   margin-top: 16px;
-}
-.scope-list {
-  padding: 0 !important;
-  list-style: none;
-}
-.scope-list li {
-  display: flex;
-  gap: 11px;
-  align-items: flex-start;
-}
-.scope-list svg {
-  color: var(--primary);
-  margin-top: 3px;
-}
-.question-panel {
-  background: var(--surface-alt);
-}
-.question-panel > svg {
-  color: var(--primary);
-}
-.question-panel p {
-  border-top: 1px solid var(--border);
-  margin-top: 25px;
-  padding-top: 18px;
-  font-size: var(--font-size-12);
-  color: var(--muted);
 }
 .install-guide {
   margin-top: 24px;
@@ -733,9 +699,6 @@ svg {
   .mobile-menu .navigation a:last-child {
     margin-top: 0;
   }
-  .spec-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 639px) {
   .app-shell main {
@@ -826,12 +789,6 @@ svg {
     flex-direction: column;
     gap: 4px;
     font-size: var(--font-size-12);
-  }
-  .module-heading h1 {
-    font-size: var(--font-size-32);
-  }
-  .spec-grid {
-    grid-template-columns: 1fr;
   }
   .panel ul,
   .install-guide p {

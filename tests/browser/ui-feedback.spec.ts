@@ -199,7 +199,6 @@ test("financial layouts align values and actions across themes and viewport size
         "income",
         "savings",
         "goals",
-        "accounts",
         "reports",
       ]) {
         await page.goto(`/${route}`);
