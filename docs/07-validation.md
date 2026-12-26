@@ -1,5 +1,16 @@
 # Xác minh
 
+## Tự xóa tài khoản, đang tắt — 26/12/2026
+
+- Môi trường: Claude cloud, Node 22, PostgreSQL 16 tạm, build production cô lập và Auth double; Chromium máy tính và mô phỏng iPhone 13.
+- Cổng mã: lint, kiến trúc (420 tệp, 0 vi phạm), định dạng, 636 kiểm thử đơn vị và typecheck đạt trên máy; build đạt trong CI.
+- `npm run test:db`: 154/154. Ba tài khoản đủ sáu trang: xóa một, hai tài khoản kia giống hệt từng dòng; bảng thiếu trong danh sách hoặc không xóa được email thì hoàn lại hết; `anon`, kết nối khác và gọi thẳng hàm trong bị từ chối; chờ lượt ghi đang chạy; ghi, làm trống đến muộn bị từ chối; nhập lại bản sao lưu vào tài khoản mới; áp migration hai lần không đổi dòng nào; chạy được bằng role mô phỏng quản trị Supabase và dừng trước khi tạo gì nếu thiếu quyền.
+- CI trên nhánh làm việc (`bb65b3c`) qua đủ sáu phần: 731 ca trình duyệt qua, 15 bỏ qua, 0 hỏng. Ca mới: đi hết luồng, đổi ý ở từng bước, mã sai, mã quá 10 phút, mất yêu cầu và mất câu trả lời, hai tab, người khác giữ nguyên dữ liệu, axe trong hộp thoại, và trạng thái tắt không nhắc gì trong Cài đặt.
+- Rà soát độc lập (invariant-reviewer): không thấy đường xóa nhầm người khác hay xóa dở dang. Đã sửa: Kiểm tra lại từng có thể báo "vẫn còn" khi lượt xóa chưa xong; thêm khóa bố cục Tổng quan; khoảng cách khi nhảy tới mục.
+- Xem bằng mắt: từng bước ở 390 và 1440px, nền sáng và tối, tiếng Việt.
+- Giới hạn: chưa chạy migration trên Supabase thật; chưa xác nhận trên Auth thật rằng làm mới phiên giữ nguyên giờ nhập mã; chưa thử iPhone thật, Safari hay người dùng thật.
+- Đã rà tài liệu: README, backup, kiến trúc, triển khai, trang giới thiệu, Hướng dẫn, `.env.example`, bản thiết kế, bàn giao và hai tệp vận hành mới. `catalog.ts` và chữ trên trang giới thiệu không đổi vì nút đang tắt.
+
 ## Gỡ hai trang "Sắp có" — 26/12/2026
 
 - Môi trường: Claude cloud, Node 22, build production cô lập, Auth double và PostgreSQL tạm; Chromium máy tính và mô phỏng iPhone 13.

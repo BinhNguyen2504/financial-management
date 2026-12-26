@@ -2,7 +2,7 @@
 
 Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm tiếp được mà không cần cuộc trò chuyện cũ. Kho đang công khai: **không ghi** số tiền thật, email, khóa, tên dự án Supabase hay trích đoạn trò chuyện riêng tư.
 
-Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
+Cập nhật: 26/12/2026 (giờ Việt Nam).
 
 ## Đang ở đâu
 
@@ -54,7 +54,7 @@ Hai trang Tài khoản và Thu & chi ("Sắp có") đã gỡ khỏi app theo quy
 
 ## Nhánh đang mở
 
-`claude/upbeat-wozniak-ffb5yn`: tự xóa tài khoản, đang kiểm thử trình duyệt và rà soát độc lập. Qua hết thì đưa lên `main` với nút tắt.
+Không có. Mọi việc đã ở `main`.
 
 ## Cách làm việc đã thống nhất
 
