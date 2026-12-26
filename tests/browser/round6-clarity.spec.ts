@@ -95,6 +95,7 @@ test("Settings names its parts up front and jumps to each", async ({
     "Sao lưu và khôi phục",
     "Cài lên màn hình chính",
     "Làm trống dữ liệu tài chính",
+    "Xóa tài khoản",
   ]);
   await toc
     .getByRole("link", { name: "Sao lưu và khôi phục", exact: true })

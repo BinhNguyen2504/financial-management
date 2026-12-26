@@ -282,3 +282,19 @@ test("other tabs leave, and other people keep their data", async ({
   expect(after.tables).toEqual(before.tables);
   await elsewhere.close();
 });
+
+test("while it is switched off, Settings does not mention it", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/data/status", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      json: { ...(await response.json()), accountDeletion: false },
+    });
+  });
+  await login(page);
+  await expect(page.locator("#reset-data")).toBeVisible();
+  await expect(page.locator("#delete-account")).toHaveCount(0);
+  await expect(page.getByText("Xóa tài khoản")).toHaveCount(0);
+});

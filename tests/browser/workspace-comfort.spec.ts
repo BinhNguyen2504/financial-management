@@ -288,10 +288,13 @@ test("working screens show key figures on a phone and keep settings and navigati
     .boundingBox())!;
   const backup = (await page.locator(".settings-data").boundingBox())!;
   const install = (await page.locator(".settings-install").boundingBox())!;
-  const reset = (await page.locator(".settings-reset").boundingBox())!;
+  const reset = (await page.locator("#reset-data").boundingBox())!;
   expect(appearance.y).toBeLessThan(backup.y);
   expect(backup.y).toBeLessThan(install.y);
   expect(install.y).toBeLessThan(reset.y);
+  // Deleting the account is the very last thing on the page.
+  const removal = (await page.locator("#delete-account").boundingBox())!;
+  expect(reset.y).toBeLessThan(removal.y);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator(".mobile-menu > summary").click();
   await expect(page.locator(".mobile-menu .navigation-group-label")).toHaveText(
