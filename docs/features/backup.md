@@ -189,8 +189,8 @@ Làm trống dữ liệu giữ lại tài khoản, hồ sơ, bố cục Tổng q
 **Đang tắt.** Mục "Xóa tài khoản" ở cuối Cài đặt chỉ hiện khi đủ hai điều kiện: `ACCOUNT_DELETION` mở cho người đó và migration `202612260001_account_deletion.sql` đã chạy. Theo [thiết kế đã duyệt](../design/tu-xoa-tai-khoan-2026-12-26.md), xóa có hiệu lực ngay. [Các bước bật](../operations/account-deletion-rollout.md).
 
 - **Bước 1:** hộp thoại nói sẽ mất gì và mời tải bản sao lưu (không bắt buộc). **Bước 2:** nhập mã gửi tới email; đúng mã chỉ mở khóa nút đỏ, bấm **Xóa vĩnh viễn** mới xóa. Mã quá 10 phút thì phải gửi mã mới.
-- `POST /api/v1/account/delete` kiểm nguồn, người đang đăng nhập và thời điểm nhập mã trong chính token vừa được Auth xác nhận, rồi gọi `delete_account()`. Hàm không nhận tham số, giữ sáu khóa theo thứ tự chung, xóa 45 bảng và email đăng nhập trong một transaction.
-- Mất câu trả lời giữa chừng: app báo "Chưa biết đã xóa xong chưa" và hỏi lại dịch vụ đăng nhập. Chỉ báo đã xóa khi dịch vụ đó nói tài khoản không còn.
+- `POST /api/v1/account/delete` kiểm nguồn, người đang đăng nhập và thời điểm nhập mã trong chính token vừa được Auth xác nhận, rồi gọi `delete_account()`. Hàm không nhận tham số, giữ sáu khóa theo thứ tự chung rồi khóa bố cục Tổng quan, xóa 45 bảng và email đăng nhập trong một transaction.
+- Mất câu trả lời giữa chừng: app báo "Chưa biết đã xóa xong chưa" và hỏi lại máy chủ. Máy chủ chờ lượt xóa còn đang chạy (tối đa 30 giây) kết thúc rồi mới trả lời. Chỉ báo đã xóa khi dịch vụ đăng nhập nói tài khoản không còn.
 - Sau khi xóa: đăng xuất trên máy này, xóa lời nhắn đã lưu và trạng thái trang của người đó trên trình duyệt, các tab khác về trang đăng nhập.
 - Đăng ký lại bằng email cũ là một tài khoản mới, trống; nhập lại được bản sao lưu.
 - Bảng mới có `owner_id` phải thêm vào **hai** nơi: `delete-account.sql` và một migration mới thay `erase_account_rows()`. Quên thì cả hai từ chối xóa và nêu tên bảng; `tests/account-deletion-postgres.test.ts` cũng báo lỗi.

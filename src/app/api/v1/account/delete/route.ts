@@ -3,7 +3,7 @@ import {
   deletionOpenFor,
 } from "@/domain/account/deletion";
 import { ExpenseError } from "@/domain/expenses/engine";
-import { authenticatedClaims } from "@/server/auth";
+import { authenticatedClaims, authenticatedUser } from "@/server/auth";
 import { accountRepository } from "@/server/database";
 import {
   financialFailure,
@@ -22,6 +22,30 @@ const body = z.strictObject({
   targetOwnerId: z.uuid(),
   confirmed: z.literal(true),
 });
+
+const failed = (error: unknown) =>
+  financialFailure(error, {
+    accepts: (value): value is ExpenseError => value instanceof ExpenseError,
+    log: "account deletion failed",
+    unavailable: "Chưa xác nhận được kết quả xóa tài khoản. Hãy kiểm tra lại.",
+  });
+
+/**
+ * After a lost answer: is the account still there? A deletion that is still
+ * running is waited for first, so "still there" cannot turn out wrong later.
+ */
+export async function GET(request: Request) {
+  return withFinancialTiming(request, async () => {
+    try {
+      const user = await authenticatedUser(request);
+      await accountRepository().settled(user.id);
+      await authenticatedUser(request);
+      return jsonResponse({ exists: true }, { headers: financialHeaders });
+    } catch (error) {
+      return failed(error);
+    }
+  });
+}
 
 /**
  * Deletes the signed-in person's account. No receipt is kept: once it worked the
@@ -61,13 +85,7 @@ export async function POST(request: Request) {
       await accountRepository().remove(user.id);
       return jsonResponse({ deleted: true }, { headers: financialHeaders });
     } catch (error) {
-      return financialFailure(error, {
-        accepts: (value): value is ExpenseError =>
-          value instanceof ExpenseError,
-        log: "account deletion failed",
-        unavailable:
-          "Chưa xác nhận được kết quả xóa tài khoản. Hãy kiểm tra lại.",
-      });
+      return failed(error);
     }
   });
 }

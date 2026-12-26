@@ -200,7 +200,8 @@ describe("explicit financial reset through runtime RLS", () => {
             file.endsWith(".sql") &&
             file !== repairFile &&
             file !== "202610300002_goals.sql" &&
-            file !== "202611240002_financial_data_reset_modules.sql",
+            file !== "202611240002_financial_data_reset_modules.sql" &&
+            file !== "202612260001_account_deletion.sql",
         )
         .sort())
         await isolated.unsafe(
@@ -383,6 +384,7 @@ describe("explicit financial reset through runtime RLS", () => {
               "202610300001_reset_owner_claims.sql",
               "202610300002_goals.sql",
               "202611240002_financial_data_reset_modules.sql",
+              "202612260001_account_deletion.sql",
             ].includes(file),
         )
         .sort())
@@ -521,6 +523,7 @@ describe("explicit financial reset through runtime RLS", () => {
               "202610300002_goals.sql",
               "202610300001_reset_owner_claims.sql",
               "202611240002_financial_data_reset_modules.sql",
+              "202612260001_account_deletion.sql",
             ].includes(file),
         )
         .sort())

@@ -1,6 +1,6 @@
 import type postgres from "postgres";
 import { ExpenseError } from "../domain/expenses/engine";
-import { withOwnerTransaction } from "./owner-transaction";
+import { lockOwner, withOwnerTransaction } from "./owner-transaction";
 import { timePhase } from "./performance";
 
 const databaseCode = (error: unknown) =>
@@ -24,12 +24,23 @@ export function postgresAccountRepository(sql: postgres.Sql) {
         true,
       );
     },
+    /** Waits until a deletion already running for this person has finished. */
+    async settled(owner: string): Promise<void> {
+      await withOwnerTransaction(sql, owner, async (tx) => {
+        await tx.unsafe("set local lock_timeout='35s'");
+        await lockOwner(tx, [owner]);
+      });
+    },
     /** Resolves only after the deletion is committed; any error leaves everything. */
     async remove(owner: string): Promise<void> {
       try {
-        await withOwnerTransaction(sql, owner, (tx) =>
-          timePhase("sql", () => tx.unsafe("select public.delete_account()")),
-        );
+        await withOwnerTransaction(sql, owner, async (tx) => {
+          // Always over, one way or the other, before the page stops waiting.
+          await tx.unsafe("set local statement_timeout='30s'");
+          await timePhase("sql", () =>
+            tx.unsafe("select public.delete_account()"),
+          );
+        });
       } catch (error) {
         const code = databaseCode(error);
         if (code === "42883")
@@ -46,7 +57,7 @@ export function postgresAccountRepository(sql: postgres.Sql) {
             409,
             "ACCOUNT_NOT_FOUND",
           );
-        if (code === "55P03")
+        if (code === "55P03" || code === "57014")
           throw new ExpenseError(
             "Dữ liệu của bạn đang được ghi ở nơi khác. Chưa có gì bị xóa; hãy thử lại sau ít phút.",
             503,

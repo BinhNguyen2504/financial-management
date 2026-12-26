@@ -458,8 +458,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: min(1120px, calc(100% - 32px));
-  margin: 16px auto 0;
+  width: min(1240px, calc(100% - 32px));
+  box-sizing: border-box;
+  margin: 0 auto 16px;
+  padding: 12px 12px 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
 }
 .deleted-notice p {
   margin: 0;

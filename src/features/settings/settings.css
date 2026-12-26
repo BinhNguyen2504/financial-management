@@ -990,7 +990,13 @@
   }
 }
 .settings-workspace
-  :is(#settings-appearance, #settings-data, #settings-install, #reset-data) {
+  :is(
+    #settings-appearance,
+    #settings-data,
+    #settings-install,
+    #reset-data,
+    #delete-account
+  ) {
   scroll-margin-top: 88px;
 }
 .settings-delete-list {

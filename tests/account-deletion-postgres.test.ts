@@ -312,6 +312,58 @@ describe("while the account is used elsewhere", () => {
     await removing;
     expect(size(await everything(id))).toBe(0);
   });
+  it("gives up after a while when the account stays busy, and keeps everything", async () => {
+    const id = await account();
+    const before = await everything(id);
+    let release!: () => void;
+    const held = new Promise<void>((done) => (release = done));
+    let locked!: () => void;
+    const ready = new Promise<void>((done) => (locked = done));
+    // The Overview layout is saved under a lock of its own.
+    const busy = withOwnerTransaction(sql, id, async (tx) => {
+      await tx.unsafe("select pg_advisory_xact_lock(hashtextextended($1,0))", [
+        `overview:${id}`,
+      ]);
+      locked();
+      await held;
+    });
+    await ready;
+    try {
+      await expect(accounts.remove(id)).rejects.toMatchObject({
+        code: "ACCOUNT_BUSY",
+      });
+    } finally {
+      release();
+      await busy;
+    }
+    expect(await everything(id)).toEqual(before);
+    expect(await signIns(id)).toBe(1);
+  }, 20000);
+  it("answers whether the account is left only after a running deletion ended", async () => {
+    const id = await account();
+    let release!: () => void;
+    const held = new Promise<void>((done) => (release = done));
+    let locked!: () => void;
+    const ready = new Promise<void>((done) => (locked = done));
+    const slow = withOwnerTransaction(sql, id, async (tx) => {
+      await tx.unsafe("select pg_advisory_xact_lock(hashtextextended($1,0))", [
+        `goals:${id}`,
+      ]);
+      locked();
+      await held;
+    });
+    await ready;
+    const order: string[] = [];
+    const removing = accounts.remove(id).then(() => order.push("deleted"));
+    await new Promise((done) => setTimeout(done, 150));
+    const asking = accounts.settled(id).then(() => order.push("answered"));
+    await new Promise((done) => setTimeout(done, 150));
+    expect(order).toEqual([]);
+    release();
+    await Promise.all([slow, removing, asking]);
+    expect(order).toEqual(["deleted", "answered"]);
+    expect(await signIns(id)).toBe(0);
+  });
   it("refuses a write, a reset and a restore that arrive afterwards", async () => {
     const id = await account();
     const data = postgresDataRepository(sql);

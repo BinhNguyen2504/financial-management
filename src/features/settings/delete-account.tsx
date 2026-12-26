@@ -69,10 +69,10 @@ export function DeleteAccount({
   const locked = busy === "delete" || busy === "check";
 
   useEffect(() => {
-    if (!open || step === "review") return;
+    if (!open || sendAfter === 0) return;
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, [open, step]);
+  }, [open, sendAfter]);
   useEffect(() => {
     if (step === "code") codeInput.current?.focus();
     if (step === "confirmed") confirmed.current?.focus();
@@ -106,6 +106,7 @@ export function DeleteAccount({
   }
   function start() {
     if (uncertain) setSigningOut(true);
+    setNow(Date.now());
     setOpen(true);
   }
   /** One request at a time. `current` is false once the person closed the dialog. */
@@ -210,6 +211,18 @@ export function DeleteAccount({
   }
   /** Nothing is reported as deleted unless the sign-in service says so. */
   async function check() {
+    // The server first waits for a deletion that may still be running.
+    const settled = await fetch("/api/v1/account/delete", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(45_000),
+    }).then(
+      (response) => response.ok || response.status === 401,
+      () => false,
+    );
+    if (!settled) {
+      setError("Chưa kiểm tra được. Hãy kiểm tra mạng rồi thử lại.");
+      return;
+    }
     const { data, error: failure } = await browserAuth().auth.getUser();
     if (failure?.code === "user_not_found") return leave();
     if (data?.user?.id === accountId) {
@@ -237,7 +250,7 @@ export function DeleteAccount({
       let body: { deleted?: boolean; code?: string; error?: string } = {};
       try {
         response = await fetch("/api/v1/account/delete", {
-          // Longer than the server's own limits; then the outcome is unknown.
+          // Longer than the server lets a deletion run; then the outcome is unknown.
           signal: AbortSignal.timeout(45_000),
           method: "POST",
           cache: "no-store",
@@ -288,7 +301,7 @@ export function DeleteAccount({
           title={tr("Xóa tài khoản")}
           onClose={close}
           busy={locked}
-          size="detail"
+          size="form"
           initialFocusRef={keep}
           footer={
             <>

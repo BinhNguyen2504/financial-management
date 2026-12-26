@@ -134,6 +134,8 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('investments:'||owner,0));
   perform pg_advisory_xact_lock(hashtextextended('funds:'||owner,0));
   perform pg_advisory_xact_lock(hashtextextended('goals:'||owner,0));
+  -- Saving the Overview layout holds only this one, so it can safely come last.
+  perform pg_advisory_xact_lock(hashtextextended('overview:'||owner,0));
   total := public.erase_account_rows();
   -- Sessions and identities follow by the Auth schema's own cascades.
   delete from auth.users where id=owner;

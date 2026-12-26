@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { getUser, getSession, remove } = vi.hoisted(() => ({
+const { getUser, getSession, remove, settled } = vi.hoisted(() => ({
+  settled: vi.fn(),
   getUser: vi.fn(),
   getSession: vi.fn(),
   remove: vi.fn(),
@@ -15,8 +16,10 @@ vi.mock("@supabase/ssr", () => ({
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({ auth: { getUser } }),
 }));
-vi.mock("@/server/database", () => ({ accountRepository: () => ({ remove }) }));
-import { POST } from "@/app/api/v1/account/delete/route";
+vi.mock("@/server/database", () => ({
+  accountRepository: () => ({ remove, settled }),
+}));
+import { GET, POST } from "@/app/api/v1/account/delete/route";
 
 const id = "11111111-1111-4111-8111-111111111111",
   other = "22222222-2222-4222-8222-222222222222",
@@ -140,6 +143,30 @@ describe("POST /api/v1/account/delete", () => {
     expect(JSON.stringify(log.mock.calls)).not.toMatch(
       new RegExp(`${email}|${id}`),
     );
+    log.mockRestore();
+  });
+});
+
+describe("GET /api/v1/account/delete", () => {
+  const ask = async () =>
+    (await GET(new Request(`${origin}/api/v1/account/delete`))).status;
+  const gone = {
+    data: { user: null },
+    error: { name: "AuthApiError", status: 403, code: "user_not_found" },
+  };
+  it("looks again after the running deletion, so it never says too early that the account is left", async () => {
+    signedIn();
+    settled.mockResolvedValue(undefined);
+    expect(await ask()).toBe(200);
+    settled.mockImplementation(async () => getUser.mockResolvedValue(gone));
+    expect(await ask()).toBe(401);
+  });
+  it("claims nothing when it cannot wait for the answer", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    signedIn();
+    settled.mockRejectedValue(new Error("lock timeout"));
+    expect(await ask()).toBe(503);
+    expect(remove).not.toHaveBeenCalled();
     log.mockRestore();
   });
 });

@@ -84,6 +84,10 @@ test("a person deletes the account, and the backup works in a new one", async ({
   await expect(dialog).toContainText(email);
   await expect(button(page, "Xóa vĩnh viễn")).toHaveCount(0);
   const scan = async () => {
+    // Colours are only final once the sheet has finished sliding in.
+    await page.evaluate(() =>
+      Promise.allSettled(document.getAnimations().map((run) => run.finished)),
+    );
     await page.evaluate(axe);
     expect(
       await page.evaluate(async () => {
@@ -181,10 +185,19 @@ test("changing one's mind at any step keeps the account", async ({ page }) => {
   await sendCode(page, email);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  // Opening again starts over, and the wait before another email keeps counting.
+  await open(page);
+  const wait = page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Gửi lại sau/ });
+  await expect(wait).toBeDisabled();
+  const label = await wait.textContent();
+  await expect(wait).not.toHaveText(label!);
+  await page.reload();
   await confirm(page, email);
   await button(page, "Giữ tài khoản").click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  // Opening again starts over: the old code no longer unlocks the red button.
+  // The old code no longer unlocks the red button.
   await open(page);
   await expect(button(page, "Xóa vĩnh viễn")).toHaveCount(0);
   expect(await alive(page)).toBe(200);
@@ -197,7 +210,9 @@ test("an old code asks for a new one and deletes nothing", async ({ page }) => {
   await otp(page, { email, age: 660 });
   await page.getByLabel("Mã xác nhận", { exact: true }).fill("12345678");
   await button(page, "Xóa vĩnh viễn").click();
-  await expect(page.getByRole("alert")).toContainText("đã quá 10 phút");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
+    "đã quá 10 phút",
+  );
   await expect(page.getByLabel("Mã xác nhận", { exact: true })).toHaveValue("");
   expect(await alive(page)).toBe(200);
 });
@@ -209,6 +224,7 @@ test("a lost answer is checked with the server before anything is claimed", asyn
   // First the request never arrives, then only its answer is lost.
   let arrives = false;
   await page.route("**/api/v1/account/delete", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
     if (arrives) await route.fetch();
     await route.abort("connectionreset");
   });
@@ -223,7 +239,7 @@ test("a lost answer is checked with the server before anything is claimed", asyn
   await expect(alert).toContainText("Chưa kiểm tra được");
   await page.unroute("**/auth/v1/user");
   // The dialog can be left, and still asks for the check when it is opened again.
-  await button(page, "Đóng").click();
+  await button(page, "Đóng").last().click();
   await page
     .locator("#delete-account")
     .getByRole("button", { name: "Xóa tài khoản", exact: true })
