@@ -1,14 +1,11 @@
 "use client";
 import { AnimatedDetails } from "@/components/animated-details";
-import { StatusBadge } from "@/components/status-badge";
 import { useI18n } from "@/i18n/provider";
 
 import {
   workspaceComfortSummary,
   pageHelpSummary,
   languageSummary,
-  modules,
-  moduleStatusLabels,
   publicHomeSummary,
 } from "@/features/catalog";
 import {
@@ -21,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import {
+  AvailableAnswer,
   FeatureGrid,
   IntroFinal,
   IntroHeading,
@@ -197,7 +195,7 @@ export function MarketingLanding() {
 
       <section
         className="landing-container intro-section faq-section"
-        id="dang-phat-trien"
+        id="hoi-dap"
         aria-labelledby="marketing-details-title"
       >
         <div className="faq-section-intro">
@@ -211,41 +209,9 @@ export function MarketingLanding() {
               "Những điều có thể bạn muốn biết trước khi mở không gian của mình.",
             )}
           </p>
-          <StatusBadge tone="info" className="intro-stage">
-            {tr("Sản phẩm đang phát triển")}
-          </StatusBadge>
         </div>
         <div className="faq-list">
-          <AnimatedDetails>
-            <summary>{tr("Tôi có thể sử dụng những gì hôm nay?")}</summary>
-            <div className="faq-answer">
-              <p>
-                {tr(
-                  "Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu đã có trong bản hiện tại.",
-                )}
-              </p>
-              <div className="faq-status-list">
-                {modules
-                  .filter((item) => item.status !== "planned")
-                  .map((item) => (
-                    <p key={item.slug}>
-                      <span>{tr(item.title)}</span>
-                      <small>{tr(moduleStatusLabels[item.status])}</small>
-                    </p>
-                  ))}
-              </div>
-              <p>
-                {tr(
-                  "Tổng quan có 10 thẻ thông tin tùy chỉnh cho năm chức năng; chưa có tổng tài sản ròng toàn hệ thống. Các mục",
-                )}{" "}
-                {modules
-                  .filter((item) => item.status === "planned")
-                  .map((item) => tr(item.title))
-                  .join(", ")}{" "}
-                {tr("đang phát triển.")}
-              </p>
-            </div>
-          </AnimatedDetails>
+          <AvailableAnswer />
           <AnimatedDetails>
             <summary>
               {tr("Có cần liên kết tài khoản ngân hàng không?")}
@@ -253,7 +219,7 @@ export function MarketingLanding() {
             <div className="faq-answer">
               <p>
                 {tr(
-                  "Không. Bạn chủ động ghi nhận và theo dõi số liệu. Ứng dụng chưa kết nối ngân hàng và không thực hiện chuyển tiền.",
+                  "Không. Bạn chủ động ghi nhận và theo dõi số liệu. Ứng dụng không lấy dữ liệu từ ngân hàng và không chuyển tiền.",
                 )}
               </p>
             </div>

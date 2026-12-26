@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>Financial Manager</span>
-        <span>Đang phát triển</span>
+        <span>Tài chính cá nhân</span>
       </div>
       <div
         style={{

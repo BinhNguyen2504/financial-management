@@ -22,8 +22,6 @@ export const reports = {
   Quỹ: "Fund",
   "Quản lý tài chính cá nhân với Financial Manager: theo dõi thu nhập, hũ chi tiêu, tiết kiệm, đầu tư, quỹ an toàn, mục tiêu và báo cáo theo kỳ. Xem thử giao diện không cần tài khoản.":
     "Manage your personal finances with Financial Manager: track income, spending jars, savings, investments, safety funds, goals and period reports. Try the interface without an account.",
-  "Tổng quan có 10 thẻ thông tin tùy chỉnh cho Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Báo cáo chung tổng hợp theo kỳ, cộng tài sản đã ghi nhận và xếp mức từng chỉ số sức khỏe tài chính; chưa có tổng tài sản ròng toàn hệ thống.":
-    "Overview offers 10 configurable cards for Income, Expenses, Savings, Investments and Safety funds. Combined reports cover each period, total recorded assets and rate each financial health indicator; system-wide net worth is not available.",
   "Chọn kỳ, mở tab cần xem rồi bấm số liệu để đối chiếu nguồn.":
     "Choose a period, open a tab and select a figure to inspect its source.",
   "Kết quả: bảng, biểu đồ và CSV dùng cùng dữ liệu báo cáo; chi tiết chỉ đọc, sửa tại chức năng gốc.":

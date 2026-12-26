@@ -25,6 +25,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 - **Trang giới thiệu mới (25/12/2026):** cùng chữ, màu và hũ với app; đầu trang có bộ hũ bấm thử bằng số minh họa cố định. [Chi tiết](features/landing.md#trang-giới-thiệu-mới--25122026)
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. [Bộ hình minh họa](audits/2026-12-26-illustrations.md) đã vẽ lại theo mẫu chủ dự án duyệt: ba quỹ và Mục tiêu đổi theo phần trăm, Báo cáo, Đầu tư và các trang trống có hình mới. [Chi tiết](04-ux-direction.md#bộ-hình-minh-họa-mới--26122026)
 - **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
+- **Trang giới thiệu chỉ nói về những gì đã có (26/12/2026):** yêu cầu lâu dài của chủ dự án, không nhắc tính năng chưa làm ở trang này; đầu trang khi đã đăng nhập bỏ nút "Vào ứng dụng". [Chi tiết](features/landing.md#chỉ-nói-về-những-gì-đã-có--26122026)
 
 ## Đang chờ chủ dự án
 

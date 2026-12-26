@@ -9,10 +9,6 @@ export const landing = {
     "Emergency Fund has reached 50% of its target",
   "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Xem trước thay đổi, quay lại điều chỉnh rồi xác nhận lưu trong ứng dụng. Số liệu cập nhật trong kỳ đang xem.":
     "Goals use linked sources or a separate ledger, with contribution plans and history. Preview changes, edit if needed, then confirm saving in the app. Figures update in the selected period.",
-  "Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu đã có trong bản hiện tại.":
-    "Income, Expenses, Savings, Investments, Safety funds and Goals are available in the current version.",
-  "Chưa. Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu đã có trong phiên bản hiện tại; các phần còn lại tiếp tục được xây dựng. Trang giới thiệu sẽ được rà soát và cập nhật cùng những thay đổi của sản phẩm.":
-    "Not yet. Income, Expenses, Savings, Investments, Safety funds and Goals are available in the current version; other parts are still being built. The introduction is reviewed and updated alongside product changes.",
   "Nội dung xem thử ứng dụng": "App preview content",
   "Tìm câu trả lời để bắt đầu tự tin hơn.":
     "Find the answers you need to get started with confidence.",
@@ -63,17 +59,11 @@ export const landing = {
   "An tâm bắt đầu.": "Start with confidence.",
   "Những điều có thể bạn muốn biết trước khi mở không gian của mình.":
     "A few things you may want to know before opening your workspace.",
-  "Sản phẩm đang phát triển": "Product in development",
   "Tôi có thể sử dụng những gì hôm nay?": "What can I use today?",
-  "Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn đã có trong bản hiện tại.":
-    "Income, Expenses, Savings, Investments and Safety funds are available in the current version.",
-  "Tổng quan tập trung vào hũ chi tiêu; chưa có tổng tài sản ròng toàn hệ thống. Các mục":
-    "Overview focuses on spending jars; application-wide net worth is not available. These sections",
-  "đang phát triển.": "are in development.",
   "Có cần liên kết tài khoản ngân hàng không?":
     "Do I need to connect a bank account?",
-  "Không. Bạn chủ động ghi nhận và theo dõi số liệu. Ứng dụng chưa kết nối ngân hàng và không thực hiện chuyển tiền.":
-    "No. You record and track your own figures. The app does not currently connect to banks or transfer money.",
+  "Không. Bạn chủ động ghi nhận và theo dõi số liệu. Ứng dụng không lấy dữ liệu từ ngân hàng và không chuyển tiền.":
+    "No. You record and track your own figures. The app does not read data from your bank or transfer money.",
   "Bắt đầu sử dụng như thế nào?": "How do I get started?",
   "Đăng nhập bằng mã 8 chữ số gửi qua email. Mã dùng một lần, có hiệu lực 30 phút. Chọn một mục bạn muốn quản lý trước; nút Hướng dẫn cạnh tiêu đề giúp bạn tìm hiểu thuật ngữ và từng thao tác.":
     "Sign in with an 8-digit code sent to your email. The code is single-use and valid for 30 minutes. Choose a section to manage first; Help beside the page title explains the terms and each step.",
@@ -240,14 +230,6 @@ export const landing = {
   "Không cần một bức tranh hoàn hảo.": "You do not need a perfect picture.",
   "Chỉ cần hiểu rõ hơn từng chút một.":
     "Just understand a little more, one step at a time.",
-  "Có gì hôm nay,": "What is here today,",
-  "và điều gì ở phía trước.": "and what comes next.",
-  "Ứng dụng vẫn đang phát triển. Cùng nhìn lại những gì đã có trong phiên bản hiện tại và những phần đang tiếp tục được xây dựng.":
-    "The app is still in development. See what is available in the current version and what is still being built.",
-  "Tổng quan hiện tập trung vào các hũ chi tiêu. Báo cáo nằm trong từng mục; chưa có tổng tài sản ròng toàn hệ thống.":
-    "Overview currently focuses on spending jars. Reports are within individual sections; application-wide net worth is not available.",
-  "Đây là định hướng phát triển, chưa phải tính năng sẵn sàng sử dụng. Kết nối ngân hàng và nhập liệu ngoại tuyến hiện chưa có.":
-    "These are development plans, not features ready to use. Bank connections and offline data entry are not currently available.",
   "Một vài điều bạn có thể muốn biết": "A few things you may want to know",
   "Tôi chưa quen các khái niệm tài chính, bắt đầu thế nào?":
     "I am new to financial concepts. Where do I start?",
@@ -265,9 +247,6 @@ export const landing = {
     "Can I recover my data if I lose my account?",
   "Trong Cài đặt, bạn có thể tải bản sao lưu toàn bộ dữ liệu và khôi phục vào tài khoản trống. Nếu tài khoản có dữ liệu, bạn có thể xem trạng thái từng mục và mở chi tiết khi cần. Bạn có thể làm trống tài khoản hiện tại sau khi tải bản sao lưu, xác nhận đã lưu và xác nhận xóa toàn bộ. File không mật khẩu; hãy giữ ở nơi an toàn. Hồ sơ cá nhân được khôi phục nếu bạn chọn.":
     "In Settings, download a full backup and restore into an empty account. If the account has data, review each section’s status and expand its details when needed. You can clear this account after downloading a backup, confirming it is saved and confirming deletion of all financial data. The file has no password; keep it somewhere safe. Profile restoration is optional.",
-  "Ứng dụng đã hoàn thiện chưa?": "Is the app finished?",
-  "Chưa. Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn đã có trong phiên bản hiện tại; các phần còn lại tiếp tục được xây dựng. Trang giới thiệu sẽ được rà soát và cập nhật cùng những thay đổi của sản phẩm.":
-    "Not yet. Income, Expenses, Savings, Investments and Safety funds are available in the current version; other parts are still being built. The introduction is reviewed and updated alongside product changes.",
   "Một chút rõ ràng.": "A little clarity.",
   "Thêm nhiều chủ động.": "More control.",
   "Mở không gian của bạn và bắt đầu từ điều nhỏ nhất.":

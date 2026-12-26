@@ -364,53 +364,6 @@
   line-height: 1.65;
 }
 
-.development-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-.development-grid > div {
-  min-width: 0;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--surface);
-}
-.public-shell .development-grid h3 {
-  margin: 0 0 14px;
-  font-size: var(--font-size-20);
-  font-weight: var(--weight-strong);
-}
-.development-grid p {
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: var(--font-size-16);
-  line-height: 1.65;
-}
-.development-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--font-size-16);
-}
-.development-row svg {
-  flex: none;
-  color: var(--primary);
-}
-.development-row small {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: var(--font-size-14);
-  text-align: right;
-}
-.planned-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
 .intro-final {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -464,9 +417,6 @@
   }
   .feature-card[data-feature="reports"] {
     grid-column: auto;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .development-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -540,8 +490,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  .feature-card,
-  .development-grid > div {
+  .feature-card {
     padding: 20px;
   }
   .feature-card:is([data-feature="budgets"], [data-feature="reports"]) {

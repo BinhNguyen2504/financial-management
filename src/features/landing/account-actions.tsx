@@ -8,20 +8,9 @@ import { useUser } from "@/features/profile/user-provider";
 import { UserMenu } from "@/components/user-menu";
 
 export function PublicAccount() {
-  const { user } = useUser();
-  const { t: tr } = useI18n("landing");
   return (
     <div className="public-account">
       <LanguagePicker compact />
-      {user && (
-        <Link
-          href="/overview"
-          className="landing-text-link public-enter"
-          prefetch={false}
-        >
-          {tr("Vào ứng dụng")} <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
-      )}
       <UserMenu showSignInLabel />
     </div>
   );

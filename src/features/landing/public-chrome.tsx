@@ -5,7 +5,6 @@ import { PublicShell } from "@/features/landing/landing-audience";
 
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useUser } from "@/features/profile/user-provider";
 import { useI18n } from "@/i18n/provider";
 
 export function PublicChrome({
@@ -16,9 +15,6 @@ export function PublicChrome({
   member: boolean;
 }) {
   const { t: tr, locale } = useI18n("landing");
-  const { user } = useUser();
-  // Guests find the questions there; signed-in people, what is being built.
-  const status = tr(user ? "Đang phát triển" : "Hỏi đáp");
   return (
     <PublicShell>
       <a className="skip-link" href="#main">
@@ -40,7 +36,7 @@ export function PublicChrome({
         <nav aria-label={tr("Điều hướng giới thiệu")} className="public-nav">
           <Link href="/#trai-nghiem">{tr("Trải nghiệm")}</Link>
           <Link href="/#cau-chuyen">{tr("Câu chuyện")}</Link>
-          <Link href="/#dang-phat-trien">{status}</Link>
+          <Link href="/#hoi-dap">{tr("Hỏi đáp")}</Link>
         </nav>
         <PublicAccount />
         <noscript>
@@ -66,7 +62,7 @@ export function PublicChrome({
         </div>
         <div>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Keep the existing native fragment navigation and its full-page public-shell behavior. */}
-          <a href="/#dang-phat-trien">{status}</a>
+          <a href="/#hoi-dap">{tr("Hỏi đáp")}</a>
           <Link href="/privacy">{tr("Dữ liệu của bạn")}</Link>
           <Link href="/overview" prefetch={false}>
             {tr("Mở không gian của bạn")}{" "}

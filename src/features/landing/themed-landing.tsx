@@ -1,6 +1,5 @@
 "use client";
 import { AnimatedDetails } from "@/components/animated-details";
-import { StatusBadge } from "@/components/status-badge";
 import { useI18n } from "@/i18n/provider";
 
 import { Garden } from "@/components/garden";
@@ -8,21 +7,20 @@ import { ThemeIcon, ThemeText } from "@/components/theme-decoration";
 import {
   workspaceComfortSummary,
   languageSummary,
-  modules,
-  moduleStatusLabels,
   pageHelpSummary,
 } from "@/features/catalog";
 import Link from "next/link";
 import { StartLink } from "@/features/landing/account-actions";
 import { ProductPreview } from "@/features/landing/product-preview";
 import {
+  AvailableAnswer,
   FeatureGrid,
   IntroFinal,
   IntroHeading,
   IntroHero,
   type FeatureCopy,
 } from "@/features/landing/intro-parts";
-import { Check, EyeOff, Fingerprint } from "lucide-react";
+import { EyeOff, Fingerprint } from "lucide-react";
 
 const benefits: FeatureCopy = {
   funds: {
@@ -153,70 +151,8 @@ export function ThemedLanding() {
       </section>
 
       <section
-        className="landing-container intro-section"
-        id="dang-phat-trien"
-        aria-labelledby="development-title"
-      >
-        <IntroHeading
-          id="development-title"
-          title={
-            <>
-              {tr("Có gì hôm nay,")} {tr("và điều gì ở phía trước.")}
-            </>
-          }
-        >
-          {tr(
-            "Ứng dụng vẫn đang phát triển. Cùng nhìn lại những gì đã có trong phiên bản hiện tại và những phần đang tiếp tục được xây dựng.",
-          )}
-        </IntroHeading>
-        <div className="development-grid">
-          <div className="development-current">
-            <h3>{tr("Có trong bản hiện tại")}</h3>
-            {modules
-              .filter((item) => item.status !== "planned")
-              .map((item) => (
-                <div className="development-row" key={item.slug}>
-                  <Check size={17} aria-hidden="true" />
-                  <span>{tr(item.title)}</span>
-                  {/* The title already says it for the rest. */}
-                  {item.status !== "implemented" && (
-                    <small>{tr(moduleStatusLabels[item.status])}</small>
-                  )}
-                </div>
-              ))}
-            <p>
-              {tr(
-                "Tổng quan có 10 thẻ thông tin tùy chỉnh cho Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Báo cáo chung tổng hợp theo kỳ, cộng tài sản đã ghi nhận và xếp mức từng chỉ số sức khỏe tài chính; chưa có tổng tài sản ròng toàn hệ thống.",
-              )}
-            </p>
-          </div>
-          <div className="development-next">
-            <h3>{tr("Những mảnh ghép tiếp theo")}</h3>
-            <div className="planned-tags">
-              {modules
-                .filter((item) => item.status === "planned")
-                .map((item) => (
-                  <StatusBadge
-                    key={item.slug}
-                    size="compact"
-                    tone="info"
-                    icon={false}
-                  >
-                    {tr(item.title)}
-                  </StatusBadge>
-                ))}
-            </div>
-            <p>
-              {tr(
-                "Đây là định hướng phát triển, chưa phải tính năng sẵn sàng sử dụng. Kết nối ngân hàng và nhập liệu ngoại tuyến hiện chưa có.",
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
         className="landing-container intro-section faq-section"
+        id="hoi-dap"
         aria-labelledby="faq-title"
       >
         <div className="faq-section-intro">
@@ -224,6 +160,7 @@ export function ThemedLanding() {
           <p>{tr("Tìm câu trả lời để bắt đầu tự tin hơn.")}</p>
         </div>
         <div className="faq-list">
+          <AvailableAnswer />
           <AnimatedDetails>
             <summary>
               {tr("Tôi chưa quen các khái niệm tài chính, bắt đầu thế nào?")}
@@ -282,14 +219,6 @@ export function ThemedLanding() {
             <p>
               {tr(
                 "Trong Cài đặt, bạn có thể tải bản sao lưu toàn bộ dữ liệu và khôi phục vào tài khoản trống. Nếu tài khoản có dữ liệu, bạn có thể xem trạng thái từng mục và mở chi tiết khi cần. Bạn có thể làm trống tài khoản hiện tại sau khi tải bản sao lưu, xác nhận đã lưu và xác nhận xóa toàn bộ. File không mật khẩu; hãy giữ ở nơi an toàn. Hồ sơ cá nhân được khôi phục nếu bạn chọn.",
-              )}
-            </p>
-          </AnimatedDetails>
-          <AnimatedDetails>
-            <summary>{tr("Ứng dụng đã hoàn thiện chưa?")}</summary>
-            <p>
-              {tr(
-                "Chưa. Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư, Quỹ an toàn và Mục tiêu đã có trong phiên bản hiện tại; các phần còn lại tiếp tục được xây dựng. Trang giới thiệu sẽ được rà soát và cập nhật cùng những thay đổi của sản phẩm.",
               )}
             </p>
           </AnimatedDetails>

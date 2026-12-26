@@ -39,7 +39,7 @@ const helpPreview = {
   goals:
     "Mục tiêu dùng nguồn đã liên kết hoặc sổ góp riêng, có kế hoạch góp và lịch sử. Mỗi khoản đầu tư là một nguồn gồm tài sản và toàn bộ tiền chờ. Xem trước rồi xác nhận lưu.",
   overview:
-    "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Các sổ không cộng thành tài sản ròng.",
+    "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Mỗi sổ hiện số của riêng sổ đó.",
   budgets:
     "Chia trước, chi sau. Hũ là phần tiền dành cho một mục đích; ngân hàng, ví hay tiền mặt là nơi bạn để tiền. Mỗi lần chi, bấm Vừa chi và nhập số tiền để biết hũ còn bao nhiêu.",
   income:
@@ -597,11 +597,7 @@ export function ProductPreview({
                         {bar(data.goals.rows[0].percent)}
                         {opener("goals")}
                       </section>
-                      <p>
-                        {tr(
-                          "Minh họa · Các giá trị không cộng thành tài sản ròng.",
-                        )}
-                      </p>
+                      <p>{tr("Số liệu minh họa cố định")}</p>
                     </div>
                   ) : (
                     <>

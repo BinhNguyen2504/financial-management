@@ -264,8 +264,6 @@ export const overview = {
   "Gồm khoản đầu tư và tiền chờ":
     "Includes investment holdings and investment cash",
   "Sổ quỹ độc lập": "Independent fund ledger",
-  "Minh họa · Các giá trị không cộng thành tài sản ròng.":
-    "Illustration · These values are not combined into net worth.",
   "Xem nhanh Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn trong một trang. Sáu thẻ thông tin mặc định và bốn thẻ thông tin tùy chọn giúp bạn chọn điều cần nhìn trước.":
     "View Income, Spending, Savings, Investments and Safety funds on one page. Six default cards and four optional cards let you choose what to see first.",
   "Đọc kỳ và tình trạng dữ liệu trước khi đọc số tiền. Thu nhập và Chi tiêu thuộc tháng hiện tại; tài sản và quỹ tính đến hôm nay theo giờ Việt Nam.":
@@ -316,10 +314,6 @@ export const overview = {
     "Result: Each section has its own empty state; other sections do not require a Spending ledger.",
   "Kết quả: Số tiền được che trên giao diện và nội dung trợ năng; dữ liệu không bị sửa.":
     "Result: Amounts are hidden in the interface and accessible content; data is unchanged.",
-  "Tổng quan có 10 thẻ thông tin tùy chỉnh cho năm chức năng; chưa có tổng tài sản ròng toàn hệ thống. Các mục":
-    "Overview offers ten customizable cards across five sections; there is no system-wide net worth yet. The sections",
-  "Tổng quan có 10 thẻ thông tin tùy chỉnh cho Thu nhập, Chi tiêu, Tiết kiệm, Đầu tư và Quỹ an toàn. Báo cáo nằm trong từng mục; chưa có tổng tài sản ròng toàn hệ thống.":
-    "Overview offers ten customizable cards for Income, Spending, Savings, Investments and Safety funds. Reports remain within each section; there is no system-wide net worth yet.",
   "Những khoản cần kiểm tra trong các chức năng đang hiển thị.":
     "Things to check in the sections currently shown.",
   "Tổng thực nhận tháng này và khoản chưa nhập.":
@@ -346,8 +340,8 @@ export const overview = {
     "Deposits with remaining principal, already due or maturing within seven days, appear in Maturing deposits. Needs attention includes them only when Savings or Maturing deposits is enabled.",
   "5 thẻ số liệu chính · tùy chỉnh 10 loại thẻ thông tin theo tài khoản.":
     "5 key metric cards · customize 10 card types per account.",
-  "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Các sổ không cộng thành tài sản ròng.":
-    "The first card shows how much is left in this month's spending jars. Seven cards are on by default and you can choose from 11 kinds; Needs attention names each jar that is nearly empty. The books do not add up to net worth.",
+  "Thẻ đầu tiên cho biết còn bao nhiêu trong các hũ chi tháng này. Bảy thẻ hiện sẵn, thêm hoặc ẩn trong 11 loại; Cần chú ý gọi tên từng hũ sắp hết. Mỗi sổ hiện số của riêng sổ đó.":
+    "The first card shows how much is left in this month's spending jars. Seven cards are on by default and you can choose from 11 kinds; Needs attention names each jar that is nearly empty. Each book shows its own figures.",
   "Đã chi · Tạm tính": "Spending · Provisional",
   "Bắt đầu với ba bước": "Start with three steps",
   "Làm bước nào trước cũng được. Mỗi bước mất một hai phút.":

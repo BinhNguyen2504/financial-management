@@ -24,6 +24,26 @@ async function login(page: Page, next = "/overview") {
   return identity;
 }
 
+/** The page speaks only of what works today. */
+async function expectOnlyBuiltFeatures(page: Page) {
+  const questions = page.locator("#hoi-dap");
+  await questions
+    .locator("summary", { hasText: "Tôi có thể sử dụng những gì hôm nay?" })
+    .click();
+  for (const item of modules) {
+    const line = questions
+      .locator(".faq-available strong")
+      .getByText(item.title, { exact: true });
+    if (item.status === "planned") await expect(line).toHaveCount(0);
+    else await expect(line).toBeVisible();
+  }
+  const words = await page
+    .locator(".public-shell")
+    .evaluate((node) => node.textContent ?? "");
+  for (const text of ["đang phát triển", "Sắp có", "tài sản ròng"])
+    expect(words.toLowerCase()).not.toContain(text.toLowerCase());
+}
+
 test("public landing and preview stay independent of financial APIs and account data", async ({
   page,
 }) => {
@@ -67,9 +87,7 @@ test("public landing and preview stay independent of financial APIs and account 
   await expect(preview.getByRole("tabpanel")).toContainText(
     "Tài sản 8 triệu + tiền chờ 3 triệu",
   );
-  await expect(page.locator("#dang-phat-trien")).toContainText(
-    "chưa có tổng tài sản ròng",
-  );
+  await expectOnlyBuiltFeatures(page);
   expect(financial).toEqual([]);
   expect(
     await page.evaluate(() => localStorage.getItem("fm-privacy")),
@@ -118,6 +136,11 @@ test("login returns to the requested page and authenticated users can revisit th
   await expect(
     page.locator(".intro-hero").getByRole("link", { name: "Vào ứng dụng" }),
   ).toBeVisible();
+  // The hero already opens the app, so the header stays short.
+  await expect(page.locator(".public-header")).not.toContainText(
+    "Vào ứng dụng",
+  );
+  await expectOnlyBuiltFeatures(page);
   await page
     .getByRole("button", { name: "Tài khoản của Bạn", exact: true })
     .click();

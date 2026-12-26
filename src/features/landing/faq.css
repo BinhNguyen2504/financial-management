@@ -24,9 +24,6 @@
   font-size: var(--font-size-16);
   line-height: 1.7;
 }
-.faq-section-intro > .intro-stage {
-  margin-top: 18px;
-}
 .public-shell .faq-list {
   min-width: 0;
   margin: 0;
@@ -92,6 +89,29 @@
 }
 .public-shell .faq-list .faq-answer {
   padding-bottom: 20px;
+}
+.public-shell .faq-list .faq-available {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.faq-available li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.faq-available svg {
+  flex: none;
+  margin-top: 5px;
+  color: var(--primary);
+}
+.faq-available strong {
+  font-weight: var(--weight-strong);
+}
+.faq-available strong::after {
+  content: ":";
 }
 @media (max-width: 800px) {
   .faq-section {
