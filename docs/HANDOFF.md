@@ -4,6 +4,19 @@ Tệp này để phiên Claude tiếp theo, trên máy hay trên cloud, làm ti�
 
 Cập nhật: 26/12/2026 (giờ Việt Nam).
 
+## Việc đang làm: clip giới thiệu, trên máy của chủ dự án
+
+Ngày 26/12/2026 chủ dự án quay lại máy để hoàn thiện clip. [Kịch bản và cách dựng](marketing/clip-gioi-thieu.md). Từ lần chụp 23/12/2026, mọi trang trong app đã đổi giao diện, nên **ảnh trong clip là giao diện cũ và phải chụp lại**. Đối chiếu mã (chưa chạy thử `capture`):
+
+- **Cảnh 6, Quỹ an toàn: chắc chắn hỏng.** `capture.mjs` tìm dòng "Quỹ khẩn cấp đủ trang trải"; trang này nay ghi "Nếu tạm mất thu nhập, bạn đủ sống" với số tháng lớn trong `.fund-health`.
+- **Cảnh 8, Báo cáo: chắc chắn hỏng, và lời cần xem lại.** Trước là một câu chứa thu, chi và còn lại. Nay đầu trang chỉ nêu số chênh lệch; thu và chi nằm trong phần "Vì sao ra số này?". Lời đọc "Cuối tháng, một câu tóm tắt…", chữ "Một câu, đủ hiểu." và `conclusion-0..2` không còn khớp. Đổi lời thì phải tạo lại giọng.
+- **Cảnh 3, 4, 5, 7: tên nút và lớp chính còn đó, vị trí đã khác.** `film.js` đặt máy quay bằng tọa độ cố định, nên chụp xong phải chỉnh lại từng `camera(...)`. Bảng hũ vẫn hiện ở 1280px. Form Vừa chi đã đổi khuôn. Thanh tiến độ Mục tiêu vẫn là `progress`.
+- **Cảnh 2 và 9:** logo và câu slogan không đổi.
+- **Màu:** clip dùng nền kem và chữ nhấn cam đất; app và trang giới thiệu nay có phần đầu màu xanh. Hỏi chủ dự án có muốn đổi theo không.
+- Clip không nhắc tự xóa tài khoản vì nút còn tắt, và không nhắc tính năng chưa có.
+
+Thứ tự làm: `data:preview` → sửa và chạy `capture` → chỉnh `film.js` → `build` → duyệt lời cảnh 8 → `voice` nếu đổi lời → `render`.
+
 ## Đang ở đâu
 
 - **UX đợt 9, phần A:** đã lên `main`. [Chi tiết](features/ux-round-9.md)
@@ -43,7 +56,7 @@ Cập nhật: 26/12/2026 (giờ Việt Nam).
 
 ## Việc tiếp theo
 
-Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
+Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Đã đề xuất, **chờ chủ dự án đồng ý**: viết bản thiết kế Khép tháng trước (kèm ví dụ số trước và sau), rồi tới phần người mới và trang Tích lũy. Hai quyết định của chủ dự án ngày 25/12/2026:
 
 - Hũ không ghi gì khi hết tháng tính là "chưa rõ" cho tới khi người dùng trả lời (đợt 6). Hiện app vẫn tính là đã chi hết.
 - Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. [Bản thiết kế](design/tu-xoa-tai-khoan-2026-12-26.md) đã duyệt (xóa ngay); mã và migration đã viết, nút đang tắt. Khi mở cho mọi người, rà lại Hướng dẫn, danh mục và trang giới thiệu.
