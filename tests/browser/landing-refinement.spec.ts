@@ -266,7 +266,7 @@ test("FAQ remains native and readable without JavaScript", async ({
     await expect(first).not.toHaveAttribute("open", "");
     await first.locator("summary").click();
     await expect(first).toHaveAttribute("open", "");
-    await expect(first).toContainText("Thu nhập, Chi tiêu");
+    await expect(first).toContainText("Chia tiền theo mục đích");
     await fits(page);
   } finally {
     await context.close();

@@ -110,9 +110,6 @@
 .faq-available strong {
   font-weight: var(--weight-strong);
 }
-.faq-available strong::after {
-  content: ":";
-}
 @media (max-width: 800px) {
   .faq-section {
     grid-template-columns: minmax(0, 1fr);

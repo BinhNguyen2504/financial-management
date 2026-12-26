@@ -187,7 +187,7 @@ export function AvailableAnswer() {
             <li key={item.slug}>
               <Check size={18} aria-hidden="true" />
               <span>
-                <strong>{tr(item.title)}</strong> {tr(item.description)}
+                <strong>{tr(item.title)}</strong>: {tr(item.description)}
               </span>
             </li>
           ))}
