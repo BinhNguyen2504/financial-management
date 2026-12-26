@@ -26,7 +26,7 @@ Cập nhật: 26/12/2026 (giờ Việt Nam).
 - **Nước trong hũ và hình minh họa (26/12/2026):** nước rõ ở nền tối trên mọi trang; nút Hướng dẫn của Tổng quan trên điện thoại nằm cạnh ngày. [Bộ hình minh họa](audits/2026-12-26-illustrations.md) đã vẽ lại theo mẫu chủ dự án duyệt: ba quỹ và Mục tiêu đổi theo phần trăm, Báo cáo, Đầu tư và các trang trống có hình mới. [Chi tiết](04-ux-direction.md#bộ-hình-minh-họa-mới--26122026)
 - **Lời nhắn mỗi ngày một câu (26/12/2026):** chỉ ở Tổng quan, dưới Cần chú ý; có "Câu khác", lưu câu, tự viết câu (chỉ giữ trên trình duyệt), câu riêng cho đầu tháng, vừa góp quỹ và hũ vượt mức; tắt được trong Cài đặt; kho 200 câu viết lại. [Chi tiết](features/quotes.md#mỗi-ngày-một-câu--26122026)
 - **Trang giới thiệu chỉ nói về những gì đã có (26/12/2026):** yêu cầu lâu dài của chủ dự án, không nhắc tính năng chưa làm ở trang này; đầu trang khi đã đăng nhập bỏ nút "Vào ứng dụng". [Chi tiết](features/landing.md#chỉ-nói-về-những-gì-đã-có--26122026)
-- **Tự xóa tài khoản (26/12/2026):** đã có mã, migration và kiểm thử, **đang tắt**; chưa thử trên Supabase thật. [Chi tiết](features/backup.md#tự-xóa-tài-khoản--26122026)
+- **Tự xóa tài khoản (26/12/2026):** đã có mã, migration và kiểm thử, **đang tắt**; migration đã chạy theo lời chủ dự án, chưa thử xóa trên Supabase thật. [Chi tiết](features/backup.md#tự-xóa-tài-khoản--26122026)
 
 ## Đang chờ chủ dự án
 
@@ -37,7 +37,7 @@ Cập nhật: 26/12/2026 (giờ Việt Nam).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
-- **Bật tự xóa tài khoản** theo [bốn bước này](operations/account-deletion-rollout.md): sao lưu, chạy migration `202612260001`, thử bằng tài khoản phụ, rồi mở cho mọi người. Nút đang tắt, chưa ai thấy.
+- **Thử tự xóa tài khoản bằng tài khoản phụ** ([bước 3](operations/account-deletion-rollout.md#bước-3-thử-bằng-một-tài-khoản-phụ)), rồi mở cho mọi người. Ngày 26/12/2026 chủ dự án báo đã chạy migration `202612260001` trên Supabase; chưa gửi kết quả tệp kiểm tra. Nút vẫn tắt cho tới khi đặt `ACCOUNT_DELETION`.
 - Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 

@@ -2,7 +2,7 @@
 
 Dành cho chủ dự án. Mã đã có trong app nhưng nút **đang tắt**; không ai thấy gì cho tới khi làm xong các bước dưới. Làm lần lượt, dừng lại ở bất kỳ bước nào cũng an toàn.
 
-Tệp cần chạy: [202612260001_account_deletion.sql](../../supabase/migrations/202612260001_account_deletion.sql). Chưa ai chạy tệp này trên Supabase thật.
+Tệp cần chạy: [202612260001_account_deletion.sql](../../supabase/migrations/202612260001_account_deletion.sql). Chủ dự án báo đã chạy tệp này trên Supabase ngày 26/12/2026; chưa thử xóa thật.
 
 ## Tệp migration làm gì
 
@@ -59,7 +59,8 @@ Nếu báo lỗi, chưa có gì được tạo. Chép nguyên dòng lỗi để 
 3. Đăng nhập tài khoản **phụ**, ghi vài khoản, tải bản sao lưu, rồi xóa tài khoản theo hướng dẫn trên màn hình.
 4. Kiểm tra: tài khoản phụ không còn trong **Authentication → Users**; tài khoản chính vẫn đủ dữ liệu; `nguoi_dung` giảm đúng 1.
 5. Đăng ký lại bằng email phụ và nhập bản sao lưu vừa tải.
-6. Thử mã cũ: tạo lại tài khoản phụ, nhập đúng mã, chờ hơn 10 phút mới bấm Xóa vĩnh viễn. App phải đòi mã mới.
+
+Thử luôn mã cũ trong lần xóa ở mục 3: nhập đúng mã rồi để yên hơn 10 phút mới bấm Xóa vĩnh viễn. App phải đòi mã mới và tài khoản vẫn còn; gửi mã mới rồi xóa tiếp.
 
 Nếu app luôn báo "Mã xác nhận đã quá 10 phút" dù vừa nhập mã thì Auth thật trả thông tin khác bản thử; để nút tắt và báo lại.
 
