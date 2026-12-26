@@ -36,6 +36,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 - Xem trên iPhone: Tổng quan, Chi tiêu và Báo cáo với tên số mới; thử tắt mạng rồi bấm Lưu ở form Vừa chi.
 - Xem lại các trang trên iPhone sau khi đổi bo góc và khoảng cách.
 - Xem cả ba mục của nút Ghi từ một trang bất kỳ trên iPhone.
+- **Duyệt [bản thiết kế tự xóa tài khoản](design/tu-xoa-tai-khoan-2026-12-26.md):** xóa ngay hay chờ 7 ngày (mục 4).
 - Đọc `/privacy` và cho biết: có muốn ghi địa chỉ liên hệ công khai để người dùng yêu cầu xóa tài khoản không; database có đúng đặt ở Singapore không.
 - Xác nhận trên iPhone: ở Ghi → Để dành, ô Ngày giao dịch không còn làm form cuộn ngang (sửa 25/12/2026; trên cloud không có Safari để thử). [Chi tiết](features/ux-round-9.md)
 
@@ -44,7 +45,7 @@ Cập nhật: 26/12/2026, 08:30 (giờ Việt Nam).
 Mọi trang đã đổi giao diện. Làm tiếp phần còn lại của [kế hoạch](audits/2026-12-25-ux-audit.md#kế-hoạch), đợt 2 đến 6. Hai quyết định của chủ dự án ngày 25/12/2026:
 
 - Hũ không ghi gì khi hết tháng tính là "chưa rõ" cho tới khi người dùng trả lời (đợt 6). Hiện app vẫn tính là đã chi hết.
-- Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. Cần đọc [các bước xóa tay](operations/delete-account.md) trước khi thiết kế.
+- Mở lại **tự xóa tài khoản**, làm trước khi mời người lạ. [Bản thiết kế](design/tu-xoa-tai-khoan-2026-12-26.md) đã viết, **chờ chủ dự án duyệt**; chưa có mã hay migration.
 
 Ngày 25/12/2026 chủ dự án xem danh sách phần chưa làm trong kế hoạch và thấy **không cần thiết**: trang Tài khoản, trang Thu & chi, nhập CSV, khoản định kỳ, nhập khi mất mạng, thông báo đẩy, giá trực tuyến, app Flutter. Không tự đề xuất lại; chỉ làm khi chủ dự án yêu cầu.
 
